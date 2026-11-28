@@ -130,3 +130,11 @@
 工程面 246/246 已核实绿；四类 bonus 闸门与凭证槽齐备，资格取得依赖 owner 账号动作。
 Impact 真人数据、权重真实校准、TWG live、P2 hit 均待 owner/日期门。
 主奖与 bonus 均排序制，gallery 未发布 → 命中概率不可计算，**不写任何百分比**。
+
+## 6. 追加复核（2026-11-28 18:56，HEAD 59854b2）
+
+- **CI 同款 Node 20.20.2 前置验证**：隔离纯 repo 克隆（无兄弟文档）用真实 Node 20 二进制直接执行：`node --test test/` = **246 pass / 0 fail / 1 skip**；`verify.js` **245/245 PASS**；`manifest.check.js` OK；`bench.js` p50 **34.7ms**（预算 300ms）。说明 push 后 CI 不会因 Node 版本（workflow 用 20、本机 22）翻车。
+  - 反例防护：早先用 `export PATH` 覆盖失败，`PATH node` 仍显示 v22，`npm test` 在混合路径下 glob 失败；改为直接调用 Node 20 绝对路径才拿到有效证据。不能把「npx -y node@20 -v 显示 v20」当成「CI 已在 Node 20 跑过」。
+- **状态基线漂移已修**：`docs/STATUS.md` 原写「check 11/12 唯一 FAIL=videoHost」「213/9/10」「3 张截图」「自 61ce41c 未 push」，与本轮实测（10/12、246/246、11/14、4 张 live、ahead 14）冲突；`00_你手上的事_操作手册.md` 同类过期陈述一并刷新。`docs:check` 复验：仍仅 1 处 owner 项 DRIFT（calibration seed 合成），无新增相反陈述。
+- **commit**：`232191a`（checkpoint HEAD 修正）、`1f1b6e0`（matrix 时间戳）、`59854b2`（STATUS 基线 + Node 20 证据）。根目录 `00` 手册不在 git 仓库内，已直接落盘。
+- **本地 ahead 15**（origin 仍 950aebf）；所有新 commit 仍需 owner 重认证后 push。
