@@ -75,7 +75,8 @@ with prose.
 | F3 | the four surfaces agree on one bundle | any debt / grade / criteria mismatch across surfaces | `npm run verify`; `npm run matrix` (fixture) and `ISSUE=MOBL-57 MODE=live npm run matrix` (live, needs `JIRA_TOKEN`) → `docs/surface-matrix.md` / `docs/surface-matrix-live.md` |
 | F4 | the live audit is reproducible | MOBL 30-item run not reproducing 28 missing / 1 stale / 1 unscorable, or P2 fully `unknown` | `LIMIT=30 OUT=runs/real-audit-mobl-30.json P2_ASSERT=judged node scripts/real-audit.js` (needs `JIRA_TOKEN`) |
 | F5 | scoring stays inside the latency budget | P50 above 300 ms | `npm run bench` |
-| F6 | weights are defensible under ±20% perturbation | top-5 ranking flips under perturbation | **not yet automated — claim withheld.** `npm run eval` currently reports date-robustness (P2 flip rate) and a holdout split, not weight sensitivity. Until a weight-sensitivity runner exists, no precision claim rests on F6. |
+| F6 | ~~weights are defensible under ±20% perturbation~~ **withdrawn** | top-5 ranking flips under perturbation | `node tools/weight-sensitivity.js` → **REFUTED**: 11/42 perturbations flip top-5 on the simulated corpus (see `docs/weight-sensitivity.md`). The claim is falsified, not patched. No precision claim rests on the weights. `npm run eval` still reports date-robustness (P2 flip rate) and a holdout split; neither is a substitute for weight sensitivity. |
+| F7 | weight sensitivity is measured and reported truthfully | report absent, stale, or claiming stability when flips occurred | `node tools/weight-sensitivity.js --check` → PASS when report matches a fresh run; REFUTED is a valid measured result. |
 
 F4 has a known, honest limit: on the seeded demo tenant the approval record's server edit
 is recent, so P2 is `clear` there until the edit ages past `driftDays`. `P2_ASSERT=judged`

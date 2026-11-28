@@ -138,3 +138,15 @@ Impact 真人数据、权重真实校准、TWG live、P2 hit 均待 owner/日期
 - **状态基线漂移已修**：`docs/STATUS.md` 原写「check 11/12 唯一 FAIL=videoHost」「213/9/10」「3 张截图」「自 61ce41c 未 push」，与本轮实测（10/12、246/246、11/14、4 张 live、ahead 14）冲突；`00_你手上的事_操作手册.md` 同类过期陈述一并刷新。`docs:check` 复验：仍仅 1 处 owner 项 DRIFT（calibration seed 合成），无新增相反陈述。
 - **commit**：`232191a`（checkpoint HEAD 修正）、`1f1b6e0`（matrix 时间戳）、`59854b2`（STATUS 基线 + Node 20 证据）。根目录 `00` 手册不在 git 仓库内，已直接落盘。
 - **本地 ahead 15**（origin 仍 950aebf）；所有新 commit 仍需 owner 重认证后 push。
+
+## 7. 终局扫描补做（19:13）：F7 权重敏感性 + F6 证伪
+
+本轮扫全部 pending 标记，发现唯一「可自主却漏做」的是 METHOD.md F6「权重 ±20% defensible」未自动化。按纪律不能改判据放水，因此做成**证伪实验**而非绿灯：
+
+- `tools/weight-sensitivity.js`：对三套 profile 的六权重各 ±20% + 全体 ±20%（共 42 例），比较 `aggregate().items` top-5 序列。真实结果 **REFUTED：11/42 翻转**（software 3、launch 4、portfolio 4），落 `docs/weight-sensitivity.md`，明确标 simulated shape evidence、不冒充校准。
+- `docs/METHOD.md`：F6 claim **withdrawn**（附上证伪命令与数字），新增 F7「敏感性被如实测量与报告」，`--check` 在 REFUTED 时也 PASS——闸门验的是证据链如实，不是结论好看。
+- `test/weight-sensitivity.test.js` 9/9：含反例「谎称 STABLE」「删 simulated 标注」「hash 不符」「报告缺失」→ FAIL；真实报告一致 → PASS。
+- `tools/sync-counts.js` 接 F7 闸门；断言数经 `npm run docs:sync` 由 246 回填为 **255**（30 suites），非手改。scripts 加 `sensitivity` / `sensitivity:check`。
+- **这是对 B2 的加强，不是替代**：真实 seed 标签到位前，权重不能被称 calibrated/robust；本实验给出了「为什么必须做 B2」的可复现证据。
+
+**避坑**：证伪实验中 `status=FAIL` 是有效结果；闸门若要求 `STABLE` 才 PASS，就是把失败结论改称提示。正确口径是「报告与现算一致即 PASS，结论如实记载 STABLE/REFUTED」。

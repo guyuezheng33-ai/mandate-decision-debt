@@ -142,8 +142,16 @@ for (const line of report) console.log(line);
   if (r.status !== 'PASS') drift += 1;
 }
 
+// F7 · 权重敏感性报告：闸门验「如实」，不验「结论好看」（REFUTED 是合法结果）
+{
+  const { checkReport } = require('./weight-sensitivity');
+  const r = checkReport();
+  console.log(`${r.status === 'PASS' ? 'ok     ' : 'DRIFT  '} docs/weight-sensitivity.md  ${r.detail}`);
+  if (r.status !== 'PASS') drift += 1;
+}
+
 if (CHECK && drift > 0) {
-  console.error(`\n${drift} 处文档漂移（断言数或 METHOD.md 结构）：数字跑 node tools/sync-counts.js 回填；结构缺章节须补写 docs/METHOD.md。`);
+  console.error(`\n${drift} 处文档漂移（断言数或 METHOD.md / F7 报告结构）：数字跑 node tools/sync-counts.js 回填；结构缺章节须补写 docs/METHOD.md。`);
   process.exit(1);
 }
 console.log(CHECK ? '\n文档与断言数一致。' : `\n回填完成：${drift} 个文件。`);
