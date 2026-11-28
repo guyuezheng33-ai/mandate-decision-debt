@@ -100,14 +100,19 @@ site study and would be a fabricated number at this stage.
 ## 5. Pilot design — 5 participants, 10 issues
 
 Full protocol and consent language: [`../08_真人测评协议.md`](../08_真人测评协议.md).
-Scorecard template: [`../pilot/scorecard.csv`](../pilot/scorecard.csv).
+Runnable kit in [`../pilot/`](../pilot/): `scorecard.csv` (20 rows), `ground-truth.csv`
+(researcher-filled, source-backed), `CONSENT.md`, `TIMING-SHEET.md`, `testers/P-TEMPLATE.md`,
+`quotes.md`. Validate with `npm run pilot:check` — it rejects KAN fixtures masquerading as real
+issues, ground truth without a checkable source, and quotes without consent. As of 2026-11-28 it
+reports **INCOMPLETE (0/20 rows filled)**; no comparison or percentage is written until real rows exist.
 
-Design in one paragraph: five participants, each handling **two issues** (10 issue observations
-total), one in the **baseline** condition (Jira search + Confluence search as they normally work)
-and one in the **Mandate** condition. Conditions are assigned so that no participant sees the same
-issue twice, and across the five participants each issue appears in both conditions. The task is
-identical in both conditions: name the authorising owner, the decision record, the last change
-date, and whether the approval still holds.
+Design in one paragraph: five participants, each handling **four tasks** (20 observations total,
+10 per condition), two in the **baseline** condition (Jira search + Confluence search as they
+normally work) and two in the **Mandate** condition. Conditions are assigned so that no participant
+sees the same issue twice, and across the five participants each issue appears in both conditions.
+The task is identical in both conditions: name the authorising owner, the decision record, the last
+change date, and whether the approval still holds. Ground truth is filled by the researcher from
+page history and the Jira timeline **before** the session, never from the product's output.
 
 Primary analysis is descriptive: median seconds and median confidence per condition, plus correct
 answers out of five. With N=5 we do not report p-values or percentages. If the direction is
