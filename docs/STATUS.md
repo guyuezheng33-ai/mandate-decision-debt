@@ -8,7 +8,7 @@
 
 | 事实 | 状态（2026-11-28） | 谁来做 |
 |---|---|---|
-| 断言与闸门 | 221 条断言全过；full-check 11/12，唯一 FAIL = submission/videoHost | 工程已绿；videoHost 见下 |
+| 断言与闸门 | 242 条断言全过；full-check 11/12，唯一 FAIL = submission/videoHost | 工程已绿；videoHost 见下 |
 | 视频 | 已产出：90s MP4（catbox 临时托管）；**YouTube public 上传待办**（赛事硬要求，Unlisted/非 YouTube 不合规） | owner 上传后把 07 Video 字段换成 YouTube 链接 |
 | 截图 | 3 张真实 Jira 外框已备：MOBL-57 收据 / MOBL-57 展开 6 checks / MOBL-56 NO RECORD；项目页完整图待补（live 路由当前 E_PARTIAL） | owner 补项目页与 MOBL-27 面板图 |
 | 安装链接 | 旧 install-link 已死（落到 http://6.12.0.0 证书页）；Console Distribution 重生成 + 第二站点实测待办 | owner |

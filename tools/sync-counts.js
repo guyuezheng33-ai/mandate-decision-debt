@@ -131,6 +131,17 @@ for (const line of report) console.log(line);
   if (r.status !== 'PASS') drift += 1;
 }
 
+// B2 · 权重校准：calibration.md 每个权重须有样本编号 + 原句，seed 须真实（非 SITE_ID）
+{
+  const { calibrationCheck } = require('./doc-structure');
+  const readIf = (p) => (fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '');
+  const calText = readIf(path.join(ROOT, 'docs', 'calibration.md'));
+  const seedText = readIf(path.join(DESKTOP, 'data-inbox', 'site', 'seed-21.csv'));
+  const r = calibrationCheck(calText, seedText);
+  console.log(`${r.status === 'PASS' ? 'ok     ' : 'DRIFT  '} docs/calibration.md  ${r.detail}`);
+  if (r.status !== 'PASS') drift += 1;
+}
+
 if (CHECK && drift > 0) {
   console.error(`\n${drift} 处文档漂移（断言数或 METHOD.md 结构）：数字跑 node tools/sync-counts.js 回填；结构缺章节须补写 docs/METHOD.md。`);
   process.exit(1);
