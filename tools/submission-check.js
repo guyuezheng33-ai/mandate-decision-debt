@@ -49,7 +49,7 @@ const verification = read('docs/verification.md');
 const countMatch = verification.match(/(\d+)\s+assertions\s+·\s+all passing/);
 const VERIFY = countMatch ? Number(countMatch[1]) : null;
 
-const { videoHostCheck, sourceHonestyCheck, competitorsCheck } = require('./submission-rules');
+const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck } = require('./submission-rules');
 
 // 1) 断言数：提交面文档里任何 "N assertions / N 条断言" 都必须等于证明文件的数字
 {
@@ -84,6 +84,7 @@ const { videoHostCheck, sourceHonestyCheck, competitorsCheck } = require('./subm
 {
   const checks = [
     ['07 video', /\[YouTube[^\]]*\]/.test(devpost)],
+    ['07 marketplace ticket', /\[PASTE_MARKETPLACE_TICKET_OR_LISTING_URL\]/.test(devpost)],
     ['07 try-it-out', /\[Marketplace listing URL[^\]]*\]/.test(devpost)],
     ['07 repo', /\[GitHub[^\]]*\]/.test(devpost)],
     ['07 tester quote', /\{quote\}/.test(script)],
@@ -186,6 +187,12 @@ const { videoHostCheck, sourceHonestyCheck, competitorsCheck } = require('./subm
 {
   const r = competitorsCheck(devpost, read('docs/COMPETITORS.md'));
   record('competitors', r.status, r.detail);
+}
+
+// 11) bonus 凭证：勾选与真实 ticket/listing/证据指针一一对应（A3/A7）
+{
+  const r = bonusEvidenceCheck(devpost);
+  record('bonusEvidence', r.status, r.detail);
 }
 
 const width = Math.max(...rows.map((r) => r.name.length));

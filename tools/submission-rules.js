@@ -119,4 +119,32 @@ function competitorsCheck(devpostText, competitorsText) {
   return { status: 'PASS', detail: '三个真实竞品点名 + URL + 核实能力词（07 与 COMPETITORS.md 一致）' };
 }
 
-module.exports = { videoHostCheck, sourceHonestyCheck, competitorsCheck, ALLOWED_VIDEO_HOSTS };
+/**
+ * A3/A7 · bonus 资格与凭证交叉自检。
+ * 勾了 Best Marketplace 却没有真实 ticket/listing URL = 自相矛盾，FAIL。
+ * 官方口径：submitted for listing 即可，不要求 approved；但链接必须真实存在。
+ */
+function bonusEvidenceCheck(devpostText) {
+  const dev = String(devpostText || '');
+  const problems = [];
+  if (/Best Marketplace/.test(dev)) {
+    const lines = dev.split(/\r?\n/);
+    // 专用凭证行：owner 粘贴真实 ticket/listing URL 的位置
+    const slot = lines.find((l) => /Review ticket \/ listing URL/.test(l));
+    const slotOk = slot && /https?:\/\//.test(slot) && !/PASTE_/.test(slot);
+    // 自家 listing：marketplace apps URL 且非竞品 id，且该行点名 Mandate
+    const competitorIds = new Set(['1211104', '1220490', '2595855992']);
+    const ownListing = lines.some((l) => {
+      const m = l.match(/marketplace\.atlassian\.com\/apps\/(\d+)/);
+      return m && !competitorIds.has(m[1]) && /Mandate/i.test(l);
+    });
+    if (!slotOk && !ownListing) problems.push('Best Marketplace 已勾但无真实 ticket/listing URL（只有占位、will submit 或竞品链接）');
+  }
+  for (const [b, ev] of [['Best Agents', 'manifest.yml'], ['Best MCP', 'mcp-examples'], ['Best TWG', 'evidence.twg']]) {
+    if (dev.includes(b) && !dev.includes(ev)) problems.push(`${b} 缺证据指针 ${ev}`);
+  }
+  if (problems.length) return { status: 'FAIL', detail: problems.join(' · ') };
+  return { status: 'PASS', detail: '四个 bonus 勾选与凭证一一对应' };
+}
+
+module.exports = { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, ALLOWED_VIDEO_HOSTS };

@@ -7,7 +7,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { videoHostCheck, sourceHonestyCheck, competitorsCheck } = require('../tools/submission-rules');
+const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck } = require('../tools/submission-rules');
 
 const vp = (url) => `| Video | [90-second demo](${url}) — happy path included |\n`;
 
@@ -102,4 +102,27 @@ test('competitors：07 缺任一 Marketplace URL → FAIL', () => {
 
 test('competitors：COMPETITORS.md 缺失 → FAIL', () => {
   assert.equal(competitorsCheck(FULL_DEV, '').status, 'FAIL');
+});
+
+const BONUS_BASE = 'Best Agents manifest.yml · Best MCP mcp-examples · Best TWG evidence.twg · Best Marketplace ';
+
+test('bonusEvidence：勾 Best Marketplace 只有占位/will submit → FAIL（A7 反例）', () => {
+  const r = bonusEvidenceCheck(BONUS_BASE + 'will submit [PASTE_MARKETPLACE_TICKET_OR_LISTING_URL]');
+  assert.equal(r.status, 'FAIL');
+  assert.ok(r.detail.includes('ticket'));
+});
+
+test('bonusEvidence：真实 listing URL 或 ticket 行带 URL → PASS', () => {
+  assert.equal(bonusEvidenceCheck(BONUS_BASE + '\nReview ticket / listing URL: https://marketplace.atlassian.com/apps/1234567/mandate').status, 'PASS');
+  assert.equal(bonusEvidenceCheck(BONUS_BASE + '\nReview ticket / listing URL: https://developer.atlassian.com/support/ticket/ABC-123').status, 'PASS');
+});
+
+test('bonusEvidence：只有竞品 marketplace 链接不算自家 listing → FAIL', () => {
+  const r = bonusEvidenceCheck(BONUS_BASE + '\nGroup Sign-Off https://marketplace.atlassian.com/apps/1211104/x · SealDoc https://marketplace.atlassian.com/apps/2595855992/y');
+  assert.equal(r.status, 'FAIL');
+});
+
+test('bonusEvidence：勾 Best MCP 却无 mcp-examples 指针 → FAIL', () => {
+  const r = bonusEvidenceCheck('Best Agents manifest.yml · Best MCP · Best TWG evidence.twg');
+  assert.equal(r.status, 'FAIL');
 });
