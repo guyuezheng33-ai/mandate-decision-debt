@@ -150,3 +150,28 @@ Impact 真人数据、权重真实校准、TWG live、P2 hit 均待 owner/日期
 - **这是对 B2 的加强，不是替代**：真实 seed 标签到位前，权重不能被称 calibrated/robust；本实验给出了「为什么必须做 B2」的可复现证据。
 
 **避坑**：证伪实验中 `status=FAIL` 是有效结果；闸门若要求 `STABLE` 才 PASS，就是把失败结论改称提示。正确口径是「报告与现算一致即 PASS，结论如实记载 STABLE/REFUTED」。
+
+## 8. 终扫复核（2026-11-28 晚，HEAD 713a41f，ahead 19）
+
+本轮只做可自主收尾：复核闸门 + 对齐过期文档，不改判据、不预填未跑结果。
+
+**实跑输出（本轮新命令）**
+
+- `npm test` → **256 pass / 0 fail**；`node verify.js` → **256/256 PASS**（30 suites）。
+- `npm run ci` → exit 0；bench p50 **38.9ms**（预算 300ms）；`npm run marketplace` → **工程 9/9 READY**。
+- `npm run submission` → **11/14**：FAIL `videoHost`（无 YouTube 链接）、FAIL `bonusEvidence`（无真实 ticket/listing URL），1 TODO 占位；均 owner 账号项。
+- `npm run docs:check` → 仅 1 处 DRIFT：`docs/calibration.md` seed 仍合成（SITE_ID），待 B2 真实标签；`sensitivity:check` → PASS（F7 REFUTED · 11/42 翻转，F6 已撤回）。
+- `npm run matrix:live` → MOBL-57 四端全等 **PASS**（fresh live 拉取）；`npm run pilot:check` → **INCOMPLETE 0/20**（诚实）。
+- `P2_ASSERT=judged` → PASS（1 judged / 0 hit）；`P2_ASSERT=hit` → **exit 1**（no P2 hit，日期门未到，最早 2026-12-07）。
+
+**本轮自主对齐的过期陈述**
+
+- `marketplace/listing.md` §4：`read:graph:page:confluence` 由「申请」改为「故意不申请」，与 `manifest.yml`、`marketplace/check.js`、07 §11.5 一致；§5 注明 KAN harness 样例不得冒充 live 图库。
+- `submission/gallery/captions.md`、`docs/AI-DISCLOSURE.md`：删除已移除 fixture `04-project-sample.png` 的残留描述，图库口径改为 4 张 live + 封面；断言数 187 → 256。
+- `00` 手册：246→256、ahead 14→19、HEAD 1f1b6e0→713a41f；任务 6 由旧 `seed/seed-sheet.csv` 流程改为 B2 真实 seed 标注流程（pull-seed → human_label/note → 替换 seed-21.csv → corpus+calibration）。
+- `05` 手册：12/15「撤 listing」旧口径改为官方 submitted-for-listing 口径。
+- `07` §11：截图条目改指 `docs/GALLERY.md` 与 captions。
+
+**Git**：本地 HEAD **713a41f**，ahead origin **19**；`git push` 仍报 exit 128（凭据失效），需 owner 重认证后推送并复核远端 CI conclusion=success。origin 仍停在 950aebf（其 run failure）。
+
+**未完成（owner，闸门已备到一步）**：见 `00` 手册分工边界；B1 pilot、B2 真实标签、B4 live TWG 抓包、A1 YouTube、A3 ticket、A4 第二站点实测、A7 表单提交、A2 推送；B3 等日期门；D4/D10 待裁决。

@@ -24,7 +24,7 @@ Mandate 是一个 Forge 应用：审计每条 Jira 工作项背后的授权边�
 | Rovo agent | 这个项目里哪些工作，压在需要重新确认的证据上？ |
 | MCP（Cursor / Claude） | 同一套判据，在 IDE 里直接调。 |
 
-项目页模块已在实际的 company-managed `MOBL` 项目上线：[打开项目页](https://one-atlas-ngpq.atlassian.net/jira/software/projects/MOBL/apps/c3df8fe6-3626-4829-9025-47d55b1bde54/696b5366-aa30-42fd-8cd6-1f4b2e7c8383)。页面标题是 `Mandate · project context debt`；图库里的项目页仍是标了 `Sample data` 的 fixture，因为租户不对外开放，不代表图库截图是实拍。
+项目页模块已在实际的 company-managed `MOBL` 项目上线：[打开项目页](https://one-atlas-ngpq.atlassian.net/jira/software/projects/MOBL/apps/c3df8fe6-3626-4829-9025-47d55b1bde54/696b5366-aa30-42fd-8cd6-1f4b2e7c8383)。页面标题是 `Mandate · project context debt`。本租户上项目页只渲染部分依据（`E_PARTIAL`），看不到的条目标 `unknown` 而不造分；该状态保留在 `preview/real-project-live2.png`，未升为图库主图。图库为 4 张 MOBL live 收据 + 封面（`docs/GALLERY.md`）。
 
 这些入口都调同三个只读 action（`get-issue-provenance` / `list-context-debt` / `trace-drift`）；面板经 `@forge/resolver` 进，agent 与 MCP 经 `action` 模块进。没有任何东西算两遍，也没有任何东西在提示词里算。
 

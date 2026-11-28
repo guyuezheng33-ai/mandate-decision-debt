@@ -18,7 +18,7 @@
 | seed | 真实项目 seed 0/21 待 owner 填；`pull-seed.js` 已可拉真实 MOBL 21 条（human_label 留空）；simulated corpus 21 行与引擎逐行 0 分歧（形状证据，非校准）；docs/calibration.md 因此标 SYNTHETIC、docs 闸门诚实 DRIFT | owner 对 21 条填 human_label/human_note 并重跑 corpus+calibration |
 | 权重稳健性 | **F6 已被证伪并撤回**：`npm run sensitivity` 对六权重 ±20% 扰动，simulated corpus 上 **11/42 翻转 top-5**（software 3/14、launch 4/14、portfolio 4/14），见 docs/weight-sensitivity.md；F7（报告如实）闸门 PASS，REFUTED 是合法结果。不声称权重 calibrated 或 robust | B2 真实标签到位后可重建权重；在此之前任何精度声明都不成立 |
 | AI 披露 | 已完成：`docs/AI-DISCLOSURE.md` + 07 §11.6 | 完成 |
-| GitHub | 本地 master ahead origin **14**（HEAD 1f1b6e0；origin/master 950aebf，其 CI run `950aebf9` = failure）；写认证失效需 owner 重认证（GCM/PAT）后 push。隔离纯 repo 克隆已复现修复有效：Node 22 下 ci exit 0；**CI 同款 Node 20.20.2 下直接执行** `node --test test/` = 246 pass / 0 fail / 1 skip、`verify.js` 245/245 PASS、`manifest.check.js` OK、`bench.js` p50 34.7ms（预算 300ms） | owner re-auth → push → 复核 CI conclusion=success |
+| GitHub | 本地 master ahead origin **19**（HEAD 713a41f；origin/master 950aebf，其 CI run `950aebf9` = failure）；写认证失效需 owner 重认证（GCM/PAT）后 push。本地 Node 22：`npm test` 256 pass / 0 fail、`verify.js` 256/256 PASS、`npm run ci` exit 0、bench p50 38.9ms（预算 300ms）；Node 20 等价复跑待 push 后由远端 CI 确认（旧 HEAD 隔离克隆曾 0 fail / 1 skip，不代表当前 256） | owner re-auth → push → 复核 CI conclusion=success |
 | Marketplace | 工程自检 9/9 READY；review ticket 待提交 | owner |
 | Devpost | 07 草稿就绪（含 §4.5 点名竞品、§11.6 AI 披露）；表单提交待 owner | owner |
 | 部署 | 6.12.0 production，one-atlas-ngpq.atlassian.net；项目页正确路由 `/jira/software/projects/MOBL/apps/<appId>/<envId>` | 完成 |

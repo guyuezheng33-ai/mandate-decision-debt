@@ -88,9 +88,12 @@ finding (work start, reopen counts, issue completion).
 Needed to resolve issue → decision page and issue → goal edges. Without it the app cannot
 distinguish "no mandate" from "mandate unknown".
 
-**read:graph:page:confluence**
-Needed for page owner, last-updated time and contributor list. These three fields are the
-entire input of the "change not propagated" and "single author" checks.
+**read:graph:page:confluence — deliberately not requested.**
+A Jira-hosted app could not mint the cross-product Confluence token on the live site
+(measured `401 Authentication Required`, then `UNAVAILABLE_TOKEN_ERROR`). An unused scope
+is worse than an absent one, so the app reads Jira-native approval records instead; when a
+page link appears, its date stays `unknown` rather than being invented. This matches
+`manifest.yml` and `marketplace/check.js` (未申请跨产品 Confluence scope).
 
 **read:graph:user:atlassian**
 Needed to resolve contributor identity, so the app can count how many distinct people
@@ -104,8 +107,10 @@ needs a roster.
 
 ## 5. 截图脚本（三张必需 + 一张可选）
 
-> 全部用真界面拍。本地可用 `preview/ui-harness.html`（真 UI + fixture 数据，图注写
-> `Sample data`）；上线后用 Jira 里的 issue 面板与项目页。不要用旧 `preview/panel.html`。
+> 提交到 Devpost / Marketplace 的图库必须是 live 站点实拍（清单与来源见
+> `docs/GALLERY.md`：4 张 MOBL live 收据 + 封面）。下面 KAN 样例只用于本地 harness
+> 彩排（`preview/ui-harness.html`，fixture 数据，图注 `Sample data`），不得冒充 live
+> 截图上传。不要用旧 `preview/panel.html`。
 
 **图 1（决定性的一张）**
 画面：KAN-3 授权收据首屏。

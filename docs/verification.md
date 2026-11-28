@@ -251,6 +251,7 @@ not a claim. Re-run it yourself: `npm run ci` prints one line, `npm run proof` r
 | `weight-sensitivity.test.js` | F7 反例：报告缺失 → FAIL | pass |
 | `weight-sensitivity.test.js` | F7 反例：报告谎称 STABLE（现算 REFUTED）→ FAIL | pass |
 | `weight-sensitivity.test.js` | F7 反例：报告删掉 simulated 标注（冒充校准）→ FAIL | pass |
+| `weight-sensitivity.test.js` | F7 跨平台：同一语料 CRLF / LF 的指纹必须相同（CI Linux vs 本地 Windows） | pass |
 | `weight-sensitivity.test.js` | F7 反例：语料 hash 与报告不符 → FAIL | pass |
 | `weight-sensitivity.test.js` | F7：真实报告 + 现算一致 → PASS（即使结论是 REFUTED） | pass |
 | `weight-sensitivity.test.js` | F7：METHOD.md 已撤回被证伪的 F6，并登记 F7 命令 | pass |

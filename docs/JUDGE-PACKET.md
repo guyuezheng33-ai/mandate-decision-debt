@@ -51,7 +51,7 @@ The harness is clearly labelled `fixture`; it is not a live-tenant capture. In t
 
 ```bash
 npm ci
-npm run verify     # 187 assertions, 0 failing
+npm run verify     # 256 assertions, 0 failing
 npm run check      # full gate: manifest · verify ×2 · docs · corpus ×2 · bench · marketplace · probe · submission · eval · incremental · proof
 pwsh scripts/check.ps1    # same gate as one command on Windows
 make check         # same gate as one command on macOS/Linux
@@ -61,7 +61,7 @@ npm run proof      # regenerates docs/verification.md with the run you just did
 npm run bench      # scoring path, budget 300 ms (measured 30–43 ms on a laptop)
 ```
 
-**Evidence index.** The CI workflow is public and green on `master`: [`actions/workflows/ci.yml`](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml). It runs `npm ci`, `npm test`, `npm run ci` (build + manifest + verify + bench), and `npm run marketplace` on every push. Live-tenant captures, not fixtures: [MOBL-57 receipt](https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/preview/real-panel-mobl57-en.png), [MOBL-57 six checks](https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/preview/real-panel-mobl57-en-checks.png), [MOBL-56 no record](https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/preview/real-panel-mobl56-en.png). The 30-item audit is [`runs/real-audit-mobl-30.json`](../runs/real-audit-mobl-30.json): 28 `missing`, 1 `stale` (`MOBL-57`, 1,703 days), 1 `NO SCORE`; one seeded demo project, REST-only. The project page is live on the company-managed `MOBL` project: [route](https://one-atlas-ngpq.atlassian.net/jira/software/projects/MOBL/apps/c3df8fe6-3626-4829-9025-47d55b1bde54/696b5366-aa30-42fd-8cd6-1f4b2e7c8383); its gallery image remains a `Sample data` fixture and is labelled as such. The demo shows `UNVERIFIABLE · NO SCORE` at 1:03, not only the happy path.
+**Evidence index.** The CI workflow is public: [`actions/workflows/ci.yml`](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml). It runs `npm ci`, `npm test`, `npm run ci` (build + manifest + verify + bench), and `npm run marketplace` on every push. Note: the latest run still on the old origin HEAD failed the Test step; the root cause was fixed locally and reproduced in an isolated clone, and a green run appears only after the pending push. Live-tenant captures: [MOBL-57 receipt](https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/preview/real-panel-mobl57-en.png), [MOBL-57 six checks](https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/preview/real-panel-mobl57-en-checks.png), [MOBL-56 no record](https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/preview/real-panel-mobl56-en.png). The 30-item audit is [`runs/real-audit-mobl-30.json`](../runs/real-audit-mobl-30.json): 28 `missing`, 1 `stale` (`MOBL-57`, 1,703 days), 1 `NO SCORE`; one seeded demo project, REST-only. The project page is live on the company-managed `MOBL` project: [route](https://one-atlas-ngpq.atlassian.net/jira/software/projects/MOBL/apps/c3df8fe6-3626-4829-9025-47d55b1bde54/696b5366-aa30-42fd-8cd6-1f4b2e7c8383); on this tenant it renders partial evidence (`E_PARTIAL`), preserved in `preview/real-project-live2.png` and not promoted to a gallery hero. The gallery holds four live issue captures plus a cover (`docs/GALLERY.md`). The demo shows `UNVERIFIABLE · NO SCORE` at 1:03, not only the happy path.
 
 `npm run eval` writes `docs/evaluation.md` + `docs/evaluation.json`: F1 `1.00` against an
 always-flag baseline of `0.895`, a 95% bootstrap difference interval `[0.024, 0.235]`, a
@@ -87,10 +87,10 @@ not a live-tenant capture and is never presented as one.
 
 | Claim | Status |
 |---|---|
-| Scoring engine, six criteria, three lenses, arithmetic invariants | Real; 187 assertions, property test over 200 random bundles per lens |
+| Scoring engine, six criteria, three lenses, arithmetic invariants | Real; 256 assertions, property test over 200 random bundles per lens |
 | Issue panel, Rovo agent and MCP over one engine | Real Forge modules on the live tenant; same action layer, three reachable surfaces |
-| Project page | Live on the company-managed `MOBL` project: [route](https://one-atlas-ngpq.atlassian.net/jira/software/projects/MOBL/apps/c3df8fe6-3626-4829-9025-47d55b1bde54/696b5366-aa30-42fd-8cd6-1f4b2e7c8383), title `Mandate · project context debt`. The gallery image is a labelled `Sample data` fixture, not a tenant capture |
-| Payloads in the hero screenshots | **Live:** `MOBL-57` on the demo tenant, produced by the real engine over Jira REST. Fixture renders are separately labelled `Sample data` in the gallery |
+| Project page | Live on the company-managed `MOBL` project: [route](https://one-atlas-ngpq.atlassian.net/jira/software/projects/MOBL/apps/c3df8fe6-3626-4829-9025-47d55b1bde54/696b5366-aa30-42fd-8cd6-1f4b2e7c8383), title `Mandate · project context debt`. On this tenant it renders partial evidence (`E_PARTIAL`); that state is kept in `preview/real-project-live2.png`, not promoted to a gallery hero |
+| Payloads in the hero screenshots | **Live:** `MOBL-57` on the demo tenant, produced by the real engine over Jira REST. The four gallery captures plus the cover are listed in `docs/GALLERY.md`; fixture harness renders are dev-only and are not uploaded as gallery images |
 | Live-tenant calibration (does P2 catch what a real team missed?) | **Not yet measured as accuracy.** One seeded demo tenant, 30 issues: 28 `missing`, 1 `stale` (1,703 days), 1 unscorable (`NO SCORE`). Enough to show the instrument works on live data, not enough to claim accuracy |
 | “Three delivery leads tested it” | **Not claimed.** Tester protocol (`08`) is scheduled; no quote goes on screen until a real session happens |
 | Marketplace approval | Depends on Atlassian review; listing and assets are prepared, status is stated in the submission form, never assumed |

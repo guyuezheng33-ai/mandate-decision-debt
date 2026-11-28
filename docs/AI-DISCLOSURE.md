@@ -18,7 +18,7 @@ No image-generation model was used to create a product screen, a receipt, or a c
 - **Code and tests.** AI assistance was used to draft and refactor parts of the Forge app, its tests, and CLI tooling. The author ran the full local suite and fixed failures before submission; the test count and pass state are reproducible with `npm test` and `npm run check`. AI output was not accepted on the basis of looking plausible.
 - **Documentation and submission copy.** AI assistance was used to draft and tighten README, judge packet, impact note, and Devpost copy. The author edited the claims, checked every number against a run artifact or a live response, and removed claims that could not be traced. No customer quote, pilot result, percentage, or usage statistic was invented by AI.
 - **Demo video.** The narration is synthetic (`edge-tts`). The visual track is built from real screenshots plus typographic explanatory cards; the script says so in `preview/video/build.py`. The video is not a screen recording of an AI-generated interface.
-- **Screenshots.** The live panel captures are from the real tenant. The one fixture image in the gallery, `04-project-sample.png`, is explicitly captioned `Sample data`; it is not presented as a live capture.
+- **Screenshots.** All four gallery captures are from the real tenant (see `docs/GALLERY.md`); the former fixture project-page image was removed on 2026-11-28. No fixture render is presented as a live capture.
 
 ## AI inside the product
 
@@ -28,12 +28,12 @@ No image-generation model was used to create a product screen, a receipt, or a c
 
 ## What a reviewer can verify
 
-- `npm test` — 187 assertions; `npm run check` — local gate.
+- `npm test` — 256 assertions; `npm run check` — local gate.
 - `docs/adr/0005-no-external-model.md` — why scoring has no model.
 - `preview/video/narrate.py` — exact TTS voice and settings.
 - `preview/video/build.py` — how the video is assembled from real captures and cards.
-- `submission/gallery/captions.md` — which image is live and which is a labelled fixture.
+- `submission/gallery/captions.md` — which gallery images are live captures.
 
 If the submission form asks for a one-line answer:
 
-> Code, tests, docs, and submission copy were drafted with a Doubao coding assistant and edited and verified by the author. The demo voice is Microsoft Edge TTS (`en-US-AndrewNeural`). Product screenshots are captured from the live Jira tenant; the one fixture project-page image is labelled `Sample data`. The scoring path contains no model; the optional Rovo agent only restates deterministic results and cannot score.
+> Code, tests, docs, and submission copy were drafted with a Doubao coding assistant and edited and verified by the author. The demo voice is Microsoft Edge TTS (`en-US-AndrewNeural`). Product screenshots are captured from the live Jira tenant; all four gallery images are live captures. The scoring path contains no model; the optional Rovo agent only restates deterministic results and cannot score.
