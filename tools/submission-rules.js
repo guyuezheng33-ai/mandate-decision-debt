@@ -181,4 +181,26 @@ function galleryCheck(devpostText, galleryText) {
   return { status: 'PASS', detail: `图库 ${liveRows.length} 张 live + 封面，无 fixture 冒充` };
 }
 
-module.exports = { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, galleryCheck, ALLOWED_VIDEO_HOSTS };
+/**
+ * A7 · Devpost 全字段齐备自检（owner 点提交前的最后一道）。
+ * 赛道=Software Teams；描述/Elevator pitch/What it does/AI 披露/Built with 章节齐；
+ * 四个 bonus 点名；无 REPLACE_WITH_ 残留。
+ */
+function a7FieldsCheck(devpostText) {
+  const dev = String(devpostText || '');
+  const problems = [];
+  const catLine = dev.split(/\r?\n/).find((l) => /\|\s*赛道\s*\|/.test(l));
+  if (!catLine || !/Software Teams/.test(catLine)) problems.push('赛道未填 Software Teams');
+  if (!/##\s*2\.\s*Elevator pitch/.test(dev)) problems.push('缺 Elevator pitch（Explanation）');
+  if (!/##\s*4\.\s*What it does/.test(dev)) problems.push('缺 What it does 描述');
+  if (!/##\s*11\.6\s*AI 使用披露/.test(dev)) problems.push('缺 AI 使用披露章节');
+  if (!/##\s*10\.\s*Built with/.test(dev) || !/Atlassian Forge/.test(dev)) problems.push('缺 Built with / Atlassian Forge');
+  for (const b of ['Best Agents', 'Best MCP', 'Best TWG', 'Best Marketplace']) {
+    if (!dev.includes(b)) problems.push(`未点名 ${b}`);
+  }
+  if (/REPLACE_WITH_[A-Z]/.test(dev)) problems.push('07 仍有 REPLACE_WITH_ 占位');
+  if (problems.length) return { status: 'FAIL', detail: problems.join(' · ') };
+  return { status: 'PASS', detail: 'Software Teams + 描述/AI 披露/Built with + 4 bonus 齐备，无占位（提交=owner）' };
+}
+
+module.exports = { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, galleryCheck, a7FieldsCheck, ALLOWED_VIDEO_HOSTS };

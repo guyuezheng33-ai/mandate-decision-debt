@@ -7,7 +7,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, galleryCheck } = require('../tools/submission-rules');
+const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, galleryCheck, a7FieldsCheck } = require('../tools/submission-rules');
 
 const vp = (url) => `| Video | [90-second demo](${url}) — happy path included |\n`;
 
@@ -153,4 +153,25 @@ test('gallery：live 行不足 4 → FAIL（A5 反例）', () => {
 
 test('gallery：07 仍含 fixture 04-project-sample → FAIL', () => {
   assert.equal(galleryCheck('docs/GALLERY.md 04-project-sample.png', GAL_OK).status, 'FAIL');
+});
+
+const A7_OK = ['| 赛道 | Software Teams |', '## 2. Elevator pitch', '## 4. What it does', '## 11.6 AI 使用披露', '## 10. Built with', 'Atlassian Forge', 'Best Agents Best MCP Best TWG Best Marketplace'].join('\n');
+
+test('a7Fields：赛道+描述+AI披露+Built with+4 bonus 齐 → PASS', () => {
+  assert.equal(a7FieldsCheck(A7_OK).status, 'PASS');
+});
+
+test('a7Fields：赛道非 Software Teams → FAIL（A7 反例）', () => {
+  const r = a7FieldsCheck(A7_OK.replace('Software Teams', 'Solo'));
+  assert.equal(r.status, 'FAIL');
+});
+
+test('a7Fields：缺 AI 披露 → FAIL', () => {
+  const r = a7FieldsCheck(A7_OK.replace('## 11.6 AI 使用披露', '## 11.6 other'));
+  assert.equal(r.status, 'FAIL');
+});
+
+test('a7Fields：勾 Best Marketplace 但 REPLACE_WITH_ 残留 → FAIL', () => {
+  const r = a7FieldsCheck(A7_OK + '\nREPLACE_WITH_X');
+  assert.equal(r.status, 'FAIL');
 });

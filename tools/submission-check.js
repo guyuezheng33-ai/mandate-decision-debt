@@ -49,7 +49,7 @@ const verification = read('docs/verification.md');
 const countMatch = verification.match(/(\d+)\s+assertions\s+·\s+all passing/);
 const VERIFY = countMatch ? Number(countMatch[1]) : null;
 
-const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, galleryCheck } = require('./submission-rules');
+const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, galleryCheck, a7FieldsCheck } = require('./submission-rules');
 
 // 1) 断言数：提交面文档里任何 "N assertions / N 条断言" 都必须等于证明文件的数字
 {
@@ -83,7 +83,7 @@ const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck
 // 2) 账号类占位符：只扫会被评审看到的文件；作战文档（00/04/05）允许保留说明性占位
 {
   const checks = [
-    ['07 video', /\[YouTube[^\]]*\]/.test(devpost)],
+    ['07 video', /\[YouTube[^\]]*\]|\[PASTE_YOUTUBE_WATCH_URL\]/.test(devpost)],
     ['07 marketplace ticket', /\[PASTE_MARKETPLACE_TICKET_OR_LISTING_URL\]/.test(devpost)],
     ['07 try-it-out', /\[Marketplace listing URL[^\]]*\]/.test(devpost)],
     ['07 repo', /\[GitHub[^\]]*\]/.test(devpost)],
@@ -205,6 +205,12 @@ const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck
 {
   const r = galleryCheck(devpost, read('docs/GALLERY.md'));
   record('gallery', r.status, r.detail);
+}
+
+// 14) Devpost 全字段齐备（A7，提交动作=owner）
+{
+  const r = a7FieldsCheck(devpost);
+  record('a7Fields', r.status, r.detail);
 }
 
 const width = Math.max(...rows.map((r) => r.name.length));
