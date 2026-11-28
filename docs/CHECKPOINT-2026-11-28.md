@@ -27,7 +27,8 @@
 - 已核实：origin/master = **950aebf**（早期推送成功）；该 run CI = **failure**（Test 步）。
 - 根因（已核实，Linux 复现）：`statusBaseline` 集成测试读 repo 外兄弟文档 00/07/10，CI 只 checkout repo → 空 → FAIL。
 - 修正：兄弟文档缺失时 skip 该集成测试；纯函数反例测试仍全跑（判据不放宽）。Linux 验证 0 fail。
-- **未完成**：本地 HEAD **78f91f6**，ahead origin **10 commit**；`git push` 报 `Invalid username or token / password authentication not supported`（exit 128）——GitHub 凭据失效，**需 owner 重新认证**（GCM 浏览器流或新 PAT）。本地 commit 不丢。
+- **未完成**：本地 HEAD **c3447b2**，ahead origin **12 commit**；`git push` 报 `Invalid username or token / password authentication not supported`（exit 128）——GitHub 凭据失效，**需 owner 重新认证**（GCM 浏览器流或新 PAT）。本地 commit 不丢。
+- 本轮复核（2026-11-28 18:49，HEAD c3447b2）：`git ls-remote origin HEAD` 只读成功返回 `950aebf`（证明远端可达、仓库公开）；`git status -sb` = ahead 12、工作树干净；GitHub Actions 最新 run `950aebf9` = failure（Test 步），上一条绿是 11-24 的 `c0889a92`。隔离纯 repo 克隆（无兄弟文档）复现：`npm run ci` exit 0、`npm test` 245 pass / 0 fail / 1 skip、`verify` 245/245 → 根因修复属实，**仅待 push 后由远端 CI 复验**。
 - 反例：CI 停在旧 HEAD / Test failure = FAIL（本轮真实出现并已修）。
 - commit：78f91f6（CI 修正）。
 
@@ -104,7 +105,7 @@
 
 ## 2. owner 动作清单（只差一步）
 
-1. **A2 GitHub 重新认证** → push 10 commit（HEAD 78f91f6）→ 复核 CI conclusion=success。
+1. **A2 GitHub 重新认证** → push 12 commit（HEAD c3447b2）→ 复核 CI conclusion=success（当前远端最新 run `950aebf9` = failure，需被新 HEAD 的 green run 覆盖）。
 2. **A1** YouTube public 上传（≤5:00）→ 07 Video 粘贴 watch URL。
 3. **A3** Marketplace review 提交 → ticket/listing URL 贴 07 §11.5 + Devpost bonus 字段。
 4. **A4** Console Distribution 重生成安装链接（如需）+ 第二站点实测装出收据。
