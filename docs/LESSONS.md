@@ -46,3 +46,10 @@
 - 规则：gallery 只放 live 截图；fixture 项目图（04-project-sample）移除，live 全屏收据补位。
   `galleryCheck` 要求 ≥4 live 行 + 07 引用 GALLERY.md + 无 04-project-sample / Sample data 图库声明。
 - 证据：本轮以 real-screen-mobl57-en.png 替换 fixture；gallery 5 文件（cover + 4 live）；gate PASS。
+
+### L10 · CI 只 checkout repo，集成测试不得依赖 repo 外兄弟文档
+- 规则：读 `repo/..` 作战文档（00/07/10）的集成测试，须在这些文件缺失时 skip（CI 环境）；
+  纯函数反例测试在所有环境强制判据。不能用「本地有兄弟目录」假设写死集成断言。
+- 证据：950aebf 的 CI Test 步 ubuntu failure；Linux 克隆复现 `not ok statusBaseline：仓库真实 STATUS + 00/07/10`
+  （兄弟目录不存在 → readIf 返回空 → FAIL）。加 skip 后 Linux 220 pass / 0 fail / 1 skip，npm run ci 与 marketplace 均 exit 0。
+  本地 Windows（兄弟文档存在）仍 246 pass。

@@ -68,7 +68,12 @@ test('statusBaseline：缺基线日期 / 缺引用 / 日期不一致 → FAIL', 
   assert.equal(statusBaselineCheck(STATUS, [{ name: '00', text: 'docs/STATUS.md（2026-11-22）' }]).status, 'FAIL');
 });
 
-test('statusBaseline：仓库真实 STATUS + 00/07/10 必须一致', () => {
+// 集成校验：00/07/10 是 repo 外的作战文档，CI 只 checkout repo，兄弟目录不存在。
+// 缺失时跳过本集成测试（纯函数反例测试 53–68 仍在所有环境强制判据，不放宽）。
+const _desktop = path.resolve(__dirname, '..', '..');
+const _hasBattleDocs = ['00_你手上的事_操作手册.md', '07_Devpost提交稿.md', '10_评审打分表.md']
+  .every((f) => fs.existsSync(path.join(_desktop, f)));
+test('statusBaseline：仓库真实 STATUS + 00/07/10 必须一致', { skip: _hasBattleDocs ? false : '兄弟目录作战文档不在 repo 内（CI 环境）；纯函数反例测试仍全跑' }, () => {
   const root = path.resolve(__dirname, '..');
   const desktop = path.resolve(root, '..');
   const readIf = (p) => (fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '');
