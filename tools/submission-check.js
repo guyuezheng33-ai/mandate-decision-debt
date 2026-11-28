@@ -49,7 +49,7 @@ const verification = read('docs/verification.md');
 const countMatch = verification.match(/(\d+)\s+assertions\s+·\s+all passing/);
 const VERIFY = countMatch ? Number(countMatch[1]) : null;
 
-const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck } = require('./submission-rules');
+const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck } = require('./submission-rules');
 
 // 1) 断言数：提交面文档里任何 "N assertions / N 条断言" 都必须等于证明文件的数字
 {
@@ -193,6 +193,12 @@ const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck
 {
   const r = bonusEvidenceCheck(devpost);
   record('bonusEvidence', r.status, r.detail);
+}
+
+// 12) 安装链接：排除已知死链，Try it out 指向公开说明页（A4）
+{
+  const r = installLinkCheck(devpost);
+  record('installLink', r.status, r.detail);
 }
 
 const width = Math.max(...rows.map((r) => r.name.length));

@@ -7,7 +7,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck } = require('../tools/submission-rules');
+const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck } = require('../tools/submission-rules');
 
 const vp = (url) => `| Video | [90-second demo](${url}) — happy path included |\n`;
 
@@ -125,4 +125,17 @@ test('bonusEvidence：只有竞品 marketplace 链接不算自家 listing → FA
 test('bonusEvidence：勾 Best MCP 却无 mcp-examples 指针 → FAIL', () => {
   const r = bonusEvidenceCheck('Best Agents manifest.yml · Best MCP · Best TWG evidence.twg');
   assert.equal(r.status, 'FAIL');
+});
+
+test('installLink：含死链 http://6.12.0.0 → FAIL（A4 反例）', () => {
+  const r = installLinkCheck('| Try it out | https://telegra.ph/Install-Mandate-on-Jira-11-23 |\nhttp://6.12.0.0');
+  assert.equal(r.status, 'FAIL');
+});
+
+test('installLink：Try it out 指向公开说明页且无死链 → PASS', () => {
+  assert.equal(installLinkCheck('| Try it out | https://telegra.ph/Install-Mandate-on-Jira-11-23 |').status, 'PASS');
+});
+
+test('installLink：Try it out 缺失 → FAIL', () => {
+  assert.equal(installLinkCheck('no link here').status, 'FAIL');
 });

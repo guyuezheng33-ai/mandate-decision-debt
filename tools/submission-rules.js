@@ -147,4 +147,20 @@ function bonusEvidenceCheck(devpostText) {
   return { status: 'PASS', detail: '四个 bonus 勾选与凭证一一对应' };
 }
 
-module.exports = { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, ALLOWED_VIDEO_HOSTS };
+/**
+ * A4 · 安装链接死链检查（离线，针对 07）。
+ * 旧死链 http://6.12.0.0（证书页）必须不存在；Try it out 必须指向公开说明页。
+ * 第二站点真实安装实测是 owner 动作，本检查只排除已知死链形态。
+ */
+function installLinkCheck(devpostText) {
+  const dev = String(devpostText || '');
+  const problems = [];
+  if (/http:\/\/6\.12\.0\.0/.test(dev)) problems.push('07 含已知死链 http://6.12.0.0');
+  if (/http:\/\/\d+\.\d+\.\d+\.\d+/.test(dev)) problems.push('07 含 IP 形态安装死链');
+  const tryLine = dev.split(/\r?\n/).find((l) => /\|\s*Try it out\s*\|/.test(l));
+  if (!tryLine || !/telegra\.ph\/Install-Mandate/.test(tryLine)) problems.push('Try it out 未指向公开安装说明页');
+  if (problems.length) return { status: 'FAIL', detail: problems.join(' · ') };
+  return { status: 'PASS', detail: 'Try it out 指向公开说明页，无已知死链（第二站点实测=owner）' };
+}
+
+module.exports = { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, ALLOWED_VIDEO_HOSTS };
