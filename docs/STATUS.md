@@ -8,7 +8,7 @@
 
 | 事实 | 状态（2026-11-28） | 谁来做 |
 |---|---|---|
-| 断言与闸门 | 255 条断言全过（verify ×2 一致）；`npm run ci` exit 0；full-check 10/12——FAIL 为 docs（calibration seed 仍合成，待 B2 真实标签）与 submission（videoHost / bonusEvidence，均 owner 账号项）；marketplace 9/9、matrix:live MOBL-57 四端全等 PASS | 纯工程线已绿；两处 FAIL 均为 owner 项，见下 |
+| 断言与闸门 | 256 条断言全过（verify ×2 一致）；`npm run ci` exit 0；full-check 10/12——FAIL 为 docs（calibration seed 仍合成，待 B2 真实标签）与 submission（videoHost / bonusEvidence，均 owner 账号项）；marketplace 9/9、matrix:live MOBL-57 四端全等 PASS | 纯工程线已绿；两处 FAIL 均为 owner 项，见下 |
 | 视频 | 已产出：90s MP4；**YouTube public 上传待办**（赛事硬要求，Unlisted/非 YouTube 不合规）；07 Video 为待粘贴槽，videoHost 闸门按设计 FAIL | owner 上传后把 07 Video 字段换成 YouTube 链接 |
 | 截图 | gallery 4 张 live + 封面已落盘（00-cover / 01-receipt / 02-checks / 03-no-record / 04-live-context），fixture 已移除、gallery 闸门 PASS；项目页与 MOBL-27 面板图仍待补 | owner 补项目页与 MOBL-27 面板图 |
 | 安装链接 | 旧 install-link 已死（落到 http://6.12.0.0 证书页）；Console Distribution 重生成 + 第二站点实测待办 | owner |

@@ -36,8 +36,14 @@ const DELTA = 0.2;
 const TOP_N = 5;
 const PRIMS = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6'];
 
+/**
+ * 语料指纹必须跨平台一致：Windows checkout 是 CRLF、Linux CI（工作流）是 LF。
+ * 若直接对原始字节取哈希，同一份 CSV 在两个平台得到不同值，报告在 CI 上假 FAIL。
+ * 因此先把 CRLF / CR 统一成 LF 再哈希；这仍绑定内容，不绑定换行风格。
+ */
 function sha256(file) {
-  return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+  const text = fs.readFileSync(file, 'utf8').replace(/\r\n?/g, '\n');
+  return crypto.createHash('sha256').update(text, 'utf8').digest('hex');
 }
 
 function perturbedProfile(profile, primitive, factor) {
@@ -201,4 +207,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { run, md, checkReport, perturbations, applyPerturbation, topKeys };
+module.exports = { sha256, run, md, checkReport, perturbations, applyPerturbation, topKeys };

@@ -87,6 +87,20 @@ test('F7 反例：报告删掉 simulated 标注（冒充校准）→ FAIL', () =
   assert.match(r.detail, /simulated/);
 });
 
+test('F7 跨平台：同一语料 CRLF / LF 的指纹必须相同（CI Linux vs 本地 Windows）', () => {
+  // 回归测试：曾因直接对原始字节取 sha256，Windows CRLF checkout 与 CI LF checkout
+  // 得到不同指纹，导致 Node 20 CI 下报告假 FAIL。指纹必须在换行规范化后取。
+  const rows = parseCsv(fs.readFileSync(CORPUS, 'utf8'));
+  const original = rows.map((r) => Object.values(r).join(',')).join('\n');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mandate-eol-'));
+  const lf = path.join(dir, 'lf.csv');
+  const crlf = path.join(dir, 'crlf.csv');
+  fs.writeFileSync(lf, original, 'utf8');
+  fs.writeFileSync(crlf, original.replace(/\n/g, '\r\n'), 'utf8');
+  const { sha256 } = require('../tools/weight-sensitivity');
+  assert.equal(sha256(lf), sha256(crlf));
+});
+
 test('F7 反例：语料 hash 与报告不符 → FAIL', () => {
   const fresh = run(CORPUS);
   const forged = md(fresh).replace(fresh.corpusSha256.slice(0, 12), '000000000000');
