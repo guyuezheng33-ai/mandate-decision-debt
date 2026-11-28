@@ -7,7 +7,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck } = require('../tools/submission-rules');
+const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, galleryCheck } = require('../tools/submission-rules');
 
 const vp = (url) => `| Video | [90-second demo](${url}) — happy path included |\n`;
 
@@ -138,4 +138,19 @@ test('installLink：Try it out 指向公开说明页且无死链 → PASS', () =
 
 test('installLink：Try it out 缺失 → FAIL', () => {
   assert.equal(installLinkCheck('no link here').status, 'FAIL');
+});
+
+const GAL_OK = ['| 01 | preview/a.png | x | live |', '| 02 | preview/b.png | x | live |', '| 03 | preview/c.png | x | live |', '| 04 | preview/d.png | x | live |'].join('\n');
+
+test('gallery：4 张 live + 07 引用 GALLERY.md → PASS', () => {
+  assert.equal(galleryCheck('见 docs/GALLERY.md', GAL_OK).status, 'PASS');
+});
+
+test('gallery：live 行不足 4 → FAIL（A5 反例）', () => {
+  const r = galleryCheck('见 docs/GALLERY.md', GAL_OK.split('\n').slice(0, 3).join('\n'));
+  assert.equal(r.status, 'FAIL');
+});
+
+test('gallery：07 仍含 fixture 04-project-sample → FAIL', () => {
+  assert.equal(galleryCheck('docs/GALLERY.md 04-project-sample.png', GAL_OK).status, 'FAIL');
 });

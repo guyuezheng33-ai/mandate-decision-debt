@@ -163,4 +163,22 @@ function installLinkCheck(devpostText) {
   return { status: 'PASS', detail: 'Try it out 指向公开说明页，无已知死链（第二站点实测=owner）' };
 }
 
-module.exports = { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, ALLOWED_VIDEO_HOSTS };
+/**
+ * A5 · 图库无 fixture 冒充 live。
+ * docs/GALLERY.md 必须列 ≥4 条 live 行（带 preview/ 来源）；07 必须引用 GALLERY.md
+ * 且不得再含 fixture 图库声明（04-project-sample / Sample data 冒充）。
+ */
+function galleryCheck(devpostText, galleryText) {
+  const dev = String(devpostText || '');
+  const g = String(galleryText || '');
+  const problems = [];
+  const liveRows = g.split(/\r?\n/).filter((l) => /\|\s*live\s*\|/.test(l) && /preview\//.test(l));
+  if (liveRows.length < 4) problems.push(`GALLERY.md live 行不足 4（现 ${liveRows.length}）`);
+  if (!dev.includes('docs/GALLERY.md')) problems.push('07 未引用 docs/GALLERY.md');
+  if (/04-project-sample/.test(dev)) problems.push('07 仍引用已移除的 fixture 04-project-sample');
+  if (/Sample data/.test(dev) && /gallery|图库/i.test(dev)) problems.push('07 仍有 Sample data 图库声明');
+  if (problems.length) return { status: 'FAIL', detail: problems.join(' · ') };
+  return { status: 'PASS', detail: `图库 ${liveRows.length} 张 live + 封面，无 fixture 冒充` };
+}
+
+module.exports = { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, galleryCheck, ALLOWED_VIDEO_HOSTS };

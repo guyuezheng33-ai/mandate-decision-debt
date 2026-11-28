@@ -49,7 +49,7 @@ const verification = read('docs/verification.md');
 const countMatch = verification.match(/(\d+)\s+assertions\s+·\s+all passing/);
 const VERIFY = countMatch ? Number(countMatch[1]) : null;
 
-const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck } = require('./submission-rules');
+const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, galleryCheck } = require('./submission-rules');
 
 // 1) 断言数：提交面文档里任何 "N assertions / N 条断言" 都必须等于证明文件的数字
 {
@@ -199,6 +199,12 @@ const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck
 {
   const r = installLinkCheck(devpost);
   record('installLink', r.status, r.detail);
+}
+
+// 13) 图库：≥4 张 live，无 fixture 冒充（A5）
+{
+  const r = galleryCheck(devpost, read('docs/GALLERY.md'));
+  record('gallery', r.status, r.detail);
 }
 
 const width = Math.max(...rows.map((r) => r.name.length));
