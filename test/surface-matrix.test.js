@@ -38,3 +38,13 @@ test('反例：任一端 criteria 状态被翻 → 必须被拒绝', async () =>
   c.state = 'clear';
   assert.ok(diffProjections(tampered).includes('mcp'));
 });
+
+test('反例：live 模式无 JIRA_TOKEN → 结构化拒绝，不静默退回 fixture', async () => {
+  const saved = process.env.JIRA_TOKEN;
+  delete process.env.JIRA_TOKEN;
+  try {
+    await assert.rejects(runMatrix({ issueKey: 'MOBL-57', mode: 'live' }), /JIRA_TOKEN/);
+  } finally {
+    if (saved !== undefined) process.env.JIRA_TOKEN = saved;
+  }
+});

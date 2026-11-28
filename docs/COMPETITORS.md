@@ -1,9 +1,10 @@
 # COMPETITORS · named, checked, and dated
 
-Checked against public Atlassian Marketplace listings on **2026-11-28**.
-Feature claims below come from each vendor's published listing and product page;
-we did **not** install or benchmark these apps. "Does not advertise" means the
-capability is absent from the published feature set, not a claim about internals.
+Checked against public Atlassian Marketplace listings and vendor docs on **2026-11-28**
+(second pass: capability-level verification for B6). Feature claims below come from each
+vendor's published listing / docs; we did **not** install or benchmark these apps.
+"Does not advertise" means the capability is absent from the published feature set, not a
+claim about internals.
 
 The point of this page: Mandate is not "another approval app". The three nearest
 neighbours all **create new approval events**. Mandate **audits the authority
@@ -17,10 +18,12 @@ behind work that already exists**, and refuses to score what it cannot see.
   (https://www.werkstack.dev/blog/werkstack-continues-the-apps-you-rely-on).
 - **What it does:** parallel / conditional multi-person approvals attached to workflow
   transitions; M-of-N quorum per approver group; delegation, timeouts, auto-transitions;
-  full decision history; optional e-signature re-authentication. Cloud, Data Center, Server.
-- **What it does not advertise:** any measure of the gap between an authority record's
-  last edit and the start of work that depends on it; any coverage / `unknown` semantics
-  for missing evidence. Its unit is a *vote on a transition*, not a *diff between two dates*.
+  **full decision history**; JQL-searchable decision state (e.g. `fieldname.pendingBy =
+  currentUser()`); optional e-signature re-authentication. Cloud, Data Center, Server.
+- **Precise distinction (verified 2026-11-28):** Group Sign-Off audits **who approved and
+  whether they approved** — its unit is a vote on a transition, recorded in decision history
+  and searchable by JQL. It does not advertise any measure of whether an *already-granted*
+  approval still covers in-flight work after the authority record was edited.
 - **What Mandate does instead:** reads the approval record that already exists (a Jira issue
   with `MANDATE / approved / owner`, or a linked page), computes P2 as
   `lastEdit − workStart` plus absence of confirmation, and prints `unknown` with a named
@@ -32,12 +35,13 @@ behind work that already exists**, and refuses to score what it cannot see.
 - Vendor page: https://app.approval-path.com/
 - **What it does:** multi-step approval definitions with conditional routing (JQL, budget,
   fields); sequential / parallel steps; approve from Jira, JSM, Slack, email; delegation,
-  reminders, escalation; dashboards, KPIs and audit trail; a Rovo agent that answers
-  "what waits for my decision" and can approve / reject in chat (admin opt-in).
-  Cloud Fortified.
-- **What it does not advertise:** an audit of whether an *already-granted* mandate still
-  authorises work in flight; three-valued evidence with refusal to score. Its Rovo surface
-  manages the **approval queue**; its KPIs describe the approval process (rate, median time).
+  reminders, escalation; dashboards, KPIs and audit trail; a **Rovo agent** that answers
+  "what waits for my decision" and can approve / reject / vote in chat (admin opt-in),
+  with Rovo actions marked "via Rovo" in the audit trail. Cloud Fortified.
+- **Precise distinction (verified 2026-11-28):** Approval Path's Rovo surface manages the
+  **approval queue and process** (counts, approval rate, median time, stuck approvals); its
+  audit trail records approval events. It does not advertise an audit of whether an
+  already-granted mandate still authorises the work that depends on it.
 - **What Mandate does instead:** the Rovo agent and MCP tools restate the same deterministic
   six-row result the panel prints; no model sits in the scoring path; a missing scope becomes
   a named `unknown`, never a confident paragraph. The question is not "who must approve"
@@ -46,18 +50,23 @@ behind work that already exists**, and refuses to score what it cannot see.
 ## 3. SealDoc — Electronic Signatures & Audit Trails — be4 Software
 
 - Listing: https://marketplace.atlassian.com/apps/2595855992/sealdoc-electronic-signatures-audit-trails
-- **What it does:** two-component e-signatures (PIN + session verification, 21 CFR Part 11
-  style), six signature meanings, content-hash integrity; append-only SHA-256 hash-chained
-  audit log with HMAC sealing and gap detection; safety classification (ASIL / DAL /
-  IEC 62304 risk class) with per-class approval quorums. Jira Cloud, works with Confluence.
-- **What it does not advertise:** deriving staleness from artifacts teams already produce.
-  Its unit is a *new signature event*; a hash chain proves the log was not tampered with —
-  it does not prove the decision still matches the work. No coverage disclosure for
-  evidence the app could not read.
-- **What Mandate does instead:** zero new ritual beyond one re-confirm comment; the
-  `mandate:dd-<8hex>` fingerprint is an idempotency key for that comment, not a compliance
-  signature. Evidence is the record's server-side edit time, the work's start, and the
-  absence of a later confirmation — all already in the tenant.
+- Vendor docs (Revert on Edit): https://be4.software/sealdoc/docs/signatures
+- **What it does:** two-component e-signatures (Jira session + signer affirmation + personal
+  PIN, 21 CFR Part 11 style), six signature meanings; SHA-256 content hash + snapshot at
+  signing time; append-only hash-chained audit log with HMAC sealing and gap detection;
+  safety classification (ASIL / DAL / IEC 62304) with per-class quorums; **Revert on Edit** —
+  when signed content changes (hash mismatch), all active signatures are auto-revoked and
+  the revocation is logged with reason "content changed". Runs on Atlassian Forge.
+- **Precise distinction (verified 2026-11-28):** Revert on Edit protects **the signed
+  document itself**, and it **requires a prior signing ceremony** (PIN + affirmation).
+  It answers "was what was signed altered?". It does not advertise a measure of whether
+  the *work that depends on* an altered record has re-confirmed — and teams without a
+  signing ritual get nothing from it.
+- **What Mandate does instead:** no prior signature required. It measures whether in-flight
+  work re-confirmed after the authority record changed (`lastEdit − workStart` + absence of
+  confirmation), derives evidence from artifacts teams already produce, and prints `unknown`
+  when it cannot see enough. The single optional write is one idempotent re-confirm comment
+  (`mandate:dd-<8hex>`), not a compliance signature.
 
 ## Adjacent, not the same product
 
@@ -68,6 +77,8 @@ behind work that already exists**, and refuses to score what it cannot see.
 
 ## One-line positioning
 
-Approval apps ask people to decide again. SealDoc proves a decision was recorded.
-**Mandate measures whether the decision that already exists still covers the work
-that depends on it — and says `unknown` when it cannot see enough to answer.**
+Group Sign-Off and Approval Path audit **who approved, and whether they approved**.
+SealDoc revokes signatures **when the signed content changes** (and requires a prior signing).
+**Mandate audits whether the approval that already exists still covers the in-flight work
+that depends on it — no prior signature, no new vote — and says `unknown` when it cannot
+see enough to answer.**

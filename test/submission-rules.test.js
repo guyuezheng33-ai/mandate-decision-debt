@@ -69,14 +69,24 @@ test('sourceHonesty：没有任何响应块 → FAIL（空页不许蒙混）', (
 });
 
 const FULL_DEV = [
-  'Group Sign-Off https://marketplace.atlassian.com/apps/1211104/group-sign-off-parallel-multi-approvals',
-  'Approval Path https://marketplace.atlassian.com/apps/1220490/approval-path-for-jira',
-  'SealDoc https://marketplace.atlassian.com/apps/2595855992/sealdoc-electronic-signatures-audit-trails',
+  'Group Sign-Off https://marketplace.atlassian.com/apps/1211104/group-sign-off-parallel-multi-approvals full decision history',
+  'Approval Path https://marketplace.atlassian.com/apps/1220490/approval-path-for-jira Rovo agent',
+  'SealDoc https://marketplace.atlassian.com/apps/2595855992/sealdoc-electronic-signatures-audit-trails Revert on Edit',
 ].join('\n');
 const FULL_COMP = FULL_DEV;
 
-test('competitors：三名 + URL 齐全 → PASS', () => {
+test('competitors：三名 + URL + 能力词齐全 → PASS', () => {
   assert.equal(competitorsCheck(FULL_DEV, FULL_COMP).status, 'PASS');
+});
+
+test('competitors：笼统写「它们不审计」而无真实能力词 → FAIL（B6 反例）', () => {
+  const vague = FULL_DEV
+    .replace('full decision history', 'they do not audit drift')
+    .replace('Rovo agent', 'they do not audit drift')
+    .replace('Revert on Edit', 'they do not audit drift');
+  const r = competitorsCheck(vague, FULL_COMP);
+  assert.equal(r.status, 'FAIL');
+  assert.ok(r.detail.includes('能力词'));
 });
 
 test('competitors：07 不点名（某审批应用）→ FAIL', () => {

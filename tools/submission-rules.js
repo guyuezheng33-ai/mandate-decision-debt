@@ -94,9 +94,9 @@ function sourceHonestyCheck(mcpText) {
  * 「某审批应用 / some approval app」这类不点名写法直接 FAIL。
  */
 const COMPETITORS = [
-  { name: 'Group Sign-Off', url: 'marketplace.atlassian.com/apps/1211104' },
-  { name: 'Approval Path', url: 'marketplace.atlassian.com/apps/1220490' },
-  { name: 'SealDoc', url: 'marketplace.atlassian.com/apps/2595855992' },
+  { name: 'Group Sign-Off', url: 'marketplace.atlassian.com/apps/1211104', cap: 'decision history' },
+  { name: 'Approval Path', url: 'marketplace.atlassian.com/apps/1220490', cap: 'Rovo' },
+  { name: 'SealDoc', url: 'marketplace.atlassian.com/apps/2595855992', cap: 'Revert on Edit' },
 ];
 
 function competitorsCheck(devpostText, competitorsText) {
@@ -108,12 +108,15 @@ function competitorsCheck(devpostText, competitorsText) {
     if (!dev.includes(c.name)) problems.push(`07 未点名 ${c.name}`);
     if (!dev.includes(c.url)) problems.push(`07 缺 ${c.name} 的 Marketplace URL`);
     if (comp.trim() && !comp.includes(c.url)) problems.push(`COMPETITORS.md 缺 ${c.name} URL`);
+    // B6：笼统写「它们不审计」会被评委对照 listing 反驳；必须带本轮核实的真实能力词。
+    if (!dev.includes(c.cap)) problems.push(`07 缺 ${c.name} 的真实能力词「${c.cap}」`);
+    if (comp.trim() && !comp.includes(c.cap)) problems.push(`COMPETITORS.md 缺 ${c.name} 能力词「${c.cap}」`);
   }
   if (/某审批应用|某个审批|some approval app|a certain approval/i.test(dev)) {
     problems.push('07 出现不点名的「某审批应用」类写法');
   }
   if (problems.length) return { status: 'FAIL', detail: problems.join(' · ') };
-  return { status: 'PASS', detail: '三个真实竞品点名 + URL（07 与 COMPETITORS.md 一致）' };
+  return { status: 'PASS', detail: '三个真实竞品点名 + URL + 核实能力词（07 与 COMPETITORS.md 一致）' };
 }
 
 module.exports = { videoHostCheck, sourceHonestyCheck, competitorsCheck, ALLOWED_VIDEO_HOSTS };
