@@ -1,147 +1,66 @@
-# Judge packet — Mandate
+# Judge Packet · Mandate（决策债审计）
 
-One page for a reviewer with 3 minutes. Everything below is either a number you can reproduce
-offline or a file in this repo. Nothing here asks you to trust a screenshot.
+> 基线 2026-11-28。每条主张都挂到已存在文件或可跑命令；未在本轮跑过的结论标「未验证」。数字以 `node verify.js` / `npm run ci` 实测为准，不手抄。
 
-**What it is:** an authority audit for Jira work items, not a status dashboard. Every work item
-should be able to say *who authorised it, in which document, when — and whether that
-authorisation still holds today*. Mandate checks six conditions behind that claim, scores the
-unmet ones 0–100 as **Decision Debt** from three-valued evidence (`present` / `absent` /
-`unknown`; only `absent` triggers), and returns one owner-level action. Four surfaces — issue
-panel, project page, Rovo agent, MCP — share one deterministic engine, with no external model
-in the scoring path.
+## 摘要（≤300 字）
 
-Architecture (read path, write path, offline evaluation): [`docs/ARCHITECTURE.md`](ARCHITECTURE.md).
-Canonical definition (formal model, category, value, proof obligations): [`docs/PRODUCT-DEFINITION.md`](PRODUCT-DEFINITION.md).
+Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档、何时授权，今天是否仍成立。引擎用三值证据（仅 absent 触发断言）评估六条判据，命中权重之和为 0–100 决策债；三套口径共用同一纯函数引擎，面板、agent、MCP、audit 四端同判决，打分路径无外部模型。工程线绿：287 条断言全过、ci exit 0、marketplace 9/9。live 租户 30 条：28 missing、1 stale（MOBL-57，1703 天）、1 unknown。真人 pilot、真实标签校准、Marketplace ticket、YouTube 公网视频未完成（owner 项）；权重未校准，不声称准确率。
 
----
+## 证据表：主张 → 可核对位置 → 实测输出
 
-## 1. The 60-second path
-
-**A. On a live Jira site (the shipped app).** The production build is installed on a seeded
-Atlassian demo tenant. The tenant is not shared with judges; the real screenshots and the 90-second
-video are captured from it. To see the same panel on your own site, use the public Try it out page
-(`https://telegra.ph/Install-Mandate-on-Jira-11-23`), then open any issue that has a decision
-record or an approval record linked to it. The first screen is the receipt:
-
-- `CURRENT` / `NOT CURRENT` / `CONTESTED` / `NO RECORD` / `UNVERIFIABLE`
-- `Authorised by`, `Approved on`, `Recorded in`, `Still valid`
-- `1703 · days unconfirmed` when stale, because a 0–100 score must never contradict the receipt
-- `6 checks` expands to six weighted rows; the hit weights sum to the displayed number
-- `Next action` names one owner-level step, with `Copy audit note`
-
-If your site has not granted the Teamwork Graph scopes, the panel says so (`degraded: {from, to,
-reason}`), scores only what REST can see, and marks partial results `†`. It never silently
-pretends the missing evidence was clean.
-
-**B. Offline, with no tenant.** The fixture harness renders the same current UI against the same
-engine output:
-
-```bash
-npm ci
-npm run harness          # builds preview/ui-harness.js from src/ui/src/app.js
-# open preview/ui-harness.html in a browser
-```
-
-The harness is clearly labelled `fixture`; it is not a live-tenant capture. In the fixture set,
-`KAN-3` is the stale receipt, `KAN-9` is `NO RECORD`, `KAN-11` is `UNVERIFIABLE · NO SCORE`, and
-`KAN-20` is the `CURRENT` control. The same payloads are asserted by `npm run verify`.
-
-## 2. Reproduce without a tenant (offline)
-
-```bash
-npm ci
-npm run verify     # 256 assertions, 0 failing
-npm run check      # full gate: manifest · verify ×2 · docs · corpus ×2 · bench · marketplace · probe · submission · eval · incremental · proof
-pwsh scripts/check.ps1    # same gate as one command on Windows
-make check         # same gate as one command on macOS/Linux
-npm run eval       # baseline vs always-flag, 95% bootstrap CI, time holdout, P2 counterfactual
-npm run eval:incremental  # watermark replay: 21 scored → 0 new → 1 new → 0 new at 10×
-npm run proof      # regenerates docs/verification.md with the run you just did
-npm run bench      # scoring path, budget 300 ms (measured 30–43 ms on a laptop)
-```
-
-**Evidence index.** The CI workflow is public: [`actions/workflows/ci.yml`](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml). It runs `npm ci`, `npm test`, `npm run ci` (build + manifest + verify + bench), and `npm run marketplace` on every push. Note: the latest run still on the old origin HEAD failed the Test step; the root cause was fixed locally and reproduced in an isolated clone, and a green run appears only after the pending push. Live-tenant captures: [MOBL-57 receipt](https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/preview/real-panel-mobl57-en.png), [MOBL-57 six checks](https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/preview/real-panel-mobl57-en-checks.png), [MOBL-56 no record](https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/preview/real-panel-mobl56-en.png). The 30-item audit is [`runs/real-audit-mobl-30.json`](../runs/real-audit-mobl-30.json): 28 `missing`, 1 `stale` (`MOBL-57`, 1,703 days), 1 `NO SCORE`; one seeded demo project, REST-only. The project page is live on the company-managed `MOBL` project: [route](https://one-atlas-ngpq.atlassian.net/jira/software/projects/MOBL/apps/c3df8fe6-3626-4829-9025-47d55b1bde54/696b5366-aa30-42fd-8cd6-1f4b2e7c8383); on this tenant it renders partial evidence (`E_PARTIAL`), preserved in `preview/real-project-live2.png` and not promoted to a gallery hero. The gallery holds four live issue captures plus a cover (`docs/GALLERY.md`). The demo shows `UNVERIFIABLE · NO SCORE` at 1:03, not only the happy path.
-
-`npm run eval` writes `docs/evaluation.md` + `docs/evaluation.json`: F1 `1.00` against an
-always-flag baseline of `0.895`, a 95% bootstrap difference interval `[0.024, 0.235]`, a
-time-ordered 5-row holdout, and 6/6 P2 cases that disappear when the page update is moved
-before execution start. **The labels are generator-same-source**, so this is a pipe-consistency
-check, not calibration; the report says that in its first paragraph.
-
-`npm run eval:incremental` writes `docs/incremental-eval.json`: first pass `21/21 processed`,
-second pass `0/21 processed` (all reused), one new row `1/22`, and a 10× table second pass
-`0/210`. The invariants are asserted, not narrated.
-
-`npm run check` runs every assertion **twice** and compares the two runs byte-for-byte for the
-corpus outputs; a flaky pass shows up as a red row, not as a green summary. Exit code 0 means no
-engineering failure. `docs/verification.md` is generated by the same binary, so the count in the
-docs cannot drift from the count in the tests.
-
-The 26-file evidence corpus (`../data-inbox`, 152 issues / 121 pages / 10 goals) is **simulated
-and labelled simulated**. It exists to expose column gaps (missing `updated`, missing
-`reopenCount`, dropped `pageInfo.hasNextPage`) and to freeze the shape of the payloads — it is
-not a live-tenant capture and is never presented as one.
-
-## 3. What is real, what is not
-
-| Claim | Status |
-|---|---|
-| Scoring engine, six criteria, three lenses, arithmetic invariants | Real; 256 assertions, property test over 200 random bundles per lens |
-| Issue panel, Rovo agent and MCP over one engine | Real Forge modules on the live tenant; same action layer, three reachable surfaces |
-| Project page | Live on the company-managed `MOBL` project: [route](https://one-atlas-ngpq.atlassian.net/jira/software/projects/MOBL/apps/c3df8fe6-3626-4829-9025-47d55b1bde54/696b5366-aa30-42fd-8cd6-1f4b2e7c8383), title `Mandate · project context debt`. On this tenant it renders partial evidence (`E_PARTIAL`); that state is kept in `preview/real-project-live2.png`, not promoted to a gallery hero |
-| Payloads in the hero screenshots | **Live:** `MOBL-57` on the demo tenant, produced by the real engine over Jira REST. The four gallery captures plus the cover are listed in `docs/GALLERY.md`; fixture harness renders are dev-only and are not uploaded as gallery images |
-| Live-tenant calibration (does P2 catch what a real team missed?) | **Not yet measured as accuracy.** One seeded demo tenant, 30 issues: 28 `missing`, 1 `stale` (1,703 days), 1 unscorable (`NO SCORE`). Enough to show the instrument works on live data, not enough to claim accuracy |
-| “Three delivery leads tested it” | **Not claimed.** Tester protocol (`08`) is scheduled; no quote goes on screen until a real session happens |
-| Marketplace approval | Depends on Atlassian review; listing and assets are prepared, status is stated in the submission form, never assumed |
-
-## 4. Bonus mapping
-
-| Bonus | Why it qualifies | Where to check |
+| 主张 | 文件 / 命令 | 实测输出（2026-11-28） |
 |---|---|---|
-| **Best Agents** | `rovo:agent` Context Auditor with a system prompt that forbids inventing a breakdown; three read-only actions it can call | `manifest.yml` (`rovo:agent`), `src/agent/prompt.md`, `test/agent-entry.test.js` |
-| **Best MCP** | `rovo:mcp` exposes the same three actions as MCP tools; client-side schema and a real fixture response are documented | `manifest.yml` (`rovo:mcp`), `docs/mcp-examples.md` |
-| **Best TWG** | Object-granular graph reads for **issue** and **user**; P2/P3/P4 use cross-object edges where available; a missing edge degrades to a named `unknown`, not a zero. We deliberately do **not** request Confluence page scope: see the scope rationale below. | `manifest.yml` scopes, `test/graph-fields.test.js`, `test/data-inbox.test.js` |
-| **Best Marketplace** | Listing copy, privacy policy, icon set, screenshot script, and a 9/9 pre-flight check | `marketplace/listing.md`, `marketplace/privacy-policy.md`, `marketplace/check.js`, `preview/*.png` |
+| 断言全过，无回归 | `node verify.js`；`docs/verification.md` | `total 287/287  => PASS`（35 suites） |
+| 工程一键闸门通过 | `npm run ci` | exit 0；manifest OK（3 actions · 4 functions · 3 scopes）；bench 500×3 口径 1500 分，p50 29–43ms（多次复跑，预算 300ms） |
+| 上架工程自检就绪 | `npm run marketplace` | 工程 9/9 · 账号待填 0 → READY |
+| 三值证据：unknown 抑制断言、不报假 clear | `src/engine/tri.js`、`rules.js`；`test/tri.test.js`、`rules.test.js` | 6/6、27/27 pass；全不可知时六条规则全抑制 |
+| 六条判据 + 三套口径互不换皮 | `src/engine/profiles.js`；`test/profiles.test.js`、`golden.test.js` | 4/4、2/2 pass；英雄判据 P2 / P3 / P4 互不相同 |
+| 分数有结构天花板，永不超 100 | `src/engine/score.js` `ceiling()`；`test/property.test.js` | software 天花板 71；4/4 属性 pass |
+| 四端判决一致（fixture） | `docs/surface-matrix.md`；`test/surface-matrix.test.js` | KAN-3 四端 debt/grade/criteria/coverage 全等；4/4 pass |
+| 四端判决一致（live MOBL-57） | `npm run matrix:live`；`docs/surface-matrix-live.md` | MOBL-57 四端全等 PASS |
+| live 租户 30 条审计结果 | `runs/real-audit-mobl-30.json` | missing 28 · stale 1（MOBL-57）· unknown 1；项目债务 24 · watch |
+| 离线试用包一条命令跑通 | `node tools/trial/run.js`；`tools/trial/EXPECTED-OUTPUT.md` | 5 条 / 计入 4 / 不可知 1 / 覆盖率 80% / 债务 24 / watch / 3 条带缺口 |
+| 公开契约可独立核对 | `docs/SPEC-decision-debt.md`、`schemas/decision-debt.schema.json`、`tools/dd-audit/audit.js`；`test/dd-audit.test.js` | 10/10 pass；同输入两次输出字节相同；CLI 与引擎逐字段一致 |
+| B2 标签标注台（未真人填） | `tools/label-ui/`；`test/label-ui.test.js` | 7/7 pass；只写 human_label / human_note，不预填默认值 |
+| 三名真实竞品点名 + 能力词 | `docs/COMPETITORS.md`；`test/submission-rules.test.js` | 竞品行 PASS（Group Sign-Off / Approval Path / SealDoc + URL + 核实能力词） |
+| 权重稳健性如实报告 | `docs/weight-sensitivity.md`；`test/weight-sensitivity.test.js` | F7 REFUTED：11/42 扰动翻转 top-5；F6 已撤回；不声称 robust / calibrated |
+| 同源样本评估 ≠ 校准 | `docs/evaluation.md`；`docs/calibration.md` | F1 1、95% 区间 [0.024, 0.235]，n=21，标签同源；calibration 仍标 SYNTHETIC |
 
-**Why the scopes are proportional (and why one is absent):** the shipped app requests
-`read:jira-work`, `read:graph:issue:jira` and `read:graph:user:atlassian`. The user scope
-resolves the people behind review traces (P6) and the owner name in the action line. Team scope
-is **not requested**: no check needs a roster. Drop `user` and P6 is suppressed with
-`why: "reviewTraces-scope-missing"` — the score drops by at most 8 and the panel says why.
+## 四张 live 收据（`docs/GALLERY.md`，无 fixture 冒充）
 
-Confluence page reads are intentionally **not** requested. In production, a Jira-hosted Forge
-app could not mint a cross-product Confluence token (`401 Authentication Required`, then
-`UNAVAILABLE_TOKEN_ERROR`), and a scope the app cannot use is worse than a scope it does not
-claim. The panel therefore treats page metadata as optional: a Confluence remote link still
-counts as a record, but its date/author stay `unknown` unless the site supplies them, and the
-receipt says `UNVERIFIABLE` instead of inventing a date. The recommended pattern is a Jira-native
-approval record (`MDEMO-2`): the description carries `MANDATE / approved: / owner:`, so the
-receipt can compute a real age without a cross-product token.
+| 画廊文件 | 来源截图 | 画面内容 |
+|---|---|---|
+| `01-receipt-mobl57.png` | `preview/real-panel-mobl57-en.png` | MOBL-57 授权收据：NOT CURRENT · 1703 days · Alana Grant · 26 Mar 2022 |
+| `02-checks-mobl57.png` | `preview/real-panel-mobl57-en-checks.png` | MOBL-57 六条 checks 展开，命中权重之和 = 显示分数 |
+| `03-no-record-mobl56.png` | `preview/real-panel-mobl56-en.png` | MOBL-56：NO RECORD（预期发现，不是报错） |
+| `04-live-context-mobl57.png` | `preview/real-screen-mobl57-en.png` | MOBL-57 在真实 Jira 上下文里的全屏收据面板 |
 
-The app requests no write scope by default; `write:jira-work` is commented out and
-`stampMandate` returns `E_WRITE_DENIED` until a site grants it.
+## 边界声明：哪些没做，为什么
 
-## 5. What a reviewer should try to break
+**未完成（owner 项，工程不替造绿）**
 
-- **Make evidence missing.** Remove the `updated` field from a decision page. The panel must
-  suppress P2 and name `decisions-no-updated`; it must not report “no drift”.
-- **Make the weights disagree.** Any change that lets the six rows not sum to the headline
-  number fails `test/score.test.js` and the golden fixtures.
-- **Make a partial score look healthy.** Under half the weight judged must print `PARTIAL` and
-  no grade; `test/compact.test.js` pins it.
-- **Make the agent improvise.** The prompt and the payload both carry `criteria`; an answer that
-  invents a seventh criterion or a different total is a prompt violation, and the surface data
-  needed to catch it is in the response.
+- **YouTube 公网视频未上传**：`npm run submission` 的 `videoHost` 按设计 FAIL；赛事要求 YouTube public，Unlisted / 非 YouTube 不合规。→ owner A1 上传后回填 07 Video 字段。
+- **Marketplace ticket / listing URL 未提交**：`bonusEvidence` FAIL；仅有占位与 will-submit 表述不算证据。→ owner A3。
+- **真人 pilot 未做**：`npm run pilot:check` = INCOMPLETE 0/20；无评分表、无经同意引语、无认同率统计。现有 eval 是生成器同源样本，不能外推为真实准确率。
+- **真实标签校准未做**：21 条真实 seed 的 human_label/human_note 待 owner 填；在此之前权重是工程初始值，**不声称 calibrated、robust 或具备外部准确率**。
+- **第二站点安装实测未做**：旧 install-link 已死，Console 重生成 + 第二站点验证待 owner A4。
+- **D4 / D10 待裁决**：`write:jira-work` 真实还款事件、Forge storage/scheduledTrigger 与「不持久化」立场的取舍，由 owner 拍板（`docs/DECISIONS-PENDING.md`）。
+- **GitHub 推送待重认证**：本地 ahead origin，写认证失效 exit 128；远端旧 HEAD 的 CI failure 根因已在本地与隔离克隆修复验证，绿色 CI 要在 push 后由远端确认。
+- **TWG live 抓包与视频 25s agent 段**：需 Forge 运行时 / 录制，owner 侧完成。
 
-## 6. If the install link is not live yet
+**未验证（如实标注，不补结论）**
 
-The public Try it out page (`https://telegra.ph/Install-Mandate-on-Jira-11-23`) carries a signed
-Jira install link generated on 2026-11-24. Without an Atlassian login it redirects to
-`id.atlassian.com`; with a login it targets the signed app. Atlassian may show `Invalid link` when
-the signed-in account administers no site that can accept the app; this is what the app-owner
-account saw when its only admin site already had Mandate installed, and it has not yet been
-verified on a second site. In that case, sign in with an account that administers a different
-Jira site, or use path B above. The submission does not link to a dead URL: the
-privacy policy, terms and install page are all public and return HTTP 200.
+- 全新 Windows 机器从零装 Node、克隆、跑通的端到端耗时：**未验证**（见 `docs/TRIAL-DRYRUN.md`；20 分钟是目标上限，不是实测承诺）。
+- 离线 fixture 结论与真实站点表现的一致性：**未验证**，需 B1/B2 真实样本到位后判断。
+- 真实站点上 P2 hit 样本：受日期门约束（记录编辑 2026-11-23 + 14 天，最早 2026-12-07，且需 asOf 推进）；当前 `P2_ASSERT=judged` PASS，`P2_ASSERT=hit` 尚无样本。
 
+## 可复现入口
+
+```bash
+npm test                 # 0 fail（条数见 verify total 行）
+node verify.js           # total 行见上方证据表
+npm run ci               # exit 0（build + manifest + verify + bench）
+npm run marketplace      # 9/9 READY
+npm run matrix:live      # live MOBL-57 四端全等
+node tools/trial/run.js  # 离线 fixture 试用，无需 Jira 账号
+```

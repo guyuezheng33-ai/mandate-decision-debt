@@ -8,8 +8,8 @@
 
 | 事实 | 状态（2026-11-28） | 谁来做 |
 |---|---|---|
-| 断言与闸门 | 256 条断言全过（verify ×2 一致）；`npm run ci` exit 0；full-check 10/12——FAIL 为 docs（calibration seed 仍合成，待 B2 真实标签）与 submission（videoHost / bonusEvidence，均 owner 账号项）；marketplace 9/9、matrix:live MOBL-57 四端全等 PASS | 纯工程线已绿；两处 FAIL 均为 owner 项，见下 |
-| 视频 | 已产出：90s MP4；**YouTube public 上传待办**（赛事硬要求，Unlisted/非 YouTube 不合规）；07 Video 为待粘贴槽，videoHost 闸门按设计 FAIL | owner 上传后把 07 Video 字段换成 YouTube 链接 |
+| 断言与闸门 | 287 条断言全过（verify ×2 一致）；`npm run ci` exit 0；full-check 10/12——FAIL 为 docs（calibration seed 仍合成，待 B2 真实标签）与 submission（videoHost / bonusEvidence，均 owner 账号项）；marketplace 9/9、matrix:live MOBL-57 四端全等 PASS | 纯工程线已绿；两处 FAIL 均为 owner 项，见下 |
+| 视频 | 旧 90s MP4 已产出；剪辑计划与重做标记见 `docs/VIDEO-CUT.md`；**YouTube public 上传待办**（赛事硬要求，Unlisted/非 YouTube 不合规）；07 Video 为待粘贴槽，videoHost 闸门按设计 FAIL | owner 按 VIDEO-CUT 重录/终剪后上传，把 07 Video 字段换成 YouTube 链接 |
 | 截图 | gallery 4 张 live + 封面已落盘（00-cover / 01-receipt / 02-checks / 03-no-record / 04-live-context），fixture 已移除、gallery 闸门 PASS；项目页与 MOBL-27 面板图仍待补 | owner 补项目页与 MOBL-27 面板图 |
 | 安装链接 | 旧 install-link 已死（落到 http://6.12.0.0 证书页）；Console Distribution 重生成 + 第二站点实测待办 | owner |
 | live 审计 | `runs/real-audit-mobl-30.json`：28 missing / 1 stale / 1 unknown；P2_ASSERT=judged PASS；P2 hit 受日期门（记录编辑 2026-11-23 + 14 天，最早 2026-12-07，且需 asOf 推进） | 工程届时复跑 P2_ASSERT=hit |
@@ -18,7 +18,8 @@
 | seed | 真实项目 seed 0/21 待 owner 填；`pull-seed.js` 已可拉真实 MOBL 21 条（human_label 留空）；simulated corpus 21 行与引擎逐行 0 分歧（形状证据，非校准）；docs/calibration.md 因此标 SYNTHETIC、docs 闸门诚实 DRIFT | owner 对 21 条填 human_label/human_note 并重跑 corpus+calibration |
 | 权重稳健性 | **F6 已被证伪并撤回**：`npm run sensitivity` 对六权重 ±20% 扰动，simulated corpus 上 **11/42 翻转 top-5**（software 3/14、launch 4/14、portfolio 4/14），见 docs/weight-sensitivity.md；F7（报告如实）闸门 PASS，REFUTED 是合法结果。不声称权重 calibrated 或 robust | B2 真实标签到位后可重建权重；在此之前任何精度声明都不成立 |
 | AI 披露 | 已完成：`docs/AI-DISCLOSURE.md` + 07 §11.6 | 完成 |
-| GitHub | 本地 master ahead origin **19**（HEAD 713a41f；origin/master 950aebf，其 CI run `950aebf9` = failure）；写认证失效需 owner 重认证（GCM/PAT）后 push。本地 Node 22：`npm test` 256 pass / 0 fail、`verify.js` 256/256 PASS、`npm run ci` exit 0、bench p50 38.9ms（预算 300ms）；Node 20 等价复跑待 push 后由远端 CI 确认（旧 HEAD 隔离克隆曾 0 fail / 1 skip，不代表当前 256） | owner re-auth → push → 复核 CI conclusion=success |
+| 本轮工程交付（T1–T5，2026-11-28） | ① 标注台 `tools/label-ui/`（只写 human_label/human_note，不预填默认值）；② 公开契约 `docs/SPEC-decision-debt.md` + `schemas/decision-debt.schema.json` + 独立审计 CLI `tools/dd-audit/`；③ 离线跑通包 `tools/trial/` + `README-ONE-PAGE.md` + `docs/TRIAL-DRYRUN.md`；④ 评审单页 `docs/JUDGE-PACKET.md`（摘要 ≤300 字、证据表、4 张 live 收据、边界声明）；⑤ 90s 剪辑计划 `docs/VIDEO-CUT.md`（分镜/旁白/重做标记，未导出成片）；⑥ pilot 描述统计 `tools/pilot-analysis.js`（合规前置：非 PASS 不出对比数、不报 p 值）；⑦ TWG provenance 校验 `tools/twg-provenance-check.js`（拒绝 REST/fixture 改标 twg）；⑧ 第二站点安装收据槽位 `docs/INSTALL-SECOND-SITE.md`。配套新增断言已计入 287；全部离线可复跑，无新外部依赖 | 完成 |
+| GitHub | 本地 master ahead origin **20**（HEAD cd8e822；origin/master 950aebf，其 CI run `950aebf9` = failure）；写认证失效需 owner 重认证（GCM/PAT）后 push。本地 Node 22：`npm test` 287 pass / 0 fail、`verify.js` 287/287 PASS、`npm run ci` exit 0、bench p50 31.4–43.1ms（预算 300ms；多次复跑单轮区间 29.1–54.9ms）；Node 20 等价复跑待 push 后由远端 CI 确认（旧 HEAD 隔离克隆曾 0 fail / 1 skip，不代表当前 287） | owner re-auth → push → 复核 CI conclusion=success |
 | Marketplace | 工程自检 9/9 READY；review ticket 待提交 | owner |
 | Devpost | 07 草稿就绪（含 §4.5 点名竞品、§11.6 AI 披露）；表单提交待 owner | owner |
 | 部署 | 6.12.0 production，one-atlas-ngpq.atlassian.net；项目页正确路由 `/jira/software/projects/MOBL/apps/<appId>/<envId>` | 完成 |

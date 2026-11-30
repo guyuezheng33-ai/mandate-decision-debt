@@ -28,11 +28,16 @@ const FILES = [
   path.join(ROOT, 'README.md'),
   path.join(ROOT, 'README.zh.md'),
   path.join(ROOT, 'docs', 'verification.md'),
+  path.join(DESKTOP, '00_你手上的事_操作手册.md'),
   path.join(DESKTOP, '02_验证协议与实现范围.md'),
   path.join(DESKTOP, '07_Devpost提交稿.md'),
   path.join(DESKTOP, '09_数据包回灌_变更说明.md'),
+  path.join(DESKTOP, '10_评审打分表.md'),
+  path.join(DESKTOP, 'OWNER-CHECKLIST.md'),
   path.join(ROOT, 'docs', 'data-inbox-verification.md'),
   path.join(ROOT, 'docs', 'STATUS.md'),
+  path.join(ROOT, 'docs', 'JUDGE-PACKET.md'),
+  path.join(ROOT, 'docs', 'AI-DISCLOSURE.md'),
 ];
 
 function runVerify() {
@@ -61,6 +66,7 @@ for (const m of totalLine.matchAll(/([a-z][a-z0-9-]+)\s+(\d+)\/(\d+)/g)) {
   if (name === 'total') continue;
   suites[name] = Number(denom);
 }
+const suitesCount = Object.keys(suites).length;
 
 let drift = 0;
 const report = [];
@@ -88,11 +94,19 @@ for (const file of FILES) {
     return `total ${passed}/${total}${verdict}`;
   });
 
-  // 3) 正文里的总数（四种写法；offline 变体须先于裸 assertions 处理）
+  // verify.js 简写：`277/277 PASS（33 suites）` 或 `277/277 PASS`
+  text = text.replace(/(\d+)\/(\d+)\s+PASS（\s*\d+\s+suites\s*）/g,
+    `${passed}/${total} PASS（${suitesCount} suites）`);
+  text = text.replace(/(\d+)\/(\d+)\s+PASS/g, `${passed}/${total} PASS`);
+
+  // 3) 正文里的总数（offline 变体须先于裸 assertions 处理）
+  //    注意：裸「N 条」可能是样本/规则条数，不是断言数，不许回填；
+  //    只有带 assertions / 条断言 / pass-fail / suites 字样的才是断言账。
   text = text.replace(/(\d+)\s+offline\s+assertions/gi, `${total} offline assertions`);
   text = text.replace(/(\d+)\s+assertions/g, `${total} assertions`);
   text = text.replace(/(\d+)\s+条断言/g, `${total} 条断言`);
-  text = text.replace(/\*\*(\d+)\s+条\*\*/g, `**${total} 条**`);
+  text = text.replace(/(\d+)\s+pass\s*\/\s*\d+\s+fail/g, `${total} pass / 0 fail`);
+  text = text.replace(/(\d+)\s+suites/g, `${Object.keys(suites).length} suites`);
 
   if (text !== original) {
     drift += 1;

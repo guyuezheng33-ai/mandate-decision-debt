@@ -1,0 +1,161 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mandate.local/schemas/decision-debt.schema.json",
+  "title": "Decision Debt ProvenanceBundle + AuditSummary",
+  "description": "Mandate 决策债审计的输入（归一化 bundle）与输出（审计摘要）契约。与 src/engine 逐条一致；对照测试见 test/dd-audit.test.js。",
+  "definitions": {
+    "edgeState": {
+      "type": "string",
+      "enum": ["present", "absent", "unknown"],
+      "description": "三值证据：present=有可见条目；absent=确认无；unknown=看不到（scope 未给/超时/截断/解析失败），unknown 永不触发'无依据'断言。"
+    },
+    "decisionItem": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "url": { "type": ["string", "null"] },
+        "updated": { "type": ["string", "null"], "format": "date-time" },
+        "editedAt": { "type": ["string", "null"], "format": "date-time" },
+        "owner": { "type": ["string", "null"] },
+        "ownerName": { "type": ["string", "null"] },
+        "contributors": { "type": "array", "items": { "type": "string" } },
+        "contributorsKnown": { "type": "boolean" },
+        "spaceKey": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "goalItem": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": ["string", "null"] },
+        "status": { "type": "string" },
+        "updated": { "type": ["string", "null"], "format": "date-time" }
+      },
+      "additionalProperties": true
+    },
+    "traceItem": {
+      "type": "object",
+      "required": ["pageId"],
+      "properties": {
+        "pageId": { "type": "string" },
+        "actorId": { "type": ["string", "null"] },
+        "at": { "type": ["string", "null"], "format": "date-time" }
+      },
+      "additionalProperties": true
+    },
+    "edge": {
+      "type": "object",
+      "required": ["state", "items"],
+      "properties": {
+        "state": { "$ref": "#/definitions/edgeState" },
+        "items": { "type": "array" },
+        "reason": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "criterionState": {
+      "type": "string",
+      "enum": ["hit", "clear", "unknown"]
+    },
+    "grade": {
+      "type": "string",
+      "enum": ["healthy", "watch", "at_risk", "critical", "unknown"]
+    },
+    "authorityVerdict": {
+      "type": "string",
+      "enum": ["current", "stale", "missing", "contested", "unknown"]
+    },
+    "criterion": {
+      "type": "object",
+      "required": ["p", "w", "state", "label"],
+      "properties": {
+        "p": { "type": "string", "enum": ["P1", "P2", "P3", "P4", "P5", "P6"] },
+        "w": { "type": "number", "minimum": 0 },
+        "state": { "$ref": "#/definitions/criterionState" },
+        "label": { "type": "string" },
+        "why": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    }
+  },
+  "type": "object",
+  "properties": {
+    "input": {
+      "type": "object",
+      "required": ["issueKey", "edges"],
+      "properties": {
+        "issueKey": { "type": "string" },
+        "summary": { "type": "string" },
+        "projectKey": { "type": ["string", "null"] },
+        "status": { "type": "string" },
+        "statusCategory": { "type": "string" },
+        "createdAt": { "type": ["string", "null"], "format": "date-time" },
+        "updatedAt": { "type": ["string", "null"], "format": "date-time" },
+        "inProgressSince": { "type": ["string", "null"], "format": "date-time" },
+        "lastConfirmAt": { "type": ["string", "null"], "format": "date-time" },
+        "lastReopenedAt": { "type": ["string", "null"], "format": "date-time" },
+        "reopenedCount": { "type": "integer", "minimum": 0 },
+        "reopenedKnown": { "type": "boolean" },
+        "asOf": { "type": ["string", "null"], "format": "date-time" },
+        "source": { "type": "string" },
+        "edges": {
+          "type": "object",
+          "required": ["decisions", "goals", "reviewTraces"],
+          "properties": {
+            "decisions": { "$ref": "#/definitions/edge" },
+            "goals": { "$ref": "#/definitions/edge" },
+            "reviewTraces": { "$ref": "#/definitions/edge" }
+          },
+          "additionalProperties": false
+        },
+        "errors": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "output": {
+      "type": "object",
+      "required": ["issueKey", "debt", "grade", "certainty", "criteria", "coverage"],
+      "properties": {
+        "issueKey": { "type": "string" },
+        "summary": { "type": "string" },
+        "status": { "type": "string" },
+        "profile": { "type": "string", "enum": ["software", "launch", "portfolio"] },
+        "debt": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+        "authority": {
+          "type": "object",
+          "properties": {
+            "verdict": { "$ref": "#/definitions/authorityVerdict" },
+            "owner": { "type": ["string", "null"] },
+            "title": { "type": ["string", "null"] },
+            "url": { "type": ["string", "null"] },
+            "updatedAt": { "type": ["string", "null"] },
+            "daysSinceUpdate": { "type": ["integer", "null"] }
+          },
+          "additionalProperties": true
+        },
+        "grade": { "$ref": "#/definitions/grade" },
+        "certainty": { "type": "number", "minimum": 0, "maximum": 1 },
+        "partial": { "type": "boolean" },
+        "unknownWeight": { "type": "number", "minimum": 0 },
+        "flagCount": { "type": "integer", "minimum": 0 },
+        "criteria": { "type": "array", "items": { "$ref": "#/definitions/criterion" }, "minItems": 6, "maxItems": 6 },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "known": { "type": "integer", "minimum": 0 },
+            "total": { "type": "integer", "minimum": 1 },
+            "ratio": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "source": { "type": "string" },
+        "degraded": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

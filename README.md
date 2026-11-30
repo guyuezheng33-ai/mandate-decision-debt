@@ -95,7 +95,7 @@ In one line: **it never reports "not there" when the truth is "could not see".**
 ## Run it (no Forge CLI, no site required)
 
 ```bash
-npm run verify       # 256 assertions, one line of output
+npm run verify       # 287 assertions, one line of output
 npm run seed:dry     # self-test for the seed grader (fictional samples)
 npm run preview      # renders preview/panel.html — open it in a browser
 npm run ui:build     # bundles the real Forge panel UI (esbuild)
@@ -132,9 +132,9 @@ verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 7/7  compact 10/10  contr
                    data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 3/3
                    hardening 11/11  hydrate-batch 6/6  ports 20/20  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
-                   |  total 256/256  => PASS
-bench  500 items × 3 lenses · 1500 scores · p50 30.6ms (min 28.7 / max 42.7, 7 rounds, budget 300ms) · aggregate 927KB → project payload 3KB (cap 200KB)
-       issue payload max 2KB · single-score p95 0.08ms
+                   |  total 287/287  => PASS
+bench  500 items × 3 lenses · 1500 scores · p50 29–43ms across repeated runs (7 rounds each, budget 300ms) · aggregate ~930KB → project payload 3KB (cap 200KB)
+       issue payload max 3KB avg 2KB · single-score p95 ≈0.02ms
 ```
 
 `npm run proof` turns that output into [`docs/verification.md`](docs/verification.md): one row per assertion, with what it protects. It is generated from real TAP output rather than written by hand, so it cannot quietly go stale.
@@ -162,7 +162,7 @@ src/
 ├─ agent/      Rovo agent prompt + the three action handlers (same contract as the panel)
 ├─ ui/         the Forge panel + project page (custom UI, bundled with esbuild)
 └─ fixtures/   KAN-3 drift · KAN-7 conflict · KAN-9 no mandate · KAN-11 all unknown · KAN-20 lens difference
-test/          256 assertions (rules · tri · profiles · score · compact · ports · chain · entry · agent-entry · copy · hardening · write · robustness · golden · cache · property · contract · surface · data-inbox · grade-floor · graph-fields · hydrate-batch)
+test/          287 assertions · 35 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · label-ui · pilot-check · pilot-analysis · twg-provenance · trial · submission-rules · weight-sensitivity …)
 verify.js      one command for everything
 ```
 
@@ -198,7 +198,7 @@ Not "it runs" — the ways this product can quietly become wrong:
 
 Plus 11 checks on retry semantics: 429 is retried, `E_SCOPE` is retried zero times (a permission problem is not weather), and a single failing REST item does not empty the list.
 
-`node bench.js` reports the shape of the real workload: `500 items × 3 lenses · 1500 scores · ~43ms · aggregate 735KB → project payload 2KB · issue payload max 2KB (cap 200KB) · single-score p95 0.02ms`.
+`node bench.js` reports the shape of the real workload: `500 items × 3 lenses · 1500 scores · p50 ~30–45ms · aggregate ~930KB → project payload 3KB · issue payload max 3KB avg 2KB (cap 200KB) · single-score p95 ≈0.02ms`.
 
 ## Decisions, with the alternatives that lost
 
