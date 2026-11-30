@@ -45,7 +45,7 @@ Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档
 - **真实标签校准未做**：21 条真实 seed 的 human_label/human_note 待 owner 填；在此之前权重是工程初始值，**不声称 calibrated、robust 或具备外部准确率**。
 - **第二站点安装实测未做**：旧 install-link 已死，Console 重生成 + 第二站点验证待 owner A4。
 - **D4 / D10 待裁决**：`write:jira-work` 真实还款事件、Forge storage/scheduledTrigger 与「不持久化」立场的取舍，由 owner 拍板（`docs/DECISIONS-PENDING.md`）。
-- **GitHub 已推送并 CI 绿**：远端 master `52aafbb`，CI run #46349606869 conclusion=success（Node 20 远端复跑通过，覆盖旧 `950aebf` failure）。
+- **GitHub 已推送并 CI 绿**：远端 master `4e8face`，CI run 46349942317 conclusion=success（Node 20 远端复跑通过，覆盖旧 `950aebf` failure）。
 - **TWG live 抓包与视频 25s agent 段**：需 Forge 运行时 / 录制，owner 侧完成。
 
 **未验证（如实标注，不补结论）**
