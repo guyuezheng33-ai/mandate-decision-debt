@@ -4,9 +4,12 @@
 
 ## 1. 基础字段
 
-- **Name**：Mandate — Authority Audit for Jira
-- **Tagline（短描述）**：Who approved this — and is that approval still valid?
+- **Name**：Mandate — Authority Audit for Jira（37 字符，≤60；无 Atlassian/plugin/beta/add-on/app 禁词）
+- **Tagline（短描述，≤130）**：Who approved this — and is that approval still valid?
+- **Summary（搜索摘要，≤250）**：Mandate audits the authority behind each Jira work item: who authorised it, in which record, when, and if it still holds. A deterministic 0–100 debt receipt; missing, stale, unscorable evidence stay separate. Read-only, no model in scoring.
 - **Category**：Productivity；次选 DevOps
+- **Supported product**：Jira Cloud
+- **Languages**：English
 - **Support email**：guyuezheng33@gmail.com
 - **Privacy policy**：https://telegra.ph/Privacy-Policy--Mandate-11-23
 - **Terms of service**：https://telegra.ph/Terms-of-Service--Mandate-11-23
@@ -31,13 +34,12 @@ NO RECORD, or UNVERIFIABLE. Under it, four facts:
 • Still valid — whether anything confirmed the decision after that change.
 
 The reason line states the gap in one sentence ("1,703 days since it was granted · no
-re-confirmation recorded"), and the score is a small chip in the corner: 28, Decision
-Debt, watch. The evidence stays the headline; the number is the footnote.
+re-confirmation recorded"), and the Decision Debt score sits as a small chip in the
+corner. The evidence stays the headline; the number is the footnote.
 
 Expand "6 checks" and the chip can be taken apart. Six criteria, each marked counted,
 clear, or not judged, each with its weight. The weights that counted must sum to the
-number on screen (20 Change not propagated + 8 Single author, no review = 28). A score
-you cannot audit is just an opinion with a font.
+number on screen; a score you cannot audit is just an opinion with a font.
 
 The six criteria are facts, not model guesses:
 
@@ -55,11 +57,10 @@ the finding and shows exactly which scope is missing — instead of painting the
 red for data it never saw. Coverage is always displayed, and when nothing is knowable it
 refuses to produce a score: UNVERIFIABLE, NO SCORE. Unknown is not clean.
 
-The project page holds the same line. PROJECT AUTHORITY prints coverage before the score
-("4/5 countable · 1 unknown"), then one row per item, each carrying its own verdict.
-An item with no score names the edges it could not see. If the scan hits a budget, it
-prints that too ("8 of 25 scanned · REST caps at 8 per load"). It never averages a
-missing half into a comfortable number.
+The project page holds the same line. PROJECT AUTHORITY prints coverage before the
+score, then one row per item, each carrying its own verdict. An item with no score
+names the edges it could not see. If the scan hits a per-load budget, it prints how
+many items were scanned instead of averaging a missing half into a comfortable number.
 
 Works as a Jira issue panel, a project page, a Rovo agent, and an MCP server. The same
 three read-only actions return the same receipt inside Jira, in chat, and in your IDE.
@@ -69,9 +70,9 @@ coverage and caveats. One engine, four surfaces.
 Mandate is read-only in this release. It never edits, transitions, or deletes anything,
 and it never sends your data to an external model — scoring is deterministic and runs
 inside Forge. The index is bounded by construction: two criteria are mutually exclusive,
-so the top of the scale is 71 rather than 100. Trace stamping exists behind an optional
-write:jira-work scope that this release does not request; without it the button is not
-rendered at all.
+so the scale has a fixed ceiling rather than an open-ended 100. Trace stamping exists
+behind an optional write:jira-work scope that this release does not request; without it
+the button is not rendered at all.
 ```
 
 ## 3. 中文核对（不必提交）
@@ -105,57 +106,50 @@ needs a roster.
 > The app requests no storage scope: the selected lens lives in the UI session only.
 > There is nothing to persist, so nothing is claimed.
 
-## 5. 截图脚本（三张必需 + 一张可选）
+## 5. 截图与 highlights（官方规格）
 
-**Marketplace 实际上传映射（live 实拍，来自 `submission/gallery/`）：**
+源图：`submission/gallery/` live 实拍；标准化渲染在 `marketplace/listing-assets/`
+（重生成：`python marketplace/prep-assets.py`）。
 
-| Marketplace 槽位 | 上传文件 | 画面要点 |
-|---|---|---|
-| 必需图 1（决定性收据） | `01-receipt-mobl57.png` | live MOBL-57：NOT CURRENT · 1,703 days · Alana Grant · 26 Mar 2022 |
-| 必需图 2（证据展开） | `02-checks-mobl57.png` | 6 checks 展开；+20 与 +8 合计 28 |
-| 必需图 3（边界态） | `03-no-record-mobl56.png` | live MOBL-56：NO RECORD，absence is the finding |
-| 可选图 4（上下文） | `04-live-context-mobl57.png` | 收据嵌在真实 issue chrome 内 |
-| 可选封面 | `00-cover.png` | 设计封面，非站点实拍 |
+### 5.1 Primary screenshots（1840×900，caption ≤220 字符，附 alt text）
 
-> 下方 KAN 样例只用于本地 harness 彩排（`preview/ui-harness.html`，fixture 数据，图注 `Sample data`），
-> **不得冒充 live 截图上传**；UNVERIFIABLE · NO SCORE 若要入图，必须带 `Sample data` 标注。
+| 槽位 | 上传文件 | Caption（≤220） | Alt text |
+|---|---|---|---|
+| 必需图 1 | `primary-1-context.png` | Mandate receipt inside a live Jira issue: who authorised it, when, which record, and whether it still holds. | Screenshot of a live Jira issue showing the Mandate authority receipt for MOBL-57: NOT CURRENT, 1,703 days unconfirmed, owner Alana Grant, approved 26 Mar 2022. |
+| 必需图 2 | `primary-2-checks.png` | Expand 6 checks to see each criterion counted, clear, or not judged, with its weight. | Screenshot of the expanded six-checks breakdown on MOBL-57, listing individual criteria and their weights. |
+| 必需图 3 | `primary-3-no-record.png` | NO RECORD: no linked decision record or goal — the absence itself is the finding. | Screenshot of MOBL-56 with the NO RECORD verdict: zero authority records, no owner recorded, no linked decision record. |
+| 可选图 4 | `04-live-context-mobl57.png` | Receipt embedded in the full issue context, beside the native Jira detail panel. | Screenshot of the full MOBL-57 issue view with the Mandate panel and native Jira details side by side. |
+| 可选封面 | `00-cover.png` | Brand cover; not a site capture. | Mandate brand cover image. |
 
-> 提交到 Devpost / Marketplace 的图库必须是 live 站点实拍（清单与来源见
-> `docs/GALLERY.md`：4 张 MOBL live 收据 + 封面）。下面 KAN 样例只用于本地 harness
-> 彩排（`preview/ui-harness.html`，fixture 数据，图注 `Sample data`），不得冒充 live
-> 截图上传。不要用旧 `preview/panel.html`。
+### 5.2 Rule of 3 highlights（title ≤50，summary ≤220，crop 580×330）
 
-**图 1（决定性的一张）**
-画面：KAN-3 授权收据首屏。
-必须出现：`AUTHORITY RECEIPT`、`NOT CURRENT`、`Authorised by Alice Ng`、`Last changed 14 Aug 2026`、`Recorded in Archive policy…`、`Still valid No`、`92 days since last change · no re-confirmation recorded`、右上角 `28 DECISION DEBT WATCH`。
-目的：两秒内让 reviewer 看到"谁 / 哪份 / 何时 / 还有效吗"，而不是一张仪表盘。
+| # | Title（≤50） | Summary（≤220） | 裁切文件 |
+|---|---|---|---|
+| H1 | One receipt: who, when, which record, still valid | Every issue opens with an authority receipt instead of a dashboard: authorised by, approved on, recorded in, and whether the approval still holds. Stale authority prints the days unconfirmed. | `highlight-1-receipt.png` |
+| H2 | Unknown is not clean — evidence stays separate | No record at all is reported as NO RECORD; unreachable evidence returns NO SCORE and names the missing scope. The app never paints a project green for data it could not see. | `highlight-2-no-record.png` |
+| H3 | Six checks you can take apart and re-add up | Expand the receipt to six criteria, each marked counted, clear, or not judged with its weight. The weights that counted must sum to the score on screen, so the number can be audited rather than trusted. | `highlight-3-checks.png` |
 
-**图 2（信任）**
-画面：KAN 项目页。
-必须出现：`PROJECT AUTHORITY`、`24`、`watch`、`4/5 countable · 1 unknown`、`CONTESTED` / `NO` / `NO RECORD` / `UNKNOWN` / `YES` 五种行标签、`KAN-11 – NO SCORE`。
-目的：证明它先印覆盖率，再印分数；看不到的条目不装成干净。
+> KAN-11 `UNVERIFIABLE · NO SCORE` 是离线 fixture，只用于本地 harness 彩排；
+> 若任何位置出现，必须带 `Sample data` 标注，**不得冒充 live 截图上传**。
 
-**图 3（边界）**
-画面：KAN-11。
-必须出现：`UNVERIFIABLE`、`NO SCORE`、四格全 `Unknown`、下一步 `Restore access… then recompute`。
-目的：证明"未知"不是"没有问题"。
+## 6. Privacy & Security 标签页（逐题粘贴）
 
-**图 4（入口，可选但建议）**
-画面：Rovo agent 回答。
-必须出现：先覆盖率、再结论、最后一条下一步；不要出现 agent 自己算分的数字。
-目的：证明 agent 调的是同一批 action，不是聊天壳。
+- **Data stored by the app**：None. No app storage, database, or persistent files. Issue descriptions, comments, names and computed scores are recalculated on every read and never persisted.
+- **In-memory cache**：Each Forge function instance keeps a cache of at most 60 seconds; entries are lost when the instance stops. The cache key includes the acting user's account id, so one user's entry is never served to another; no cross-installation or cross-tenant cache.
+- **External services / remote hostnames**：None. The app makes no fetch or API call to any external host, third-party model, analytics or telemetry endpoint. All scoring runs inside the Forge runtime.
+- **Personal data**：Only what the signed-in user can already see in Jira; access runs as that user (`asUser()`). Display names are shown; no profile data beyond display name.
+- **Encryption / residency**：Data stays inside the Atlassian tenant the signed-in user can access; no PII is replicated externally. In-transit security is provided by the Forge/Atlassian platform.
+- **Compliance certifications**：None held at this time.
+- **Write access**：No write scope requested. The app cannot create, edit, transition or delete any Jira object; all remediation steps are performed by a human.
+- **Scope justifications**：见 §4，逐条与 `manifest.yml` 一致。
+- **Support channel**：guyuezheng33@gmail.com；文档：https://github.com/guyuezheng33-ai/mandate-decision-debt#readme 。
 
-**图 5（深色，可选）**
-画面：项目页或收据在深色主题下（`?theme=dark`）。
-必须出现：与浅色版相同的四格与覆盖率。
-目的：Jira 大量用户用深色主题；证明不是贴在深色页面上的一块白板。
+## 7. 提交前最后一分钟核对
 
-## 6. 提交前最后一分钟核对
-
-- 隐私政策 URL 能匿名打开
-- 图标 144×144 清晰，48×48 也能看清
-- 四条 scope 说明与代码真实使用一致
-- listing 里没有"提升效率 X%"这类没有样本的数字
-- production 版本装到干净站点后，第一条红能在 10 秒内出现
-- 截图里出现的 `28 / 24 / NO SCORE` 与 `docs/evaluation.json` 或 fixture 可以逐一对上
+- 隐私政策 / 条款 / 安装说明 URL 匿名可打开（已验 200）
+- 图标 144×144 清晰，48×48 也能看清（已验尺寸）
+- 三条 read scope 说明与代码真实使用一致；未申请 Confluence/team/storage/write
+- listing 里没有"提升效率 X%"这类无样本数字，没有客户引语或 pilot 结果
+- production 版本装到干净站点后，第一条收据能在 10 秒内出现
+- 截图数字与 `runs/real-audit-mobl-30.json` 可逐一对上；fixture 镜头带 `Sample data`
 

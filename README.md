@@ -1,6 +1,6 @@
 # Mandate · Decision Debt
 
-**CI:** [verify workflow](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Try it out:** [Install Mandate on Jira](https://telegra.ph/Install-Mandate-on-Jira-11-23) · **90s demo:** [video](https://files.catbox.moe/l0iw16.mp4) · **Source:** this repository (MIT).
+**CI:** [verify workflow](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Try it out:** [Install Mandate on Jira](https://telegra.ph/Install-Mandate-on-Jira-11-23) · **90s demo:** YouTube public link to be added after upload · **Source:** this repository (MIT).
 
 > Every work item should be able to say **who authorised it, in which document, and when — and whether that authorisation still holds today.**
 > When it cannot, that gap is Decision Debt, scored 0–100.
