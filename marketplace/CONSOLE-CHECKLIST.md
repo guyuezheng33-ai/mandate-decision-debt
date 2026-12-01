@@ -7,8 +7,8 @@
 
 | 前置项 | 状态 | 出处 |
 |---|---|---|
-| 单元/引擎回归 | 287/287 PASS；`npm test` 287 pass / 0 fail | 2026-12-01 复跑 |
-| 远端 CI | HEAD `13b514f`，CI conclusion=**success** | GitHub Actions |
+| 单元/引擎回归 | 286/286 PASS；`npm test` 286 pass / 0 fail | 2026-12-01 复跑 |
+| 远端 CI | HEAD `bfbcff0`，CI conclusion=**success** | GitHub Actions |
 | 上架工程自检 | `npm run marketplace` **9/9 READY**（无外部调用 / 不持久化 / 无写权限 / graph scope 在用 / 四入口在位 / 包内只有运行时文件） | `marketplace/check.js` |
 | 隐私政策 / 条款 / 安装说明 | 三个 telegra.ph URL 匿名 GET 均 **200** | `privacy-policy.md` / `terms-of-service.md` |
 | 图标 | `icon-48.png` 48×48、`icon-144.png` 144×144，manifest 随包资源 | `assets/` |
@@ -22,7 +22,7 @@
 
 ### B1. 打开 listing 并绑定 Forge app
 1. 登录 Atlassian Partner Portal，新建/打开 Mandate listing。
-2. 绑定 Forge app，App ID `c3df8fe6-3626-4829-9025-47d55b1bde54`，生产环境 `696b5366-aa30-42fd-8cd6-1f4b2e7c8383`（production 6.12.0）。
+2. 绑定 Forge app，App ID `c3df8fe6-3626-4829-9025-47d55b1bde54`，生产环境 `696b5366-aa30-42fd-8cd6-1f4b2e7c8383`（production appVersion 6；送审 Marketplace 版本 6.14.0/6014000）。
 3. 确认 sharing / distribution 已启用；app key 与本 app 一致，未错绑到其他 listing。
 
 ### B2. Metadata（粘贴 `listing.md` §1）

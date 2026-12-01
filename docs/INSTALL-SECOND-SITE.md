@@ -9,7 +9,7 @@
 |---|---|
 | 站点 URL | `https://guyuezheng33.atlassian.net`（第二个干净站点；区别于第一站点 `one-atlas-ngpq.atlassian.net`） |
 | 安装日期 | 2026-12-01 |
-| Forge / 应用版本 | production 环境 `696b5366-aa30-42fd-8cd6-1f4b2e7c8383`，部署包 **6.13.0**；站点安装版本 6，状态 Up-to-date；安装 ID `fc14b879-762a-4297-aa7e-84958b240da3` |
+| Forge / 应用版本 | production 环境 `696b5366-aa30-42fd-8cd6-1f4b2e7c8383`（appVersion 6）；站点安装版本 6，状态 Up-to-date；安装 ID `fc14b879-762a-4297-aa7e-84958b240da3` |
 | 打开的工作项 issue key | `KAN-1`（`https://guyuezheng33.atlassian.net/browse/KAN-1`） |
 | 授权人 owner | 未分配；报告人 gu yuezheng（`guyuezheng33@gmail.com`） |
 | 依据页 record | 无关联依据记录（NO RECORD）——面板判为「无记录」，0 份授权记录 |

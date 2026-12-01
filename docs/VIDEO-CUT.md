@@ -67,17 +67,17 @@
 
 | 项 | 状态 | 阻塞点 |
 |---|---|---|
-| YouTube public 上传 | 未完成；`preview/video/hosted-url.txt` 仍是旧 catbox 直链，`videoHost` 闸门 FAIL | owner 上传 public 后把 watch URL 贴进 07 Video 槽 |
+| YouTube public 上传 | 未完成；旧 catbox 直链已从 `preview/video/hosted-url.txt` 清除，`videoHost` 闸门按设计 FAIL | owner 上传 public 后把 watch URL 贴进 07 Video 槽与 `hosted-url.txt` |
 | Rovo agent / MCP 实时对话录屏 | 旧片四端为示意图；live TWG 抓包缺 `runs/live-provenance-mobl57-twg.json` | owner 在 Forge 运行时录制（B4） |
-| 第二站点安装实测 | 未验证；旧 install-link 已死 | owner Console 重生成链接 + 第二站点安装（A4） |
+| 第二站点安装实测 | 已完成：`guyuezheng33.atlassian.net` 已安装并出 KAN-1 收据；签名安装链接提交前需按 Console 最新版本刷新 | owner 提交前重生成签名链接并核对探针 |
 | 全新机器端到端跑通耗时 | 未验证；20 分钟是目标上限，不是实测承诺 | 见 `docs/TRIAL-DRYRUN.md` |
 | MOBL-27 面板 / 项目页完整截图 | 待补；live 项目页当前 `E_PARTIAL` | owner 补真实截图，不冒充实拍 |
 
 ## 6. 复跑入口（脚本层，不在本步导出成片）
 
 ```bash
-npm test                 # 287 pass / 0 fail
-node verify.js           # 287/287 PASS · 35 suites
+npm test                 # 286 pass / 0 fail
+node verify.js           # 286/286 PASS · 35 suites
 node tools/mandate_probe.js   # 重跑探针并刷新 provenance 记录
 # 旁白重合成：python preview/video/narrate.py（TTS 音色见 §1）
 # 画面装配：python preview/video/build.py（仅在 owner 确认分镜后执行；本步不导出）

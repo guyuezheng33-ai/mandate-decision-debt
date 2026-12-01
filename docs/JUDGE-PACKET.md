@@ -4,13 +4,13 @@
 
 ## 摘要（≤300 字）
 
-Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档、何时授权，今天是否仍成立。引擎用三值证据（仅 absent 触发断言）评估六条判据，命中权重之和为 0–100 决策债；三套口径共用同一纯函数引擎，面板、agent、MCP、audit 四端同判决，打分路径无外部模型。工程线绿：287 条断言全过、ci exit 0、marketplace 9/9。live 租户 30 条：28 missing、1 stale（MOBL-57，1703 天）、1 unknown。真人 pilot、真实标签校准、Marketplace ticket、YouTube 公网视频未完成（owner 项）；权重未校准，不声称准确率。
+Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档、何时授权，今天是否仍成立。引擎用三值证据（仅 absent 触发断言）评估六条判据，命中权重之和为 0–100 决策债；三套口径共用同一纯函数引擎，面板、agent、MCP、audit 四端同判决，打分路径无外部模型。工程线绿：286 条断言全过、ci exit 0、marketplace 9/9。live 租户 30 条：28 missing、1 stale（MOBL-57，1703 天）、1 unknown。真人 pilot、真实标签校准、YouTube 公网视频未完成（owner 项）；Marketplace 已提交审核待 approval；权重未校准，不声称准确率。
 
 ## 证据表：主张 → 可核对位置 → 实测输出
 
 | 主张 | 文件 / 命令 | 实测输出（2026-11-28） |
 |---|---|---|
-| 断言全过，无回归 | `node verify.js`；`docs/verification.md` | `total 287/287  => PASS`（35 suites） |
+| 断言全过，无回归 | `node verify.js`；`docs/verification.md` | `total 286/286  => PASS`（35 suites） |
 | 工程一键闸门通过 | `npm run ci` | exit 0；manifest OK（3 actions · 4 functions · 3 scopes）；bench 500×3 口径 1500 分，p50 29–43ms（多次复跑，预算 300ms） |
 | 上架工程自检就绪 | `npm run marketplace` | 工程 9/9 · 账号待填 0 → READY |
 | 三值证据：unknown 抑制断言、不报假 clear | `src/engine/tri.js`、`rules.js`；`test/tri.test.js`、`rules.test.js` | 6/6、27/27 pass；全不可知时六条规则全抑制 |
@@ -40,12 +40,12 @@ Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档
 **未完成（owner 项，工程不替造绿）**
 
 - **YouTube 公网视频未上传**：`npm run submission` 的 `videoHost` 按设计 FAIL；赛事要求 YouTube public，Unlisted / 非 YouTube 不合规。→ owner A1 上传后回填 07 Video 字段。
-- **Marketplace ticket / listing URL 未提交**：`bonusEvidence` FAIL；仅有占位与 will-submit 表述不算证据。→ owner A3。
+- **Marketplace 已提交审核**：listing `1796581168` + P&S 工单 `ECOHELP-192113` 已回填；当前 pending approval（Best Marketplace 资格只要求 submitted for listing，不要求 approved）。
 - **真人 pilot 未做**：`npm run pilot:check` = INCOMPLETE 0/20；无评分表、无经同意引语、无认同率统计。现有 eval 是生成器同源样本，不能外推为真实准确率。
 - **真实标签校准未做**：21 条真实 seed 的 human_label/human_note 待 owner 填；在此之前权重是工程初始值，**不声称 calibrated、robust 或具备外部准确率**。
-- **第二站点安装实测未做**：旧 install-link 已死，Console 重生成 + 第二站点验证待 owner A4。
+- **第二站点安装实测已完成**：`guyuezheng33.atlassian.net` 已安装并出 KAN-1 收据（见 `docs/INSTALL-SECOND-SITE.md`）；签名安装链接提交前按最新版本重生成并过探针。
 - **D4 / D10 待裁决**：`write:jira-work` 真实还款事件、Forge storage/scheduledTrigger 与「不持久化」立场的取舍，由 owner 拍板（`docs/DECISIONS-PENDING.md`）。
-- **GitHub 已推送并 CI 绿**：远端 master `4e8face`，CI run 46349942317 conclusion=success（Node 20 远端复跑通过，覆盖旧 `950aebf` failure）。
+- **GitHub 已推送并 CI 绿**：远端 master `bfbcff0`，CI conclusion=success（Node 20 远端复跑通过）。
 - **TWG live 抓包与视频 25s agent 段**：需 Forge 运行时 / 录制，owner 侧完成。
 
 **未验证（如实标注，不补结论）**
