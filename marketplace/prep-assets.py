@@ -40,6 +40,8 @@ jobs = [
     ('pad', '03-no-record-mobl56.png', 'highlight-2-no-record.png', 580, 330, None),
     # H3 crop from the six-checks band of 02 (x0,y0,x1,y1)
     ('pad', '02-checks-mobl57.png', 'highlight-3-checks.png', 580, 330, (380, 895, 1300, 1030)),
+    # UPM banner 1120x548 : brand cover crop
+    ('cover', '00-cover.png', 'banner-upm.png', 1120, 548, None),
 ]
 
 for mode, src, dst, w, h, box in jobs:
