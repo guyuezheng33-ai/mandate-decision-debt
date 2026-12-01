@@ -1,6 +1,6 @@
 # Judge Packet · Mandate（决策债审计）
 
-> 基线 2026-11-28。每条主张都挂到已存在文件或可跑命令；未在本轮跑过的结论标「未验证」。数字以 `node verify.js` / `npm run ci` 实测为准，不手抄。
+> 状态基线见 `docs/STATUS.md`（2026-12-01）。每条主张都挂到已存在文件或可跑命令；未在本轮跑过的结论标「未验证」。数字以 `node verify.js` / `npm run ci` 实测为准，不手抄。
 
 ## 摘要（≤300 字）
 
@@ -8,7 +8,7 @@ Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档
 
 ## 证据表：主张 → 可核对位置 → 实测输出
 
-| 主张 | 文件 / 命令 | 实测输出（2026-11-28） |
+| 主张 | 文件 / 命令 | 实测输出（本地复跑 2026-12-01；30 条 live 跑批为 2026-11-28） |
 |---|---|---|
 | 断言全过，无回归 | `node verify.js`；`docs/verification.md` | `total 286/286  => PASS`（35 suites） |
 | 工程一键闸门通过 | `npm run ci` | exit 0；manifest OK（3 actions · 4 functions · 3 scopes）；bench 500×3 口径 1500 分，p50 29–43ms（多次复跑，预算 300ms） |
