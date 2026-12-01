@@ -30,7 +30,7 @@ NO RECORD, or UNVERIFIABLE. Under it, four facts:
 • Recorded in — the exact page that authorises the work.
 • Still valid — whether anything confirmed the decision after that change.
 
-The reason line states the gap in one sentence ("92 days since last change · no
+The reason line states the gap in one sentence ("1,703 days since it was granted · no
 re-confirmation recorded"), and the score is a small chip in the corner: 28, Decision
 Debt, watch. The evidence stays the headline; the number is the footnote.
 
@@ -106,6 +106,19 @@ needs a roster.
 > There is nothing to persist, so nothing is claimed.
 
 ## 5. 截图脚本（三张必需 + 一张可选）
+
+**Marketplace 实际上传映射（live 实拍，来自 `submission/gallery/`）：**
+
+| Marketplace 槽位 | 上传文件 | 画面要点 |
+|---|---|---|
+| 必需图 1（决定性收据） | `01-receipt-mobl57.png` | live MOBL-57：NOT CURRENT · 1,703 days · Alana Grant · 26 Mar 2022 |
+| 必需图 2（证据展开） | `02-checks-mobl57.png` | 6 checks 展开；+20 与 +8 合计 28 |
+| 必需图 3（边界态） | `03-no-record-mobl56.png` | live MOBL-56：NO RECORD，absence is the finding |
+| 可选图 4（上下文） | `04-live-context-mobl57.png` | 收据嵌在真实 issue chrome 内 |
+| 可选封面 | `00-cover.png` | 设计封面，非站点实拍 |
+
+> 下方 KAN 样例只用于本地 harness 彩排（`preview/ui-harness.html`，fixture 数据，图注 `Sample data`），
+> **不得冒充 live 截图上传**；UNVERIFIABLE · NO SCORE 若要入图，必须带 `Sample data` 标注。
 
 > 提交到 Devpost / Marketplace 的图库必须是 live 站点实拍（清单与来源见
 > `docs/GALLERY.md`：4 张 MOBL live 收据 + 封面）。下面 KAN 样例只用于本地 harness
