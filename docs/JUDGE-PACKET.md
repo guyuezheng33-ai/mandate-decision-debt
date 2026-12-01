@@ -26,7 +26,7 @@ Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档
 | 权重稳健性如实报告 | `docs/weight-sensitivity.md`；`test/weight-sensitivity.test.js` | F7 REFUTED：11/42 扰动翻转 top-5；F6 已撤回；不声称 robust / calibrated |
 | 同源样本评估 ≠ 校准 | `docs/evaluation.md`；`docs/calibration.md` | F1 1、95% 区间 [0.024, 0.235]，n=21，标签同源；calibration 仍标 SYNTHETIC |
 
-## 四张 live 收据（`docs/GALLERY.md`，无 fixture 冒充）
+## 五张 live 收据（`docs/GALLERY.md`，无 fixture 冒充）
 
 | 画廊文件 | 来源截图 | 画面内容 |
 |---|---|---|
@@ -34,6 +34,7 @@ Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档
 | `02-checks-mobl57.png` | `preview/real-panel-mobl57-en-checks.png` | MOBL-57 六条 checks 展开，命中权重之和 = 显示分数 |
 | `03-no-record-mobl56.png` | `preview/real-panel-mobl56-en.png` | MOBL-56：NO RECORD（预期发现，不是报错） |
 | `04-live-context-mobl57.png` | `preview/real-screen-mobl57-en.png` | MOBL-57 在真实 Jira 上下文里的全屏收据面板 |
+| `05-second-site-kan1.png` | 第二租户 `guyuezheng33.atlassian.net` 的 KAN-1 live 收据 | 全新站点安装后渲染：NO RECORD，0 条授权记录，覆盖率 1/3，来源 rest |
 
 ## 边界声明：哪些没做，为什么
 
@@ -45,7 +46,7 @@ Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档
 - **真实标签校准未做**：21 条真实 seed 的 human_label/human_note 待 owner 填；在此之前权重是工程初始值，**不声称 calibrated、robust 或具备外部准确率**。
 - **第二站点安装实测已完成**：`guyuezheng33.atlassian.net` 已安装并出 KAN-1 收据（见 `docs/INSTALL-SECOND-SITE.md`）；签名安装链接提交前按最新版本重生成并过探针。
 - **D4 / D10 待裁决**：`write:jira-work` 真实还款事件、Forge storage/scheduledTrigger 与「不持久化」立场的取舍，由 owner 拍板（`docs/DECISIONS-PENDING.md`）。
-- **GitHub 已推送并 CI 绿**：远端 master `bfbcff0`，CI conclusion=success（Node 20 远端复跑通过）。
+- **GitHub 已推送并 CI 绿**：远端 master HEAD 与 CI 结论见 `docs/STATUS.md` GitHub 行，CI conclusion=success（Node 20 远端复跑通过）。
 - **TWG live 抓包与视频 25s agent 段**：需 Forge 运行时 / 录制，owner 侧完成。
 
 **未验证（如实标注，不补结论）**

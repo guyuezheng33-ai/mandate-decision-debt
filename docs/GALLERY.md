@@ -3,8 +3,7 @@
 Rows 01–04 are captured from the live Jira tenant `one-atlas-ngpq.atlassian.net` (project MOBL),
 2026-11-24 / 2026-11-28. Row 05 is a second clean tenant `guyuezheng33.atlassian.net` (project KAN),
 captured 2026-12-01 to verify the app installs and renders a receipt on a fresh site. Every gallery
-image below is a real screen capture; none is a fixture passed off as live. The former fixture
-project-page image (`04-project-sample.png`, labelled `Sample data`) was **removed** on 2026-11-28 (A5).
+image below is a real screen capture; none is a fixture passed off as live.
 
 | Gallery file | Source capture | What it shows | Kind |
 |---|---|---|---|
@@ -20,10 +19,9 @@ project-page image (`04-project-sample.png`, labelled `Sample data`) was **remov
 The project page module is live on MOBL, but on this tenant it renders partial evidence
 (`E_PARTIAL`) and marks unconfirmed items `unknown` rather than inventing a score. That
 honest-degradation state is preserved as evidence in `preview/real-project-live2.png`,
-not promoted to a gallery hero image. The four gallery captures above are the issue-level
+not promoted to a gallery hero image. The five gallery captures above are the issue-level
 receipts, which render fully.
 
 ## Bad captures excluded (A5)
 
-Three 205-byte blank captures were excluded from any selection:
-`preview/edge-appclick.png`, `preview/edge-distribution2.png`, `preview/edge-issue-approute.png`.
+Three blank 205-byte console captures (application click, distribution route, issue route) were excluded from any selection and are not retained in the repository.
