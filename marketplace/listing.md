@@ -5,7 +5,7 @@
 ## 1. 基础字段
 
 - **Name**：Mandate — Authority Audit for Jira（37 字符，≤60；无 Atlassian/plugin/beta/add-on/app 禁词）
-- **Tagline（短描述，≤130）**：Who approved this — and is that approval still valid?
+- **Tagline（短描述，≤130）**：Who approved this — and whether that approval still holds
 - **Summary（搜索摘要，≤250）**：Mandate audits the authority behind each Jira work item: who authorised it, in which record, when, and if it still holds. A deterministic 0–100 debt receipt; missing, stale, unscorable evidence stay separate. Read-only, no model in scoring.
 - **Category**：Productivity；次选 DevOps
 - **Supported product**：Jira Cloud
