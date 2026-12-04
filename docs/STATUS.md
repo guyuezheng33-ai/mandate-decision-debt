@@ -1,14 +1,14 @@
 # STATUS · 单一事实源
 
-状态基线: 2026-12-01
+状态基线: 2026-12-04
 
 本文件是项目状态的**唯一权威**。00 / 07 / 10 等文档的状态描述必须引用本文件并带基线日期；
 `node tools/sync-counts.js --check` 会拒绝相反陈述（D8）。数字类事实以 `docs/verification.md`
 与 `npm run check` 的真实输出为准，本文件只记状态，不手抄断言数。
 
-| 事实 | 状态（2026-12-01） | 谁来做 |
+| 事实 | 状态（2026-12-04） | 谁来做 |
 |---|---|---|
-| 断言与闸门 | 286 条断言全过（verify ×2 一致）；`npm run ci` exit 0；full-check 10/12——FAIL 为 docs（calibration seed 仍合成，待 B2 真实标签；另一处基线引用依赖父文档在位）与 submission（07 提交稿字段、Video 链接、安装说明页等 owner 待填项）；marketplace 9/9、matrix:live MOBL-57 四端全等 PASS | 纯工程线已绿；FAIL 均为 owner 项，见下 |
+| 断言与闸门 | 288 条断言全过（verify ×2 一致）；`npm run ci` exit 0；full-check 10/12——FAIL 仅为 docs（calibration seed 仍合成，待 B2 真实标签）与 submission（videoHost 待 YouTube public 链接）两处 owner 项；marketplace 9/9、matrix:live MOBL-57 四端全等 PASS | 纯工程线已绿；FAIL 均为 owner 项，见下 |
 | 视频 | 10 镜头本地成片已按 `docs/VIDEO-CUT.md` 重建并抽帧 QC：`preview/video/mandate-90s.mp4`（82.6s · 1920×1080 · 24fps · H.264+AAC · 英文旁白 + 烧录字幕）；首帧真实 Jira 页面、差异化前置、KAN-11 NO SCORE 持续标 `Sample data`、audit 条 30/28/1/1。合规项达标；已知观感短板：live 截图带中文 Jira chrome、部分右栏与面板事实重复、个别卡片底部被字幕带遮、四端为示意图非 live 录屏。**YouTube public 上传待办**（赛事硬要求，Unlisted/非 YouTube 不合规）；07 Video 为待粘贴槽，videoHost 闸门按设计 FAIL | owner 审片后上传 public 并把 07 Video 字段换成 YouTube watch URL；是否重录/重剪由 owner 拍板 |
 | 截图 | gallery 5 张 live + 封面已落盘（00-cover / 01-receipt / 02-checks / 03-no-record / 04-live-context / 05-second-site-kan1），fixture 已移除、gallery 闸门 PASS；项目页完整表与 MOBL-27 面板图为可选补图 | 可选补图由 owner 决定 |
 | 安装链接 | 第二站点已实测安装（KAN-1 收据）；签名安装链接提交前需在 Console Distribution 按最新版本重生成并过探针，过期签名死链不得出现 | owner |
@@ -19,9 +19,9 @@
 | 权重稳健性 | **F6 已被证伪并撤回**：`npm run sensitivity` 对六权重 ±20% 扰动，simulated corpus 上 **11/42 翻转 top-5**（software 3/14、launch 4/14、portfolio 4/14），见 docs/weight-sensitivity.md；F7（报告如实）闸门 PASS，REFUTED 是合法结果。不声称权重 calibrated 或 robust | B2 真实标签到位后可重建权重；在此之前任何精度声明都不成立 |
 | AI 披露 | 已完成：`docs/AI-DISCLOSURE.md` + 07 §11.6 | 完成 |
 | 本轮工程交付（T1–T5，2026-11-28） | ① 标注台 `tools/label-ui/`（只写 human_label/human_note，不预填默认值）；② 公开契约 `docs/SPEC-decision-debt.md` + `schemas/decision-debt.schema.json` + 独立审计 CLI `tools/dd-audit/`；③ 离线跑通包 `tools/trial/` + `README-ONE-PAGE.md` + `docs/TRIAL-DRYRUN.md`；④ 评审单页 `docs/JUDGE-PACKET.md`（摘要 ≤300 字、证据表、5 张 live 收据、边界声明）；⑤ 90s 剪辑计划 `docs/VIDEO-CUT.md`（分镜/旁白/重做标记；本地 90s 成片已导出，YouTube 上传待 owner）；⑥ pilot 描述统计 `tools/pilot-analysis.js`（合规前置：非 PASS 不出对比数、不报 p 值）；⑦ TWG provenance 校验 `tools/twg-provenance-check.js`（拒绝 REST/fixture 改标 twg）；⑧ 第二站点安装收据槽位 `docs/INSTALL-SECOND-SITE.md`。配套新增断言已计入 286；全部离线可复跑，无新外部依赖 | 完成 |
-| GitHub | **已推送并 CI 绿**：本地/远端 master HEAD `3609024`；CI conclusion=**success**（Node 20 远端复跑通过）。本地 Node 22：`npm test` 286 pass / 0 fail、`verify.js` 286/286 PASS、`npm run ci` exit 0 | 完成 |
+| GitHub | **已推送并 CI 绿**：本地/远端 master HEAD `6c2d5b9`；CI conclusion=**success**（Node 20 远端复跑通过）。本地 Node 22：`npm test` 288 pass / 0 fail、`verify.js` 288/288 PASS、`npm run ci` exit 0 | 完成 |
 | Marketplace | 已提交审核（pending approval）：listing `1796581168`（https://marketplace.atlassian.com/apps/1796581168），P&S 工单 **ECOHELP-192113**；工程自检 9/9 READY，文案 / 隐私条款公开 URL（200）/ 图标 48+144 / scope 说明 / P&S 问答齐备；6.13.0/6013000 私有旧版本审批后归档 | 完成；审批结论待 Atlassian |
-| Devpost | 07 草稿就绪（含 §4.5 点名竞品、§11.6 AI 披露）；表单提交待 owner | owner |
+| Devpost | 07 草稿已于 12-04 从快照原文级恢复并按 12-01 基线同步（286→288 断言、ticket 凭证、5 张 live 图）；表单提交待 owner | owner |
 | 部署 | production 环境 `696b5366-aa30-42fd-8cd6-1f4b2e7c8383`（appVersion 6）；已装于 `one-atlas-ngpq.atlassian.net` 与 `guyuezheng33.atlassian.net`；项目页正确路由 `/jira/software/projects/MOBL/apps/<appId>/<envId>` | 完成 |
 | 待裁决 | D4 真实还款事件需启用 `write:jira-work`（门控第 13 项）；D10 Forge storage/scheduledTrigger 与「不持久化」立场冲突 | owner 拍板，工程不替选 |
 

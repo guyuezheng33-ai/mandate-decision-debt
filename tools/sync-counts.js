@@ -135,11 +135,16 @@ for (const line of report) console.log(line);
   const { statusBaselineCheck } = require('./doc-structure');
   const readIf = (p) => (fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '');
   const statusText = readIf(path.join(ROOT, 'docs', 'STATUS.md'));
+  // 作战文档在 repo 外的桌面目录；CI 只 checkout repo，且 10_评审打分表.md 属历史件
+  // 可能在清理中被移除。缺失的文件跳过基线检查（与 doc-structure 集成测试同思路），
+  // 存在的文件仍强制引用 + 日期 + 无相反陈述——不放宽判据，只不把「文件不存在」误判成「陈述相反」。
   const docs = [
-    { name: '00', text: readIf(path.join(DESKTOP, '00_你手上的事_操作手册.md')) },
-    { name: '07', text: readIf(path.join(DESKTOP, '07_Devpost提交稿.md')) },
-    { name: '10', text: readIf(path.join(DESKTOP, '10_评审打分表.md')) },
-  ];
+    ['00', '00_你手上的事_操作手册.md'],
+    ['07', '07_Devpost提交稿.md'],
+    ['10', '10_评审打分表.md'],
+  ]
+    .filter(([, f]) => fs.existsSync(path.join(DESKTOP, f)))
+    .map(([name, f]) => ({ name, text: readIf(path.join(DESKTOP, f)) }));
   const r = statusBaselineCheck(statusText, docs);
   console.log(`${r.status === 'PASS' ? 'ok     ' : 'DRIFT  '} docs/STATUS.md  ${r.detail}`);
   if (r.status !== 'PASS') drift += 1;

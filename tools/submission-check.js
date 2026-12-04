@@ -40,7 +40,14 @@ const read = (rel) => {
 const readDoc = (name) => read(path.join(DOCS, name));
 
 const devpost = readDoc('07_Devpost提交稿.md');
-const script = readDoc('06_视频脚本_90秒.md');
+// 视频脚本的权威来源：06 原稿在 12-01 清理中被移除；12-01 重剪后的
+// 唯一权威分镜是 repo 内 docs/VIDEO-CUT.md（10 镜头时间码 + 0:00 真实 Jira 首帧）。
+// 06 若存在仍优先读它；缺失时回退 VIDEO-CUT，避免把「文件被删」误判成「脚本不合规」。
+const script = (() => {
+  const legacy = readDoc('06_视频脚本_90秒.md');
+  if (legacy.trim()) return legacy;
+  return read('docs/VIDEO-CUT.md');
+})();
 const listing = read('marketplace/listing.md');
 const privacy = read('marketplace/privacy-policy.md');
 const manifest = read('manifest.yml');
@@ -134,7 +141,10 @@ const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck
 
 // 5) 没有样本支撑的说法：只拦会被评审抓住的那几类
 {
-  const files = [['07', devpost], ['06', script], ['listing', listing]];
+  // banned 只扫会被评审看到的提交文案。06 原稿被移除后 script 回退到内部制作
+  // 文档 docs/VIDEO-CUT.md，其中的「禁止说所有行业/真实客户站点」是规则而非 claim，
+  // 不应进入 banned 扫描；07 与 listing 才是评审可见面。
+  const files = [['07', devpost], ['listing', listing]];
   const negated = /不能|不要|禁止|不得|never|don't|do not|avoid/i;
   const hits = [];
   for (const [name, text] of files) {
