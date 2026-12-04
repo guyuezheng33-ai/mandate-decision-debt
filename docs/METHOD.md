@@ -119,6 +119,7 @@ npm run matrix       # four-surface equality matrix (fixture); MODE=live for the
 npm run corpus       # regenerate corpus report from the 26 simulated files
 npm run probe        # sha256 re-verification of corpus provenance
 npm run eval         # date-robustness + holdout report (not weight sensitivity, see F6)
+node tools/status-contrast.js          # status-report vs authority gap, recomputed from the saved live run
 LIMIT=30 node scripts/real-audit.js   # live REST audit; JIRA_TOKEN required
 ```
 

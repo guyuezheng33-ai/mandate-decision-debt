@@ -68,6 +68,43 @@ behind work that already exists**, and refuses to score what it cannot see.
   when it cannot see enough. The single optional write is one idempotent re-confirm comment
   (`mandate:dd-<8hex>`), not a compliance signature.
 
+## 4. DecisionChain — Meridaxa Software (added 2026-12-04, nearest neighbour)
+
+- Listing: https://marketplace.atlassian.com/apps/291389670/decisionchain (verified 2026-12-04).
+- Version 2.0.0, released 2026-11-11, 1 install at check time. Paid/Commercial.
+- **What it advertises (verbatim highlights):** "Preserve decision evidence and review what changes";
+  register a statement, rationale and criticality with evidence bindings and an immutable digest;
+  "Compare immutable native evidence versions and their recorded timestamps and hashes";
+  "Review downstream impact — inspect review severity, changed evidence and the explicit dependency
+  path to a historical decision." Decision content stays in Forge hosted storage; no AI or external
+  backend; screenshots explicitly marked synthetic.
+- **Precise distinction (verified 2026-12-04):** DecisionChain requires an **explicitly declared
+  dependency path** and a registered decision with rationale/criticality; its unit is a change to
+  *evidence that was registered in DecisionChain*. It reviews what changed in the recorded evidence
+  and the declared dependency. It does not advertise measuring an **undeclared** authority gap on an
+  ordinary work item — i.e. whether a mandate recorded in a Jira issue or page still covers work
+  that started before the record was edited, with no confirmation after — nor a three-valued
+  evidence rule that suppresses findings when a scope is unreadable.
+- **What Mandate does instead:** reads the artefacts teams already produce (Jira approval issue,
+  page link, goals, review traces) with no registration step; P2 is a date diff plus absence of
+  confirmation, not a declared dependency review; `unknown` suppresses a criterion and prints a
+  named gap; `NO SCORE` is published instead of a zero. **Overlap is real** (both care about
+  decisions vs downstream work after a change) — the distinction is mechanism and evidence policy,
+  not the absence of the problem.
+
+## 5. Decision Register for Jira — SynapseWorks (added 2026-12-04)
+
+- Listing: https://marketplace.atlassian.com/apps/2445040497/decision-register-for-jira (verified
+  2026-12-04). Version 2.3.0, 2 installs, free.
+- **What it advertises (verbatim):** "Automatically track and audit delivery-impacting changes
+  across Jira issues"; highlights changes to estimate, priority, ownership, due date and release
+  adjustments in an auditable register; configurable ranges, CSV export, table view.
+- **Precise distinction:** this tracks **field-level changes in issue history**, not the validity
+  of an authorisation record. An estimate change is not an authority gap. No three-valued evidence,
+  no `NO SCORE`, no agent/MCP surface is advertised.
+- **What Mandate does instead:** audits the decision record behind the work, not the work's own
+  field churn.
+
 ## Adjacent, not the same product
 
 - **Seal Docs** (https://marketplace.atlassian.com/apps/1729892988/seal-docs) is Confluence

@@ -84,3 +84,11 @@ node tools/mandate_probe.js   # 重跑探针并刷新 provenance 记录
 ```
 
 > 剪辑点变更只改本文件；画面/旁白文案改动后，必须回 §2 表格同步时间码与素材指针。
+
+## 7. 排版缺陷修复（2026-12-04，Presentation 加固）
+
+`rev-56.png`（12-01 QC 帧）里镜头 7 的 `NO SCORE` 右端被画幅裁掉：实测 Georgia Bold 120pt 字宽 674px，起点 x=1252，右边界 1926 > 1920，溢出 6px。
+
+- **修复**：`preview/video/build.py` scene7 字号 120 → 108（右边界 1869，留 51px 余量）。
+- **验证证据**：`preview/video/rev-56-fixed.png`（1920×1080，用 `build.scene7()` 渲染的单帧，肉眼与测量均确认无裁切）。
+- **未完成**：成片 `mandate-90s.mp4` **未重渲染**——本环境缺 `imageio_ffmpeg` 模块，`build.py` 的音视频装配依赖它。旧成片哈希 `845b535bf1299abc3d57186ffac381a7d5ed743ce0b5ac8e335cad0e6c1baaf3`，修复后必须记录新哈希并重新抽帧 QC。在重渲染之前，评委看到的仍是旧片；这一项**不计入已完成加固**。

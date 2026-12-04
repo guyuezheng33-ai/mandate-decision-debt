@@ -32,6 +32,7 @@
     "matrix:live": "node tools/matrix-live.js",
     "pilot:check": "node tools/pilot-check.js",
     "pilot:analyze": "node tools/pilot-analysis.js",
+    "impact:contrast": "node tools/status-contrast.js",
     "twg:check": "node tools/twg-provenance-check.js",
     "ci": "npm run ui:build && node manifest.check.js && node verify.js && node bench.js",
     "ci:release": "node release.js"

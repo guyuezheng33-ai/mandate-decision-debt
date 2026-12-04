@@ -193,7 +193,7 @@ const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck
   record('sourceHonesty', r.status, r.detail);
 }
 
-// 10) 竞品点名：07 与 COMPETITORS.md 必须出现三个真实产品 + Marketplace URL（D3）
+// 10) 竞品点名：07 与 COMPETITORS.md 必须出现四个真实产品 + Marketplace URL（D3；含最近邻 DecisionChain）
 {
   const r = competitorsCheck(devpost, read('docs/COMPETITORS.md'));
   record('competitors', r.status, r.detail);
