@@ -75,6 +75,26 @@ behind work that already exists**, and refuses to score what it cannot see.
   the word "Seal" and the Forge platform, but its unit is a *controlled document*, not a
   Jira work item's authority. Do not confuse the two listings.
 
+## Prior Codegeist winners as a judging frame (verified 2026-12-04)
+
+These are **past winners, not competitors**. They are listed because judges compare against what
+won before; the point is to state where Mandate sits on the same axes, not to claim equivalence.
+Sources are public posts/listing pages checked this date; details not on those pages are not asserted.
+
+| Past winner | Source (checked 2026-12-04) | What it shows about the judging bar |
+|---|---|---|
+| **Secure Notes for Jira** — 2025 1st place, Software Teams | Winner's public GitHub profile (`vzakharchenko`), Atlassian 2025 winners post via daily.dev | Enterprise depth wins: custom Forge SQL ORM for audit logs, Zero Trust boundary, later Atlas Camp talk on Forge SQL observability. Depth of implementation is rewarded, not just a working demo. |
+| **AI Backlog for Jira** — 2025 3rd place, Software Teams + Best Rovo Apps | Author post on Atlassian Community (forum 3202762) | A concrete daily ritual (backlog grooming) plus an agent surface won both a category prize and a bonus. This supports our read that a real workflow + a real `rovo:agent` is a strong combination. |
+| **YardMaster** — 2025 Global Runner-Up | Winner's LinkedIn post referencing the official Atlassian winners blog | A specific industry workflow (yard/warehouse logistics) mapped onto Jira + Forge + AI. Specific audience beats generic framing. |
+| **Frank.** — 2025 1st place, Business Teams; **FleetOps** — 2025 1st place, Specialized Industries | Atlassian 2025 winners post via daily.dev | One winner per category; the three categories are judged separately. Our submission targets **Software Teams**, the same category as Secure Notes and AI Backlog. |
+
+**Where Mandate sits on those axes (author's reading, not a predicted score):**
+
+- **Implementation depth:** a deterministic engine with three-valued evidence, structural ceiling, four identical surfaces and a public falsifiable method note — comparable in kind (not magnitude) to the depth the 2025 first-place winner showed.
+- **Specific audience:** delivery leads defending a decision in review — narrower than "all teams", which the 2025 winners' specificity suggests is the right shape.
+- **Real workflow + agent:** the Rovo agent restates a receipt rather than computing; it is a real `rovo:agent` module, which addresses the same agent-surface axis that won AI Backlog its bonus.
+- **Known gap against this bar:** the 2025 winners had shipped products and public talks; Mandate's human pilot and real-site calibration are not done (owner items). We do not claim parity on measured impact.
+
 ## One-line positioning
 
 Group Sign-Off and Approval Path audit **who approved, and whether they approved**.
