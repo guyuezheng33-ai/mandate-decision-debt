@@ -173,8 +173,8 @@ Three things this live block proves that a fixture cannot:
   does not invent one to make the demo exciting.
 
 A TWG-port capture (`source: "twg"`) requires the Forge runtime on the installed site and
-is pending; until then this page labels every block with its true port. Owner capture
-procedure, acceptance and counterexample: [`TWG-CAPTURE.md`](TWG-CAPTURE.md).
+is pending; until then this page labels every block with its true port. The capture procedure and its acceptance test live in
+`tools/twg-provenance-check.js`, which refuses to relabel a REST or fixture block as `twg`.
 
 ## Call 2 — `list-context-debt` (the one with a budget)
 

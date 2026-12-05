@@ -5,7 +5,7 @@
  * 对照页面历史与 Jira 时间线填写——不来自产品输出，不预填。
  *
  * 不覆盖合成 seed-21.csv（测试依赖它）。owner 标完 human_label 后，用真实文件替换
- * data-inbox/site/seed-21.csv，再跑 npm run corpus + node tools/calibration.js。
+ * data-inbox/site/seed-21.csv，再跑 npm run corpus。
  *
  * 用法：JIRA_TOKEN=… node tools/pull-seed.js  （或自动读 ../../API.txt 第 9 行）
  */

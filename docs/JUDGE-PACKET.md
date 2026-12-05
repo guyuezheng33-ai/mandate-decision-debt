@@ -4,7 +4,7 @@
 
 ## 摘要（≤300 字）
 
-Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档、何时授权，今天是否仍成立。引擎用三值证据（仅 absent 触发断言）评估六条判据，命中权重之和为 0–100 决策债；三套口径共用同一纯函数引擎，面板、agent、MCP、audit 四端同判决，打分路径无外部模型。工程线绿：305 条断言全过、ci exit 0、marketplace 9/9。live 租户 30 条：28 missing、1 stale（MOBL-57，1703 天）、1 unknown。真人 pilot、真实标签校准、YouTube 公网视频未完成（owner 项）；Marketplace 已提交审核待 approval；权重未校准，不声称准确率。
+Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档、何时授权，今天是否仍成立。引擎用三值证据（仅 absent 触发断言）评估六条判据，命中权重之和为 0–100 决策债；三套口径共用同一纯函数引擎，面板、agent、MCP、audit 四端同判决，打分路径无外部模型。工程线绿：281 条断言全过、ci exit 0、marketplace 9/9。live 租户 30 条：28 missing、1 stale（MOBL-57，1703 天）、1 unknown。真人 pilot、真实标签校准、YouTube 公网视频未完成（owner 项）；Marketplace 已提交审核待 approval；权重未校准，不声称准确率。
 
 ## 官方五维自检（2026 规则原文 → 本作证据 → 可核对位置）
 
@@ -22,7 +22,7 @@ Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档
 
 | 主张 | 文件 / 命令 | 实测输出（本地复跑 2026-12-01；30 条 live 跑批为 2026-11-28） |
 |---|---|---|
-| 断言全过，无回归 | `node verify.js`；`docs/verification.md` | `total 305/305  => PASS`（38 suites） |
+| 断言全过，无回归 | `node verify.js`；`docs/verification.md` | `total 281/281  => PASS`（34 suites） |
 | 工程一键闸门通过 | `npm run ci` | exit 0；manifest OK（3 actions · 4 functions · 3 scopes）；bench 500×3 口径 1500 分，p50 29–43ms（多次复跑，预算 300ms） |
 | 上架工程自检就绪 | `npm run marketplace` | 工程 9/9 · 账号待填 0 → READY |
 | 三值证据：unknown 抑制断言、不报假 clear | `src/engine/tri.js`、`rules.js`；`test/tri.test.js`、`rules.test.js` | 6/6、27/27 pass；全不可知时六条规则全抑制 |
@@ -35,8 +35,8 @@ Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档
 | 公开契约可独立核对 | `docs/SPEC-decision-debt.md`、`schemas/decision-debt.schema.json`、`tools/dd-audit/audit.js`；`test/dd-audit.test.js` | 10/10 pass；同输入两次输出字节相同；CLI 与引擎逐字段一致 |
 | B2 标签标注台（未真人填） | `tools/label-ui/`；`test/label-ui.test.js` | 7/7 pass；只写 human_label / human_note，不预填默认值 |
 | 三名真实竞品点名 + 能力词 | `docs/COMPETITORS.md`；`test/submission-rules.test.js` | 竞品行 PASS（Group Sign-Off / Approval Path / SealDoc + URL + 核实能力词） |
-| 权重稳健性如实报告 | `docs/weight-sensitivity.md`；`test/weight-sensitivity.test.js` | F7 REFUTED：11/42 扰动翻转 top-5；F6 已撤回；不声称 robust / calibrated |
-| 同源样本评估 ≠ 校准 | `docs/evaluation.md`；`docs/calibration.md` | F1 1、95% 区间 [0.024, 0.235]，n=21，标签同源；calibration 仍标 SYNTHETIC |
+| 权重稳健性如实报告 | `docs/METHOD.md` F6 行 | F6 实测后撤回：11/42 扰动翻转 top-5。工具与报告 2026-12-05 作为死重裁撤，结论与语料保留；不声称 robust / calibrated |
+| 同源样本评估 ≠ 校准 | `docs/evaluation.md`；`docs/METHOD.md` 边界节 | F1 1、95% 区间 [0.024, 0.235]，n=21，标签同源；calibration 仍标 SYNTHETIC |
 
 ## 五张 live 收据（`docs/GALLERY.md`，无 fixture 冒充）
 

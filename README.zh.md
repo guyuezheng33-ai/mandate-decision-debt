@@ -89,7 +89,7 @@ Mandate 是一个 Forge 应用：每条工作项读一次记录，分到三条�
 ## 跑起来（不需要 Forge CLI，不需要站点）
 
 ```bash
-npm run verify       # 305 条断言，输出一行结论
+npm run verify       # 281 条断言，输出一行结论
 npm run seed:dry     # 自检 seed 判定器（虚构样本）
 npm run preview      # 生成 preview/panel.html，双击即看
 npm run ui:build     # 打包真正的 Forge 面板 UI（esbuild）
@@ -123,7 +123,7 @@ verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 7/7  compact 10/10  contr
                    data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 3/3
                    hardening 11/11  hydrate-batch 6/6  ports 20/20  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
-                   |  total 305/305  => PASS
+                   |  total 281/281  => PASS
 bench  500 items × 3 lenses · 1500 scores · p50 29–43ms（多次复跑区间，每次 7 轮，预算 300ms）· aggregate 约 930KB → project payload 3KB（上限 200KB）
        issue payload max 3KB 均值 2KB · single-score p95 ≈0.02ms
 ```
@@ -153,7 +153,7 @@ src/
 ├─ agent/      Rovo agent 提示词 + 三个 action handler（与面板同一契约）
 ├─ ui/         Forge 面板 + 项目页（自定义 UI，esbuild 打包）
 └─ fixtures/   KAN-3 漂移 · KAN-7 冲突 · KAN-9 无依据 · KAN-11 全不可知 · KAN-20 口径差异
-test/          305 条断言 · 35 套（rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · label-ui · pilot-check · pilot-analysis · twg-provenance · trial · submission-rules · weight-sensitivity …）
+test/          281 条断言 · 35 套（rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · label-ui · twg-provenance · trial · submission-rules …）
 verify.js      一条命令跑完
 ```
 

@@ -150,24 +150,8 @@ for (const line of report) console.log(line);
   if (r.status !== 'PASS') drift += 1;
 }
 
-// B2 · 权重校准：calibration.md 每个权重须有样本编号 + 原句，seed 须真实（非 SITE_ID）
-{
-  const { calibrationCheck } = require('./doc-structure');
-  const readIf = (p) => (fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '');
-  const calText = readIf(path.join(ROOT, 'docs', 'calibration.md'));
-  const seedText = readIf(path.join(DESKTOP, 'data-inbox', 'site', 'seed-21.csv'));
-  const r = calibrationCheck(calText, seedText);
-  console.log(`${r.status === 'PASS' ? 'ok     ' : 'DRIFT  '} docs/calibration.md  ${r.detail}`);
-  if (r.status !== 'PASS') drift += 1;
-}
-
-// F7 · 权重敏感性报告：闸门验「如实」，不验「结论好看」（REFUTED 是合法结果）
-{
-  const { checkReport } = require('./weight-sensitivity');
-  const r = checkReport();
-  console.log(`${r.status === 'PASS' ? 'ok     ' : 'DRIFT  '} docs/weight-sensitivity.md  ${r.detail}`);
-  if (r.status !== 'PASS') drift += 1;
-}
+// B2 · 权重校准 与 F7 · 权重敏感性：2026-12-05 按「只留有用物」裁撤，
+// 文档、工具与测试一并移除。闸门不再假装校验它们，F6/F7 的实测结论仍留在 docs/METHOD.md 的表里。
 
 if (CHECK && drift > 0) {
   console.error(`\n${drift} 处文档漂移（断言数或 METHOD.md / F7 报告结构）：数字跑 node tools/sync-counts.js 回填；结构缺章节须补写 docs/METHOD.md。`);

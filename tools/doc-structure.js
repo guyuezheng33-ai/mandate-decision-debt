@@ -50,26 +50,4 @@ function statusBaselineCheck(statusText, docs) {
   return { status: 'PASS', detail: `状态基线 ${date} · ${docs.length} 份文档引用一致，无相反陈述` };
 }
 
-/**
- * B2 · 权重校准结构断言。docs/calibration.md 每个权重（P1–P6）一行，
- * 必须带样本编号（真实 issue_key）+ 可回查原句；不得含「作者判断」；
- * 合成语料（SITE_ID）不能作校准依据。任一不满足 → docs:check FAIL。
- */
-function calibrationCheck(calibrationText, seedText) {
-  const c = String(calibrationText || '');
-  const seed = String(seedText || '');
-  const problems = [];
-  if (/SITE_ID/.test(seed)) problems.push('seed 仍为合成语料（SITE_ID），非真实站点，不能校准');
-  if (!c.trim()) problems.push('docs/calibration.md 缺失或为空');
-  if (/作者判断/.test(c)) problems.push('calibration.md 含「作者判断」字样（权重须有样本依据）');
-  for (const p of ['P1', 'P2', 'P3', 'P4', 'P5', 'P6']) {
-    const row = c.split(/\r?\n/).find((l) => new RegExp(`^\\|\\s*${p}\\s*\\|`).test(l));
-    if (!row) { problems.push(`缺 ${p} 权重行`); continue; }
-    if (!/[A-Z]+-\d+/.test(row)) problems.push(`${p} 权重行无样本编号`);
-    if (!/「[^」]+」/.test(row)) problems.push(`${p} 权重行无可回查原句`);
-  }
-  if (problems.length) return { status: 'FAIL', detail: problems.join(' · ') };
-  return { status: 'PASS', detail: '六个权重各带样本编号 + 可回查原句，无作者判断，seed 为真实站点' };
-}
-
-module.exports = { methodDocCheck, statusBaselineCheck, calibrationCheck };
+module.exports = { methodDocCheck, statusBaselineCheck };

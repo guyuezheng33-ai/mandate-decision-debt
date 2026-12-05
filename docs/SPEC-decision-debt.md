@@ -6,7 +6,7 @@
 
 ## 1. 范围
 
-本契约覆盖单条工作项（issue）的审计打分。项目级聚合规则在第 8 节末尾列出。本契约**不**覆盖：Jira/Confluence 抓取端口、Forge 运行时、UI 渲染、权重校准结论（当前权重为工程初始值，非经真实标签校准，见 `docs/calibration.md`）。
+本契约覆盖单条工作项（issue）的审计打分。项目级聚合规则在第 8 节末尾列出。本契约**不**覆盖：Jira/Confluence 抓取端口、Forge 运行时、UI 渲染、权重校准结论（当前权重为工程初始值，非经真实标签校准）。
 
 ## 2. 输入：ProvenanceBundle
 
@@ -143,5 +143,5 @@ ceiling(profile) = max(weight(P1), weight(P2)+weight(P3)+weight(P4)+weight(P5)+w
 ## 10. 非目标与边界
 
 - 分数是序数索引，不是失败概率；`28` 表示"watch，带这些具名缺口"，不表示 28% 风险。
-- 本契约不声明权重已校准；权重是否反映真实站点优先级，需真实标签样本（B2 管线）验证，当前状态见 `docs/calibration.md`。
+- 本契约不声明权重已校准；权重是否反映真实站点优先级，需真实标签样本（B2 管线）验证，目前没有校准样本。
 - 本契约不覆盖写操作：应用默认只读；`write:jira-work` 与 storage/scheduledTrigger 为待裁决项（`docs/DECISIONS-PENDING.md`）。
