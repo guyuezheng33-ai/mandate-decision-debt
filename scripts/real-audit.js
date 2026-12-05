@@ -28,15 +28,17 @@ const OUT = process.env.OUT || path.join('runs', 'real-audit.json');
 const PROFILE = process.env.PROFILE || 'software';
 const LANG = process.env.LANG_PROFILE || 'zh';
 
-if (!TOKEN) {
-  console.error('JIRA_TOKEN is required');
-  process.exit(2);
-}
+// 没有 token 也能跑：公开只读的 Jira（例如开源项目的 issues.apache.org）允许匿名读取。
+// 这条路径只用于证明"换一个别人的站点也跑得动"，产物必须标 anonymous，不能当客户证据。
+const ANON = !TOKEN;
+if (ANON) console.error('no JIRA_TOKEN · reading anonymously (public read-only sites only)');
 
-const AUTH = `Basic ${Buffer.from(`${EMAIL}:${TOKEN}`).toString('base64')}`;
+const AUTH = ANON ? null : `Basic ${Buffer.from(`${EMAIL}:${TOKEN}`).toString('base64')}`;
 
 async function jget(p) {
-  const res = await fetch(`${BASE}${p}`, { headers: { Authorization: AUTH, Accept: 'application/json' } });
+  const headers = { Accept: 'application/json' };
+  if (AUTH) headers.Authorization = AUTH;
+  const res = await fetch(`${BASE}${p}`, { headers });
   if (!res.ok) throw new Error(`${res.status} ${p}`);
   return res.json();
 }
@@ -78,8 +80,14 @@ const client = {
   async searchIssues(projectKey, limit) {
     const jql = `project = "${projectKey}" ORDER BY created DESC`;
     const q = new URLSearchParams({ jql, maxResults: String(limit), fields: 'summary,status' });
-    const raw = await jget(`/rest/api/3/search/jql?${q.toString()}`);
-    return (raw.issues || []).map((i) => i.key);
+    // Cloud 用 /search/jql；Jira Server / Data Center 只有 /search，而且匿名站点会拿它去撞 HTML 登录页。
+    try {
+      const raw = await jget(`/rest/api/3/search/jql?${q.toString()}`);
+      return (raw.issues || []).map((i) => i.key);
+    } catch {
+      const raw = await jget(`/rest/api/2/search?${q.toString()}`);
+      return (raw.issues || []).map((i) => i.key);
+    }
   },
   async getIssueGoals() {
     return [];

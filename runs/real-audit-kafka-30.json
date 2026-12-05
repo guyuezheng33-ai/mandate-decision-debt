@@ -1,0 +1,4212 @@
+{
+  "generatedAt": "2026-12-05T04:07:00.239Z",
+  "sample": {
+    "requested": 30,
+    "fetched": 30
+  },
+  "counts": {
+    "unknown": 30
+  },
+  "aggregate": {
+    "projectKey": null,
+    "profile": "software",
+    "itemCount": 30,
+    "countedCount": 0,
+    "unknownCount": 30,
+    "coverageRatio": 0,
+    "debt": null,
+    "grade": "unknown",
+    "certainty": 0,
+    "flaggedCount": 0,
+    "flaggedShare": 0,
+    "severeCount": 0,
+    "partialCount": 0,
+    "critical": 0,
+    "atRisk": 0,
+    "items": [
+      {
+        "issueKey": "KAFKA-21750",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21749",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21748",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21747",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21746",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21745",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21744",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21743",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21742",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21741",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21740",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21739",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21738",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21737",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21736",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21735",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21734",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21733",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21732",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21731",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21730",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21729",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21728",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21727",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21726",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21725",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21724",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21723",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21722",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      },
+      {
+        "issueKey": "KAFKA-21721",
+        "summary": "",
+        "status": "unknown",
+        "profile": "software",
+        "debt": 0,
+        "authority": {
+          "state": "unknown",
+          "verdict": "unknown",
+          "owner": null,
+          "ownerName": null,
+          "kind": "page",
+          "title": null,
+          "url": null,
+          "updatedAt": null,
+          "lastConfirmAt": null,
+          "daysSinceUpdate": null,
+          "daysWithoutConfirm": null,
+          "contributors": null,
+          "decisionCount": 0
+        },
+        "grade": "unknown",
+        "certainty": 0,
+        "partial": true,
+        "unknownWeight": 96,
+        "flagCount": 0,
+        "topFlag": null,
+        "flags": [],
+        "skipped": [
+          {
+            "primitive": "P1",
+            "kind": "no_mandate",
+            "label": "无依据",
+            "reason": "unknown:decisions,goals"
+          },
+          {
+            "primitive": "P2",
+            "kind": "drift_not_propagated",
+            "label": "变更未传导",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P3",
+            "kind": "conflicting_mandates",
+            "label": "依据冲突",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P4",
+            "kind": "goal_drift",
+            "label": "目标漂移",
+            "reason": "unknown:goals"
+          },
+          {
+            "primitive": "P5",
+            "kind": "rework_churn",
+            "label": "反复翻案",
+            "reason": "unknown:decisions"
+          },
+          {
+            "primitive": "P6",
+            "kind": "single_point_no_review",
+            "label": "单人且无复核",
+            "reason": "unknown:decisions,reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "无依据",
+            "why": "decisions,goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "unknown",
+            "label": "变更未传导",
+            "why": "decisions"
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "依据冲突",
+            "why": "decisions"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "目标漂移",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "反复翻案",
+            "why": "decisions"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "单人且无复核",
+            "why": "decisions,reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 0,
+          "total": 3,
+          "ratio": 0
+        },
+        "source": "rest",
+        "degraded": null
+      }
+    ],
+    "drivers": [],
+    "disclosure": {
+      "counted": 0,
+      "total": 30,
+      "unknown": 30
+    },
+    "scan": null
+  },
+  "rows": [
+    {
+      "issueKey": "KAFKA-21750",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21749",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21748",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21747",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21746",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21745",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21744",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21743",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21742",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21741",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21740",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21739",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21738",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21737",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21736",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21735",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21734",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21733",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21732",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21731",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21730",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21729",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21728",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21727",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21726",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21725",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21724",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21723",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21722",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    },
+    {
+      "issueKey": "KAFKA-21721",
+      "summary": "",
+      "verdict": "unknown",
+      "kind": "page",
+      "owner": null,
+      "approvedAt": null,
+      "daysOld": null,
+      "record": null,
+      "debt": null,
+      "grade": "unknown",
+      "p2": {
+        "state": "unknown",
+        "why": "decisions",
+        "decidedAt": null,
+        "hitEvidenceDecidedAt": null,
+        "lastConfirmAt": null,
+        "confirmSource": null,
+        "records": []
+      }
+    }
+  ],
+  "site": "https://issues.apache.org/jira",
+  "anonymous": true,
+  "project": "KAFKA",
+  "note": "Public read-only Jira we do not own or work with. Not a customer, not impact evidence: all 30 items come back UNVERIFIABLE because this project has no records in the form Mandate reads. Included to show the engine refuses to invent a verdict on an unfamiliar site."
+}

@@ -1,6 +1,6 @@
 # Mandate · Handover Pack
 
-**CI:** [workflow](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Try it out:** [Install Mandate on Jira](https://telegra.ph/Install-Mandate-on-Jira-11-23) · **90s demo:** not recorded yet — shot list in [`docs/VIDEO-CUT.md`](docs/VIDEO-CUT.md); this is the one hard requirement still open · **Source:** this repository (proprietary, all rights reserved).
+**CI:** [workflow](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Try it out:** [Install Mandate on Jira](https://telegra.ph/Install-Mandate-on-Jira-11-23) · **Demo:** 90-second screen recording, nine shots, cut sheet in [`docs/VIDEO-CUT.md`](docs/VIDEO-CUT.md) §2 — the pack export at 0:16, the `NO RECORD` case at 0:42, the `UNVERIFIABLE` refusal at 0:52 · **Source:** this repository (proprietary, all rights reserved).
 
 > You take over a running project on Monday. Thirty items are moving. **Which can you pick up tomorrow, which need a record before anyone can ship them, and who do you ask before you touch the rest?**
 > Mandate answers that with one pack — not a score.
@@ -22,13 +22,17 @@ Mandate is a Forge app for Jira that reads the record behind each item and sorts
 
 Canonical definition (formal model, category, value, proof obligations): [`docs/PRODUCT-DEFINITION.md`](docs/PRODUCT-DEFINITION.md).
 
-**What the grey footer line means (it stays in the background):** every sheet carries one line — the page id, its version date and its author. Five states, not a binary: `CURRENT`, `NOT CURRENT`, `CONTESTED`, `NO RECORD`, `UNVERIFIABLE · NO SCORE`. `NO RECORD` means the absence is the finding; `UNVERIFIABLE` refuses to split the item and names what scope to restore. The 90-second demo shows the `UNVERIFIABLE` case at 1:03, not only the happy path.
+**What the grey footer line means (it stays in the background):** every sheet carries one line — the page id, its version date and its author. Five states, not a binary: `CURRENT`, `NOT CURRENT`, `CONTESTED`, `NO RECORD`, `UNVERIFIABLE · NO SCORE`. `NO RECORD` means the absence is the finding; `UNVERIFIABLE` refuses to split the item and names what scope to restore. The 90-second demo shows the `UNVERIFIABLE` case at 0:52, not only the happy path.
 
 **Measured on the live tenant (2026-11-23):** 30 issues → 28 `missing`, 1 `stale` (`MOBL-57`, 1,703 days), 1 unscorable (`NO SCORE`). Scope: one seeded demo project, REST-only; not a benchmark of all Jira sites.
+
+**Measured on a site we do not own (2026-12-05):** `issues.apache.org/jira`, project KAFKA, 30 issues, anonymous read, no account. Result: **30 of 30 `UNVERIFIABLE · NO SCORE`**. That project keeps no records in the shape Mandate reads, so the engine refuses to judge any of them instead of printing a wall of findings. It is the boundary doing its job, not a result to brag about — and it is the reason the pack never leaves the page without saying what it could not read.
 
 **Live evidence (tenant captures):** [MOBL-57 receipt](https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/preview/real-panel-mobl57-en.png) · [MOBL-57 six checks](https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/preview/real-panel-mobl57-en-checks.png) · [MOBL-56 no record](https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/preview/real-panel-mobl56-en.png) · [30-item audit](runs/real-audit-mobl-30.json) · [live project page](https://one-atlas-ngpq.atlassian.net/jira/software/projects/MOBL/apps/c3df8fe6-3626-4829-9025-47d55b1bde54/696b5366-aa30-42fd-8cd6-1f4b2e7c8383). The gallery holds five live issue captures (four MOBL, one second-site KAN) plus a cover (`docs/GALLERY.md`); the project-page route itself is live but renders partial evidence (`E_PARTIAL`) on this tenant, so it is not promoted to a gallery hero.
 
 Built for Atlassian Codegeist 2026. Primary user: the **delivery lead** — someone running several workstreams who has to explain "why is this being built" every week.
+
+**What changes for that person, in one week.** Before: the new owner opens 30 items on Monday and asks 28 questions in chat, because 28 of them carry no record of who approved what — and the answers come back as opinion, per person, again next quarter. After: one page reads `0 pick up · 1 ask this person · 28 need a signature first`, with five names attached and the six failed checks named, so the first conversation is "sign this" instead of "what is this". The pack is a file, so the next person who inherits the project gets the same page without the meeting — and any team can produce it from their own run JSON with `npm run pack`, no install.
 
 Architecture (read path, write path, offline evaluation): [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
@@ -106,7 +110,7 @@ In one line: **it never reports "not there" when the truth is "could not see".**
 ## Run it (no Forge CLI, no site required)
 
 ```bash
-npm run verify       # 286 assertions, one line of output
+npm run verify       # 288 assertions, one line of output
 npm run seed:dry     # self-test for the seed grader (fictional samples)
 npm run preview      # renders preview/panel.html — open it in a browser
 npm run ui:build     # bundles the real Forge panel UI (esbuild)
@@ -143,7 +147,7 @@ verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 7/7  compact 10/10  contr
                    data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 3/3
                    hardening 11/11  hydrate-batch 6/6  ports 20/20  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
-                   |  total 286/286  => PASS
+                   |  total 288/288  => PASS
 bench  500 items × 3 lenses · 1500 scores · p50 29–43ms across repeated runs (7 rounds each, budget 300ms) · aggregate ~930KB → project payload 3KB (cap 200KB)
        issue payload max 3KB avg 2KB · single-score p95 ≈0.02ms
 ```
@@ -173,7 +177,7 @@ src/
 ├─ agent/      Rovo agent prompt + the three action handlers (same contract as the panel)
 ├─ ui/         the Forge panel + project page (custom UI, bundled with esbuild)
 └─ fixtures/   KAN-3 drift · KAN-7 conflict · KAN-9 no mandate · KAN-11 all unknown · KAN-20 lens difference
-test/          286 assertions · 35 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · label-ui · twg-provenance · trial · submission-rules …)
+test/          288 assertions · 36 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · label-ui · twg-provenance · trial · submission-rules …)
 verify.js      one command for everything
 ```
 

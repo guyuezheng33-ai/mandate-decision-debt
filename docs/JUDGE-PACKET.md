@@ -4,7 +4,7 @@
 
 ## 摘要（≤300 字）
 
-Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一眼看清 30 条工作项里哪些明天能接着干、哪些得先补一张纸才发得出去、其余动之前该问谁，并把三张纸（接手清单 / 九项放行单 / 问询名单）一键导出成一份 Markdown。判定来自每条工作项记录的一次确定性读取（三值证据，仅 absent 触发），判定路径无外部模型，面板、agent、MCP、独立 audit CLI 四端同判决。工程线：286 条断言全过、ci exit 0、marketplace 9/9、full-check 11/12（唯一 FAIL 为 videoHost）。live 租户 30 条：0 接着干 / 1 先补纸 / 28 先问人 / 1 未分类。真人 pilot、真实标签校准、YouTube 公网视频未完成（owner 项）；Marketplace 已提交审核待 approval。
+Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一眼看清 30 条工作项里哪些明天能接着干、哪些得先补一张纸才发得出去、其余动之前该问谁，并把三张纸（接手清单 / 九项放行单 / 问询名单）一键导出成一份 Markdown。判定来自每条工作项记录的一次确定性读取（三值证据，仅 absent 触发），判定路径无外部模型，面板、agent、MCP、独立 audit CLI 四端同判决。工程线：288 条断言全过、ci exit 0、marketplace 9/9、full-check 11/12（唯一 FAIL 为 videoHost）。live 租户 30 条：0 接着干 / 1 先补纸 / 28 先问人 / 1 未分类。真人 pilot、真实标签校准、YouTube 公网视频未完成（owner 项）；Marketplace 已提交审核待 approval。
 
 ## 第一页四行（三十秒可核）
 
@@ -14,6 +14,7 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 | **三种判定** | 有记录且现行 / 无记录（`NO RECORD`）/ 不可判（`UNVERIFIABLE · NO SCORE`，拒绝打分并点名缺哪一段） | `src/engine/tri.js`；`preview/real-panel-mobl56-en.png` |
 | **一条命令** | `npm test && node verify.js` 复跑全部结论：281 断言 · 34 套 | `verify.js`；`docs/verification.md` |
 | **判定路径无模型** | 六条判据、整数权重、三值证据，无外呼；Rovo agent 只复述不计算 | `docs/adr/0005-no-external-model.md`；`docs/adr/0003-agent-does-not-compute.md` |
+| **第三站点，我们不拥有** | `issues.apache.org/jira` KAFKA 30 条匿名只读：**30/30 拒绝判定**。该项目的记录形态与本产品要读的不同，引擎不编造 finding——这是边界在起作用，不是客户证据 | `runs/real-audit-kafka-30.json`（`anonymous: true`）；`test/third-site.test.js` |
 
 ## 官方五维自检（2026 规则原文 → 本作证据 → 可核对位置）
 
@@ -31,7 +32,7 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 
 | 主张 | 文件 / 命令 | 实测输出（本地复跑 2026-12-01；30 条 live 跑批为 2026-11-28） |
 |---|---|---|
-| 断言全过，无回归 | `node verify.js`；`docs/verification.md` | `total 286/286  => PASS`（35 suites） |
+| 断言全过，无回归 | `node verify.js`；`docs/verification.md` | `total 288/288  => PASS`（36 suites） |
 | 工程一键闸门通过 | `npm run ci` | exit 0；manifest OK（3 actions · 4 functions · 3 scopes）；bench 500×3 口径 1500 分，p50 29–43ms（多次复跑，预算 300ms） |
 | 上架工程自检就绪 | `npm run marketplace` | 工程 9/9 · 账号待填 0 → READY |
 | 三值证据：unknown 抑制断言、不报假 clear | `src/engine/tri.js`、`rules.js`；`test/tri.test.js`、`rules.test.js` | 6/6、27/27 pass；全不可知时六条规则全抑制 |
