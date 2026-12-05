@@ -276,6 +276,7 @@ not a claim. Re-run it yourself: `npm run ci` prints one line, `npm run proof` r
 | `theme-card.test.js` | 审计只准待在背景层，不准回到首屏 | pass |
 | `theme-card.test.js` | README 首屏的演示片真实存在且带时间码 | pass |
 | `theme-card.test.js` | 卡面写的分母与 live 跑批文件一致 | pass |
+| `theme-card.test.js` | 卡面不写死人头数，也不承诺页面上没有的东西 | pass |
 | `theme-card.test.js` | 卡面说的"能导出"与代码一致 | pass |
 | `third-site.test.js` | 第三站点跑批标了匿名、标了不是客户 | pass |
 | `third-site.test.js` | 30 条全部拒绝判定，没有编造 missing | pass |

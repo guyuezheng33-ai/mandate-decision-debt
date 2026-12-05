@@ -20,7 +20,9 @@
 | 1:10 | 收尾卡：30 items · 28 with no record · 1 record 1,703 days old | §2 镜头 9 |
 
 重录：`python preview/video/build-handover.py`（读 `preview/shot-*.png`，画面改了就重拍那几张）。0:56 那张 `shot-doc.png` 不是手画的：`python preview/video/make-doc-shot.py` 直接渲染 `preview/pack-en.md`，导出物变了画面就跟着变，`test/pack-cli.test.js` 会拦住两者不一致。**Devpost 的 Video 字段仍需 YouTube public 链接**，本文件是仓库内的可播版本，不是赛事合规版本。
-## 1. 成片规格（硬约束）
+## 1. 成片规格（旁白版计划稿；仓库里入库的是 §0 的 80s 字幕版）
+
+> 下表是旁白版的计划规格，**尚未录制**。实际入库的 `preview/video/handover-pack-80s.mp4` 与它三处不同：时长 **80s**（不是 90s）、**无旁白也无音轨**（英文烧录字幕代替 narration）、画幅 1920×1080 / 24fps / H.264 / 5.8 MB。评委看到的是后者。
 
 | 项 | 规格 | 依据 |
 |---|---|---|
