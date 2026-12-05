@@ -3,7 +3,7 @@
 > 周一你接手一个正在跑的项目，三十条工作项在动。**哪些明天就能接着干、哪些得先补一张纸才发得出去、剩下的动之前该问谁？**
 > Mandate 用一个接手包回答，不是一个分数。
 
-Mandate 是一个 Forge 应用：每条工作项读一次记录，分到三条路（接着干 / 先补纸 / 先问人），交回三张纸——接手清单、九项放行单、问询名单，并整包导出成一份 Markdown。读一次的预算 300ms（开发机 P50 30–43ms），30 条 MOBL 样本一条命令可复现。
+Mandate 是一个 Forge 应用：每条工作项读一次记录，分到四条路（接着干 / 先问人 / 先补纸；记录读不到时归入「没法分」），交回三张纸——九项放行单、问询名单、接手清单，并整包导出成一份 Markdown。读一次的预算 300ms（`npm run bench`；2026-12-05 同机五次 p50 在 62–132ms 之间），30 条 MOBL 样本一条命令可复现。
 
 **一句话定义：** Mandate 把一个 Jira 项目变成一份接手包——一次确定性读取，三张能发出去的纸。
 
@@ -97,7 +97,7 @@ node cli.js          # 列出样本
 node cli.js KAN-3    # 一条工作项的交付口径卡片
 node cli.js KAN-20 launch   # 同一条，换口径 —— 颜色不同
 node cli.js KAN-3 --en     # 英文输出
-node bench.js              # 500 条 × 3 口径，p50 30–43ms 区间（7 轮取中位，预算 300ms），报文尺寸
+node bench.js              # 500 条 × 3 口径，p50 随机器负载波动（2026-12-05 实测 62–132ms，7 轮取中位，预算 300ms），报文尺寸
 npm run manifest          # 离线校验 manifest 接线（action / tools / handler）
 npm run harness           # 重建本地面板 harness（顺带产出 preview/dev/payloads.json）
 npm run proof             # 用真实 TAP 输出重新生成 docs/verification.md
@@ -124,8 +124,8 @@ verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 7/7  compact 10/10  contr
                    hardening 11/11  hydrate-batch 6/6  ports 20/20  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
                    |  total 292/292  => PASS
-bench  500 items × 3 lenses · 1500 scores · p50 29–43ms（多次复跑区间，每次 7 轮，预算 300ms）· aggregate 约 930KB → project payload 3KB（上限 200KB）
-       issue payload max 3KB 均值 2KB · single-score p95 ≈0.02ms
+bench  500 items × 3 lenses · 1500 scores · p50 117.9ms（min 84.8 / max 132.7，7 轮，预算 300ms；2026-12-05 `npm run ci` 实测）· aggregate 932KB → project payload 4KB（上限 200KB）
+       issue payload max 3KB 均值 2KB · single-score p95 0.10ms
 ```
 
 `npm run proof` 把上面的输出变成 [`docs/verification.md`](docs/verification.md)：一条断言一行，写明它在守什么。这张表由脚本从真实 TAP 结果生成，不是手写的，所以不会悄悄过期。
@@ -187,7 +187,7 @@ verify.js      一条命令跑完
 
 另有 11 条重试语义：429 会重试，`E_SCOPE` 重试零次（权限问题不是天气），单条 REST 失败不会把整个列表清空。
 
-`node bench.js` 报的是真实工作量的形状：`500 条 × 3 口径 · 1500 次打分 · p50 约 30–45ms · aggregate 约 930KB → 项目报文 3KB · 单条报文最大 3KB 均值 2KB（上限 200KB）· 单条 p95 ≈0.02ms`。
+`node bench.js` 报的是真实工作量的形状：`500 条 × 3 口径 · 1500 次打分 · p50 62–132ms（2026-12-05 同机五次，随负载波动）· aggregate 932KB → 项目报文 4KB · 单条报文最大 3KB 均值 2KB（上限 200KB）· 单条 p95 0.10ms`。
 
 ## 决策，以及被否掉的选项
 

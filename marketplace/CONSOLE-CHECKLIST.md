@@ -7,7 +7,7 @@
 
 | 前置项 | 状态 | 出处 |
 |---|---|---|
-| 单元/引擎回归 | 286/286 PASS；`npm test` 286 pass / 0 fail | 2026-12-01 复跑 |
+| 单元/引擎回归 | 292/292 PASS、`npm test` 292 pass / 0 fail，以 `docs/verification.md` 为准 | 2026-12-05 复跑 |
 | 远端 CI | master HEAD 与 CI 结论见 `docs/STATUS.md` GitHub 行；CI conclusion=**success** | GitHub Actions |
 | 上架工程自检 | `npm run marketplace` **9/9 READY**（无外部调用 / 不持久化 / 无写权限 / graph scope 在用 / 四入口在位 / 包内只有运行时文件） | `marketplace/check.js` |
 | 隐私政策 / 条款 / 安装说明 | 三个 telegra.ph URL 匿名 GET 均 **200** | `privacy-policy.md` / `terms-of-service.md` |

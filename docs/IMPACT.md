@@ -35,7 +35,7 @@ The cost shows up in three mechanics, none of which needs a percentage to be rea
 That is not a stale-document problem. It is an **authority gap** between a decision and the work
 that depends on it. Status dashboards aggregate work; they do not audit the authority behind it.
 
-### 1b. Measured on a real site (2026-11-24)
+### 1b. Measured on a real site (first run 2026-11-24; the saved run is from 2026-11-28)
 
 We ran the same REST port the panel uses against a live Atlassian demo tenant
 (`one-atlas-ngpq.atlassian.net`, project `MOBL`, 30 most recent issues, company-managed). The project
@@ -63,6 +63,32 @@ What this sample does **not** prove: it is a seeded demo tenant, one project, 30
 REST-only, so goals and review traces are `unknown`. It is not a benchmark of all Jira sites.
 It is evidence that the authority gap is observable on a live instance, and that the tool reports
 `missing`, `stale` and `unscorable` separately instead of collapsing them into a single "risk" number.
+
+### 1c. A Monday without Mandate, on the run we can show
+
+Who: the delivery lead who takes over `MOBL` on a Monday. This is a role, not a person we interviewed,
+and `MOBL` is a seeded demo project, not a customer. Every number below points at a file and line
+(line numbers as of 2026-12-05).
+
+1. Jira shows 30 items with ordinary statuses: 25 To Do, 3 Done, 1 Accepted, 1 Architecture Review
+   (`npm run impact:contrast`, line "workflow statuses"). Of the 28 items with no approval record,
+   24 are To Do, 3 Done and 1 Architecture Review. Nothing on those screens says which items carry a record.
+2. Without the app, the only way to find out is to open each of the 30 items and follow its links.
+   28 have no record to follow (`runs/real-audit-mobl-30.json` lines 9–12).
+3. One item, `MOBL-57`, links an approval record owned by Alana Grant, dated 2022-03-26, 1,703 days
+   before the run, with no re-confirmation (`runs/real-audit-mobl-30.json` lines 3196, 3203, 3205,
+   3209, 3210, 3211). That is the one conversation the successor actually needs to have.
+4. One item, `MOBL-27`, links a page on another site whose last-edited date cannot be read
+   (`runs/real-audit-mobl-30.json` lines 3296, 3303, 3308, 3309). By hand, this looks like "has a page";
+   the product says it cannot sort it.
+5. With the app, the same facts arrive as one file: release sheet 3 of 9, one name to ask, 0 to pick up,
+   28 to get on record, 1 that cannot be sorted (`preview/pack-en.md` lines 5, 18–19, 21–22, 27, 57–58;
+   `npm run pack` reproduces it).
+6. On a second, empty site the first item opened (`KAN-1`) reads `NO RECORD`, coverage 1/3, source rest,
+   instead of a clean bill (`docs/INSTALL-SECOND-SITE.md` lines 11, 13, 23, 26).
+
+What this does not show: how long the manual route takes, or whether a real successor would act
+differently. Those are what the pilot in §5 would measure, and it has not run.
 
 ## 2. Who this is for
 
@@ -109,10 +135,10 @@ site study and would be a fabricated number at this stage.
 
 ## 5. Pilot design — 5 participants, 10 issues
 
-Full protocol and consent language: [`../08_真人测评协议.md`](../08_真人测评协议.md).
-Runnable kit in [`../pilot/`](../pilot/): `scorecard.csv` (20 rows), `ground-truth.csv`
-(researcher-filled, source-backed), `CONSENT.md`, `TIMING-SHEET.md`, `pilot/testers/P-TEMPLATE.md`,
-`quotes.md`. The row count is the gate: `pilot/scorecard.csv` stands at **0/20 rows filled** (2026-11-28, unchanged), so no comparison or percentage is written until real rows exist. The validator script was removed on 2026-12-05 with the rest of the unrun-pilot tooling — an empty sheet plus this paragraph is the honest state, a checker that always prints INCOMPLETE is not.
+The protocol is this section; consent language is in `pilot/CONSENT.md` (the separate protocol
+document `08_真人测评协议.md` is no longer kept). Runnable kit in [`../pilot/`](../pilot/):
+`scorecard.csv` (20 rows), `ground-truth.csv` (researcher-filled, source-backed), `CONSENT.md`,
+`TIMING-SHEET.md`, `quotes.md`. The row count is the gate: `pilot/scorecard.csv` stands at **0/20 rows filled** (2026-11-28, unchanged), so no comparison or percentage is written until real rows exist. The validator script was removed on 2026-12-05 with the rest of the unrun-pilot tooling — an empty sheet plus this paragraph is the honest state, a checker that always prints INCOMPLETE is not.
 
 Design in one paragraph: five participants, each handling **four tasks** (20 observations total,
 10 per condition), two in the **baseline** condition (Jira search + Confluence search as they

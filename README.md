@@ -1,11 +1,11 @@
 # Mandate · Handover Pack
 
-**CI:** [workflow](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Try it out:** [Install Mandate on Jira](https://telegra.ph/Install-Mandate-on-Jira-11-23) · **Demo (80 s, captions burned in, no narration):** [`preview/video/handover-pack-80s.mp4`](preview/video/handover-pack-80s.mp4) — 0:00 the project page, 0:14 the three routes, 0:28 the sentence you can send, 0:42 the refusal, 0:56 the exported pack. Rebuild it with `python preview/video/build-handover.py`; every frame is the shipped UI rendered against `runs/real-audit-mobl-30.json`, and the fixture shots carry the product's own `Sample data` line. · **Source:** this repository (proprietary, all rights reserved).
+**CI:** [workflow](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Try it out:** [Install Mandate on Jira](https://telegra.ph/Install-Mandate-on-Jira-11-23) · **Demo (80 s, synthetic narration, captions burned in):** [`preview/video/handover-pack-80s.mp4`](preview/video/handover-pack-80s.mp4) — 0:00 the project page, 0:14 the three routes, 0:28 the sentence you can send, 0:42 the refusal, 0:56 the exported pack. Rebuild it with `python preview/video/build-handover.py`; every frame is the shipped UI rendered against `runs/real-audit-mobl-30.json`, and the fixture shots carry the product's own `Sample data` line. · **Source:** this repository (proprietary, all rights reserved).
 
 > You take over a running project on Monday. Thirty items are moving. **Which can you pick up tomorrow, which need a record before anyone can ship them, and who do you ask before you touch the rest?**
 > Mandate answers that with one pack — not a score.
 
-Mandate is a Forge app for Jira that reads the record behind each item and sorts it into three routes: **pick up**, **get it on record**, **ask first**. It hands back a **pick-up list**, a **nine-check release sheet** and an **ask-first list**, from one deterministic read per item, inside a **300 ms** budget (**P50 30–43 ms**); the **30-item MOBL** sample is reproducible by one command. Two of the three sheets leave the screen: the pack copies or downloads as one Markdown file.
+Mandate is a Forge app for Jira that reads the record behind each item and sorts it into four routes: **pick up**, **ask first**, **get it on record**, and **cannot sort** when the record is unreadable. It hands back a **release sheet** (nine checks), a **who-to-ask list** and the **item list**, from one deterministic read per item, inside a **300 ms** budget (`npm run bench`; p50 measured 62–132 ms across five runs on 2026-12-05); the **30-item MOBL** sample is reproducible by one command. All three sheets leave the screen together: the pack copies or downloads as one Markdown file.
 
 **Short definition:** Mandate turns a Jira project into a Handover Pack — three sheets from one deterministic read of each item's record.
 
@@ -13,7 +13,7 @@ Mandate is a Forge app for Jira that reads the record behind each item and sorts
 
 1. Open the project page. A counts strip reads `0 pick up · 1 ask first · 28 on record · 1 cannot sort` on the 30-item MOBL sample — the same numbers the JSON audit prints.
 2. Each row carries its route label, the person to ask, and the age of the record. The score sits at the bottom of the row, folded away.
-3. Press **Copy handover pack** (or download `.md`). One file, three sheets in the order a successor reads them: the nine-check release sheet (3 of 9 pass on MOBL, and the six that fail are named), the ask-first list with the one name this run can actually name, then the item list.
+3. Press **Copy handover pack** (or download `.md`). One file, three sheets in the order a successor reads them: the release sheet (3 of 9 checks pass on MOBL, and the six that fail are named), the who-to-ask list with the one name this run can actually name, then the item list. Example: `preview/pack-en.md`.
 4. Nothing is written to Jira. The only write verb in `src/` ships commented out, and `npm run marketplace` asserts it.
 
 **The boundary, in one line:** when a record cannot be read, Mandate does not score the item — it prints `UNVERIFIABLE · NO SCORE` and names the missing scope. Refusing is the honest output.
@@ -22,9 +22,9 @@ Mandate is a Forge app for Jira that reads the record behind each item and sorts
 
 Canonical definition (formal model, category, value, proof obligations): [`docs/PRODUCT-DEFINITION.md`](docs/PRODUCT-DEFINITION.md).
 
-**What the grey footer line means (it stays in the background):** every sheet carries one line — the page id, its version date and its author. Five states, not a binary: `CURRENT`, `NOT CURRENT`, `CONTESTED`, `NO RECORD`, `UNVERIFIABLE · NO SCORE`. `NO RECORD` means the absence is the finding; `UNVERIFIABLE` refuses to split the item and names what scope to restore. The 80-second demo shows the `UNVERIFIABLE` case at 0:42, not only the happy path.
+**Where the evidence lives (it stays in the background):** the pack itself carries no audit vocabulary — one header line names the project and how many items were read. The evidence sits on the issue panel behind a collapsed receipt row: the record, its date and its owner. The panel's verdicts are five states, not a binary: `CURRENT`, `NOT CURRENT`, `CONTESTED`, `NO RECORD`, `UNVERIFIABLE · NO SCORE`. `NO RECORD` means the absence is the finding; `UNVERIFIABLE` refuses to split the item and names what scope to restore. The 80-second demo shows the `UNVERIFIABLE` case at 0:42, not only the happy path.
 
-**Measured on the live tenant (2026-11-23):** 30 issues → 28 `missing`, 1 `stale` (`MOBL-57`, 1,703 days), 1 unscorable (`NO SCORE`). Scope: one seeded demo project, REST-only; not a benchmark of all Jira sites.
+**Measured on the live tenant (run saved 2026-11-28, `runs/real-audit-mobl-30.json`):** 30 issues → 28 `missing`, 1 `stale` (`MOBL-57`, 1,703 days), 1 unscorable (`NO SCORE`). Scope: one seeded demo project, REST-only; not a benchmark of all Jira sites.
 
 **Measured on a site we do not own (2026-12-05):** `issues.apache.org/jira`, project KAFKA, 30 issues, anonymous read, no account. Result: **30 of 30 `UNVERIFIABLE · NO SCORE`**. That project keeps no records in the shape Mandate reads, so the engine refuses to judge any of them instead of printing a wall of findings. It is the boundary doing its job, not a result to brag about — and it is the reason the pack never leaves the page without saying what it could not read.
 
@@ -97,7 +97,7 @@ So every edge carries one of three states: `present` / `absent` / `unknown`.
 - Only `absent` can trigger a "no mandate" style finding
 - `unknown` always suppresses the finding, and the panel says so: which edge is missing, which scope is needed
 - Project scans always print coverage ("18/25 items covered, 7 unknown"), and a bundle with no known edge produces **no score at all**
-- The scan budget is printed too ("8 of 25 scanned · REST caps at 8 per load"); every **score** carries **P50 30–43 ms** against a **300 ms** budget, because a score computed on a subset is a subset score
+- The scan budget is printed too ("8 of 25 scanned · REST caps at 8 per load"); every **score** stays inside a **300 ms** budget (p50 62–132 ms across five runs on 2026-12-05, `npm run bench`), because a score computed on a subset is a subset score
 - A scan does not read comments, so it also prints `confirmations not read in a scan` — the one place where the item panel and the project page can legitimately disagree is named on the page instead of left to be discovered
 - Every score can be taken apart: a folded six-row table lists each criterion as `hit` / `clear` / `unknown` with its weight, and the weights that hit must sum to the number on screen (asserted)
 - A project page answers the second question too: `Debt mix: P1 26% · P2 21%` — weight contribution, not hit count, so one P1 (25) is not outvoted by two P6 (8)
@@ -118,7 +118,7 @@ node cli.js          # list samples
 node cli.js KAN-3    # delivery lens card for one work item
 node cli.js KAN-20 launch   # same item, different lens — different colour
 node cli.js KAN-3 --en     # English output
-node bench.js              # 500 items × 3 lenses, p50 in a 30–43ms band (7 rounds, budget 300ms), payload sizes, single-score p95
+node bench.js              # 500 items × 3 lenses, p50 varies with machine load (62–132ms on 2026-12-05; 7 rounds, budget 300ms), payload sizes, single-score p95
 npm run manifest          # offline manifest wiring check (actions / tools / handlers)
 npm run harness           # rebuild the local panel harness (also emits preview/dev/payloads.json)
 npm run proof             # regenerates docs/verification.md from the real TAP output
@@ -148,8 +148,8 @@ verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 7/7  compact 10/10  contr
                    hardening 11/11  hydrate-batch 6/6  ports 20/20  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
                    |  total 292/292  => PASS
-bench  500 items × 3 lenses · 1500 scores · p50 29–43ms across repeated runs (7 rounds each, budget 300ms) · aggregate ~930KB → project payload 3KB (cap 200KB)
-       issue payload max 3KB avg 2KB · single-score p95 ≈0.02ms
+bench  500 items × 3 lenses · 1500 scores · p50 117.9ms (min 84.8 / max 132.7, 7 rounds, budget 300ms) · aggregate 932KB → project payload 4KB (cap 200KB)
+       issue payload max 3KB avg 2KB · single-score p95 0.10ms
 ```
 
 `npm run proof` turns that output into [`docs/verification.md`](docs/verification.md): one row per assertion, with what it protects. It is generated from real TAP output rather than written by hand, so it cannot quietly go stale.
@@ -213,7 +213,7 @@ Not "it runs" — the ways this product can quietly become wrong:
 
 Plus 11 checks on retry semantics: 429 is retried, `E_SCOPE` is retried zero times (a permission problem is not weather), and a single failing REST item does not empty the list.
 
-`node bench.js` reports the shape of the real workload: `500 items × 3 lenses · 1500 scores · p50 ~30–45ms · aggregate ~930KB → project payload 3KB · issue payload max 3KB avg 2KB (cap 200KB) · single-score p95 ≈0.02ms`.
+`node bench.js` reports the shape of the real workload: `500 items × 3 lenses · 1500 scores · p50 62–132ms (five runs on one machine, 2026-12-05) · aggregate 932KB → project payload 4KB · issue payload max 3KB avg 2KB (cap 200KB) · single-score p95 0.10ms`.
 
 ## Decisions, with the alternatives that lost
 

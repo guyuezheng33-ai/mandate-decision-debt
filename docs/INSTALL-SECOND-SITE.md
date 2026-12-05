@@ -15,7 +15,7 @@
 | 依据页 record | 无关联依据记录（NO RECORD）——面板判为「无记录」，0 份授权记录 |
 | 最后修改日期 | —（无记录，不编日期） |
 | Still valid | 无记录 |
-| 面板截图文件名 | `submission/gallery/05-second-site-kan1.png` |
+| 面板截图文件名 | `submission/gallery/05-second-site-kan1.png`（仓库外 gallery 目录）；仓库内同字节副本 `preview/real-panel-kan1-second-site.png`（sha256 `cb7df517…b775f8`，2026-12-05 入库） |
 | 录屏 / 对话记录链接 | 未录屏；本记录与截图即实测证据 |
 
 ## 收据事实（KAN-1，第二站点 live 渲染）

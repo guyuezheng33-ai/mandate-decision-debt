@@ -64,6 +64,8 @@ function verifyManifest() {
     failed: rows.filter((r) => !r.ok).map((r) => r.rel),
     generator: mf.generator || null,
     tier: mf.tier || null,
+    // 只有 manifest 明说 provenance=live 才换口径；缺省一律按仿真处理（data-inbox 的报告字节不变）。
+    live: mf.provenance === 'live',
     seed: mf.seed || null,
     asOf: mf.asOf || mf.as_of || null,
   };
@@ -155,7 +157,9 @@ function main() {
     `- 完整性：${man.total} 个文件登记、${man.hashChecked} 个带 sha256、本次校验通过 **${man.ok}/${man.total}**${man.failed.length ? `（失败：${man.failed.join(', ')}）` : ''}。`
   );
   lines.push(
-    '- **它是受控仿真，不是真实站点抓取。** 下面的每一个数字都只能读成"这套逻辑在这份语料上算出了什么"，不能读成"真实团队的授权状况"。'
+    man.live
+      ? '- **它是 live 站点拉取的真实工作项，human_label 由研究者（owner）填写，不来自产品输出。** 行数小、站点是 seeded demo，下面的数字只能读成"这份样本上的一致程度"，不能外推成准确率。'
+      : '- **它是受控仿真，不是真实站点抓取。** 下面的每一个数字都只能读成"这套逻辑在这份语料上算出了什么"，不能读成"真实团队的授权状况"。'
   );
   lines.push('');
   lines.push('## 1. 项目级：三口径并列（不取平均）');
@@ -219,8 +223,11 @@ function main() {
   }
   lines.push('');
   lines.push(
-    '- 这个指标只在"标签可信"的前提下有意义；标签同源，所以它测的是**排序是否对齐语料里的问题类型**，'
-      + '不是"团队是否真的会先看这几条"。它的用处是排除一种失败：把干净条目排到前面、把有问题的压到后面。'
+    man.live
+      ? '- 这个指标只在"标签可信"的前提下有意义；标签来自一位研究者，所以它测的是**排序是否对齐这位研究者的判断**，'
+        + '不是"团队是否真的会先看这几条"。它的用处是排除一种失败：把干净条目排到前面、把有问题的压到后面。'
+      : '- 这个指标只在"标签可信"的前提下有意义；标签同源，所以它测的是**排序是否对齐语料里的问题类型**，'
+        + '不是"团队是否真的会先看这几条"。它的用处是排除一种失败：把干净条目排到前面、把有问题的压到后面。'
   );
   lines.push('');
   lines.push('## 5. 一致性与分歧');
@@ -228,7 +235,9 @@ function main() {
   lines.push(`- 有标签的 **${labelled.length}** 条里，标签对应判据被引擎命中的 **${hit.length}** 条（${labelled.length ? Math.round((hit.length / labelled.length) * 100) : 0}%）。`);
   lines.push(`- 标"说不好"的干净样本 **${clean.length}** 条，其中引擎也判无命中的 **${clean.length - cleanHit.length}** 条。`);
   lines.push(
-    '- **这句必须一起读**：标签是同一套生成器打的，所以上面的比例只证明"输入到输出的管道没走样"，不证明判据本身对真实团队成立。'
+    man.live
+      ? '- **这句必须一起读**：标签来自一位研究者、21 条、一个 seeded demo 站点；seed 行不含授权记录的日期与 owner，引擎看到的证据比 live 跑批少。上面的比例是这份样本上的一致程度，不是校准结论。'
+      : '- **这句必须一起读**：标签是同一套生成器打的，所以上面的比例只证明"输入到输出的管道没走样"，不证明判据本身对真实团队成立。'
   );
   lines.push('');
   if (disagreements.length) {

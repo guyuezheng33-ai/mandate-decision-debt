@@ -14,26 +14,25 @@
 |---|---|---|
 | 0:00 | `MOBL` 项目页：计数带 `0 / 1 / 28 / 1` + 30 行单列表 | §2 镜头 1–2 |
 | 0:14 | 同一页下滚：行首标签 + 要问的人名 | §2 镜头 3 |
-| 0:28 | issue 面板 `KAN-3`：第一句就是可以直接发出去的话 | §2 镜头 5 |
-| 0:42 | issue 面板 `KAN-11`：`UNVERIFIABLE`，拒绝排序并点名缺哪一段（画面自带 `Sample data`） | §2 镜头 7 |
+| 0:28 | issue 面板 `KAN-3`（离线 fixture）：第一句就是可以直接发出去的话；页脚 `coverage 3/3 · source fixture · Sample data` | §2 镜头 5 |
+| 0:42 | issue 面板 `KAN-11`（离线 fixture）：`UNVERIFIABLE`，拒绝排序并点名缺哪一段；页脚 `coverage 0/3 · source twg · Sample data`——`source twg` 是 fixture 模拟的图谱端口，不是 live TWG 抓包 | §2 镜头 7 |
 | 0:56 | 导出的 `handover-mobl.md`：放行单 3/9、九勾、三个空签名位、问询名单在前，28 条明细在后 | §2 镜头 3 的导出 |
 | 1:10 | 收尾卡：30 items · 28 with no record · 1 record 1,703 days old | §2 镜头 9 |
 
 重录：`python preview/video/build-handover.py`（读 `preview/shot-*.png`，画面改了就重拍那几张）。0:56 那张 `shot-doc.png` 不是手画的：`python preview/video/make-doc-shot.py` 直接渲染 `preview/pack-en.md`，导出物变了画面就跟着变，`test/pack-cli.test.js` 会拦住两者不一致。**Devpost 的 Video 字段仍需 YouTube public 链接**，本文件是仓库内的可播版本，不是赛事合规版本。
-## 1. 成片规格（旁白版计划稿；仓库里入库的是 §0 的 80s 字幕版）
+## 1. 成片规格（已入库，2026-12-05）
 
-> 下表是旁白版的计划规格，**尚未录制**。实际入库的 `preview/video/handover-pack-80s.mp4` 与它三处不同：时长 **80s**（不是 90s）、**无旁白也无音轨**（英文烧录字幕代替 narration）、画幅 1920×1080 / 24fps / H.264 / 5.8 MB。评委看到的是后者。
-
-| 项 | 规格 | 依据 |
-|---|---|---|
-| 时长 | 90 秒（内部上限 95s；官方上限 5:00） | 06 脚本 §1；submission `video` 项 |
-| 画幅 | 1920×1080，界面缩放 125%，浅色主题 | 06 脚本 §4 |
-| 语言 | 英文旁白 + 英文烧录字幕；中文版单独一条，不混剪 | 06 脚本 §4 |
-| 首帧 | **0:00 必须是真实 Jira 页面**：浏览器地址栏 + Jira 顶栏可见；不用 PPT/深色标题卡开场 | 06 脚本 §1；submission `video` 首帧检查 |
-| 数据标注 | 离线 fixture 镜头右下角持续小字 `Sample data`；真实站点镜头不标 | sourceHonesty 闸门 |
-| 旁白音色 | `en-US-AndrewNeural`，rate `+12%`，pitch `-2Hz`（AI 披露已登记） | `preview/video/narrate.py`、`docs/AI-DISCLOSURE.md` |
-
-## 2. 旁白版 90s 逐镜时间轴（v2 · 2026-12-05 · 主题＝接手包 · **未录**，已录的是 §0 的 80s 字幕版）
+| 项 | 实际值 |
+|---|---|
+| 文件 | `preview/video/handover-pack-80s.mp4` · 7,404,067 字节（7.1 MB） |
+| 时长 / 画幅 | 80.00 s · 24 fps · 1920×1080 · H.264（视频流直接从无声版 copy，未二次压缩） |
+| 音轨 | 英文旁白 AAC 48 kHz 单声道 128 kbps；无音乐、无音效；整体 -19 dB mean / -1.5 dB peak |
+| 旁白来源 | Doubao 文生音频（ByteDance）合成语音，单一男声、纪录片读法；逐字稿 `preview/video/narration.txt`，已在 `docs/AI-DISCLOSURE.md` 登记 |
+| 字幕 | 英文，烧录在画面内，六段各一行，随镜头切换 |
+| 首帧 | 0:00 为真实 Jira 项目页（MOBL），不是标题卡 |
+| 数据标注 | 0:28 / 0:42 两个 fixture 面板页脚带 `Sample data`；真实站点镜头不标 |
+| 旧版本 | 无声字幕版已移出仓库归档（不在 git 内）；90 秒旁白版从未录制 |
+## 2. 早期 90s 逐镜计划（已被 §0 的 80s 实拍版取代，保留备查）
 
 > v2 变更：前 30 秒改为「接手第一天 + 生成三张纸」，0:30 之后才是证据层。**0:00–0:30 的四个镜头依赖 GATE 5 实现「三栏分拣 + 导出」；实现前不得录制**——不许用旧面板画面配音冒充新动作。
 > 三栏在 live 租户上的真实分配：能接着干 **0** · 先问谁 **1**（MOBL-57，1,703 天）· 别动 **28**（无记录）· 没法分 **1**（MOBL-27）。第一栏是空的，这是片子的 punchline，不许改数、不许补假条目。
@@ -96,8 +95,8 @@
 ## 6. 复跑入口（脚本层，不在本步导出成片）
 
 ```bash
-npm test                 # 286 pass / 0 fail
-node verify.js           # 286/286 PASS · 35 suites
+npm test                 # 292 pass / 0 fail（2026-12-05 复跑；以 docs/verification.md 为准）
+node verify.js           # 292/292 PASS · 36 suites
 node tools/mandate_probe.js   # 重跑探针并刷新 provenance 记录
 # 旁白重合成：python preview/video/narrate.py（TTS 音色见 §1）
 # 画面装配：python preview/video/build.py（仅在 owner 确认分镜后执行；本步不导出）

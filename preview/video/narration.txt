@@ -1,0 +1,15 @@
+Narration script for preview/video/handover-pack-80s.mp4 (80 s).
+Synthesised with Doubao text-to-audio: one male English voice, documentary read,
+no music, no effects. Segments are placed at the six scene starts.
+
+0:00  Monday. You have just taken over a running project. Thirty items are moving,
+      and nothing on this page tells you which ones are safe to pick up.
+0:14  So you ask the pack. Every item gets one route - pick up, ask first,
+      or get it on record. Twenty-eight of thirty, no record at all.
+0:28  Who to ask is the first question in any handover. The panel answers it with
+      a sentence you can send: ask Alice Ng.
+0:42  And when a record cannot be read, it refuses to sort. No score, no clean tick.
+      Just the gap, named.
+0:56  One file leaves the screen. The items, the nine checks, the names -
+      a sign-off sheet that stays blank until all nine pass.
+1:10  Mandate. A handover pack for Jira. Read-only. Deterministic. No model in the path.

@@ -1,4 +1,4 @@
-# Build the 80s Handover Pack demo: real screen captures only, captions burned in, no narration.
+# Build the 80s Handover Pack demo: real screen captures only, captions burned in. Narration is mixed in separately (preview/video/narration.txt -> TTS -> ffmpeg mux), not by this script.
 # Every frame comes from the shipped UI rendered against runs/real-audit-mobl-30.json (MOBL)
 # or the panel fixtures (KAN-3 / KAN-11, labelled 'Sample data' by the product itself).
 import os, sys, subprocess

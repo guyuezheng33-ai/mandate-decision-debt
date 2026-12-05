@@ -7,7 +7,7 @@ This disclosure covers the Codegeist 2026 submission. It states what was generat
 | Area | Tool | What it produced |
 |---|---|---|
 | Code, tests, documentation drafts | Doubao coding assistant (ByteDance) | Drafted and refactored source, tests, and documentation; suggested fixes reviewed by the author |
-| Demo narration | `edge-tts` (Microsoft Edge neural TTS), voice `en-US-AndrewNeural`, rate `+12%`, pitch `-2Hz` | Synthetic voice-over only; no human narrator |
+| Demo narration | Doubao text-to-audio (ByteDance) — one male English voice, documentary read, fixed script in `preview/video/narration.txt` | Synthetic voice-over only; no human narrator; no music, no effects |
 | Screenshots and product visuals | Microsoft Edge, live Atlassian site `one-atlas-ngpq.atlassian.net` | Captured from the running Jira UI; no generative image model used to fabricate product UI |
 | Explanatory video cards | Local Python/Pillow renderer (`preview/video/build.py`) | Typographic cards laid over real captures; labelled as explanatory by context |
 
@@ -17,7 +17,7 @@ No image-generation model was used to create a product screen, a receipt, or a c
 
 - **Code and tests.** AI assistance was used to draft and refactor parts of the Forge app, its tests, and CLI tooling. The author ran the full local suite and fixed failures before submission; the test count and pass state are reproducible with `npm test` and `npm run check`. AI output was not accepted on the basis of looking plausible.
 - **Documentation and submission copy.** AI assistance was used to draft and tighten README, judge packet, impact note, and Devpost copy. The author edited the claims, checked every number against a run artifact or a live response, and removed claims that could not be traced. No customer quote, pilot result, percentage, or usage statistic was invented by AI.
-- **Demo video.** The narration is synthetic (`edge-tts`). The visual track is built from real screenshots plus typographic explanatory cards; the script says so in `preview/video/build.py`. The video is not a screen recording of an AI-generated interface.
+- **Demo video.** The narration is synthetic (Doubao text-to-audio, script in `preview/video/narration.txt`). The visual track is built from real screenshots plus typographic explanatory cards; the script says so in `preview/video/build.py`. The video is not a screen recording of an AI-generated interface.
 - **Screenshots.** Every gallery capture is from a real tenant (see `docs/GALLERY.md`); no fixture render is presented as a live capture.
 
 ## AI inside the product
