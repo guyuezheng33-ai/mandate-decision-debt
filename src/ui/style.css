@@ -216,3 +216,12 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline-offset:1px}
   .foot{flex-direction:column;align-items:flex-start}
   .foottools{justify-content:flex-start}
 }
+.packactions{display:flex;gap:6px;align-items:center;margin-top:9px}
+.packactions button{font:inherit;font-size:10.5px;padding:4px 9px;border-radius:3px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.packactions button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.packactions .copy-state{font-size:10px;color:var(--sub)}
+.receiptfold{margin-top:10px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+.receiptfold>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;font-size:10.5px;color:var(--sub);cursor:pointer}
+.receiptfold>summary::-webkit-details-marker{display:none}
+.receiptfold[open]>summary{border-bottom:1px solid var(--line)}
+.receiptfold .receipt{margin:0;border:0;border-radius:0;box-shadow:none}

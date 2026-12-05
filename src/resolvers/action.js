@@ -105,7 +105,9 @@ function createActions({ evidencePort, repairPort = null, defaultProfile = 'soft
         };
       }
       const agg = aggregate(bundles, p);
-      const out = compactProject(agg);
+      // 默认 maxItems 是 10，会把 25 条的项目页截成 10 条：条数说 25、列表只有 10，
+      // 接手第一天看不出全貌。按实际取回条数铺满，上限 50 与 REST 扫描上限对齐。
+      const out = compactProject(agg, { maxItems: Math.min(bundles.length, 50) });
       out.dataSource = evidencePort.status?.().source ?? 'unknown';
       return enforceBudget(out).payload;
     } catch (err) {

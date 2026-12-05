@@ -110,3 +110,23 @@ test('计数按全部条目数，不按页内截断数（否则 ask 栏会被截
   assert.equal(v.pack.counts.pick, 1);
   assert.deepEqual(v.pack.askWho, ['Alana Grant'], '名字只能从 ask 栏出');
 });
+test('导出的接手包只搬页上条目，三张纸各有落点，且不带审计词', () => {
+  const { packText } = require('../src/engine/handover');
+  const view = {
+    projectKey: 'MOBL',
+    generatedAt: '2026-11-28T08:46:14Z',
+    items: [
+      { issueKey: 'MOBL-57', route: 'ask', authorityOwner: 'Alana Grant', authorityAgeDays: 1703 },
+      { issueKey: 'MOBL-9', route: 'file' },
+      { issueKey: 'MOBL-27', route: 'unsorted' },
+    ],
+    pack: { counts: { total: 30, pick: 0, ask: 1, file: 28, unsorted: 1 }, askWho: ['Alana Grant'], complete: true, shown: 3 },
+  };
+  const txt = packText(view, { title: '接手包', askList: '问询名单', signTitle: '放行单' });
+  assert.ok(txt.includes('Page shows 3 of 30'), '页上 3 条 / 共 30 条要说出来');
+  assert.ok(txt.includes('MOBL-57') && txt.includes('Alana Grant'), '名单要有人和条');
+  assert.ok(txt.includes('1703'), '名单要带上次动这页多久');
+  assert.ok(txt.includes('(0)'), '放行单要印 0 条');
+  assert.ok(txt.includes('_____'), '签名位要留空');
+  assert.ok(!/审计|核验|信任|Authority|Audit/.test(txt), '导出的纸不出现审计词');
+});

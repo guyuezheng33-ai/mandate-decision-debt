@@ -70,4 +70,77 @@ function packOf(items) {
   };
 }
 
-module.exports = { ROUTES, ORDER, routeOf, packOf };
+/**
+ * 把接手包摊成一张能发出去的纸（纯文本，Markdown）。
+ *
+ * 只搬 payload 里已有的字段，不补一条、不猜一条：
+ * 页上没有的条目这次导出里也没有，出处用 "页上 n / 共 m" 说清楚。
+ * 文案由调用方传入（L），这样中英文界面导出各自的语言，函数本身不带语言。
+ *
+ * @param {{projectKey?:string, items?:Array<object>, pack?:object}} view
+ * @param {object} L 文案：title/scope/unit/none/owner/age/sign/signNone/copy/generated
+ */
+function packText(view, L = {}) {
+  const v = view || {};
+  const items = Array.isArray(v.items) ? v.items : [];
+  const counts = (v.pack && v.pack.counts) || {};
+  const shown = v.pack && v.pack.shown != null ? v.pack.shown : items.length;
+  const total = counts.total != null ? counts.total : items.length;
+  const say = (k, fallback, vars) => {
+    let s = L[k] != null ? String(L[k]) : fallback;
+    for (const [key, val] of Object.entries(vars || {})) s = s.replace(`{${key}}`, String(val));
+    return s;
+  };
+
+  const out = [];
+  out.push(`# ${say('title', 'Handover pack')} · ${v.projectKey || ''}`.trim());
+  out.push('');
+  out.push(say('scope', 'Page shows {n} of {m}', { n: shown, m: total }));
+  if (v.generatedAt) out.push(say('generated', 'Generated {d}', { d: v.generatedAt }));
+
+  for (const key of ORDER) {
+    const rows = items.filter((r) => (r.route || 'unsorted') === key);
+    const n = counts[key] != null ? counts[key] : rows.length;
+    out.push('');
+    out.push(`## ${say(key, key)} (${n})`);
+    if (!rows.length) {
+      out.push(`- ${say('none', '—')}`);
+      continue;
+    }
+    for (const r of rows) {
+      const bits = [r.issueKey];
+      if (r.authorityOwner) bits.push(r.authorityOwner);
+      if (r.authorityAgeDays != null) bits.push(say('age', '{n} days since last change', { n: r.authorityAgeDays }));
+      if (r.label) bits.push(r.label);
+      out.push(`- ${bits.join(' · ')}`);
+    }
+  }
+
+  // 问询名单：只收 ask 栏，名字与人一一对应，别人不进来。
+  const named = items.filter((r) => (r.route || 'unsorted') === ROUTES.ASK && r.authorityOwner);
+  out.push('');
+  out.push(`## ${say('askList', 'Who to ask')}`);
+  if (!named.length) {
+    out.push(`- ${say('none', '—')}`);
+  } else {
+    const seen = [];
+    for (const r of named) {
+      if (seen.includes(r.authorityOwner)) continue;
+      seen.push(r.authorityOwner);
+      const age = r.authorityAgeDays != null ? say('age', '{n} days since last change', { n: r.authorityAgeDays }) : '';
+      out.push(`- ${[r.authorityOwner, r.issueKey, age].filter(Boolean).join(' · ')}`);
+    }
+  }
+
+  // 放行单：只印签名位与可放行条数。九宫格式的"勾"在引擎里没有来源，
+  // 编九个出来就是把没有的东西写成有的，所以这张纸今天只到"要谁签"。
+  const signCount = counts[ROUTES.PICK] != null ? counts[ROUTES.PICK] : 0;
+  out.push('');
+  out.push(`## ${say('signTitle', 'Release sheet')} (${signCount})`);
+  out.push(`- ${say('signNone', 'No item can be released today; the three lines stay blank.', { n: signCount })}`);
+  out.push(`- ${say('sign', '_____ / _____ / _____', {})}`);
+
+  return out.join('\n');
+}
+
+module.exports = { ROUTES, ORDER, routeOf, packOf, packText };

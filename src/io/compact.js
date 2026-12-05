@@ -213,6 +213,12 @@ function compactProject(agg, { maxItems = 10 } = {}) {
           (i.authority?.ownerName || i.authority?.owner)
             ? clip(i.authority.ownerName || i.authority.owner, 40)
             : null,
+        // 名单上要写"上次动这页是多久前"，否则收件人不知道这事有多旧。
+        // 只给 ask 行带天数，其它栏用不上。
+        authorityAgeDays:
+          i.authority?.verdict === 'stale' || i.authority?.verdict === 'contested'
+            ? i.authority.daysWithoutConfirm ?? i.authority.daysSinceUpdate ?? null
+            : null,
         authorityTitle: i.authority?.title ? clip(i.authority.title, 80) : null,
         partial: i.grade !== 'unknown' && unknownPrims.length > 0,
         unknownPrims: i.grade === 'unknown' ? [] : unknownPrims,

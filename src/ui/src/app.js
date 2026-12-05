@@ -1,5 +1,6 @@
 import { invoke, view } from '@forge/bridge';
 import { safeUrl } from '../../io/safe';
+import { packText } from '../../engine/handover';
 
 import COPY from './copy.json';
 
@@ -383,7 +384,17 @@ function header(d, isProject) {
 
 function issueBody(d) {
   if (!d) return '';
-  return `${receiptBlock(d)}${issueAction(d)}${checksBlock(d)}`;
+  // 单条面板的第一句也应该是「接手这条下一步做什么」，不是「这条有没有授权」。
+  // 授权收据一个字段没删，整块折到下面（审计只许降级，不许消失）。
+  return `${issueAction(d)}${receiptFold(d)}${checksBlock(d)}`;
+}
+
+function receiptFold(d) {
+  if (!d) return '';
+  return `<details class="receiptfold">
+    <summary><span>${esc(t().receipt)}</span><span class="chev">›</span></summary>
+    ${receiptBlock(d)}
+  </details>`;
 }
 
 /* ---------- 项目页：同一台引擎，换一个视角 ---------- */
@@ -478,9 +489,32 @@ function projectRows(d) {
   const who = p && p.askWho && p.askWho.length
     ? `<div class="packwho">${esc(name('ask'))} · ${esc(p.askWho.join(' · '))}</div>`
     : '';
+  // 导出：三张纸要能真的发出去，不然 5 分钟动作只演到"看出分栏"。
+  // 纸的内容和页上完全同源（同一份 payload），不在这条路径上另算一遍。
+  const txt = packText(d, {
+    title: labels.exTitle,
+    scope: labels.exScope,
+    generated: labels.exGenerated,
+    none: labels.exNone,
+    age: labels.exAge,
+    askList: labels.exAskList,
+    signTitle: labels.exSignTitle,
+    signNone: labels.exSignNone,
+    sign: labels.exSign,
+    pick: labels.pick,
+    ask: labels.ask,
+    file: labels.file,
+    unsorted: labels.unsorted,
+  });
+  const fname = `handover-${(d.projectKey || 'pack').toLowerCase()}.md`;
+  const actions = `<div class="packactions">
+      <button type="button" class="primary" data-act="copy" data-copy="${esc(encodeURIComponent(txt))}">${esc(labels.exCopy || 'Copy')}</button>
+      <button type="button" class="secondary" data-act="download" data-file="${esc(fname)}" data-text="${esc(encodeURIComponent(txt))}">${esc(labels.exDownload || '.md')}</button>
+      <span class="copy-state" role="status" aria-live="polite"></span>
+    </div>`;
   // 顺序就是接手第一天的顺序：先看 30 条怎么分（strip）→ 该问谁（who）→ 逐条看（list）
   // → 最后才是这一页的分数怎么来的（meta，灰字）。分数留在页面底部，不占第一眼。
-  return `${strip}${who}${shownNote}<div class="plist">${sorted.map(projectRow).join('')}</div>${meta}`;
+  return `${strip}${who}${actions}${shownNote}<div class="plist">${sorted.map(projectRow).join('')}</div>${meta}`;
 }
 
 function projectLegend(d) {
@@ -543,6 +577,26 @@ function render() {
       document.documentElement.lang = lang;
       load();
     };
+  const g = root().querySelector('[data-act="download"]');
+  if (g)
+    g.onclick = () => {
+      const text = decodeURIComponent(g.getAttribute('data-text') || '');
+      const name = g.getAttribute('data-file') || 'handover-pack.md';
+      try {
+        const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      } catch (err) {
+        // 拿不到 Blob 的环境（测试/无 DOM）：退回复制，别让按钮看起来点了没反应。
+        g.textContent = 'Ctrl+C';
+        return;
+      }
+      g.textContent = t().copied;
+    };
   const c = root().querySelector('[data-act="copy"]');
   if (c) {
     c.onclick = async () => {
@@ -574,7 +628,7 @@ async function load() {
   }
   try {
     const target = issueKey ? 'getIssueProvenance' : 'listContextDebt';
-    const payload = issueKey ? { issueKey, profile: lens, lang } : { projectKey, profile: lens, lang, limit: 25 };
+    const payload = issueKey ? { issueKey, profile: lens, lang } : { projectKey, profile: lens, lang, limit: 40 };
     const res = await invoke(target, payload);
     if (!res || !res.ok) {
       state = { loading: false, data: null, error: { code: (res && res.code) || 'E_UNKNOWN_ISSUE', msg: (res && res.hint) || t().loadFailed } };
