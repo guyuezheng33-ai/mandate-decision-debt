@@ -1,13 +1,20 @@
 # Mandate · Handover Pack
 
-**CI:** [workflow](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Try it out:** [Install Mandate on Jira](https://telegra.ph/Install-Mandate-on-Jira-11-23) · **90s demo:** YouTube public link to be added after upload · **Source:** this repository (proprietary, all rights reserved).
+**CI:** [workflow](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Try it out:** [Install Mandate on Jira](https://telegra.ph/Install-Mandate-on-Jira-11-23) · **90s demo:** not recorded yet — shot list in [`docs/VIDEO-CUT.md`](docs/VIDEO-CUT.md); this is the one hard requirement still open · **Source:** this repository (proprietary, all rights reserved).
 
-> You take over a running project on Monday. Thirty items are moving. **Which can you pick up tomorrow, which can you ship this week, and who do you ask before you touch the rest?**
+> You take over a running project on Monday. Thirty items are moving. **Which can you pick up tomorrow, which need a record before anyone can ship them, and who do you ask before you touch the rest?**
 > Mandate answers that with one pack — not a score.
 
-Mandate is a Forge app for Jira that reads the record behind each item and sorts it into three routes: pick up, ship, or ask first. It hands back a **pick-up list**, a **sign-off sheet** and an **ask-first list**, from one deterministic read per item, inside a **300 ms** budget (**P50 30–43 ms**); the **30-item MOBL** sample is reproducible by one command.
+Mandate is a Forge app for Jira that reads the record behind each item and sorts it into three routes: **pick up**, **get it on record**, **ask first**. It hands back a **pick-up list**, a **nine-check release sheet** and an **ask-first list**, from one deterministic read per item, inside a **300 ms** budget (**P50 30–43 ms**); the **30-item MOBL** sample is reproducible by one command. Two of the three sheets leave the screen: the pack copies or downloads as one Markdown file.
 
 **Short definition:** Mandate turns a Jira project into a Handover Pack — three sheets from one deterministic read of each item's record.
+
+**The 60-second path (judge-facing, no install required to follow):**
+
+1. Open the project page. A counts strip reads `0 pick up · 1 on record · 28 ask first · 1 unsorted` on the 30-item MOBL sample — the same numbers the JSON audit prints.
+2. Each row carries its route label, the person to ask, and the age of the record. The score sits at the bottom of the row, folded away.
+3. Press **Copy handover pack** (or download `.md`). One file, three sheets: the pick-up list, the nine-check release sheet (3 of 9 pass on MOBL, and the six that fail are named), and the ask-first list with names attached.
+4. Nothing is written to Jira. The only write verb in `src/` ships commented out, and `npm run marketplace` asserts it.
 
 Canonical definition (formal model, category, value, proof obligations): [`docs/PRODUCT-DEFINITION.md`](docs/PRODUCT-DEFINITION.md).
 
@@ -34,7 +41,7 @@ Four surfaces, one set of criteria:
 | Rovo agent | Which work in this project is resting on evidence that needs re-confirmation? |
 | MCP (Cursor / Claude) | Same criteria, callable from the IDE. |
 
-The project-page module is live on the company-managed `MOBL` project: [open the project page](https://one-atlas-ngpq.atlassian.net/jira/software/projects/MOBL/apps/c3df8fe6-3626-4829-9025-47d55b1bde54/696b5366-aa30-42fd-8cd6-1f4b2e7c8383). The page title is `Mandate · project context debt`. On this tenant the page renders partial evidence (`E_PARTIAL`) and marks unconfirmed items `unknown` rather than inventing a score; that state is preserved in `preview/real-project-live2.png`, not promoted to a gallery hero.
+The project-page module is live on the company-managed `MOBL` project: [open the project page](https://one-atlas-ngpq.atlassian.net/jira/software/projects/MOBL/apps/c3df8fe6-3626-4829-9025-47d55b1bde54/696b5366-aa30-42fd-8cd6-1f4b2e7c8383). The page title is `Mandate · Handover Pack`. On this tenant the page renders partial evidence (`E_PARTIAL`) and marks unconfirmed items `unknown` rather than inventing a score; that state is preserved in `preview/real-project-live2.png`, not promoted to a gallery hero.
 
 All four call the same three read-only actions (`get-issue-provenance`, `list-context-debt`, `trace-drift`); the panel reaches them through `@forge/resolver`, the agent and MCP through `action` modules. Nothing is computed twice, and nothing is computed in a prompt.
 

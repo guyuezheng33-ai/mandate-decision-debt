@@ -1,15 +1,19 @@
-# Mandate · Decision Debt
+# Mandate · 接手包
 
-> 每条工作项都应该说得出**是谁、在哪份文档、什么时候**授权了它 —— 以及那份授权**今天还算不算数**。
-> 说不出来的时候，这个缺口就是 Decision Debt，0–100 分。
+> 周一你接手一个正在跑的项目，三十条工作项在动。**哪些明天就能接着干、哪些得先补一张纸才发得出去、剩下的动之前该问谁？**
+> Mandate 用一个接手包回答，不是一个分数。
 
-Mandate 是一个 Forge 应用：审计每条 Jira 工作项背后的授权边（谁、哪份页面、何时），按六条条件检查该授权在 *t* 时刻是否仍成立，把未满足条件用三值证据量化为 0–100 的 Decision Debt，并给出一个 owner 级动作；只有 `absent` 触发 finding，打分确定性、基线可复现，打分预算 300ms（开发机 P50 30–43ms）。
+Mandate 是一个 Forge 应用：每条工作项读一次记录，分到三条路（接着干 / 先补纸 / 先问人），交回三张纸——接手清单、九项放行单、问询名单，并整包导出成一份 Markdown。读一次的预算 300ms（开发机 P50 30–43ms），30 条 MOBL 样本一条命令可复现。
+
+**一句话定义：** Mandate 把一个 Jira 项目变成一份接手包——一次确定性读取，三张能发出去的纸。
+
+**60 秒路径（评委可跟，不用装）：** 打开项目页 → 计数带 `0 接着干 · 1 先补纸 · 28 先问人 · 1 未分类` → 点「复制接手包」得到一份三张纸的 Markdown（放行单实测 3/9 过，六个不过的逐条点名）→ 不往 Jira 写任何东西。
 
 完整定义（形式化模型、品类、价值、证明义务）见 [`docs/PRODUCT-DEFINITION.md`](docs/PRODUCT-DEFINITION.md)。
 
 **CI：** [verify workflow](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml)。
 
-为 Atlassian Codegeist 2026 而写。主用户是 **交付负责人**：手上同时跑多条工作线，每周都要回答一次"这个东西为什么在做"。
+为 Atlassian Codegeist 2026 而写。主用户是 **接手项目的交付负责人**。
 
 ---
 
