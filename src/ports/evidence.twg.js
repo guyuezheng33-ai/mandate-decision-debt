@@ -27,6 +27,9 @@ const QUERY = {
 
 const TIMEOUT = { bundle: 8_000, scan: 20_000 };
 const MAX_SCAN = 50;
+// Teamwork Graph 的 customQuery(first:) 平台上限。超过 25 是硬错误（INVALID_REQUEST），
+// 不是"少给几行"，所以端口自己夹住，再把这个事实写进 scan 报告。
+const GRAPH_PAGE_MAX = 25;
 
 const EDGE_SCOPE = {
   decisions: ['read:graph:page:confluence', 'read:graph:issue:jira'],
@@ -195,12 +198,16 @@ function createTwgPort({ query, available = true, scopes = [], cache = null, tim
           });
         // 扫描的预算与"还有没有下一页"必须跟着结果走：
         // 只显示前 50 条、却让读者以为这就是整个项目，比不出分更糟。
+        // TWG 一次 `first` 最多 25 行（平台硬上限，超了是 INVALID_REQUEST 不是截断），
+        // 所以这个端口的预算写 25、并且把"要的比一次能给的多"也算成 capped，
+        // 否则 30 条的项目会被报成"全看完了"。
+        const perCall = Math.min(MAX_SCAN, GRAPH_PAGE_MAX);
         bundles.scan = {
           source: 'twg',
           requested: cap,
           fetched: bundles.length,
-          cap: MAX_SCAN,
-          capped: bundles.length >= cap,
+          cap: perCall,
+          capped: cap > perCall || bundles.length >= Math.min(cap, perCall),
           hasMore: Boolean(raw?.pageInfo?.hasNextPage),
         };
         if (ck) cache.set(ck, bundles, token);

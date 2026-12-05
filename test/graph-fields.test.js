@@ -80,3 +80,12 @@ test('basic 自己失败时不重试（没有更低的选择集可退）', async
   await assert.rejects(() => client.query({ type: 'bundle', issueKey: 'DEL-101' }));
   assert.equal(fake.calls.length, 1);
 });
+
+test('scan 要 30 条时只能发 first=25（平台硬上限，超了是 INVALID_REQUEST 不是截断）', async () => {
+  const fake = api([{ data: { customQuery: { edges: [], pageInfo: { hasNextPage: true, endCursor: 'c1' } } } }]);
+  const client = createGraphClient({ bundleKey: 'QK', scanKey: 'SK', api: fake });
+  const out = await client.query({ type: 'provenance.scan', projectKey: 'MOBL', limit: 30 });
+  assert.equal(fake.calls.length, 1);
+  assert.equal(fake.calls[0].vars.first, 25, '先发 30 出去只会换回一个错误码');
+  assert.equal(out.pageInfo.hasNextPage, true, '少给的行必须由 hasNextPage 交代');
+});

@@ -215,8 +215,14 @@ function createGraphClient({ bundleKey = null, scanKey = null, api = null, field
   const requested = fields || (process.env.MANDATE_GRAPH_FIELDS === 'extended' ? 'extended' : 'basic');
   const state = { mode: requested, fellBack: false };
 
+  // `first` 的平台硬上限是 25（超过直接 INVALID_REQUEST，不是截断），
+  // 而我们项目页默认要 30 条。这里必须自己夹住：夹住的后果是少拿几行，
+  // 由 scan.capped / hasMore 如实报出去，而不是让整条 TWG 链 500 掉再假装降级。
+  const PAGE_MAX = 25;
+
   async function send(gql, queryKey, queryParams, first) {
-    const res = await forge.asUser().requestTeamworkGraph(gql, { queryKey, queryParams, first });
+    const pageSize = Math.min(Math.max(Number(first) || PAGE_MAX, 1), PAGE_MAX);
+    const res = await forge.asUser().requestTeamworkGraph(gql, { queryKey, queryParams, first: pageSize });
     if (res?.errors?.length) {
       // GraphQL 的错误信封长这样：errors[].extensions.code / .scope，data 为 null。
       // 平台把 403 也放在 HTTP 200 的 body 里，如果只抛 message，上层就永远拿不到 E_SCOPE，
@@ -260,7 +266,7 @@ function createGraphClient({ bundleKey = null, scanKey = null, api = null, field
           err.code = 'E_SCOPE';
           throw err;
         }
-        const data = await run(scanKey, { projectKey: req.projectKey, limit: req.limit }, Math.min(req.limit || 25, 50));
+        const data = await run(scanKey, { projectKey: req.projectKey, limit: req.limit }, Math.min(req.limit || 25, PAGE_MAX));
         // 每一行是一条工作项；行内自带 decisions / goals / reviewTraces 三列。
         // 之前这里把"依据页"当成"工作项"，结果是一整页工作项全被判成"无依据"。
         // pageInfo 也不能丢：数据包的 scan 样本里 hasNextPage=true，
