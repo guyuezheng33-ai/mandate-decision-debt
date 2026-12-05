@@ -90,7 +90,7 @@ def centered(img, caption, tag, t, dur):
 
 
 def s3(t, dur):
-    return centered(panel3, "The panel opens with the sentence you can send: ask Alice Ng.",
+    return centered(panel3, "On sample data: the panel opens with a sentence you can send.",
                     "issue panel · KAN-3", t, dur)
 
 
@@ -100,7 +100,7 @@ def s4(t, dur):
 
 
 def s5(t, dur):
-    return frame(doc, "One file leaves the screen: the items, the nine checks, the names.",
+    return frame(doc, "One file leaves the screen: the nine checks, the names, the items.",
                  "handover-mobl.md", "0 pick up · 1 ask first · 28 on record", t=t, dur=dur)
 
 

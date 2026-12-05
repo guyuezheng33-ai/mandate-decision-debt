@@ -8,7 +8,7 @@
 
 ## 0. 已录成的版本（2026-12-05）
 
-`preview/video/handover-pack-80s.mp4`：80 秒 · 1920×1080 · 24fps · H.264 · **无旁白、字幕烧录**。六段，全部是已上线界面按 `runs/real-audit-mobl-30.json` 渲染的实拍帧，不是重绘：
+`preview/video/handover-pack-80s.mp4`：80 秒 · 1920×1080 · 24fps · H.264 · **英文合成旁白（AAC 48k mono，-19.3 dB mean / -1.4 dB peak）+ 英文字幕烧录**。六段，全部是已上线界面按 `runs/real-audit-mobl-30.json` 渲染的实拍帧，不是重绘：
 
 | 时间 | 画面 | 对应本文件镜头 |
 |---|---|---|
@@ -24,7 +24,7 @@
 
 | 项 | 实际值 |
 |---|---|
-| 文件 | `preview/video/handover-pack-80s.mp4` · 7,284,284 字节（6.9 MiB） |
+| 文件 | `preview/video/handover-pack-80s.mp4` · 7,287,231 字节（7.0 MiB） |
 | 时长 / 画幅 | 80.00 s · 24 fps · 1920×1080 · H.264（视频流直接从无声版 copy，未二次压缩） |
 | 音轨 | 英文旁白 AAC 48 kHz 单声道 128 kbps；无音乐、无音效；整体 -19 dB mean / -1.5 dB peak |
 | 旁白来源 | Doubao 文生音频（ByteDance）合成语音，单一男声、纪录片读法；逐字稿 `preview/video/narration.txt`，已在 `docs/AI-DISCLOSURE.md` 登记 |
