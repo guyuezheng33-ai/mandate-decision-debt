@@ -1,6 +1,6 @@
 # Mandate · Handover Pack
 
-**CI:** [verify workflow](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Try it out:** [Install Mandate on Jira](https://telegra.ph/Install-Mandate-on-Jira-11-23) · **90s demo:** YouTube public link to be added after upload · **Source:** this repository (proprietary, all rights reserved).
+**CI:** [workflow](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Try it out:** [Install Mandate on Jira](https://telegra.ph/Install-Mandate-on-Jira-11-23) · **90s demo:** YouTube public link to be added after upload · **Source:** this repository (proprietary, all rights reserved).
 
 > You take over a running project on Monday. Thirty items are moving. **Which can you pick up tomorrow, which can you ship this week, and who do you ask before you touch the rest?**
 > Mandate answers that with one pack — not a score.
@@ -11,7 +11,7 @@ Mandate is a Forge app for Jira that reads the record behind each item and sorts
 
 Canonical definition (formal model, category, value, proof obligations): [`docs/PRODUCT-DEFINITION.md`](docs/PRODUCT-DEFINITION.md).
 
-**Why the sheets can be trusted (this part stays in the background):** every sheet carries one grey footer line — the page id, its version date and its author. Five states, not a binary: `CURRENT`, `NOT CURRENT`, `CONTESTED`, `NO RECORD`, `UNVERIFIABLE · NO SCORE`. `NO RECORD` means the absence is the finding; `UNVERIFIABLE` refuses to split the item and names what scope to restore. The 90-second demo shows the `UNVERIFIABLE` case at 1:03, not only the happy path.
+**What the grey footer line means (it stays in the background):** every sheet carries one line — the page id, its version date and its author. Five states, not a binary: `CURRENT`, `NOT CURRENT`, `CONTESTED`, `NO RECORD`, `UNVERIFIABLE · NO SCORE`. `NO RECORD` means the absence is the finding; `UNVERIFIABLE` refuses to split the item and names what scope to restore. The 90-second demo shows the `UNVERIFIABLE` case at 1:03, not only the happy path.
 
 **Measured on the live tenant (2026-11-23):** 30 issues → 28 `missing`, 1 `stale` (`MOBL-57`, 1,703 days), 1 unscorable (`NO SCORE`). Scope: one seeded demo project, REST-only; not a benchmark of all Jira sites.
 
