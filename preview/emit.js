@@ -31,6 +31,9 @@ const out = {};
 
 for (const key of KEYS) {
   const bundle = port.getBundle(key);
+  // 预览里的数据来自 fixture 目录，就该说 fixture。fixture 文件里写的 twg 是它**模拟**的端口，
+  // 不是这次运行真的读过 Teamwork Graph——面板页脚照抄 twg 会让截图上多一句没发生过的读。
+  bundle.source = 'fixture';
   out[key] = {};
   for (const lang of LANGS) {
     out[key][lang] = {};

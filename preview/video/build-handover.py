@@ -62,8 +62,8 @@ def frame(img, caption, tag, right=None, zoom=True, t=0.0, dur=1.0):
 
 pack_top = card(shot('shot-top.png').crop((0, 0, 1880, 1500)), width=1240)
 pack_rows = card(shot('shot-rows.png').crop((0, 0, 1880, 1500)), width=1240)
-panel3 = card(shot('shot-kan3.png').crop((24, 20, 1356, 900)), width=680)
-panel11 = card(shot('shot-kan11.png').crop((24, 20, 1356, 900)), width=680)
+panel3 = card(shot('shot-kan3.png').crop((0, 16, 1376, 1010)), width=680)
+panel11 = card(shot('shot-kan11.png').crop((0, 16, 1376, 1010)), width=680)
 doc = card(shot('shot-doc.png').crop((0, 0, 1960, 1400)), width=1180)
 
 
@@ -120,6 +120,24 @@ def s6(t, dur):
     for txt, col in rows:
         B.text(d, (W / 2, yy), txt, B.font('sans', 30), col, anchor='ma')
         yy += 54
+
+    # 同一个命令跑第二次才有的一句话。两行都是真实输出（runs/real-audit-mobl-30.json 连跑两次），
+    # 不是示意：第一份说没有可比的上一份，第二份说没有条目换栏。编一个差量比不编更糟。
+    mono = B.font('mono', 26)
+    rows2 = [
+        ('$ npm run pack -- --history', ''),
+        ('first handover', 'no earlier pack to compare against'),
+        ('next handover', 'Since the last handover: no item changed route'),
+    ]
+    lab_w = max(d.textlength(a, font=mono) for a, _ in rows2) + 24
+    total_w = lab_w + max(d.textlength(b, font=mono) for _, b in rows2)
+    x0 = (W - total_w) / 2
+    by = yy + 40
+    for a, b in rows2:
+        B.text(d, (x0, by), a, mono, (130, 142, 158))
+        if b:
+            B.text(d, (x0 + lab_w, by), b, mono, (168, 180, 196))
+        by += 42
     return base.convert('RGB')
 
 

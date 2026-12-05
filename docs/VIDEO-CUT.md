@@ -24,13 +24,14 @@
 
 | 项 | 实际值 |
 |---|---|
-| 文件 | `preview/video/handover-pack-80s.mp4` · 7,287,231 字节（7.0 MiB） |
+| 文件 | `preview/video/handover-pack-80s.mp4` · 7,233,477 字节（6.9 MiB） |
 | 时长 / 画幅 | 80.00 s · 24 fps · 1920×1080 · H.264（视频流直接从无声版 copy，未二次压缩） |
-| 音轨 | 英文旁白 AAC 48 kHz 单声道 128 kbps；无音乐、无音效；整体 -19 dB mean / -1.5 dB peak |
+| 音轨 | 英文旁白 AAC 48 kHz 单声道 128 kbps；无音乐、无音效；整体 -19.5 dB mean / -1.1 dB peak |
 | 旁白来源 | Doubao 文生音频（ByteDance）合成语音，单一男声、纪录片读法；逐字稿 `preview/video/narration.txt`，已在 `docs/AI-DISCLOSURE.md` 登记 |
 | 字幕 | 英文，烧录在画面内，六段各一行，随镜头切换 |
 | 首帧 | 0:00 为真实 Jira 项目页（MOBL），不是标题卡 |
 | 数据标注 | 0:28 / 0:42 两个 fixture 面板页脚带 `Sample data`；真实站点镜头不标 |
+| 12-05 重拍 | 面板两帧（0:28 KAN-3 / 0:42 KAN-11）由 headless Edge 重拍：预览 payload 的 `source` 改为 `fixture`，页脚不再声称读过 TWG；裁切下沿 1010 px，页脚行完整。1:10 收尾卡加三行真实两跑输出 |
 | 旧版本 | 无声字幕版已移出仓库归档（不在 git 内）；90 秒旁白版从未录制 |
 ## 2. 早期 90s 逐镜计划（已被 §0 的 80s 实拍版取代，保留备查）
 
