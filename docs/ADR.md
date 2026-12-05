@@ -690,7 +690,7 @@ const counted = items.filter((i) => i.coverage.known === i.coverage.total);
   一次批量补水后 `5/5 · 16 · watch · certainty 0.90`。
 - `test/golden.test.js` 与五份 golden 未受影响（fixture 里 P2 均可知，KAN-11 本就六条全 unknown）。
 - 浏览器复核：`?sample=projectrest` 头部从 `11 健康` 变为 `11 判据不足`，
-  英文 `11 PARTIAL`，截图 `preview/harness-partial.png` / `-zh.png`。
+   The English build renders `11 PARTIAL`; the screenshots were rendered locally from the harness and are not kept in the repository.
 
 ## ADR-0018 · 项目页补水用一条 JQL，不做 N+1
 

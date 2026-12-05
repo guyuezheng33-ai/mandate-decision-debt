@@ -15,6 +15,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 
 const ROOT = path.join(__dirname, '..');
 const SCRIPTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).scripts;
@@ -99,6 +100,30 @@ test('文档里的仓库路径必须真实存在（死链闸门）', () => {
   }
   assert.ok(checked >= 40, `检查到的路径太少（${checked}），闸门形同虚设`);
   assert.deepEqual(broken, [], `发现死链：\n${broken.join('\n')}`);
+});
+
+test('被引用的路径必须已入库（只在本机存在 = CI 上消失）', () => {
+  // 2026-12-05 真实事故：CONTRACT 引 preview/dev/payloads.json、ADR 引 preview/harness-partial.png，
+  // 两者都只在作者机器上存在（被 gitignore），本地全绿、GitHub Actions 立刻红。
+  if (!fs.existsSync(path.join(ROOT, '.git'))) return; // 打包副本没有 .git，无法判定
+  const tracked = new Set(
+    execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' })
+      .split('\n')
+      .map((s) => s.trim())
+      .filter(Boolean)
+  );
+  const notInGit = [];
+  for (const rel of DOCS) {
+    for (const tok of backtickTokens(readDoc(rel))) {
+      if (!looksLikeRepoPath(tok)) continue;
+      const clean = tok.replace(/#.*$/, '').replace(/^\.\//, '');
+      if (OUTSIDE_PREFIXES.some((p) => clean.startsWith(p))) continue;
+      if (/^(00_|02_|07_|09_|10_|OWNER-CHECKLIST)/.test(clean)) continue;
+      if (clean.endsWith('/')) continue; // 目录：git 不存空目录，靠内部文件证明存在
+      if (!tracked.has(clean)) notInGit.push(`${rel} -> ${tok}`);
+    }
+  }
+  assert.deepEqual(notInGit, [], `文档引用了未入库的文件：\n${notInGit.join('\n')}`);
 });
 
 test('已裁撤的路径不得再被引用（STATUS/ADR 的删除登记除外）', () => {
