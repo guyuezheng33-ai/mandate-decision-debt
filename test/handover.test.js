@@ -121,12 +121,28 @@ test('导出的接手包只搬页上条目，三张纸各有落点，且不带�
       { issueKey: 'MOBL-27', route: 'unsorted' },
     ],
     pack: { counts: { total: 30, pick: 0, ask: 1, file: 28, unsorted: 1 }, askWho: ['Alana Grant'], complete: true, shown: 3 },
+    release: {
+      passed: 1,
+      total: 9,
+      canRelease: false,
+      checks: [
+        { id: 'record', ok: false, n: 29 },
+        { id: 'owner', ok: true, n: 0 },
+      ],
+    },
   };
-  const txt = packText(view, { title: '接手包', askList: '问询名单', signTitle: '放行单' });
+  const txt = packText(view, {
+    title: '接手包',
+    askList: '问询名单',
+    signTitle: '放行单',
+    relLabels: { record: '每条都有记录', owner: '每条记录都有一个人名' },
+  });
   assert.ok(txt.includes('Page shows 3 of 30'), '页上 3 条 / 共 30 条要说出来');
   assert.ok(txt.includes('MOBL-57') && txt.includes('Alana Grant'), '名单要有人和条');
   assert.ok(txt.includes('1703'), '名单要带上次动这页多久');
-  assert.ok(txt.includes('(0)'), '放行单要印 0 条');
+  assert.ok(txt.includes('(1/9)'), '放行单要印几个勾过了');
+  assert.ok(txt.includes('[ ] 每条都有记录 (29)'), '勾不上的要带几条没过');
+  assert.ok(txt.includes('[x] 每条记录都有一个人名'), '勾上的打 x');
   assert.ok(txt.includes('_____'), '签名位要留空');
   assert.ok(!/审计|核验|信任|Authority|Audit/.test(txt), '导出的纸不出现审计词');
 });

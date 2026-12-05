@@ -10,6 +10,7 @@ const HARD_LIMIT_BYTES = 1024 * 1024;
 const MAX_STR = 240;
 
 const { packOf, routeOf } = require('../engine/handover');
+const { releaseOf } = require('../engine/release');
 
 function byteSize(value) {
   return Buffer.byteLength(typeof value === 'string' ? value : JSON.stringify(value), 'utf8');
@@ -246,6 +247,15 @@ function compactProject(agg, { maxItems = 10 } = {}) {
   );
   // shown < counts.total 时界面要自己说"页上只有前几条"，不能让人以为整页就这些。
   view.pack = { counts: pack.counts, askWho: pack.askWho, complete: pack.complete, shown: view.items.length };
+  // 放行单的九个勾：按全部条目算，同样不按页内截断算——
+  // 一页少放几条不该让勾变好看。
+  view.release = releaseOf({
+    items: agg.items,
+    scan: agg.scan || null,
+    itemCount: agg.itemCount,
+    countedCount: agg.countedCount,
+    unknownCount: agg.unknownCount,
+  });
   return view;
 }
 

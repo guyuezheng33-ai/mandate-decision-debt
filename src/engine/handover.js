@@ -132,13 +132,21 @@ function packText(view, L = {}) {
     }
   }
 
-  // 放行单：只印签名位与可放行条数。九宫格式的"勾"在引擎里没有来源，
-  // 编九个出来就是把没有的东西写成有的，所以这张纸今天只到"要谁签"。
-  const signCount = counts[ROUTES.PICK] != null ? counts[ROUTES.PICK] : 0;
+  // 放行单：九个勾逐条印，勾不上的带"几条没过"。勾的判据在 engine/release.js，
+  // 这里只负责排版——导出的纸不许比页面多知道一条。
+  const rel = v.release || null;
+  const relLabels = L.relLabels || {};
   out.push('');
-  out.push(`## ${say('signTitle', 'Release sheet')} (${signCount})`);
-  out.push(`- ${say('signNone', 'No item can be released today; the three lines stay blank.', { n: signCount })}`);
-  out.push(`- ${say('sign', '_____ / _____ / _____', {})}`);
+  out.push(`## ${say('signTitle', 'Release sheet')}${rel ? ` (${rel.passed}/${rel.total})` : ''}`);
+  if (rel && Array.isArray(rel.checks) && rel.checks.length) {
+    for (const c of rel.checks) {
+      out.push(`- [${c.ok ? 'x' : ' '}] ${relLabels[c.id] || c.id}${c.ok ? '' : ` (${c.n})`}`);
+    }
+  } else {
+    out.push(`- ${say('signNone', 'No nine-check data in this payload')}`);
+  }
+  out.push(`- ${say('sign', '_____  /  _____  /  _____')}`);
+  if (relLabels.note) out.push(`- ${relLabels.note}`);
 
   return out.join('\n');
 }

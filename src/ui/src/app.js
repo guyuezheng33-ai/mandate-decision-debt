@@ -501,6 +501,7 @@ function projectRows(d) {
     signTitle: labels.exSignTitle,
     signNone: labels.exSignNone,
     sign: labels.exSign,
+    relLabels: t().release,
     pick: labels.pick,
     ask: labels.ask,
     file: labels.file,
@@ -514,7 +515,33 @@ function projectRows(d) {
     </div>`;
   // 顺序就是接手第一天的顺序：先看 30 条怎么分（strip）→ 该问谁（who）→ 逐条看（list）
   // → 最后才是这一页的分数怎么来的（meta，灰字）。分数留在页面底部，不占第一眼。
-  return `${strip}${who}${actions}${shownNote}<div class="plist">${sorted.map(projectRow).join('')}</div>${meta}`;
+  return `${strip}${who}${actions}${shownNote}<div class="plist">${sorted.map(projectRow).join('')}</div>${releaseBlock(d)}${meta}`;
+}
+
+/**
+ * 放行单：九个勾，每一勾都指回一个真实字段（见 engine/release.js）。
+ * 默认收起——它是第三张纸，不该抢走"30 条怎么分"的第一眼。
+ */
+function releaseBlock(d) {
+  const r = d && d.release;
+  if (!r || !Array.isArray(r.checks) || !r.checks.length) return '';
+  const L = t().release || {};
+  const rows = r.checks
+    .map(
+      (c) => `<li class="relitem ${c.ok ? 'ok' : 'no'}">
+        <span class="relmark">${c.ok ? '✓' : '×'}</span>
+        <span class="rellabel">${esc(L[c.id] || c.id)}</span>
+        ${c.ok ? '' : `<span class="reln">${esc(String(c.n))}</span>`}
+      </li>`,
+    )
+    .join('');
+  const head = String(L.passed || '{n}').replace('{n}', String(r.passed));
+  return `<details class="release">
+    <summary><span>${esc(L.title || 'Release sheet')}</span><span class="relscore">${esc(head)}</span><span class="chev">›</span></summary>
+    <ul class="rellist">${rows}</ul>
+    <div class="relsign">${esc(L.sign || '')}</div>
+    <p class="relnote">${esc(L.note || '')}</p>
+  </details>`;
 }
 
 function projectLegend(d) {

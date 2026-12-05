@@ -19,6 +19,21 @@
       "exCopy": "Copy pack",
       "exDownload": "Download .md"
     },
+    "release": {
+      "title": "Release sheet",
+      "passed": "{n} of 9 checked",
+      "sign": "Signed:  __________  /  __________  /  __________",
+      "note": "All nine have to be ticked before the three lines get a name.",
+      "record": "Every item has a record",
+      "current": "No record has gone stale",
+      "uncontested": "No two records disagree",
+      "owner": "Every record names a person",
+      "document": "Every record points at a document",
+      "dated": "Every record can say when it was last confirmed",
+      "coverage": "Scoring covers every scanned item",
+      "scan": "The scan was not capped or degraded",
+      "known": "Nothing is left unreadable"
+    },
     "title": "Mandate",
     "loadFailed": "Could not read the evidence chain",
     "unknown": "Not known",
@@ -194,6 +209,21 @@
       "exSign": "签名：______ / ______ / ______",
       "exCopy": "复制接手包",
       "exDownload": "下载 .md"
+    },
+    "release": {
+      "title": "放行单",
+      "passed": "9 个勾过了 {n} 个",
+      "sign": "签名：__________  /  __________  /  __________",
+      "note": "九个勾全过，三行签名位才该有人名。",
+      "record": "每条都有记录",
+      "current": "没有过期记录",
+      "uncontested": "没有互相矛盾的记录",
+      "owner": "每条记录都有一个人名",
+      "document": "每条记录都指得到一份文档",
+      "dated": "每条记录都说得清最后确认日",
+      "coverage": "计分覆盖全部扫描条目",
+      "scan": "扫描没有被截断或降级",
+      "known": "没有读不出来的条目"
     },
     "title": "Mandate · 决策台账",
     "loadFailed": "读不到依据链",

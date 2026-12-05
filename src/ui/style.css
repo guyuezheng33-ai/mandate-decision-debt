@@ -225,3 +225,15 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline-offset:1px}
 .receiptfold>summary::-webkit-details-marker{display:none}
 .receiptfold[open]>summary{border-bottom:1px solid var(--line)}
 .receiptfold .receipt{margin:0;border:0;border-radius:0;box-shadow:none}
+.release{margin-top:10px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+.release>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:10.5px;color:var(--sub);cursor:pointer}
+.release>summary::-webkit-details-marker{display:none}
+.release>summary .relscore{margin-left:auto;font-variant-numeric:tabular-nums}
+.release[open]>summary{border-bottom:1px solid var(--line)}
+.rellist{list-style:none;margin:0;padding:7px 10px 3px;display:grid;gap:4px}
+.relitem{display:grid;grid-template-columns:12px 1fr auto;gap:6px;font-size:10.5px;align-items:baseline}
+.relitem.ok .relmark{color:var(--ok,#1f7a4d)}
+.relitem.no .relmark{color:var(--high,#a02a2a)}
+.reln{font-size:9.5px;color:var(--high,#a02a2a);font-variant-numeric:tabular-nums}
+.relsign{padding:6px 10px;border-top:1px dashed var(--line);font-size:10.5px;color:var(--sub);letter-spacing:.02em}
+.relnote{margin:0;padding:0 10px 8px;font-size:9.5px;color:var(--sub)}
