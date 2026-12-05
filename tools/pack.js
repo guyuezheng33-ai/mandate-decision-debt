@@ -16,6 +16,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { compactProject } = require('../src/io/compact');
 const { packText } = require('../src/engine/handover');
+const { snapshot, diff } = require('../src/engine/handover-history');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -23,7 +24,7 @@ function labelsFor(lang) {
   const copy = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'ui', 'src', 'copy.json'), 'utf8'));
   const t = copy[lang] || copy.en;
   const labels = t.pack || {};
-  return {
+  const base = {
     title: labels.exTitle,
     scope: labels.exScope,
     generated: labels.exGenerated,
@@ -39,6 +40,20 @@ function labelsFor(lang) {
     file: labels.file,
     unsorted: labels.unsorted,
   };
+  // 差量那几行也走同一份 copy.json：命令行和界面不许各自发明措辞。
+  for (const k of [
+    'historyTitle',
+    'historyFirst',
+    'historyMoved',
+    'historySame',
+    'historyAdded',
+    'historyGone',
+    'historyMore',
+    'historySince',
+  ]) {
+    base[k] = labels[k];
+  }
+  return base;
 }
 
 /** run 可以是整份审计产物，也可以只是 aggregate。 */
@@ -63,18 +78,51 @@ function main(argv) {
   const lang = args.includes('--zh') ? 'zh' : 'en';
   const outAt = args.indexOf('--out');
   const outFile = outAt >= 0 ? args[outAt + 1] : null;
-  const src = args.find((a, i) => !a.startsWith('--') && (outAt < 0 || i !== outAt + 1))
+  // 带值的选项后面那一位不是"源文件"，别把它当成位置参数：
+  // 否则 `--state x.json` 会让程序去读 x.json 当跑批数据。
+  const valueAt = new Set();
+  for (const opt of ['--out', '--state']) {
+    const at = args.indexOf(opt);
+    if (at >= 0) valueAt.add(at + 1);
+  }
+  const src = args.find((a, i) => !a.startsWith('--') && !valueAt.has(i))
     || path.join(ROOT, 'runs', 'real-audit-mobl-30.json');
 
   const run = JSON.parse(fs.readFileSync(src, 'utf8'));
-  const { view, text } = buildPack(run, lang);
+  const built = buildPack(run, lang);
+  const view = built.view;
+  const withHistory = args.includes('--history');
+  const stateAt = args.indexOf('--state');
+  let stateNote = '';
+  if (withHistory) {
+    // 差量存在 out 旁边的 .state.json 里：只存 key→route，不存证据，也不进 git。
+    const stateFile = stateAt >= 0
+      ? args[stateAt + 1]
+      : outFile
+        ? `${outFile}.state.json`
+        : path.join(ROOT, 'preview', 'pack-state.json');
+    let prev = null;
+    if (fs.existsSync(stateFile)) {
+      try {
+        prev = JSON.parse(fs.readFileSync(stateFile, 'utf8'));
+      } catch {
+        prev = null; // 坏掉的存档按"没有上一份"处理，不猜
+      }
+    }
+    const next = snapshot(view);
+    view.history = diff(prev, next);
+    fs.mkdirSync(path.dirname(stateFile), { recursive: true });
+    fs.writeFileSync(stateFile, `${JSON.stringify(next, null, 2)}\n`);
+    stateNote = `state: ${path.relative(ROOT, stateFile)}${view.history.first ? ' (first pack)' : ''}`;
+  }
+  const text = withHistory ? packText(view, labelsFor(lang)) : built.text;
   const head = `# source: ${path.relative(ROOT, src)} · ${view.pack.counts.pick}/${view.pack.counts.file}/${view.pack.counts.ask}/${view.pack.counts.unsorted}`;
   const body = `${text}\n`;
   if (outFile) {
     fs.writeFileSync(outFile, body);
-    process.stdout.write(`${head}\nwritten: ${outFile} (${Buffer.byteLength(body)} bytes)\n`);
+    process.stdout.write(`${head}\nwritten: ${outFile} (${Buffer.byteLength(body)} bytes)${stateNote ? `\n${stateNote}` : ''}\n`);
   } else {
-    process.stdout.write(`${head}\n\n${body}`);
+    process.stdout.write(`${head}\n\n${body}${stateNote ? `${stateNote}\n` : ''}`);
   }
 }
 

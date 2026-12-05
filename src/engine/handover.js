@@ -15,6 +15,8 @@
  * 这是 `handover.test.js` 里最重要的那条断言。
  */
 
+const { historyLines } = require('./handover-history');
+
 const ROUTES = Object.freeze({
   PICK: 'pick',
   ASK: 'ask',
@@ -97,6 +99,14 @@ function packText(view, L = {}) {
   out.push('');
   out.push(say('scope', 'Page shows {n} of {m}', { n: shown, m: total }));
   if (v.generatedAt) out.push(say('generated', 'Generated {d}', { d: v.generatedAt }));
+
+  // 第二份纸才有的东西：跟上一份比，动了没有。
+  // 放在最前面，因为接手的人第一个问题是"这周变了什么"，不是"一共有多少条"。
+  if (v.history) {
+    out.push('');
+    out.push(`## ${say('historyTitle', 'Since the last handover')}`);
+    for (const line of historyLines(v.history, L)) out.push(`- ${line}`);
+  }
 
   // 三张纸的先后：放行单、问询名单、条目清单。
   // 第一页就要能回答"今天能不能放行、先去问谁"，28 条明细是附录，不是开场。

@@ -17,7 +17,15 @@
       "exSignNone": "Nothing can be released today; the three signature lines stay blank.",
       "exSign": "_____  /  _____  /  _____",
       "exCopy": "Copy pack",
-      "exDownload": "Download .md"
+      "exDownload": "Download .md",
+      "historyTitle": "Since the last handover",
+      "historyFirst": "First handover pack on this page — nothing to compare against yet.",
+      "historyMoved": "{n} item(s) changed route",
+      "historySame": "No item changed route since the last pack.",
+      "historyAdded": "{n} new since the last pack: {keys}{more}",
+      "historyGone": "{n} no longer on this page: {keys}{more} — that is not the same as fixed",
+      "historyMore": "… and {n} more",
+      "historySince": "Compared with the pack generated {d}"
     },
     "release": {
       "title": "Release sheet",
@@ -183,7 +191,12 @@
       "goals": "the goal link",
       "reviewTraces": "the review trace"
     },
-    "gradeNames": { "healthy": "healthy", "watch": "watch", "at_risk": "at risk", "critical": "critical" },
+    "gradeNames": {
+      "healthy": "healthy",
+      "watch": "watch",
+      "at_risk": "at risk",
+      "critical": "critical"
+    },
     "join": ", ",
     "partialNote": "† missing criteria — “partial” means under half the weight could be judged; hover the number to see which",
     "partialHover": "not judged: ",
@@ -208,7 +221,15 @@
       "exSignNone": "今天没有一条能放行，三行签名位留空。",
       "exSign": "签名：______ / ______ / ______",
       "exCopy": "复制接手包",
-      "exDownload": "下载 .md"
+      "exDownload": "下载 .md",
+      "historyTitle": "跟上一次交接比",
+      "historyFirst": "这是这个页面上的第一份接手包，还没有可比的上一份。",
+      "historyMoved": "{n} 条换了栏",
+      "historySame": "自上一份包以来，没有任何条目换栏。",
+      "historyAdded": "新增 {n} 条：{keys}{more}",
+      "historyGone": "{n} 条这次没出现在页上：{keys}{more}——这不等于是修好了",
+      "historyMore": "……另有 {n} 条",
+      "historySince": "对比的是 {d} 生成的那份"
     },
     "release": {
       "title": "放行单",
@@ -374,7 +395,12 @@
       "goals": "目标关联",
       "reviewTraces": "复核痕迹"
     },
-    "gradeNames": { "healthy": "健康", "watch": "关注", "at_risk": "高危", "critical": "严重" },
+    "gradeNames": {
+      "healthy": "健康",
+      "watch": "关注",
+      "at_risk": "高危",
+      "critical": "严重"
+    },
     "join": "、",
     "partialNote": "† 缺判据——「判据不足」表示可判权重不到一半；悬停分数可看缺哪几条",
     "partialHover": "未判：",

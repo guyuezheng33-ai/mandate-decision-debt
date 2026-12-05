@@ -180,11 +180,17 @@ function createChainPort({ primary, fallback, blindEdges = [], log = null } = {}
         log?.('fallback scan failed', err);
       }
 
-      const usableList = Array.isArray(fbList) ? fbList.filter(usable) : [];
-      if (!usableList.length) return primaryList || [];
+      const fbAll = Array.isArray(fbList) ? fbList : [];
+      const usableList = fbAll.filter(usable);
+      // 降级端口一条"可用"的边都算不出来，但确实把条目拿回来了：
+      // 这不等于"这个项目没有条目"。全 unknown 的行照样交给界面，
+      // 由它按"不可知"渲染（不可排序、覆盖率 0）——用空数组顶上，
+      // 上层会把"没看到证据"说成"没有工作项"，那是本产品明令反对的结论。
+      const rows = usableList.length ? usableList : fbAll;
+      if (!rows.length) return primaryList || [];
 
       lastDegradedAt = { to: 'fallback', reason, at: opts.asOf || null };
-      const degradedList = usableList.slice(0, capped).map((b) =>
+      const degradedList = rows.slice(0, capped).map((b) =>
         degrade(b, {
           from: 'twg',
           to: b.source || 'fallback',

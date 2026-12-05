@@ -171,6 +171,32 @@ test('扫描降级时条目被夹到 50，且每一条都带降级标记', async
   assert.equal(list.every((b) => b.degraded && b.degraded.reason === 'E_SCOPE'), true);
 });
 
+test('降级端口拿回条目但一条边都证不了时，仍然交出条目，而不是空列表', async () => {
+  // 真站点上最伤人的一种：装了 app、graph scope 没给、REST 又读不到页面。
+  // 每行都"没有可用证据"，但工作项确实存在。返回 [] 会被上层当成
+  // "这个项目没有条目"，整页变成 E_PARTIAL 红卡——把"没看到"说成"没有"。
+  const blank = {
+    ...restBundle(),
+    edges: { decisions: EDGE('unknown'), goals: EDGE('unknown'), reviewTraces: EDGE('unknown') },
+  };
+  const primary = { listBundles: async () => { throw scopeError(); }, getBundle: async () => { throw scopeError(); } };
+  const fallback = { listBundles: async () => [blank, blank], getBundle: async () => blank };
+
+  const chain = createChainPort({ primary, fallback });
+  const list = await chain.listBundles('MOBL', 25, { userId: 'u1' });
+
+  assert.equal(list.length, 2, '条目必须留到界面上，哪怕每行的证据都是"不可知"');
+  assert.equal(list.every((b) => b.edges.decisions.state === 'unknown'), true);
+  assert.equal(list.every((b) => b.degraded && b.degraded.reason === 'E_SCOPE'), true);
+});
+
+test('降级端口返回空列表时不许凭空造出条目', async () => {
+  const primary = { listBundles: async () => { throw scopeError(); }, getBundle: async () => { throw scopeError(); } };
+  const fallback = { listBundles: async () => [], getBundle: async () => restBundle() };
+  const chain = createChainPort({ primary, fallback });
+  assert.deepEqual(await chain.listBundles('MOBL', 25, {}), []);
+});
+
 test('降级后 status() 说出"从哪降到了哪"，而不是假装一切正常', async () => {
   const primary = { status: () => ({ source: 'twg' }), getBundle: async () => { throw scopeError(); } };
   const fallback = { status: () => ({ source: 'rest' }), getBundle: async () => restBundle() };

@@ -31,3 +31,6 @@ tools/dd-audit/out/
 preview/dev/payloads.json
 
 render.html
+# 差量存档：只存 key→route，不进仓库
+preview/pack-state.json
+*.state.json

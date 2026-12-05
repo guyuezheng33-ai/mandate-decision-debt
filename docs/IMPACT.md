@@ -138,7 +138,11 @@ site study and would be a fabricated number at this stage.
 The protocol is this section; consent language is in `pilot/CONSENT.md` (the separate protocol
 document `08_真人测评协议.md` is no longer kept). Runnable kit in [`../pilot/`](../pilot/):
 `scorecard.csv` (20 rows), `ground-truth.csv` (researcher-filled, source-backed), `CONSENT.md`,
-`TIMING-SHEET.md`, `quotes.md`. The row count is the gate: `pilot/scorecard.csv` stands at **0/20 rows filled** (2026-11-28, unchanged), so no comparison or percentage is written until real rows exist. The validator script was removed on 2026-12-05 with the rest of the unrun-pilot tooling — an empty sheet plus this paragraph is the honest state, a checker that always prints INCOMPLETE is not.
+`TIMING-SHEET.md`, `quotes.md`. The row count is the gate: `pilot/scorecard.csv` stands at **0/20 rows filled** (2026-11-28, unchanged), so no comparison or percentage is written until real rows exist.
+
+**The gate is now a command, not a promise.** `npm run pilot:stats` reads the sheet and prints either the three descriptive sentences or `INCOMPLETE` plus exactly what is missing. It refuses to print a median below three filled observations per condition and three distinct participants — `test/pilot-stats.test.js` pins that refusal, including the case where only the baseline half has run. The earlier validator was removed for always printing INCOMPLETE against an empty sheet; this one is different in kind: it has a passing path, and the path is exercised by a synthetic six-row fixture in the tests.
+
+**If the calendar is tight, run the 3×2 slice instead of the full 5×4.** Three participants, two tasks each (one baseline, one Mandate), same four questions, same ground truth filled beforehand. Six filled observations clear the statistical gate above and nothing more: the output is a median pair and an out-of-three count per condition, no percentages. A smaller run reported as a smaller run is worth more than a five-person design that never happens.
 
 Design in one paragraph: five participants, each handling **four tasks** (20 observations total,
 10 per condition), two in the **baseline** condition (Jira search + Confluence search as they
