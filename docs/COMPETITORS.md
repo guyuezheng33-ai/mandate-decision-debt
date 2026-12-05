@@ -6,9 +6,12 @@ vendor's published listing / docs; we did **not** install or benchmark these app
 "Does not advertise" means the capability is absent from the published feature set, not a
 claim about internals.
 
-The point of this page: Mandate is not "another approval app". The three nearest
-neighbours all **create new approval events**. Mandate **audits the authority
-behind work that already exists**, and refuses to score what it cannot see.
+The point of this page, in one sentence: **they give you a place to record a decision and
+assume you will record it; Mandate starts from the issues you already have and answers the
+question nobody recorded — where are the 28 with no record at all.**
+
+The three nearest neighbours all **create new approval events**. Mandate reads the record
+that already exists behind each item, and refuses to score what it cannot see.
 
 ## 1. Group Sign-Off: parallel Multi-Approvals — Werkstack GmbH
 

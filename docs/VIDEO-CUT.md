@@ -61,7 +61,7 @@
 
 **测评 / 影响段口径（当前状态，不许补结论）**
 
-- 真人 pilot 未跑：`npm run pilot:check` = INCOMPLETE 0/20；无评分表、无经同意引语、无对比结论。
+- 真人 pilot 未跑：`pilot/scorecard.csv` 0/20；无评分表、无经同意引语、无对比结论。
 - 真实标签校准未做：21 条真实 seed 待填；权重不称 calibrated / robust，不引用外部准确率。
 - 旁白若涉及「影响 / 采纳」，同屏字幕须带边界：`Human pilot has not run; no time-saving or adoption claim.` 当前脚本不含该段，不主动补。
 

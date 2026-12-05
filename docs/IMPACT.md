@@ -23,6 +23,15 @@ page, a goal, a review trace. Delivery breaks when that record changes and the w
 - the ticket still says `In Review`, and every stand-up re-asks a question the toolchain cannot
   answer.
 
+The cost shows up in three mechanics, none of which needs a percentage to be real:
+
+- **handover restarts old arguments.** The person who inherits the project re-opens decisions that
+  were settled, because the settlement was never written where the work lives;
+- **rework hides its own reason.** When an item is rebuilt, nobody can find the trade-off that was
+  made the first time — so it is made again, possibly differently;
+- **the review question has no citable answer.** "Why is this still allowed to ship" is answered
+  from memory, and memory is not evidence.
+
 That is not a stale-document problem. It is an **authority gap** between a decision and the work
 that depends on it. Status dashboards aggregate work; they do not audit the authority behind it.
 
@@ -60,11 +69,12 @@ It is evidence that the authority gap is observable on a live instance, and that
 Primary user: **delivery lead / program manager** who owns a release or a multi-team workstream
 and has to defend "why is this still allowed to ship" in a review.
 
-Secondary users:
+Secondary users, all named by role rather than by team:
 
 - **PMO / portfolio owner** deciding which work still serves a goal on the books;
 - **engineering lead** receiving a "next action" that must be executable, not another report;
-- **auditor / compliance partner** who needs the page, the dates and the gap, not a sentiment.
+- **QA / compliance manager** who needs the page, the dates and the gap, not a sentiment;
+- **the person inheriting someone else's project** — the handover case this build is aimed at.
 
 Explicit non-users: teams looking for velocity forecasting, performance ranking or a generic
 AI summary of Jira. Mandate does none of those.
@@ -102,9 +112,7 @@ site study and would be a fabricated number at this stage.
 Full protocol and consent language: [`../08_真人测评协议.md`](../08_真人测评协议.md).
 Runnable kit in [`../pilot/`](../pilot/): `scorecard.csv` (20 rows), `ground-truth.csv`
 (researcher-filled, source-backed), `CONSENT.md`, `TIMING-SHEET.md`, `testers/P-TEMPLATE.md`,
-`quotes.md`. Validate with `npm run pilot:check` — it rejects KAN fixtures masquerading as real
-issues, ground truth without a checkable source, and quotes without consent. As of 2026-11-28 it
-reports **INCOMPLETE (0/20 rows filled)**; no comparison or percentage is written until real rows exist.
+`quotes.md`. The row count is the gate: `pilot/scorecard.csv` stands at **0/20 rows filled** (2026-11-28, unchanged), so no comparison or percentage is written until real rows exist. The validator script was removed on 2026-12-05 with the rest of the unrun-pilot tooling — an empty sheet plus this paragraph is the honest state, a checker that always prints INCOMPLETE is not.
 
 Design in one paragraph: five participants, each handling **four tasks** (20 observations total,
 10 per condition), two in the **baseline** condition (Jira search + Confluence search as they
@@ -121,6 +129,22 @@ was X seconds with Mandate vs Y seconds with the current process" — and only i
 
 **Stop rule:** if fewer than five participants complete both conditions, the pilot is reported as
 incomplete and no comparison is made. Incomplete evidence never becomes a sentence in the video.
+
+## 5c. External anchors — the requirement is not invented here
+
+Four published regimes already require a decision or a change to be traceable. Mandate maps to the
+**category of requirement**, not to a certification outcome:
+
+| Regime | The requirement category it corresponds to |
+|---|---|
+| ISO 27001 (2022) | A.8.32 *Change management* and A.5.1 *Policies for information security* — changes are authorised and the authorisation is retained |
+| IEC 62304 | §8 *Software configuration and change control* — every change traceable to an approved request |
+| SOX §404 (ICFR) | Change authorisation and documented evidence of who approved what, retained for review |
+| ITIL 4 / ISO 20000 | Change enablement: the decision record is part of the change, not a separate wiki page |
+
+What this table does **not** claim: that Mandate helps anyone pass an audit, or that any of these
+frameworks prescribes a Jira app. It claims the demand side exists on paper, so a delivery lead does
+not have to invent a reason to keep decision records current.
 
 ## 6. What would make the impact claim stronger after the pilot
 

@@ -16,6 +16,8 @@ Mandate is a Forge app for Jira that reads the record behind each item and sorts
 3. Press **Copy handover pack** (or download `.md`). One file, three sheets: the pick-up list, the nine-check release sheet (3 of 9 pass on MOBL, and the six that fail are named), and the ask-first list with names attached.
 4. Nothing is written to Jira. The only write verb in `src/` ships commented out, and `npm run marketplace` asserts it.
 
+**The boundary, in one line:** when a record cannot be read, Mandate does not score the item — it prints `UNVERIFIABLE · NO SCORE` and names the missing scope. Refusing is the honest output.
+
 Canonical definition (formal model, category, value, proof obligations): [`docs/PRODUCT-DEFINITION.md`](docs/PRODUCT-DEFINITION.md).
 
 **What the grey footer line means (it stays in the background):** every sheet carries one line — the page id, its version date and its author. Five states, not a binary: `CURRENT`, `NOT CURRENT`, `CONTESTED`, `NO RECORD`, `UNVERIFIABLE · NO SCORE`. `NO RECORD` means the absence is the finding; `UNVERIFIABLE` refuses to split the item and names what scope to restore. The 90-second demo shows the `UNVERIFIABLE` case at 1:03, not only the happy path.

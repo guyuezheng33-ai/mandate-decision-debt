@@ -1,10 +1,19 @@
-# Judge Packet · Mandate（决策债审计）
+# Judge Packet · Mandate · Handover Pack
 
 > 状态基线见 `docs/STATUS.md`（2026-12-04）。每条主张都挂到已存在文件或可跑命令；未在本轮跑过的结论标「未验证」。数字以 `node verify.js` / `npm run ci` 实测为准，不手抄。
 
 ## 摘要（≤300 字）
 
-Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档、何时授权，今天是否仍成立。引擎用三值证据（仅 absent 触发断言）评估六条判据，命中权重之和为 0–100 决策债；三套口径共用同一纯函数引擎，面板、agent、MCP、audit 四端同判决，打分路径无外部模型。工程线绿：281 条断言全过、ci exit 0、marketplace 9/9。live 租户 30 条：28 missing、1 stale（MOBL-57，1703 天）、1 unknown。真人 pilot、真实标签校准、YouTube 公网视频未完成（owner 项）；Marketplace 已提交审核待 approval；权重未校准，不声称准确率。
+Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一眼看清 30 条工作项里哪些明天能接着干、哪些得先补一张纸才发得出去、其余动之前该问谁，并把三张纸（接手清单 / 九项放行单 / 问询名单）一键导出成一份 Markdown。判定来自每条工作项记录的一次确定性读取（三值证据，仅 absent 触发），判定路径无外部模型，面板、agent、MCP、独立 audit CLI 四端同判决。工程线：281 条断言全过、ci exit 0、marketplace 9/9、full-check 11/12（唯一 FAIL 为 videoHost）。live 租户 30 条：0 接着干 / 1 先补纸 / 28 先问人 / 1 未分类。真人 pilot、真实标签校准、YouTube 公网视频未完成（owner 项）；Marketplace 已提交审核待 approval。
+
+## 第一页四行（三十秒可核）
+
+| 项 | 事实 | 可核对位置 |
+|---|---|---|
+| **两个站点** | `one-atlas-ngpq` MOBL（30 条 live 跑批）· 第二站点 `guyuezheng33` KAN-1（全新安装后渲染） | `runs/real-audit-mobl-30.json`；`docs/INSTALL-SECOND-SITE.md` |
+| **三种判定** | 有记录且现行 / 无记录（`NO RECORD`）/ 不可判（`UNVERIFIABLE · NO SCORE`，拒绝打分并点名缺哪一段） | `src/engine/tri.js`；`preview/real-panel-mobl56-en.png` |
+| **一条命令** | `npm test && node verify.js` 复跑全部结论：281 断言 · 34 套 | `verify.js`；`docs/verification.md` |
+| **判定路径无模型** | 六条判据、整数权重、三值证据，无外呼；Rovo agent 只复述不计算 | `docs/adr/0005-no-external-model.md`；`docs/adr/0003-agent-does-not-compute.md` |
 
 ## 官方五维自检（2026 规则原文 → 本作证据 → 可核对位置）
 
@@ -12,9 +21,9 @@ Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档
 
 | 官方维度（原文要点） | 本作可核对证据 | 位置 / 命令 |
 |---|---|---|
-| **Technological Implementation** — "genuine, working, non-trivial… not a shallow wrapper or a single hardcoded demo path" | 纯函数引擎 + 六判据 + 三值证据；TWG 与 REST 双 port 共享契约测试；Clock/Single-flight/缓存 epoch 等 hardening；批量 scan 25 项一次往返 | `src/engine/`；`test/ports.test.js`、`test/hardening.test.js`；`npm run verify` 288/288 |
-| **Design** — "complete, coherent product experience — not just a technical proof of concept" | 首屏是授权收据（verdict 四事实）而非仪表盘；六 checks 可展开且权重之和等于显示分；project page / Rovo agent / MCP 同收据；缺证据时降级为 `UNVERIFIABLE · NO SCORE` | `src/ui/src/app.js`、`src/ui/src/copy.json`；`preview/real-panel-mobl57-en.png`；`docs/GALLERY.md` 5 张 live 图 |
-| **Potential Impact** — "credible, specific case for solving a real problem for a real audience — and does the solution actually address that problem based on what's demonstrated" | 明确用户（delivery lead / PMO / auditor）；live 租户 30 条实测 28 missing / 1 stale(1703d) / 1 unscorable；**状态对照：28 条有正常 workflow 状态却无任何授权记录、1 条状态正常但授权 1703 天未复核**（`node tools/status-contrast.js` 从 live JSON 现算）；四端口径统一。**真人 pilot 未跑，不声称节省时间或采纳率** | `docs/IMPACT.md`；`runs/real-audit-mobl-30.json`；`node tools/status-contrast.js`；`npm run pilot:check` = INCOMPLETE 0/20（owner 项） |
+| **Technological Implementation** — "genuine, working, non-trivial… not a shallow wrapper or a single hardcoded demo path" | 纯函数引擎 + 六判据 + 三值证据；TWG 与 REST 双 port 共享契约测试；Clock/Single-flight/缓存 epoch 等 hardening；批量 scan 25 项一次往返 | `src/engine/`；`test/ports.test.js`、`test/hardening.test.js`；`npm run verify` 281/281 |
+| **Design** — "complete, coherent product experience — not just a technical proof of concept" | 项目页首屏是一条计数带 + 单列表（行首标 接着干 / 先补纸 / 先问人），不展开详情也能动作；issue 面板保留四事实收据与可展开 checks（权重之和等于显示分）；缺证据时降级为 `UNVERIFIABLE · NO SCORE` | `src/ui/src/app.js`、`src/ui/src/copy.json`；`preview/real-panel-mobl57-en.png`；`docs/GALLERY.md` 5 张 live 图 |
+| **Potential Impact** — "credible, specific case for solving a real problem for a real audience — and does the solution actually address that problem based on what's demonstrated" | 明确用户（delivery lead / PMO / auditor）；live 租户 30 条实测 28 missing / 1 stale(1703d) / 1 unscorable；**状态对照：28 条有正常 workflow 状态却无任何授权记录、1 条状态正常但授权 1703 天未复核**（`node tools/status-contrast.js` 从 live JSON 现算）；四端口径统一。**真人 pilot 未跑，不声称节省时间或采纳率** | `docs/IMPACT.md`；`runs/real-audit-mobl-30.json`；`node tools/status-contrast.js`；`pilot/scorecard.csv` 0/20（协议在、实验未跑；分析脚本 2026-12-05 裁撤） |
 | **Innovation/Idea** — "creative and novel… differ from existing concepts" | 三值证据（仅 absent 触发、unknown 抑制）；分数永不违反映据；agent 不算分只复述；点名 3 家竞品逐条区分（均产生新审批事件，本作不产生） | `docs/METHOD.md` §1–2；`docs/COMPETITORS.md`（URL + 能力词已核）；`docs/adr/0003-agent-does-not-compute.md` |
 | **Presentation** — "video clearly demonstrates the project working end-to-end… what problem, who, and why" | 90s 英文成片：0:00 真实 Jira 首帧、0:20 差异化前置、1:03 NO SCORE 非 happy path、5 张全 live 截图 | `docs/VIDEO-CUT.md`；`preview/video/mandate-90s.mp4`（82.6s 本地成片）；**YouTube public 上传待 owner** |
 
@@ -36,7 +45,7 @@ Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档
 | B2 标签标注台（未真人填） | `tools/label-ui/`；`test/label-ui.test.js` | 7/7 pass；只写 human_label / human_note，不预填默认值 |
 | 三名真实竞品点名 + 能力词 | `docs/COMPETITORS.md`；`test/submission-rules.test.js` | 竞品行 PASS（Group Sign-Off / Approval Path / SealDoc + URL + 核实能力词） |
 | 权重稳健性如实报告 | `docs/METHOD.md` F6 行 | F6 实测后撤回：11/42 扰动翻转 top-5。工具与报告 2026-12-05 作为死重裁撤，结论与语料保留；不声称 robust / calibrated |
-| 同源样本评估 ≠ 校准 | `docs/evaluation.md`；`docs/METHOD.md` 边界节 | F1 1、95% 区间 [0.024, 0.235]，n=21，标签同源；calibration 仍标 SYNTHETIC |
+| 同源样本评估 ≠ 校准 | `docs/evaluation.md`；`docs/METHOD.md` 边界节 | F1 1、95% 区间 [0.024, 0.235]，n=21，标签同源；没有校准样本，权重是工程初始值 |
 
 ## 五张 live 收据（`docs/GALLERY.md`，无 fixture 冒充）
 
@@ -54,7 +63,7 @@ Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档
 
 - **YouTube 公网视频未上传**：`npm run submission` 的 `videoHost` 按设计 FAIL；赛事要求 YouTube public，Unlisted / 非 YouTube 不合规。→ owner A1 上传后回填 07 Video 字段。
 - **Marketplace 已提交审核**：listing `1796581168` + P&S 工单 `ECOHELP-192113` 已回填；当前 pending approval（Best Marketplace 资格只要求 submitted for listing，不要求 approved）。
-- **真人 pilot 未做**：`npm run pilot:check` = INCOMPLETE 0/20；无评分表、无经同意引语、无认同率统计。现有 eval 是生成器同源样本，不能外推为真实准确率。
+- **真人 pilot 未做**：`pilot/scorecard.csv` 仍为 0/20（分析脚本已裁撤，避免被读成"跑过"）；无评分表、无经同意引语、无认同率统计。现有 eval 是生成器同源样本，不能外推为真实准确率。
 - **真实标签校准未做**：21 条真实 seed 的 human_label/human_note 待 owner 填；在此之前权重是工程初始值，**不声称 calibrated、robust 或具备外部准确率**。
 - **第二站点安装实测已完成**：`guyuezheng33.atlassian.net` 已安装并出 KAN-1 收据（见 `docs/INSTALL-SECOND-SITE.md`）；签名安装链接提交前按最新版本重生成并过探针。
 - **D4 / D10 待裁决**：`write:jira-work` 真实还款事件、Forge storage/scheduledTrigger 与「不持久化」立场的取舍，由 owner 拍板（`docs/DECISIONS-PENDING.md`）。
