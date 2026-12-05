@@ -388,29 +388,9 @@ function issueBody(d) {
 
 /* ---------- 项目页：同一台引擎，换一个视角 ---------- */
 
-function projectHeader(d) {
-  return header(d, true);
-}
-
-function projectBlock(d) {
-  if (!d) return '';
-  if (d.grade === 'unknown') {
-    return `<section class="projecthero neutral">
-      <div class="eyebrow">${esc(t().receipt)}</div>
-      <div class="stamp neutral">${esc(t().receiptUnknown)}</div>
-      <h2>${esc(t().unknownHeadline)}</h2>
-      <div class="receipt-reason">${esc(t().projectEmpty)}</div>
-    </section>`;
-  }
-  const thin = d.certainty != null && d.certainty < 0.5;
-  return `<section class="projecthero">
-    <div class="projecthero-top">
-      <div><div class="eyebrow">${esc(t().projectAuthority)}</div><h2>${esc(d.debt)} <small>${esc(t().score)}</small></h2></div>
-      <div class="stamp ${thin ? 'neutral' : d.grade === 'critical' || d.grade === 'at_risk' ? 'high' : d.grade === 'watch' ? 'med' : 'ok'}">${esc(thin ? t().partialGrade : gradeLabel(d.grade))}</div>
-    </div>
-    <div class="projecthero-foot">${esc(projectCoverageText(d))}</div>
-  </section>`;
-}
+/* 项目页的旧 hero（大分数 + 等级章 + 空白卡片）已删：
+   接手包的第一眼是「30 条分到哪几栏」，不是一个大数字。
+   覆盖率与扫描预算没有删，移进 projectRows 的 packmeta 一行里。 */
 
 function projectCoverageText(d) {
   if (!d) return '';
@@ -429,6 +409,9 @@ function projectCoverageText(d) {
 
 function projectRow(i) {
   const unknown = i.grade === 'unknown' || i.debt == null;
+  const route = i.route || 'unsorted';
+  const routeLabel = (t().pack || {})[route] || route;
+  const tag = `<span class="ptag ${esc(route)}">${esc(routeLabel)}</span>`;
       const missing = i.missing && i.missing.length
         ? `${t().notVisible}${i.missing.map((e) => (t().edgeNames && t().edgeNames[e]) || e).join(t().join || ', ')}`
         : t().noFinding;
@@ -456,6 +439,7 @@ function projectRow(i) {
         : '';
       const rowLabel = unknown ? missing : thin ? t().partialLabel + gaps.join(' ') : i.label || t().noFinding;
       return `<div class="prow"${partial ? ' data-partial="1"' : ''}>
+        ${tag}
         ${keyCell}
         ${debtCell}
         <span class="pgrade ${esc(unknown || thin ? 'unknown' : i.grade)}">${esc(unknown ? t().noScore : thin ? t().partialGrade : gradeLabel(i.grade))}</span>
@@ -464,29 +448,39 @@ function projectRow(i) {
 }
 
 /**
- * 三栏：pick / ask / hold / unsorted。
+ * 三栏：pick / ask / file / unsorted。
  * 分组依据是 payload 里每条自带的 route（引擎投影），界面不重新判一遍。
- * 第一栏空着也要显示"0 条"——接手第一天最常见的结果就是没有一条能直接干。
+ * 呈现改成「一条计数带 + 一张单列表」：四段分组会把 28 条压到折线以下，
+ * 而接手第一天要的正是一眼看完全部 30 条。第一栏是 0 也要印出来。
  */
 function projectRows(d) {
   if (!d) return '';
   if (!d.items || !d.items.length) return `<div class="empty">${esc(t().projectEmpty)}</div>`;
-  const pack = d.pack && d.pack.counts ? d.pack.counts : null;
+  const p = d.pack || null;
+  const pack = p && p.counts ? p.counts : null;
   const labels = t().pack || {};
-  if (!pack) return `<div class="plist">${d.items.map(projectRow).join('')}</div>`;
-  const order = ['pick', 'ask', 'hold', 'unsorted'];
-  const sections = order.map((key) => {
-    const rows = d.items.filter((i) => (i.route || 'unsorted') === key);
-    const n = String(labels.count || '{n}').replace('{n}', rows.length);
-    return `<section class="packsec ${key}">
-      <div class="packhead"><span class="packlabel">${esc(labels[key] || key)}</span><span class="packcount">${esc(n)}</span></div>
-      <div class="plist">${rows.length ? rows.map(projectRow).join('') : `<div class="packempty">—</div>`}</div>
-    </section>`;
-  });
-  const who = pack.askWho && pack.askWho.length
-    ? `<div class="packwho">${esc(labels.ask || 'Ask first')} · ${esc(pack.askWho.join(' · '))}</div>`
+  const order = ['pick', 'ask', 'file', 'unsorted'];
+  const name = (k) => labels[k] || k;
+  const countOf = (k) => (pack ? pack[k] : d.items.filter((i) => (i.route || 'unsorted') === k).length);
+  const strip = `<div class="packstrip">${order
+    .map((k) => `<span class="stripitem ${esc(k)}"><b>${countOf(k)}</b>${esc(name(k))}</span>`)
+    .join('')}</div>`;
+  // projectCoverageText 自己就带分隔点，拼进这行前先折掉重复的"· ·"，
+  // 否则接手第一天看到的第一句话是"· · 29 条中 28 条有命中"。
+  const cover = projectCoverageText(d).replace(/\s*·\s*(?:·\s*)+/g, ' · ').replace(/^·\s*/, '');
+  const meta = `<div class="packmeta">${esc(String(d.debt == null ? '–' : d.debt))} <small>${esc(t().score)}</small> · ${esc(gradeLabel(d.grade))}${cover ? ` · ${esc(cover)}` : ''}</div>`;
+  // 页上只摆前 N 条时必须自己说出来，否则 25 条会被读成"这个项目只有 25 条"。
+  const shownNote =
+    pack && p.shown != null && pack.total != null && p.shown < pack.total
+      ? `<div class="packshown">${esc(String(labels.shown || '').replace('{n}', String(p.shown)).replace('{m}', String(pack.total)))}</div>`
+      : '';
+  const sorted = [...d.items].sort((a, b) => order.indexOf(a.route || 'unsorted') - order.indexOf(b.route || 'unsorted'));
+  const who = p && p.askWho && p.askWho.length
+    ? `<div class="packwho">${esc(name('ask'))} · ${esc(p.askWho.join(' · '))}</div>`
     : '';
-  return sections.join('') + who;
+  // 顺序就是接手第一天的顺序：先看 30 条怎么分（strip）→ 该问谁（who）→ 逐条看（list）
+  // → 最后才是这一页的分数怎么来的（meta，灰字）。分数留在页面底部，不占第一眼。
+  return `${strip}${who}${shownNote}<div class="plist">${sorted.map(projectRow).join('')}</div>${meta}`;
 }
 
 function projectLegend(d) {
@@ -529,7 +523,7 @@ function render() {
   const body = state.error
     ? errorBlock(state.error)
     : isProject
-      ? projectBlock(d) + projectRows(d) + projectLegend(d)
+      ? projectRows(d) + projectLegend(d)
       : issueBody(d);
   root().innerHTML = `${header(d, isProject)}${body}${footer(d, isProject)}`;
 

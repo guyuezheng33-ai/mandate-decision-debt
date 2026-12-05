@@ -3,7 +3,8 @@
     "pack": {
       "pick": "Pick up",
       "ask": "Ask first",
-      "hold": "Do not touch",
+      "file": "Get it on record",
+      "shown": "On this page: {n} of {m}",
       "unsorted": "Cannot sort",
       "count": "{n} items"
     },
@@ -174,7 +175,8 @@
     "pack": {
       "pick": "能接着干",
       "ask": "先问谁",
-      "hold": "别动",
+      "file": "先补一张纸",
+      "shown": "页上 {n} 条 / 共 {m} 条",
       "unsorted": "没法分",
       "count": "{n} 条"
     },
@@ -275,7 +277,7 @@
     "panels": {
       "software": "交付",
       "launch": "发布营销",
-      "portfolio": "组合治理"
+      "portfolio": "多项目"
     },
     "errorStates": {
       "E_SCOPE": {
@@ -308,7 +310,7 @@
       },
       "E_UNKNOWN_PROFILE": {
         "title": "未知口径",
-        "body": "可用口径为 交付 / 发布营销 / 组合治理，切换后重新计算即可。"
+        "body": "可用口径为 交付 / 发布营销 / 多项目，切换后重新计算即可。"
       },
       "E_WRITE_DENIED": {
         "title": "没有写入权限",

@@ -206,6 +206,13 @@ function compactProject(agg, { maxItems = 10 } = {}) {
         debt: i.grade === 'unknown' ? null : i.debt,
         grade: i.grade,
         authorityVerdict: i.authority?.verdict || null,
+        // 只有 ask 栏要名字：pick 不问人，file 要的是纸，unsorted 连判都没判。
+        // 其余栏留 null，别为一个用不上的字段给每条条目加 30 字节。
+        authorityOwner:
+          (i.authority?.verdict === 'stale' || i.authority?.verdict === 'contested') &&
+          (i.authority?.ownerName || i.authority?.owner)
+            ? clip(i.authority.ownerName || i.authority.owner, 40)
+            : null,
         authorityTitle: i.authority?.title ? clip(i.authority.title, 80) : null,
         partial: i.grade !== 'unknown' && unknownPrims.length > 0,
         unknownPrims: i.grade === 'unknown' ? [] : unknownPrims,
@@ -219,8 +226,20 @@ function compactProject(agg, { maxItems = 10 } = {}) {
   // 三栏是 items 的纯投影：界面不再自己判一次，同一份 payload 走到哪个入口都一样。
   // 每条自带 route，不另复制一份条目数组，payload 不会因此翻倍。
   view.items = view.items.map((row) => ({ ...row, route: routeOf(row) }));
-  const pack = packOf(view.items);
-  view.pack = { counts: pack.counts, askWho: pack.askWho, complete: pack.complete };
+  // 计数按"这个项目的全部条目"数，不按截断后放进页里的那几条：一页只放 25 条时，
+  // 被切掉的 5 条里可能正好是唯一一条 ask，ask 栏就会显示 0——第一栏是不是 0
+  // 是片子要说的话，不能靠丢数据丢出来，也不能靠丢数据抹掉。
+  const pack = packOf(
+    agg.items.map((i) => ({
+      grade: i.grade,
+      debt: i.grade === 'unknown' ? null : i.debt,
+      authorityVerdict: i.authority?.verdict || null,
+      authorityOwner: i.authority?.ownerName || i.authority?.owner || null,
+      authorityTitle: i.authority?.title || null,
+    })),
+  );
+  // shown < counts.total 时界面要自己说"页上只有前几条"，不能让人以为整页就这些。
+  view.pack = { counts: pack.counts, askWho: pack.askWho, complete: pack.complete, shown: view.items.length };
   return view;
 }
 

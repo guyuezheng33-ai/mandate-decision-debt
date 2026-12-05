@@ -19,7 +19,7 @@ test('四种判决各自落在唯一一栏', () => {
   assert.equal(routeOf(item({ authorityVerdict: 'current' })), ROUTES.PICK);
   assert.equal(routeOf(item({ authorityVerdict: 'stale' })), ROUTES.ASK);
   assert.equal(routeOf(item({ authorityVerdict: 'contested' })), ROUTES.ASK);
-  assert.equal(routeOf(item({ authorityVerdict: 'missing' })), ROUTES.HOLD);
+  assert.equal(routeOf(item({ authorityVerdict: 'missing' })), ROUTES.FILE);
 });
 
 test('判不了的条目落在 unsorted，不进 pick', () => {
@@ -60,8 +60,8 @@ test('三栏加总数守恒，绝不吞条目', () => {
   assert.equal(ORDER.reduce((n, key) => n + pack.counts[key], 0), rows.length);
   assert.equal(pack.complete, true);
   assert.deepEqual(
-    { pick: pack.counts.pick, ask: pack.counts.ask, hold: pack.counts.hold, unsorted: pack.counts.unsorted },
-    { pick: 1, ask: 2, hold: 2, unsorted: 1 },
+    { pick: pack.counts.pick, ask: pack.counts.ask, file: pack.counts.file, unsorted: pack.counts.unsorted },
+    { pick: 1, ask: 2, file: 2, unsorted: 1 },
   );
 });
 
@@ -83,4 +83,30 @@ test('空项目：四栏都空，complete 为真，不抛错', () => {
     assert.equal(pack.complete, true);
     assert.deepEqual(pack.askWho, []);
   }
+});
+test('计数按全部条目数，不按页内截断数（否则 ask 栏会被截成 0）', () => {
+  const { compactProject } = require('../src/io/compact');
+  const agg = {
+    projectKey: 'MOBL',
+    profile: 'software',
+    debt: 20,
+    grade: 'watch',
+    itemCount: 3,
+    countedCount: 3,
+    unknownCount: 0,
+    coverageRatio: 1,
+    items: [
+      { issueKey: 'A-1', grade: 'watch', debt: 20, authority: { verdict: 'stale', ownerName: 'Alana Grant', title: 'x' } },
+      { issueKey: 'A-2', grade: 'watch', debt: 20, authority: { verdict: 'missing' } },
+      { issueKey: 'A-3', grade: 'watch', debt: 20, authority: { verdict: 'current' } },
+    ],
+  };
+  const v = compactProject(agg, { maxItems: 1 });
+  assert.equal(v.items.length, 1, '页里只放 1 条');
+  assert.equal(v.pack.shown, 1);
+  assert.equal(v.pack.counts.total, 3, '计数仍按 3 条');
+  assert.equal(v.pack.counts.ask, 1);
+  assert.equal(v.pack.counts.file, 1);
+  assert.equal(v.pack.counts.pick, 1);
+  assert.deepEqual(v.pack.askWho, ['Alana Grant'], '名字只能从 ask 栏出');
 });

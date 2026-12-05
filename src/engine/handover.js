@@ -1,13 +1,13 @@
 'use strict';
 
 /**
- * 接手包的三栏：pick / ask / hold / unsorted。
+ * 接手包的三栏：pick / ask / file / unsorted。
  *
  * 这里**不新增任何判据、权重或阈值**。每一栏都只是把引擎已经给出的 verdict
  * 换一个说话方式：
  *   CURRENT            → pick    （能接着干）
  *   NOT CURRENT / CONTESTED → ask（先去问这个人）
- *   NO RECORD          → hold    （别动，缺的是记录不是人）
+ *   NO RECORD          → file    （先补一张纸：缺的是记录，不是人）
  *   判不了 (NO SCORE)   → unsorted（不许猜落在哪栏）
  *
  * 所以判据变了，三栏自动跟着变；三栏永远不能比引擎知道得更多。
@@ -18,16 +18,16 @@
 const ROUTES = Object.freeze({
   PICK: 'pick',
   ASK: 'ask',
-  HOLD: 'hold',
+  FILE: 'file',
   UNSORTED: 'unsorted',
 });
 
-const ORDER = [ROUTES.PICK, ROUTES.ASK, ROUTES.HOLD, ROUTES.UNSORTED];
+const ORDER = [ROUTES.PICK, ROUTES.ASK, ROUTES.FILE, ROUTES.UNSORTED];
 
 /**
  * 一条工作项落在哪一栏。宁可 unsorted，也不许默认落在 pick。
  * @param {{grade?:string, debt?:number|null, authorityVerdict?:string|null}} item
- * @returns {'pick'|'ask'|'hold'|'unsorted'}
+ * @returns {'pick'|'ask'|'file'|'unsorted'}
  */
 function routeOf(item) {
   if (!item || typeof item !== 'object') return ROUTES.UNSORTED;
@@ -36,19 +36,19 @@ function routeOf(item) {
   const verdict = item.authorityVerdict;
   if (verdict === 'current') return ROUTES.PICK;
   if (verdict === 'stale' || verdict === 'contested') return ROUTES.ASK;
-  if (verdict === 'missing') return ROUTES.HOLD;
+  if (verdict === 'missing') return ROUTES.FILE;
   // verdict 缺失或未知：边都没读到，不许替引擎下结论。
   return ROUTES.UNSORTED;
 }
 
 /**
  * 把一个项目的条目分进三栏，并给出每栏的条数与"要问谁"。
- * 名字只从 ask 栏出：hold 栏没有可问的人，pick 栏不需要问。
+ * 名字只从 ask 栏出：file 栏要的是纸不是人，pick 栏不需要问。
  * @param {Array<object>} items
  */
 function packOf(items) {
   const rows = Array.isArray(items) ? items.filter(Boolean) : [];
-  const routes = { pick: [], ask: [], hold: [], unsorted: [] };
+  const routes = { pick: [], ask: [], file: [], unsorted: [] };
   for (const row of rows) routes[routeOf(row)].push(row);
 
   const counts = { total: rows.length };
