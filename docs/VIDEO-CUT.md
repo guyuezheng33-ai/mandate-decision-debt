@@ -19,12 +19,12 @@
 | 0:56 | 导出的 `handover-mobl.md`：放行单 3/9、九勾、三个空签名位、问询名单在前，28 条明细在后 | §2 镜头 3 的导出 |
 | 1:10 | 收尾卡：30 items · 28 with no record · 1 record 1,703 days old | §2 镜头 9 |
 
-重录：`python preview/video/build-handover.py`（读 `preview/shot-*.png`，画面改了就重拍那几张）。0:56 那张 `shot-doc.png` 不是手画的：`python preview/video/make-doc-shot.py` 直接渲染 `preview/pack-en.md`，导出物变了画面就跟着变，`test/pack-cli.test.js` 会拦住两者不一致。**Devpost 的 Video 字段仍需 YouTube public 链接**，本文件是仓库内的可播版本，不是赛事合规版本。
+重录（三段全部入库，干净 clone 可跑）：① `python preview/video/make-doc-shot.py` 由 `pack-en.md` 重渲染导出页 → ② `python preview/video/build-handover.py` 出无声画面版（读 `preview/shot-*.png`，画面改了就重拍那几张；依赖的 `build.py` 已入库）→ ③ 用 `narration.txt` 生成一条整段旁白 `<take>.wav`，`python preview/video/mix-narration.py <take>.wav` 完成切分、对齐、混音与封装（六段起点 0.3 / 14.3 / 28.3 / 42.3 / 56.3 / 70.3）。0:56 那张 `shot-doc.png` 不是手画的：`python preview/video/make-doc-shot.py` 直接渲染 `preview/pack-en.md`，导出物变了画面就跟着变，`test/pack-cli.test.js` 会拦住两者不一致。**Devpost 的 Video 字段仍需 YouTube public 链接**，本文件是仓库内的可播版本，不是赛事合规版本。
 ## 1. 成片规格（已入库，2026-12-05）
 
 | 项 | 实际值 |
 |---|---|
-| 文件 | `preview/video/handover-pack-80s.mp4` · 7,404,067 字节（7.1 MB） |
+| 文件 | `preview/video/handover-pack-80s.mp4` · 7,284,284 字节（6.9 MiB） |
 | 时长 / 画幅 | 80.00 s · 24 fps · 1920×1080 · H.264（视频流直接从无声版 copy，未二次压缩） |
 | 音轨 | 英文旁白 AAC 48 kHz 单声道 128 kbps；无音乐、无音效；整体 -19 dB mean / -1.5 dB peak |
 | 旁白来源 | Doubao 文生音频（ByteDance）合成语音，单一男声、纪录片读法；逐字稿 `preview/video/narration.txt`，已在 `docs/AI-DISCLOSURE.md` 登记 |

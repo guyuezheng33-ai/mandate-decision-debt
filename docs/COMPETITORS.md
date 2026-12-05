@@ -142,3 +142,10 @@ SealDoc revokes signatures **when the signed content changes** (and requires a p
 **Mandate audits whether the approval that already exists still covers the in-flight work
 that depends on it — no prior signature, no new vote — and says `unknown` when it cannot
 see enough to answer.**
+
+## 5. Handoff Receipt — Dangel Studio (added 2026-12-05)
+
+- Listing: https://marketplace.atlassian.com/apps/78864803/handoff-receipt-assignee-change-tracking-for-jira
+- **What it does:** reads the issue **changelog** and prints the handoff trail newest first — who passed the issue to whom, how long each person held it, and the status it changed hands in; the current holder is read from the issue, never guessed; incomplete history shows unknown time instead of a guess, and truncated counts are labelled as lower bounds. Free, Forge-hosted, zero storage, nothing to configure.
+- **Precise distinction (verified 2026-12-05 against the public listing):** it answers *who held this item and for how long* from custody history. It does not ask whether an approval record still covers the work, it has no project-level view, and it never refuses to sort — an unknown duration is printed, not withheld.
+- **What Mandate does instead:** asks the different question (does a record still cover this item, and when was it last confirmed), refuses to score what it cannot read, and delivers one three-sheet pack for the whole project rather than a per-issue trail.
