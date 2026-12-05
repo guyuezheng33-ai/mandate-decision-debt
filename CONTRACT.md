@@ -64,3 +64,5 @@ The product is accepted only when:
 ## Change control
 
 Any change to scoring weights, thresholds, cohort, the frozen contest rubric, or the judge kernel is out of scope for product work. Those are gate-level decisions, not product edits.
+
+- **Theme change · 2026-12-05 · GATE 3 freeze.** The product question moves from "who approved this, and does that approval still hold" to "what can I pick up, what can I ship, who do I ask" — the Handover Pack. The audit survives as the evidence layer behind each sheet; it is not the product's answer. Frozen card: `PRODUCT.md`.

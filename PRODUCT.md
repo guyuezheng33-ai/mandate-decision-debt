@@ -1,0 +1,19 @@
+# Product — Mandate
+
+> This file is the single entry point for product intent. If it conflicts with README or
+> marketing copy, this file wins. Method and formal model: `docs/PRODUCT-DEFINITION.md`.
+
+## Theme card (frozen 2026-12-05)
+
+1. **Theme** — Handover Pack.
+2. **Protagonist** — the delivery lead who has just taken over a running project. Not an auditor; a successor.
+3. **One-line value** — turn "can I keep going on this?" into a sheet that can be sent out today.
+4. **The object the user gets** — one pack, three sheets: the pick-up list (keep going / ask this person first / do not touch), the sign-off sheet (9 ticks and 3 empty signature slots), the ask-first list (5 names, one question each, the day they last touched the page).
+5. **The one action demonstrable in 5 minutes** — open the project page, sort the items into three columns, name the person, send the list. Exporting the three sheets is **not implemented** and is the first breakpoint of GATE 5.
+6. **Where the audit lives** — screen 3, a collapsed "why this split" block; one grey footer line per sheet (page id · version date · author), at most three lines in the whole pack. It never appears in the title, the tagline, the first screen or the first 30 seconds of the demo.
+7. **Denominator** — real: 28 of 30 items carry no record, 1 expired 1703 days ago (live `MOBL` tenant, seeded demo, not a customer export); hours / rework = **synth**, human pilot 0/20, not yet measured.
+8. **Rubric landing** — Tech: deterministic engine unchanged · Design: conclusion on the first screen, `unknown` stated explicitly · Impact: a named successor and a reusable pack · Innovation: from "judging one item" to "sorting three routes and opening a gate" · Presentation: end-to-end runnable, honest failure state.
+
+## Change record
+
+- **2026-12-05 — theme frozen (GATE 3).** Previous theme: authority audit for Jira ("who approved this, and does that approval still hold"). The audit is demoted to the evidence layer — it answers only "why this split", on screen 3. Criteria, weights, anchors, thresholds, profiles and the six-criteria engine are unchanged; nothing was deleted.

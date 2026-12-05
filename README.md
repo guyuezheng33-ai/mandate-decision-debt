@@ -1,17 +1,17 @@
-# Mandate · Decision Debt
+# Mandate · Handover Pack
 
 **CI:** [verify workflow](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Try it out:** [Install Mandate on Jira](https://telegra.ph/Install-Mandate-on-Jira-11-23) · **90s demo:** YouTube public link to be added after upload · **Source:** this repository (proprietary, all rights reserved).
 
-> Every work item should be able to say **who authorised it, in which document, and when — and whether that authorisation still holds today.**
-> When it cannot, that gap is Decision Debt, scored 0–100.
+> You take over a running project on Monday. Thirty-seven items are moving. **Which can you pick up tomorrow, which can you ship this week, and who do you ask before you touch the rest?**
+> Mandate answers that with one pack — not a score.
 
-Mandate is a Forge app that audits the authorisation behind each Jira item, scores unmet conditions 0–100 as Decision Debt, and holds a **300 ms** scoring budget with **P50 30–43 ms** on the development laptop; a **30-item MOBL audit** is reproducible by one command.
+Mandate is a Forge app for Jira that reads the record behind each item and sorts it into three routes: pick up, ship, or ask first. It hands back a **pick-up list**, a **sign-off sheet** and an **ask-first list**, from one deterministic read per item, inside a **300 ms** budget (**P50 30–43 ms**); the **30-item MOBL** sample is reproducible by one command.
 
-**Short definition:** Mandate is a Jira authority audit: a deterministic **score** with a **300 ms** budget (**P50 30–43 ms**) and a **30-issue** live audit.
+**Short definition:** Mandate turns a Jira project into a Handover Pack — three sheets from one deterministic read of each item's record.
 
 Canonical definition (formal model, category, value, proof obligations): [`docs/PRODUCT-DEFINITION.md`](docs/PRODUCT-DEFINITION.md).
 
-**Five verdicts, not a binary:** `CURRENT`, `NOT CURRENT`, `CONTESTED`, `NO RECORD`, and `UNVERIFIABLE · NO SCORE`. `NO RECORD` means the absence is the finding; `UNVERIFIABLE` refuses to score and names what scope to restore. The 90-second demo shows `UNVERIFIABLE` at 1:03, not only the happy path.
+**Why the sheets can be trusted (this part stays in the background):** every sheet carries one grey footer line — the page id, its version date and its author. Five states, not a binary: `CURRENT`, `NOT CURRENT`, `CONTESTED`, `NO RECORD`, `UNVERIFIABLE · NO SCORE`. `NO RECORD` means the absence is the finding; `UNVERIFIABLE` refuses to split the item and names what scope to restore. The 90-second demo shows the `UNVERIFIABLE` case at 1:03, not only the happy path.
 
 **Measured on the live tenant (2026-11-23):** 30 issues → 28 `missing`, 1 `stale` (`MOBL-57`, 1,703 days), 1 unscorable (`NO SCORE`). Scope: one seeded demo project, REST-only; not a benchmark of all Jira sites.
 
