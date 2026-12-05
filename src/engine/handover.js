@@ -98,23 +98,24 @@ function packText(view, L = {}) {
   out.push(say('scope', 'Page shows {n} of {m}', { n: shown, m: total }));
   if (v.generatedAt) out.push(say('generated', 'Generated {d}', { d: v.generatedAt }));
 
-  for (const key of ORDER) {
-    const rows = items.filter((r) => (r.route || 'unsorted') === key);
-    const n = counts[key] != null ? counts[key] : rows.length;
-    out.push('');
-    out.push(`## ${say(key, key)} (${n})`);
-    if (!rows.length) {
-      out.push(`- ${say('none', '—')}`);
-      continue;
+  // 三张纸的先后：放行单、问询名单、条目清单。
+  // 第一页就要能回答"今天能不能放行、先去问谁"，28 条明细是附录，不是开场。
+
+  // 放行单：九个勾逐条印，勾不上的带"几条没过"。勾的判据在 engine/release.js，
+  // 这里只负责排版——导出的纸不许比页面多知道一条。
+  const rel = v.release || null;
+  const relLabels = L.relLabels || {};
+  out.push('');
+  out.push(`## ${say('signTitle', 'Release sheet')}${rel ? ` (${rel.passed}/${rel.total})` : ''}`);
+  if (rel && Array.isArray(rel.checks) && rel.checks.length) {
+    for (const c of rel.checks) {
+      out.push(`- [${c.ok ? 'x' : ' '}] ${relLabels[c.id] || c.id}${c.ok ? '' : ` (${c.n})`}`);
     }
-    for (const r of rows) {
-      const bits = [r.issueKey];
-      if (r.authorityOwner) bits.push(r.authorityOwner);
-      if (r.authorityAgeDays != null) bits.push(say('age', '{n} days since last change', { n: r.authorityAgeDays }));
-      if (r.label) bits.push(r.label);
-      out.push(`- ${bits.join(' · ')}`);
-    }
+  } else {
+    out.push(`- ${say('signNone', 'No nine-check data in this payload')}`);
   }
+  out.push(`- ${say('sign', '_____  /  _____  /  _____')}`);
+  if (relLabels.note) out.push(`- ${relLabels.note}`);
 
   // 问询名单：只收 ask 栏，名字与人一一对应，别人不进来。
   const named = items.filter((r) => (r.route || 'unsorted') === ROUTES.ASK && r.authorityOwner);
@@ -132,21 +133,24 @@ function packText(view, L = {}) {
     }
   }
 
-  // 放行单：九个勾逐条印，勾不上的带"几条没过"。勾的判据在 engine/release.js，
-  // 这里只负责排版——导出的纸不许比页面多知道一条。
-  const rel = v.release || null;
-  const relLabels = L.relLabels || {};
-  out.push('');
-  out.push(`## ${say('signTitle', 'Release sheet')}${rel ? ` (${rel.passed}/${rel.total})` : ''}`);
-  if (rel && Array.isArray(rel.checks) && rel.checks.length) {
-    for (const c of rel.checks) {
-      out.push(`- [${c.ok ? 'x' : ' '}] ${relLabels[c.id] || c.id}${c.ok ? '' : ` (${c.n})`}`);
+  for (const key of ORDER) {
+    const rows = items.filter((r) => (r.route || 'unsorted') === key);
+    const n = counts[key] != null ? counts[key] : rows.length;
+    out.push('');
+    out.push(`## ${say(key, key)} (${n})`);
+    if (!rows.length) {
+      out.push(`- ${say('none', '—')}`);
+      continue;
     }
-  } else {
-    out.push(`- ${say('signNone', 'No nine-check data in this payload')}`);
+    for (const r of rows) {
+      const bits = [r.issueKey];
+      if (r.authorityOwner) bits.push(r.authorityOwner);
+      if (r.authorityAgeDays != null) bits.push(say('age', '{n} days since last change', { n: r.authorityAgeDays }));
+      // 行首标签和分组标题重复时不再印第二遍，28 条明细才读得下去。
+      if (r.label && r.label !== say(key, key)) bits.push(r.label);
+      out.push(`- ${bits.join(' · ')}`);
+    }
   }
-  out.push(`- ${say('sign', '_____  /  _____  /  _____')}`);
-  if (relLabels.note) out.push(`- ${relLabels.note}`);
 
   return out.join('\n');
 }

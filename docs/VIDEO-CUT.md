@@ -16,10 +16,10 @@
 | 0:14 | 同一页下滚：行首标签 + 要问的人名 | §2 镜头 3 |
 | 0:28 | issue 面板 `KAN-3`：第一句就是可以直接发出去的话 | §2 镜头 5 |
 | 0:42 | issue 面板 `KAN-11`：`UNVERIFIABLE`，拒绝排序并点名缺哪一段（画面自带 `Sample data`） | §2 镜头 7 |
-| 0:56 | 导出的 `handover-mobl.md`：三张纸、九勾、三个空签名位 | §2 镜头 3 的导出 |
+| 0:56 | 导出的 `handover-mobl.md`：放行单 3/9、九勾、三个空签名位、问询名单在前，28 条明细在后 | §2 镜头 3 的导出 |
 | 1:10 | 收尾卡：30 items · 28 with no record · 1 record 1,703 days old | §2 镜头 9 |
 
-重录：`python preview/video/build-handover.py`（读 `preview/shot-*.png`，画面改了就重拍那几张）。**Devpost 的 Video 字段仍需 YouTube public 链接**，本文件是仓库内的可播版本，不是赛事合规版本。
+重录：`python preview/video/build-handover.py`（读 `preview/shot-*.png`，画面改了就重拍那几张）。0:56 那张 `shot-doc.png` 不是手画的：`python preview/video/make-doc-shot.py` 直接渲染 `preview/pack-en.md`，导出物变了画面就跟着变，`test/pack-cli.test.js` 会拦住两者不一致。**Devpost 的 Video 字段仍需 YouTube public 链接**，本文件是仓库内的可播版本，不是赛事合规版本。
 ## 1. 成片规格（硬约束）
 
 | 项 | 规格 | 依据 |

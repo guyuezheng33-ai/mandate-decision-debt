@@ -11,9 +11,9 @@ Mandate is a Forge app for Jira that reads the record behind each item and sorts
 
 **The 60-second path (judge-facing, no install required to follow):**
 
-1. Open the project page. A counts strip reads `0 pick up · 1 on record · 28 ask first · 1 unsorted` on the 30-item MOBL sample — the same numbers the JSON audit prints.
+1. Open the project page. A counts strip reads `0 pick up · 1 ask first · 28 on record · 1 cannot sort` on the 30-item MOBL sample — the same numbers the JSON audit prints.
 2. Each row carries its route label, the person to ask, and the age of the record. The score sits at the bottom of the row, folded away.
-3. Press **Copy handover pack** (or download `.md`). One file, three sheets: the pick-up list, the nine-check release sheet (3 of 9 pass on MOBL, and the six that fail are named), and the ask-first list with names attached.
+3. Press **Copy handover pack** (or download `.md`). One file, three sheets in the order a successor reads them: the nine-check release sheet (3 of 9 pass on MOBL, and the six that fail are named), the ask-first list with the one name this run can actually name, then the item list.
 4. Nothing is written to Jira. The only write verb in `src/` ships commented out, and `npm run marketplace` asserts it.
 
 **The boundary, in one line:** when a record cannot be read, Mandate does not score the item — it prints `UNVERIFIABLE · NO SCORE` and names the missing scope. Refusing is the honest output.
@@ -32,7 +32,7 @@ Canonical definition (formal model, category, value, proof obligations): [`docs/
 
 Built for Atlassian Codegeist 2026. Primary user: the **delivery lead** — someone running several workstreams who has to explain "why is this being built" every week.
 
-**What changes for that person, in one week.** Before: the new owner opens 30 items on Monday and asks 28 questions in chat, because 28 of them carry no record of who approved what — and the answers come back as opinion, per person, again next quarter. After: one page reads `0 pick up · 1 ask this person · 28 need a signature first`, with five names attached and the six failed checks named, so the first conversation is "sign this" instead of "what is this". The pack is a file, so the next person who inherits the project gets the same page without the meeting — and any team can produce it from their own run JSON with `npm run pack`, no install.
+**What changes for that person, in one week.** Before: the new owner opens 30 items on Monday and asks 28 questions in chat, because 28 of them carry no record of who approved what — and the answers come back as opinion, per person, again next quarter. After: one page reads `0 pick up · 1 ask this person · 28 need a signature first`, with the one name the record actually names and the six failed checks named, so the first conversation is "sign this" instead of "what is this". The pack is a file, so the next person who inherits the project gets the same page without the meeting — and any team can produce it from their own run JSON with `npm run pack`, no install.
 
 Architecture (read path, write path, offline evaluation): [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
@@ -110,7 +110,7 @@ In one line: **it never reports "not there" when the truth is "could not see".**
 ## Run it (no Forge CLI, no site required)
 
 ```bash
-npm run verify       # 289 assertions, one line of output
+npm run verify       # 292 assertions, one line of output
 npm run seed:dry     # self-test for the seed grader (fictional samples)
 npm run preview      # renders preview/panel.html — open it in a browser
 npm run ui:build     # bundles the real Forge panel UI (esbuild)
@@ -147,7 +147,7 @@ verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 7/7  compact 10/10  contr
                    data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 3/3
                    hardening 11/11  hydrate-batch 6/6  ports 20/20  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
-                   |  total 289/289  => PASS
+                   |  total 292/292  => PASS
 bench  500 items × 3 lenses · 1500 scores · p50 29–43ms across repeated runs (7 rounds each, budget 300ms) · aggregate ~930KB → project payload 3KB (cap 200KB)
        issue payload max 3KB avg 2KB · single-score p95 ≈0.02ms
 ```
@@ -177,7 +177,7 @@ src/
 ├─ agent/      Rovo agent prompt + the three action handlers (same contract as the panel)
 ├─ ui/         the Forge panel + project page (custom UI, bundled with esbuild)
 └─ fixtures/   KAN-3 drift · KAN-7 conflict · KAN-9 no mandate · KAN-11 all unknown · KAN-20 lens difference
-test/          289 assertions · 36 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
+test/          292 assertions · 36 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
 verify.js      one command for everything
 ```
 

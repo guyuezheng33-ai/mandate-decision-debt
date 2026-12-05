@@ -77,6 +77,17 @@ test('卡面写的分母与 live 跑批文件一致', () => {
   assert.equal(missing + stale + unknown, run.rows.length, '三分类之和与行数不符');
 });
 
+test('卡面不写死人头数，也不承诺页面上没有的东西', () => {
+  // 主题卡曾经写着"5 个人、每人一个问题"，而 MOBL 这一跑只点得出 1 个名字，
+  // 页面上也没有"每人一个问题"这一栏。名单有几条由跑批决定，卡面只许描述形状。
+  const card = read('PRODUCT.md');
+  const line = card.split('\n').find((l) => l.includes('**The object the user gets**')) || '';
+  assert.ok(line, '主题卡缺 The object 一行');
+  assert.equal(/\b\d+\s+names\b/i.test(line), false, `卡面写死了人数：${line}`);
+  const pack = read('src/engine/handover.js');
+  assert.match(pack, /askList/, '导出里没有问询名单');
+});
+
 test('卡面说的"能导出"与代码一致', () => {
   const card = read('PRODUCT.md');
   assert.ok(!/not implemented/i.test(card), '主题卡还写着导出未实现');

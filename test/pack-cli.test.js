@@ -24,6 +24,24 @@ test('包里有三张纸：清单、放行单、问询名单', () => {
   assert.match(text, /## Release sheet \(3\/9\)/);
 });
 
+test('放行单与名单排在那 28 条明细之前（第一页就说清能不能放行、先去问谁）', () => {
+  const run = JSON.parse(fs.readFileSync(RUN, 'utf8'));
+  const { text } = buildPack(run, 'en');
+  const at = (re) => text.search(re);
+  assert.ok(at(/## Release sheet/) < at(/## Get it on record/), '放行单在明细前');
+  assert.ok(at(/## Who to ask/) < at(/## Get it on record/), '名单在明细前');
+});
+
+test('入库的 preview/pack-en.md 与 CLI 现算的一致', () => {
+  // 演示片 0:56 与评委点开的示例文件都指向这份 md：
+  // 它一旦落后于引擎，画面上的"三张纸"就变成了文案。跑 npm run pack 即可修好。
+  const run = JSON.parse(fs.readFileSync(RUN, 'utf8'));
+  const { text } = buildPack(run, 'en');
+  const onDisk = fs.readFileSync(path.join(__dirname, '..', 'preview', 'pack-en.md'), 'utf8');
+  assert.equal(onDisk.replace(/\r\n/g, '\n').trimEnd(), `${text}`.trimEnd());
+  assert.match(onDisk, /## Release sheet \(3\/9\)/);
+});
+
 test('30 条一条不少，计数与跑批一致', () => {
   const run = JSON.parse(fs.readFileSync(RUN, 'utf8'));
   const { view, text } = buildPack(run, 'en');

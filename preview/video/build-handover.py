@@ -62,8 +62,8 @@ def frame(img, caption, tag, right=None, zoom=True, t=0.0, dur=1.0):
 
 pack_top = card(shot('shot-top.png').crop((0, 0, 1880, 1500)), width=1240)
 pack_rows = card(shot('shot-rows.png').crop((0, 0, 1880, 1500)), width=1240)
-panel3 = card(shot('shot-kan3.png').crop((24, 20, 1356, 700)), width=680)
-panel11 = card(shot('shot-kan11.png').crop((24, 20, 1356, 700)), width=680)
+panel3 = card(shot('shot-kan3.png').crop((24, 20, 1356, 900)), width=680)
+panel11 = card(shot('shot-kan11.png').crop((24, 20, 1356, 900)), width=680)
 doc = card(shot('shot-doc.png').crop((0, 0, 1960, 1400)), width=1180)
 
 
@@ -73,7 +73,7 @@ def s1(t, dur):
 
 
 def s2(t, dur):
-    return frame(pack_rows, "One read per item: pick up, ask first, get it on record — with a name.",
+    return frame(pack_rows, "One read per item: pick up, ask first, or get it on record.",
                  "MOBL · the same page, one screen down", "28 of 30 carry no record", t=t, dur=dur)
 
 
@@ -100,7 +100,7 @@ def s4(t, dur):
 
 
 def s5(t, dur):
-    return frame(doc, "The pack leaves the screen as one file: three sheets, nine checks, three blank lines.",
+    return frame(doc, "One file leaves the screen: the items, the nine checks, the names.",
                  "handover-mobl.md", "0 pick up · 1 ask first · 28 on record", t=t, dur=dur)
 
 
