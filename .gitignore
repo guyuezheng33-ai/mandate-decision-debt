@@ -5,7 +5,9 @@ logs/
 *.log
 .DS_Store
 preview/ui-harness.js
-preview/video/
+preview/video/*
+!preview/video/build-handover.py
+!preview/video/handover-pack-80s.mp4
 preview/_tmp*
 preview/frame*.png
 preview/fix*.png

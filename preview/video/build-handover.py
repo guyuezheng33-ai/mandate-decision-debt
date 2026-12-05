@@ -1,0 +1,160 @@
+# Build the 80s Handover Pack demo: real screen captures only, captions burned in, no narration.
+# Every frame comes from the shipped UI rendered against runs/real-audit-mobl-30.json (MOBL)
+# or the panel fixtures (KAN-3 / KAN-11, labelled 'Sample data' by the product itself).
+import os, sys, subprocess
+from PIL import Image, ImageDraw, ImageFont
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build as B  # reuse fonts, bg, shadow_card, caption_band, ease
+
+W, H, FPS = B.W, B.H, B.FPS
+ROOT = os.path.dirname(os.path.abspath(__file__))
+PREV = os.path.dirname(ROOT)
+OUT = os.path.join(ROOT, 'handover-pack-80s.mp4')
+FF = r'C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v9.0.2.exe'
+
+CARD_W = 1460
+TOP_Y = 92
+BG = B.bg_dark()
+
+
+def shot(name):
+    return Image.open(os.path.join(PREV, name)).convert('RGB')
+
+
+def card(img, width=CARD_W):
+    r = width / img.width
+    return img.resize((width, int(img.height * r + 1)), Image.LANCZOS)
+
+
+def label(im, txt, right=None):
+    d = ImageDraw.Draw(im)
+    f = B.font('sansb', 20)
+    B.text(d, (CARD_W_X, TOP_Y - 34), txt.upper(), f, (120, 132, 148), tracking=1.6)
+    if right:
+        B.text(d, (CARD_W_X + CARD_W, TOP_Y - 34), right, B.font('sans', 20), (96, 108, 124), anchor='ra')
+
+
+CARD_W_X = (W - CARD_W) // 2
+
+
+def motion(img, t, dur, amount=0.035):
+    """Slow push-in: crop a shrinking window, then resize back to card size."""
+    k = B.ease(t / dur) * amount
+    w, h = int(img.width * (1 - k)), int(img.height * (1 - k))
+    x = (img.width - w) // 2
+    y = int((img.height - h) * 0.35)
+    return img.crop((x, y, x + w, y + h)).resize(img.size, Image.LANCZOS)
+
+
+def frame(img, caption, tag, right=None, zoom=True, t=0.0, dur=1.0):
+    base = BG.copy().convert('RGBA')
+    c = motion(img, t, dur) if zoom else img
+    max_h = H - 128 - TOP_Y - 40
+    if c.height > max_h:
+        # tall panel shots: crop from the top, keep the first screen
+        c = c.crop((0, 0, c.width, max_h))
+    B.shadow_card(base, c, (CARD_W_X, TOP_Y), radius=12, border=(52, 60, 72), shadow=0.5)
+    label(base, tag, right)
+    base = B.caption_band(base.convert('RGBA'), caption)
+    return base.convert('RGB')
+
+
+pack_top = card(shot('shot-top.png').crop((0, 0, 1880, 1500)), width=1240)
+pack_rows = card(shot('shot-rows.png').crop((0, 0, 1880, 1500)), width=1240)
+panel3 = card(shot('shot-kan3.png').crop((24, 20, 1356, 700)), width=680)
+panel11 = card(shot('shot-kan11.png').crop((24, 20, 1356, 700)), width=680)
+doc = card(shot('shot-doc.png').crop((0, 0, 1960, 1400)), width=1180)
+
+
+def s1(t, dur):
+    return frame(pack_top, "Monday: thirty items are moving, and no note says which are safe.",
+                 "MOBL · project page", "30 items · 0 can be picked up", t=t, dur=dur)
+
+
+def s2(t, dur):
+    return frame(pack_rows, "One read per item: pick up, ask first, get it on record — with a name.",
+                 "MOBL · the same page, one screen down", "28 of 30 carry no record", t=t, dur=dur)
+
+
+def centered(img, caption, tag, t, dur):
+    base = BG.copy().convert('RGBA')
+    c = motion(img, t, dur, 0.03)
+    x = (W - c.width) // 2
+    y = max(TOP_Y + 10, (H - 128 - c.height) // 2)
+    B.shadow_card(base, c, (x, y), radius=12, border=(52, 60, 72), shadow=0.5)
+    d = ImageDraw.Draw(base)
+    B.text(d, (W / 2, y - 34), tag.upper(), B.font('sansb', 20), (120, 132, 148), tracking=1.6, anchor='ma')
+    base = B.caption_band(base.convert('RGBA'), caption)
+    return base.convert('RGB')
+
+
+def s3(t, dur):
+    return centered(panel3, "The panel opens with the sentence you can send: ask Alice Ng.",
+                    "issue panel · KAN-3", t, dur)
+
+
+def s4(t, dur):
+    return centered(panel11, "An unreadable record is not clean: it refuses to sort, and names the gap.",
+                    "issue panel · KAN-11 · sample data", t, dur)
+
+
+def s5(t, dur):
+    return frame(doc, "The pack leaves the screen as one file: three sheets, nine checks, three blank lines.",
+                 "handover-mobl.md", "0 pick up · 1 ask first · 28 on record", t=t, dur=dur)
+
+
+def s6(t, dur):
+    base = BG.copy().convert('RGBA')
+    d = ImageDraw.Draw(base)
+    k = B.ease(t / 1.4)
+    y = int(H * 0.30 + (1 - k) * 24)
+    B.text(d, (W / 2, y), "MANDATE", B.font('sansb', 92), (255, 255, 255), tracking=8, anchor='ma')
+    B.text(d, (W / 2, y + 118), "Handover Pack for Jira", B.font('sansl', 44), (168, 180, 196), anchor='ma')
+    rows = [
+        ("30 items · 28 with no record · 1 record 1,703 days old", (226, 232, 240)),
+        ("read-only · deterministic · no model in the path", (140, 152, 168)),
+        ("a site we do not own: 30 of 30 refused, not guessed", (140, 152, 168)),
+    ]
+    yy = y + 210
+    for txt, col in rows:
+        B.text(d, (W / 2, yy), txt, B.font('sans', 30), col, anchor='ma')
+        yy += 54
+    return base.convert('RGB')
+
+
+SCENES = [s1, s2, s3, s4, s5, s6]
+DURS = [14.0, 14.0, 14.0, 14.0, 14.0, 10.0]
+
+
+def render():
+    total = sum(DURS)
+    cmd = [FF, '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+           '-t', f'{total:.3f}', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20',
+           '-pix_fmt', 'yuv420p', '-movflags', '+faststart', OUT]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    n = int(round(total * FPS))
+    starts, acc = [], 0.0
+    for d in DURS:
+        starts.append(acc); acc += d
+    for f in range(n):
+        tg = f / FPS
+        i = 0
+        while i + 1 < len(DURS) and tg >= starts[i + 1]:
+            i += 1
+        local = tg - starts[i]
+        img = SCENES[i](local, DURS[i])
+        if i + 1 < len(DURS) and local > DURS[i] - 0.36:
+            a = B.ease((local - (DURS[i] - 0.36)) / 0.36)
+            nxt = SCENES[i + 1](0.0, DURS[i + 1])
+            img = Image.blend(img.convert('RGB'), nxt.convert('RGB'), a * 0.85)
+        proc.stdin.write(img.convert('RGB').tobytes())
+        if f % 240 == 0:
+            print(f'{f}/{n} {tg:.1f}s', flush=True)
+    proc.stdin.close()
+    proc.wait()
+    print('video', OUT, os.path.getsize(OUT), 'total', round(total, 2))
+
+
+if __name__ == '__main__':
+    render()

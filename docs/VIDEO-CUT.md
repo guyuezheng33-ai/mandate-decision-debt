@@ -1,9 +1,25 @@
-# VIDEO-CUT · 90s 评审视频剪辑点（脚本与分镜，不导出成片）
+# VIDEO-CUT · 评审视频剪辑点（脚本与分镜）
+
+> **已录成 80 秒字幕版**：见 §0。§2 仍是旁白版分镜，未录。
 
 > 基线 2026-11-28。本文件只给时间轴、旁白要点、字幕要点、素材来源与重做标记；**不在此导出 MP4**。
 > 每个画面数字都能回查到 `runs/real-audit-mobl-30.json` 或 `docs/GALLERY.md`；回查不到的结论标「未验证」。
 > 旧成片 `preview/video/mandate-90s.mp4`（88.08s · 9 场景）与本计划的差异见 §3。
 
+## 0. 已录成的版本（2026-12-05）
+
+`preview/video/handover-pack-80s.mp4`：80 秒 · 1920×1080 · 24fps · H.264 · **无旁白、字幕烧录**。六段，全部是已上线界面按 `runs/real-audit-mobl-30.json` 渲染的实拍帧，不是重绘：
+
+| 时间 | 画面 | 对应本文件镜头 |
+|---|---|---|
+| 0:00 | `MOBL` 项目页：计数带 `0 / 1 / 28 / 1` + 30 行单列表 | §2 镜头 1–2 |
+| 0:14 | 同一页下滚：行首标签 + 要问的人名 | §2 镜头 3 |
+| 0:28 | issue 面板 `KAN-3`：第一句就是可以直接发出去的话 | §2 镜头 5 |
+| 0:42 | issue 面板 `KAN-11`：`UNVERIFIABLE`，拒绝排序并点名缺哪一段（画面自带 `Sample data`） | §2 镜头 7 |
+| 0:56 | 导出的 `handover-mobl.md`：三张纸、九勾、三个空签名位 | §2 镜头 3 的导出 |
+| 1:10 | 收尾卡：30 items · 28 with no record · 1 record 1,703 days old | §2 镜头 9 |
+
+重录：`python preview/video/build-handover.py`（读 `preview/shot-*.png`，画面改了就重拍那几张）。**Devpost 的 Video 字段仍需 YouTube public 链接**，本文件是仓库内的可播版本，不是赛事合规版本。
 ## 1. 成片规格（硬约束）
 
 | 项 | 规格 | 依据 |
