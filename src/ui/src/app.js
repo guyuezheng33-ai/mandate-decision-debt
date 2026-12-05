@@ -427,12 +427,8 @@ function projectCoverageText(d) {
   return [gap, flagged, part].filter(Boolean).join(' · ') + degraded;
 }
 
-function projectRows(d) {
-  if (!d) return '';
-  if (!d.items || !d.items.length) return `<div class="empty">${esc(t().projectEmpty)}</div>`;
-  return `<div class="plist">${d.items
-    .map((i) => {
-      const unknown = i.grade === 'unknown' || i.debt == null;
+function projectRow(i) {
+  const unknown = i.grade === 'unknown' || i.debt == null;
       const missing = i.missing && i.missing.length
         ? `${t().notVisible}${i.missing.map((e) => (t().edgeNames && t().edgeNames[e]) || e).join(t().join || ', ')}`
         : t().noFinding;
@@ -465,8 +461,32 @@ function projectRows(d) {
         <span class="pgrade ${esc(unknown || thin ? 'unknown' : i.grade)}">${esc(unknown ? t().noScore : thin ? t().partialGrade : gradeLabel(i.grade))}</span>
         <span class="plabel">${verdict}${esc(rowLabel)}</span>
       </div>`;
-    })
-    .join('')}</div>`;
+}
+
+/**
+ * 三栏：pick / ask / hold / unsorted。
+ * 分组依据是 payload 里每条自带的 route（引擎投影），界面不重新判一遍。
+ * 第一栏空着也要显示"0 条"——接手第一天最常见的结果就是没有一条能直接干。
+ */
+function projectRows(d) {
+  if (!d) return '';
+  if (!d.items || !d.items.length) return `<div class="empty">${esc(t().projectEmpty)}</div>`;
+  const pack = d.pack && d.pack.counts ? d.pack.counts : null;
+  const labels = t().pack || {};
+  if (!pack) return `<div class="plist">${d.items.map(projectRow).join('')}</div>`;
+  const order = ['pick', 'ask', 'hold', 'unsorted'];
+  const sections = order.map((key) => {
+    const rows = d.items.filter((i) => (i.route || 'unsorted') === key);
+    const n = String(labels.count || '{n}').replace('{n}', rows.length);
+    return `<section class="packsec ${key}">
+      <div class="packhead"><span class="packlabel">${esc(labels[key] || key)}</span><span class="packcount">${esc(n)}</span></div>
+      <div class="plist">${rows.length ? rows.map(projectRow).join('') : `<div class="packempty">—</div>`}</div>
+    </section>`;
+  });
+  const who = pack.askWho && pack.askWho.length
+    ? `<div class="packwho">${esc(labels.ask || 'Ask first')} · ${esc(pack.askWho.join(' · '))}</div>`
+    : '';
+  return sections.join('') + who;
 }
 
 function projectLegend(d) {

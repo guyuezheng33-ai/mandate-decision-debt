@@ -1,5 +1,12 @@
 {
   "en": {
+    "pack": {
+      "pick": "Pick up",
+      "ask": "Ask first",
+      "hold": "Do not touch",
+      "unsorted": "Cannot sort",
+      "count": "{n} items"
+    },
     "title": "Mandate",
     "subtitle": "Every work item should be able to say who authorised it, in which document, and when — and whether that still holds.",
     "loadFailed": "Could not read the evidence chain",
@@ -164,6 +171,13 @@
     "partialLabel": "missing "
   },
   "zh": {
+    "pack": {
+      "pick": "能接着干",
+      "ask": "先问谁",
+      "hold": "别动",
+      "unsorted": "没法分",
+      "count": "{n} 条"
+    },
     "title": "Mandate · 决策台账",
     "subtitle": "每条工作项都应当能说出是谁、在哪份文档、什么时候授权了它——以及今天是否仍然成立。",
     "loadFailed": "读不到依据链",

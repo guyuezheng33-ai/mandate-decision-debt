@@ -9,6 +9,8 @@ const MAX_PAYLOAD_BYTES = 200 * 1024;
 const HARD_LIMIT_BYTES = 1024 * 1024;
 const MAX_STR = 240;
 
+const { packOf, routeOf } = require('../engine/handover');
+
 function byteSize(value) {
   return Buffer.byteLength(typeof value === 'string' ? value : JSON.stringify(value), 'utf8');
 }
@@ -135,7 +137,7 @@ function compactIssue(summary, { maxFlags = 6 } = {}) {
 
 /** 项目级 payload：只带 top N。 */
 function compactProject(agg, { maxItems = 10 } = {}) {
-  return {
+  const view = {
     ok: true,
     projectKey: agg.projectKey,
     profile: agg.profile,
@@ -214,6 +216,12 @@ function compactProject(agg, { maxItems = 10 } = {}) {
       };
     }),
   };
+  // 三栏是 items 的纯投影：界面不再自己判一次，同一份 payload 走到哪个入口都一样。
+  // 每条自带 route，不另复制一份条目数组，payload 不会因此翻倍。
+  view.items = view.items.map((row) => ({ ...row, route: routeOf(row) }));
+  const pack = packOf(view.items);
+  view.pack = { counts: pack.counts, askWho: pack.askWho, complete: pack.complete };
+  return view;
 }
 
 /**
