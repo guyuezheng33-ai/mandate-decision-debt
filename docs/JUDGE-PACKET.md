@@ -4,7 +4,7 @@
 
 ## 摘要（≤300 字）
 
-Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档、何时授权，今天是否仍成立。引擎用三值证据（仅 absent 触发断言）评估六条判据，命中权重之和为 0–100 决策债；三套口径共用同一纯函数引擎，面板、agent、MCP、audit 四端同判决，打分路径无外部模型。工程线绿：292 条断言全过、ci exit 0、marketplace 9/9。live 租户 30 条：28 missing、1 stale（MOBL-57，1703 天）、1 unknown。真人 pilot、真实标签校准、YouTube 公网视频未完成（owner 项）；Marketplace 已提交审核待 approval；权重未校准，不声称准确率。
+Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档、何时授权，今天是否仍成立。引擎用三值证据（仅 absent 触发断言）评估六条判据，命中权重之和为 0–100 决策债；三套口径共用同一纯函数引擎，面板、agent、MCP、audit 四端同判决，打分路径无外部模型。工程线绿：305 条断言全过、ci exit 0、marketplace 9/9。live 租户 30 条：28 missing、1 stale（MOBL-57，1703 天）、1 unknown。真人 pilot、真实标签校准、YouTube 公网视频未完成（owner 项）；Marketplace 已提交审核待 approval；权重未校准，不声称准确率。
 
 ## 官方五维自检（2026 规则原文 → 本作证据 → 可核对位置）
 
@@ -22,7 +22,7 @@ Mandate 是 Jira 工作项授权审计应用：每条说清谁、在哪份文档
 
 | 主张 | 文件 / 命令 | 实测输出（本地复跑 2026-12-01；30 条 live 跑批为 2026-11-28） |
 |---|---|---|
-| 断言全过，无回归 | `node verify.js`；`docs/verification.md` | `total 292/292  => PASS`（36 suites） |
+| 断言全过，无回归 | `node verify.js`；`docs/verification.md` | `total 305/305  => PASS`（38 suites） |
 | 工程一键闸门通过 | `npm run ci` | exit 0；manifest OK（3 actions · 4 functions · 3 scopes）；bench 500×3 口径 1500 分，p50 29–43ms（多次复跑，预算 300ms） |
 | 上架工程自检就绪 | `npm run marketplace` | 工程 9/9 · 账号待填 0 → READY |
 | 三值证据：unknown 抑制断言、不报假 clear | `src/engine/tri.js`、`rules.js`；`test/tri.test.js`、`rules.test.js` | 6/6、27/27 pass；全不可知时六条规则全抑制 |
