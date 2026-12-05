@@ -6,9 +6,10 @@
 `node tools/sync-counts.js --check` 会拒绝相反陈述（D8）。数字类事实以 `docs/verification.md`
 与 `npm run check` 的真实输出为准，本文件只记状态，不手抄断言数。
 
-| 事实 | 状态（2026-12-04） | 谁来做 |
+| 事实 | 状态（2026-12-05） | 谁来做 |
 |---|---|---|
 | 断言与闸门 | 288 条断言全过（verify ×2 一致）；`npm run ci` exit 0；full-check 11/12——唯一 FAIL 为 submission（videoHost 待 YouTube public 链接）；校准文档与工具已裁撤，docs 闸门不再有 DRIFT；marketplace 9/9、matrix:live MOBL-57 四端全等 PASS | 纯工程线已绿；FAIL 均为 owner 项，见下 |
+| 演示片（12-05） | **已录成 80 秒可播版**：`preview/video/handover-pack-80s.mp4`（1920×1080 · 24fps · H.264 · 无旁白 · 字幕烧录 · 5.8 MB），六段全部由已上线界面按 `runs/real-audit-mobl-30.json` 渲染，fixture 镜头自带 `Sample data`；README 首行与 `docs/VIDEO-CUT.md` §0 已对应。Devpost 的 Video 字段仍需 YouTube public 链接，`videoHost` 闸门照旧 FAIL | owner 上传 public 后回填 07 Video 槽 |
 | 视频 | 10 镜头本地成片已按 `docs/VIDEO-CUT.md` 重建并抽帧 QC：`preview/video/mandate-90s.mp4`（82.6s · 1920×1080 · 24fps · H.264+AAC · 英文旁白 + 烧录字幕）；首帧真实 Jira 页面、差异化前置、KAN-11 NO SCORE 持续标 `Sample data`、audit 条 30/28/1/1。合规项达标；已知观感短板：live 截图带中文 Jira chrome、部分右栏与面板事实重复、个别卡片底部被字幕带遮、四端为示意图非 live 录屏。**YouTube public 上传待办**（赛事硬要求，Unlisted/非 YouTube 不合规）；07 Video 为待粘贴槽，videoHost 闸门按设计 FAIL | owner 审片后上传 public 并把 07 Video 字段换成 YouTube watch URL；是否重录/重剪由 owner 拍板 |
 | 截图 | gallery 5 张 live + 封面已落盘（00-cover / 01-receipt / 02-checks / 03-no-record / 04-live-context / 05-second-site-kan1），fixture 已移除、gallery 闸门 PASS；项目页完整表与 MOBL-27 面板图为可选补图 | 可选补图由 owner 决定 |
 | 视频排版修复（12-04） | scene7 `NO SCORE` 120pt 实测溢出 6px 已改 108pt，`rev-56-fixed.png` 单帧验证无裁切；**成片未重渲染**（本环境无 imageio_ffmpeg），旧片哈希 `845b535bf…` 仍在用 | 在有 ffmpeg 的环境重跑 `python preview/video/build.py` 并重抽帧 QC，不计入已完成 |
