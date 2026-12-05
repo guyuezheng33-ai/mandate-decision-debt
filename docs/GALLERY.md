@@ -14,13 +14,27 @@ image below is a real screen capture; none is a fixture passed off as live.
 | `04-live-context-mobl57.png` | `preview/real-screen-mobl57-en.png` | MOBL-57 full-screen in real Jira context (receipt panel + issue chrome) | live |
 | `05-second-site-kan1.png` | `preview/real-panel-kan1-second-site.png` (same bytes as the gallery file; captured at `guyuezheng33.atlassian.net/browse/KAN-1`, 2026-12-01) | KAN-1 on a fresh tenant: NO RECORD receipt, 0 authority records, coverage 1/3, source rest | live |
 
-## Why no live project-page image in the gallery
+## These five captures predate the current build (2026-12-05)
 
-The project page module is live on MOBL, but on this tenant it renders partial evidence
-(`E_PARTIAL`) and marks unconfirmed items `unknown` rather than inventing a score. That
-honest-degradation state is preserved as evidence in `preview/real-project-live2.png`,
-not promoted to a gallery hero image. The five gallery captures above are the issue-level
-receipts, which render fully.
+They are real captures and the data in them is real, but the layout is not what a judge
+installs today. The 2026-12-05 build replaced the single authority receipt with the
+three-route handover pack (counts strip, one list, exported `handover-<project>.md`), so a
+reshoot is required before these images can be called current. Two things block it, both
+on the owner side: the tenants still run the 6.14 build (a new version has to be deployed
+and the install upgraded), and the capture needs the logged-in Jira session.
+
+Do not paper over the gap by relabelling: an image from the old build stays a true
+statement about that build, and this file says which build it is.
+
+## Why the project page is still not a gallery hero
+
+The old reason was a real bug: on this tenant the project page rendered `E_PARTIAL` — a
+degraded port returned rows but could not prove a single edge, and the layer above read
+"no rows" instead of "no evidence". That was fixed in `src/ports/chain.js`
+(`usableList.length ? usableList : fbAll`, covered by `test/chain.test.js`), so the project
+page now renders its rows. The five captures here simply predate the fix. Until they are
+reshot, the project page is presented in the demo video instead: 0:00 shows MOBL on the
+live tenant, 0:49 shows a real anonymous run against `issues.apache.org/jira`.
 
 ## Fixture frames in the demo video (not in the gallery)
 

@@ -165,6 +165,10 @@ permissions:
     # Teamwork Graph：按对象粒度授权，缺一个就降级而不是报错
     - read:graph:issue:jira
     - read:graph:user:atlassian
+    # 不申请 read:graph:page:confluence：2026-11-24 在真站点上试过，Jira 侧拿不到
+    # 跨产品 Confluence 令牌（401 / 500 UNAVAILABLE_TOKEN_ERROR，整条链跟着报错），
+    # 撤掉才恢复。代价是 decisions 边永久 scope-missing —— 这个缺口在
+    # test/scope-coverage.test.js 里显式登记，不允许当作"漏写"悄悄补回去。
     # team scope 不申请：P6 只数复核痕迹里的具体人，不需要团队名册；
     # 没有代码消费的权限不写在 manifest 里（评审会问"你要它干什么"）。
     # - read:graph:team:atlassian

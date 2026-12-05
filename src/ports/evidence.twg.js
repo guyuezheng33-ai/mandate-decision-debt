@@ -214,4 +214,4 @@ function createTwgPort({ query, available = true, scopes = [], cache = null, tim
   };
 }
 
-module.exports = { createTwgPort, QUERY, toBundle, capabilitiesOf, TIMEOUT, MAX_SCAN };
+module.exports = { createTwgPort, QUERY, toBundle, capabilitiesOf, EDGE_SCOPE, TIMEOUT, MAX_SCAN };

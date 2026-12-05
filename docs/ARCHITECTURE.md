@@ -56,7 +56,7 @@ graph TB
 
 ## 读路径
 
-1. 入口只读：`read:jira-work`、`read:graph:issue:jira`、`read:graph:page:confluence`、`read:graph:user:atlassian`。
+1. 入口只读：`read:jira-work`、`read:graph:issue:jira`、`read:graph:user:atlassian`。**没有** `read:graph:page:confluence`：Jira 托管的 Forge app 拿不到跨产品令牌（真站点 401 / 500 UNAVAILABLE_TOKEN_ERROR），decisions 边因此永久 `unknown('scope-missing')`，这条缺口登记在 `test/scope-coverage.test.js`。决策依据改从 Jira issue 正文里的 `MANDATE / approved / owner` 记录读，日期能被真算出来，页链接仍算一条记录但日期保持 `unknown`。
 2. 每个 issue 装配成 `bundle`：issue 字段 + 决策页正文（ADF 转文本）+ goal + reviewer 关系。
 3. 六条判据逐条返回三值 `present / absent / unknown`；只有 `absent` 才能触发 finding。
 4. `score.js` 把 finding 加权到 0–100，并给出 `grade` 与 `ceiling`。
