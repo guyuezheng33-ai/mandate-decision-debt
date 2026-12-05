@@ -80,3 +80,19 @@
 - **trust 徽章**（Runs on Atlassian / Bug Bounty）：未 enroll；免费 app 非必需，不阻塞。
 - **manifest action 描述**里示例 issue 仍写 `KAN-3`，属内部 action metadata，不在 listing 前台展示；不影响审查。
 - 若 review 被明确拒绝且 12-22 前无法重提，才撤 Best Marketplace 勾选；在途/已提交都保留勾选。
+
+## D. 现在最要紧的一件：评委装到的 6.14.0 里没有 v2 界面（2026-12-05 核对）
+
+- 送审版本 **6.14.0 / build 6014000**，建于 12-01。
+- 之后 `src/` 有 **6 次**提交，最后一次 12-05 13:40（`747fad2`）。计数带、接手包导出、行动优先面板、放行单九勾——07 与视频里讲的全部界面，都在这 6 次里。
+- `manifest.yml` 没有 version 字段，Forge 版本号只来自 `forge version create`；仓库里查不到任何 6.15.0，说明 **v2 从未建成可发布版本**。
+- Marketplace 的 Try it out 装的是**已发布版本**，不是环境里的最新 build。所以 `forge deploy -e production` 不够：评委看到的仍是 6.14.0 的旧界面（"Authority receipt"），与视频、07 说的不是同一个产品。
+
+**要做的（约 30 分钟，需在已登录 forge CLI 的机器上）**
+
+1. `forge version create 6.15.0`（在仓库根目录，CI 已是绿的，`node verify.js` 292/292）。
+2. Developer Console → 版本列表确认 6.15.0 出现，填 changelog：`Handover pack: project-level release sheet, who to ask, item routes; action-first issue panel.`
+3. Submit for review。注意：这会把在途的 6.14.0 替换掉，审核排队重来——所以现在提，比 12-20 提好（judging 2027-01-05 才开始）。
+4. 过审后回填 STATUS 第 32 行的版本号，并把第 18/19 行的 gallery 换成 live v2 截图。
+
+**兜底**：若 12-20 前 6.15.0 仍未过审，Devpost 的 Try it out 说明里必须写明"Marketplace 当前可安装版本为 6.14.0；v2 界面见演示片 0:00–1:20 与 gallery"，不能让评委以为装上的就是视频里那个。
