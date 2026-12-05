@@ -111,7 +111,7 @@ site study and would be a fabricated number at this stage.
 
 Full protocol and consent language: [`../08_真人测评协议.md`](../08_真人测评协议.md).
 Runnable kit in [`../pilot/`](../pilot/): `scorecard.csv` (20 rows), `ground-truth.csv`
-(researcher-filled, source-backed), `CONSENT.md`, `TIMING-SHEET.md`, `testers/P-TEMPLATE.md`,
+(researcher-filled, source-backed), `CONSENT.md`, `TIMING-SHEET.md`, `pilot/testers/P-TEMPLATE.md`,
 `quotes.md`. The row count is the gate: `pilot/scorecard.csv` stands at **0/20 rows filled** (2026-11-28, unchanged), so no comparison or percentage is written until real rows exist. The validator script was removed on 2026-12-05 with the rest of the unrun-pilot tooling — an empty sheet plus this paragraph is the honest state, a checker that always prints INCOMPLETE is not.
 
 Design in one paragraph: five participants, each handling **four tasks** (20 observations total,

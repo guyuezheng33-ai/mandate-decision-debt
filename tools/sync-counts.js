@@ -34,7 +34,6 @@ const FILES = [
   path.join(DESKTOP, '09_数据包回灌_变更说明.md'),
   path.join(DESKTOP, '10_评审打分表.md'),
   path.join(DESKTOP, 'OWNER-CHECKLIST.md'),
-  path.join(ROOT, 'docs', 'data-inbox-verification.md'),
   path.join(ROOT, 'docs', 'STATUS.md'),
   path.join(ROOT, 'docs', 'JUDGE-PACKET.md'),
   path.join(ROOT, 'docs', 'AI-DISCLOSURE.md'),

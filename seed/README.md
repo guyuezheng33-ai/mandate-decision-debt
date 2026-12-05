@@ -20,8 +20,6 @@ npm run seed
 > 不用 Excel 也可以改 `seed-sheet.json`：`node seed/grade.js seed/seed-sheet.json`。
 > 两种格式的判定逻辑完全一致，CSV 只是给不习惯 JSON 的人一条路。
 
-**第三种做法（点选）**：双击 `seed/fill.html`，一条一张卡，点「是 / 否」，右侧实时显示会命中哪条判据，
-填完点「导出 CSV」直接得到同格式文件。适合不想在 13 列里对格子的人。
 
 > 判定器本身用虚构样本自检过：`node seed/grade.js seed/dry-run.json` → 应输出 `=> 内容冻结`。
 > `dry-run.json` 是**虚构数据**，只用来证明判定器没坏，不要当样本用。

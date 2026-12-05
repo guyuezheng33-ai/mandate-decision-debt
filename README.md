@@ -177,7 +177,7 @@ src/
 ├─ agent/      Rovo agent prompt + the three action handlers (same contract as the panel)
 ├─ ui/         the Forge panel + project page (custom UI, bundled with esbuild)
 └─ fixtures/   KAN-3 drift · KAN-7 conflict · KAN-9 no mandate · KAN-11 all unknown · KAN-20 lens difference
-test/          288 assertions · 36 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · label-ui · twg-provenance · trial · submission-rules …)
+test/          288 assertions · 36 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
 verify.js      one command for everything
 ```
 
@@ -217,7 +217,7 @@ Plus 11 checks on retry semantics: 429 is retried, `E_SCOPE` is retried zero tim
 
 ## Decisions, with the alternatives that lost
 
-Nineteen short records in [`docs/adr/`](docs/adr/): three-valued evidence · two query shapes · the agent never computes · cache key includes the user · no external model · read-only by default · one port degraded · graph via registered queries · the trace read back · scan budget · single-flight with epoch refusal · the score must be divisible · the ceiling is 71 · reads are not gated on the scope list · one scan row is one work item · a missing field is `unknown`, never `clear` · an unknown hero criterion means no grade · project-page hydration is one batched JQL · a rejected selection set falls back to basic, a 403 does not. Each one names the option I rejected and why — including the ones that would have been faster to ship.
+Nineteen short records, now one file, in [`docs/ADR.md`](docs/ADR.md): three-valued evidence · two query shapes · the agent never computes · cache key includes the user · no external model · read-only by default · one port degraded · graph via registered queries · the trace read back · scan budget · single-flight with epoch refusal · the score must be divisible · the ceiling is 71 · reads are not gated on the scope list · one scan row is one work item · a missing field is `unknown`, never `clear` · an unknown hero criterion means no grade · project-page hydration is one batched JQL · a rejected selection set falls back to basic, a 403 does not. Each one names the option I rejected and why — including the ones that would have been faster to ship.
 
 ## Deliberately not built
 

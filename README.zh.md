@@ -153,7 +153,7 @@ src/
 ├─ agent/      Rovo agent 提示词 + 三个 action handler（与面板同一契约）
 ├─ ui/         Forge 面板 + 项目页（自定义 UI，esbuild 打包）
 └─ fixtures/   KAN-3 漂移 · KAN-7 冲突 · KAN-9 无依据 · KAN-11 全不可知 · KAN-20 口径差异
-test/          288 条断言 · 35 套（rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · label-ui · twg-provenance · trial · submission-rules …）
+test/          288 条断言 · 36 套（rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …）
 verify.js      一条命令跑完
 ```
 
@@ -191,7 +191,7 @@ verify.js      一条命令跑完
 
 ## 决策，以及被否掉的选项
 
-[`docs/adr/`](docs/adr/) 里十九篇短记录：三值证据 · 两种查询形状 · agent 从不算数 · 缓存 key 含用户 · 不用外部模型 · 默认只读 · 单端口降级 · 图只走已注册查询 · 留痕必须读回 · 扫描预算 · 单飞与世代拒写 · 分数必须可整除 · 天花板是 71 · 读不按 scope 门控 · 扫描一行就是一条工作项 · 缺字段就是 unknown · 主判据看不见就不出等级 · 项目页补水一条 JQL · 选择集被拒退 basic、403 不退。每一篇都写明了被否掉的选项和原因 —— 包括那些"上线更快"的选项。
+[`docs/ADR.md`](docs/ADR.md) 里十九篇短记录：三值证据 · 两种查询形状 · agent 从不算数 · 缓存 key 含用户 · 不用外部模型 · 默认只读 · 单端口降级 · 图只走已注册查询 · 留痕必须读回 · 扫描预算 · 单飞与世代拒写 · 分数必须可整除 · 天花板是 71 · 读不按 scope 门控 · 扫描一行就是一条工作项 · 缺字段就是 unknown · 主判据看不见就不出等级 · 项目页补水一条 JQL · 选择集被拒退 basic、403 不退。每一篇都写明了被否掉的选项和原因 —— 包括那些"上线更快"的选项。
 
 ## 明确不做
 

@@ -21,9 +21,7 @@ preview/harness-*.png
 preview/video-*.png
 preview/real-harness-project.png
 
-tools/label-ui/out/
 tools/dd-audit/out/
-pilot/analysis.json
 
 
 preview/dev/payloads.json

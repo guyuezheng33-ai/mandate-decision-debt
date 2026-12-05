@@ -144,4 +144,4 @@ ceiling(profile) = max(weight(P1), weight(P2)+weight(P3)+weight(P4)+weight(P5)+w
 
 - 分数是序数索引，不是失败概率；`28` 表示"watch，带这些具名缺口"，不表示 28% 风险。
 - 本契约不声明权重已校准；权重是否反映真实站点优先级，需真实标签样本（B2 管线）验证，目前没有校准样本。
-- 本契约不覆盖写操作：应用默认只读；`write:jira-work` 与 storage/scheduledTrigger 为待裁决项（`docs/DECISIONS-PENDING.md`）。
+- 本契约不覆盖写操作：应用默认只读；`write:jira-work` 与 storage/scheduledTrigger 仍是未拍板项，因此实现保持只读。

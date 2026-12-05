@@ -84,6 +84,11 @@ not a claim. Re-run it yourself: `npm run ci` prints one line, `npm run proof` r
 | `dd-audit.test.js` | 文本解释：每条目表头一行 + P1..P6 六行，行内含状态与权重 | pass |
 | `dd-audit.test.js` | explainLine：hit 带 detail，unknown 带 why，clear 无多余冒号 | pass |
 | `dd-audit.test.js` | 无新依赖：audit.js 只 require 内置模块与仓库内引擎/映射 | pass |
+| `doc-links.test.js` | 文档里的仓库路径必须真实存在（死链闸门） | pass |
+| `doc-links.test.js` | 已裁撤的路径不得再被引用（STATUS/ADR 的删除登记除外） | pass |
+| `doc-links.test.js` | ADR 合并本按序保留十九个决定 | pass |
+| `doc-links.test.js` | ADR 锚点引用都能落回合并本 | pass |
+| `doc-links.test.js` | JUDGE-PACKET 引用的脚本与 npm script 都真实存在 | pass |
 | `doc-structure.test.js` | methodDoc：完整结构 PASS | pass |
 | `doc-structure.test.js` | methodDoc：缺「可证伪条件」独立章节 → FAIL（D9 验收反例） | pass |
 | `doc-structure.test.js` | methodDoc：空文档 / 缺边界 / 缺复跑入口 → FAIL | pass |
@@ -138,13 +143,6 @@ not a claim. Re-run it yourself: `npm run ci` prints one line, `npm run proof` r
 | `hydrate-batch.test.js` | getIssues：一条 JQL 拿整页、丢弃非法 key、上限 50 | pass |
 | `hydrate-batch.test.js` | getIssues：没有合法 key 时不发请求 | pass |
 | `hydrate-batch.test.js` | 端点迁移：/search/jql 返回 410 时退到 /search；403 不许换端点 | pass |
-| `label-ui.test.js` | analyze：六条判据齐全，候选分歧标签排除引擎已命中的判据 | pass |
-| `label-ui.test.js` | analyze：同一行跑两次，视图逐字段一致（确定性） | pass |
-| `label-ui.test.js` | applyAnswer：只覆盖 human_label / human_note，其余字段逐字保留 | pass |
-| `label-ui.test.js` | validateAnswer：1 采纳引擎标签；3 留空；非法分歧标签抛错；不预填默认值 | pass |
-| `label-ui.test.js` | buildReport：一致 / 分歧 / 留空计数与平均耗时 | pass |
-| `label-ui.test.js` | 端到端：21 条 fixture 跑完，labels.json 同 schema 且只动标签两列 | pass |
-| `label-ui.test.js` | 续填：已有记录原样保留，不被重新提问覆盖 | pass |
 | `p2-live-evidence.test.js` | shapeDecisionIssue：approved 日期与服务器 editedAt 分开，editedAt 来自 fields.updated | pass |
 | `p2-live-evidence.test.js` | normalizeDecision：editedAt 透传；缺省时为 null，绝不拿 updated 冒充 | pass |
 | `p2-live-evidence.test.js` | P2：decidedAt 取服务器 editedAt，不是手写 approved 日期；命中且证据可对账 | pass |
@@ -270,6 +268,12 @@ not a claim. Re-run it yourself: `npm run ci` prints one line, `npm run proof` r
 | `surface.test.js` | 项目页与 agent 的项目视角给出同一个聚合，且编译器不替界面选语言 | pass |
 | `surface.test.js` | 模型伪造 accountId 不会改变缓存分区（身份只认平台给的 context） | pass |
 | `surface.test.js` | 四个入口的错误都以数据形式返回，不抛异常 | pass |
+| `theme-card.test.js` | 主题卡八条齐全 | pass |
+| `theme-card.test.js` | 主角是接手的人，不是审计员 | pass |
+| `theme-card.test.js` | 审计只准待在背景层，不准回到首屏 | pass |
+| `theme-card.test.js` | README 首屏的演示片真实存在且带时间码 | pass |
+| `theme-card.test.js` | 卡面写的分母与 live 跑批文件一致 | pass |
+| `theme-card.test.js` | 卡面说的"能导出"与代码一致 | pass |
 | `third-site.test.js` | 第三站点跑批标了匿名、标了不是客户 | pass |
 | `third-site.test.js` | 30 条全部拒绝判定，没有编造 missing | pass |
 | `tri.test.js` | 三条边都可知时，覆盖率是 3/3 | pass |
@@ -278,10 +282,6 @@ not a claim. Re-run it yourself: `npm run ci` prints one line, `npm run proof` r
 | `tri.test.js` | 缺一条边（undefined）不得被当成"没有依据" | pass |
 | `tri.test.js` | 声明 present 却没有条目，是数据源自相矛盾，降级为 unknown | pass |
 | `tri.test.js` | 全部不可知时，六条规则全部被抑制而不是全部命中 | pass |
-| `trial.test.js` | 离线加载：5 条 fixture，不联网、不读环境变量 | pass |
-| `trial.test.js` | 项目汇总：4 计入 / 1 不可知 / 债务 24 / watch / 3 条带缺口 | pass |
-| `trial.test.js` | 逐条收据：五条 issueKey 齐全，unknown 条目不出分 | pass |
-| `trial.test.js` | 文本报告：含边界声明与六条驱动判据，不含真实站点链接 | pass |
 | `twg-provenance.test.js` | 合法 TWG 载荷 → PASS | pass |
 | `twg-provenance.test.js` | REST source 改标 twg 被拒 → FAIL | pass |
 | `twg-provenance.test.js` | issueKey 不是 MOBL-57 → FAIL | pass |
@@ -309,6 +309,7 @@ not a claim. Re-run it yourself: `npm run ci` prints one line, `npm run proof` r
 | `copy.test.js` | 每个错误码在中英文都有文案，英文里不许混中文 |
 | `data-inbox.test.js` | — |
 | `dd-audit.test.js` | — |
+| `doc-links.test.js` | — |
 | `doc-structure.test.js` | — |
 | `entry.test.js` | Forge handler 形状与错误码透传 |
 | `golden.test.js` | 五条 fixture × 三口径的分数钉死（谁调权重，这里先红） |
@@ -317,7 +318,6 @@ not a claim. Re-run it yourself: `npm run ci` prints one line, `npm run proof` r
 | `handover.test.js` | — |
 | `hardening.test.js` | 超时、重试、缓存跨用户隔离、扫描只一次往返 |
 | `hydrate-batch.test.js` | — |
-| `label-ui.test.js` | — |
 | `p2-live-evidence.test.js` | — |
 | `pack-cli.test.js` | — |
 | `ports.test.js` | 四个端口实现共用同一份契约 |
@@ -331,9 +331,9 @@ not a claim. Re-run it yourself: `npm run ci` prints one line, `npm run proof` r
 | `submission-rules.test.js` | — |
 | `surface-matrix.test.js` | — |
 | `surface.test.js` | — |
+| `theme-card.test.js` | — |
 | `third-site.test.js` | — |
 | `tri.test.js` | 三值证据：present / absent / unknown 的边界 |
-| `trial.test.js` | — |
 | `twg-provenance.test.js` | — |
 | `write.test.js` | 留痕闭环：ADF 往返、指纹幂等、写完读回、写后分数真的下降 |
 

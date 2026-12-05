@@ -4,7 +4,7 @@
 
 > 基线 2026-11-28。本文件只给时间轴、旁白要点、字幕要点、素材来源与重做标记；**不在此导出 MP4**。
 > 每个画面数字都能回查到 `runs/real-audit-mobl-30.json` 或 `docs/GALLERY.md`；回查不到的结论标「未验证」。
-> 旧成片 `preview/video/mandate-90s.mp4`（88.08s · 9 场景）与本计划的差异见 §3。
+> 旧 90 秒片（88.08s · 9 场景）已于 2026-12-05 删除——它讲的是"审计可不可信"，与本作冻结后的接手主题不符。§3 的镜头对照只作素材沿用记录。
 
 ## 0. 已录成的版本（2026-12-05）
 
@@ -48,7 +48,7 @@
 | 8 | 1:02–1:14 | 四端图：issue panel / project page / Rovo agent / MCP 同一份结果；底部条 `30 items · 28 no record · 1 stale · 1,703 days · 1 unscorable`；脚注 `Not a customer export, not a benchmark` | The same pack comes out of the panel, the project page, the Rovo agent and MCP: read-only, deterministic, no model in the path. | `ONE ENGINE · FOUR SURFACES` | 数字对账 `real-audit-mobl-30.json` |
 | 9 | 1:14–1:24 | 收尾页：`MANDATE` · `Handover Pack for Jira`；不放假截图、不放二维码 | Monday you inherit a project. Monday you hand back a pack. | `MANDATE` · `HANDOVER PACK FOR JIRA` | 原镜头 10；副题已换，不得再出现 `Authority audit for Jira` |
 
-## 3. 与旧成片 `mandate-90s.mp4` 的对照（v1 编号，仅作素材沿用记录）
+## 3. 与旧 90 秒片（已删除）的镜头对照（v1 编号，仅作素材沿用记录）
 
 旧片 9 场景时长：8.32 / 10.35 / 9.36 / 8.52 / 14.57 / 6.51 / 9.05 / 12.08 / 9.32（合计 88.08s）。
 
@@ -86,9 +86,9 @@
 | 项 | 状态 | 阻塞点 |
 |---|---|---|
 | YouTube public 上传 | 未完成；旧 catbox 直链已从 `preview/video/hosted-url.txt` 清除，`videoHost` 闸门按设计 FAIL | owner 上传 public 后把 watch URL 贴进 07 Video 槽与 `hosted-url.txt` |
-| Rovo agent / MCP 实时对话录屏 | 旧片四端为示意图；live TWG 抓包缺 `runs/live-provenance-mobl57-twg.json` | owner 在 Forge 运行时录制（B4） |
+| Rovo agent / MCP 实时对话录屏 | 旧片四端为示意图；live TWG 抓包缺 `runs/live-provenance-mobl57.json` | owner 在 Forge 运行时录制（B4） |
 | 第二站点安装实测 | 已完成：`guyuezheng33.atlassian.net` 已安装并出 KAN-1 收据；签名安装链接提交前需按 Console 最新版本刷新 | owner 提交前重生成签名链接并核对探针 |
-| 全新机器端到端跑通耗时 | 未验证；20 分钟是目标上限，不是实测承诺 | 见 `docs/TRIAL-DRYRUN.md` |
+| 全新机器端到端跑通耗时 | 未验证；20 分钟是目标上限，不是实测承诺 | 自测记录随试用包 2026-12-05 裁撤，不再单列文件 |
 | MOBL-27 面板 / 项目页完整截图 | 待补；live 项目页当前 `E_PARTIAL` | owner 补真实截图，不冒充实拍 |
 
 ## 6. 复跑入口（脚本层，不在本步导出成片）
@@ -109,4 +109,4 @@ node tools/mandate_probe.js   # 重跑探针并刷新 provenance 记录
 
 - **修复**：`preview/video/build.py` scene7 字号 120 → 108（右边界 1869，留 51px 余量）。
 - **验证证据**：`preview/video/rev-56-fixed.png`（1920×1080，用 `build.scene7()` 渲染的单帧，肉眼与测量均确认无裁切）。
-- **未完成**：成片 `mandate-90s.mp4` **未重渲染**——本环境缺 `imageio_ffmpeg` 模块，`build.py` 的音视频装配依赖它。旧成片哈希 `845b535bf1299abc3d57186ffac381a7d5ed743ce0b5ac8e335cad0e6c1baaf3`，修复后必须记录新哈希并重新抽帧 QC。在重渲染之前，评委看到的仍是旧片；这一项**不计入已完成加固**。
+- **已由 80 秒版取代**：`mandate-90s.mp4` 于 2026-12-05 删除，成片改为 `preview/video/handover-pack-80s.mp4`（由 `preview/video/build-handover.py` 渲染，ffmpeg 取自 `imageio_ffmpeg` 自带二进制，本机可用）。0:42 的 NO SCORE 画面直接来自整幅 live 面板截图（2128×1520 等比缩放），不存在 120pt 文字溢出问题，故本节的排版修复不再适用于当前成片——保留这段是为了记录当时的测量与判断。

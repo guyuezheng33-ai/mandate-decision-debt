@@ -22,14 +22,14 @@ No image-generation model was used to create a product screen, a receipt, or a c
 
 ## AI inside the product
 
-- **No model in the scoring path.** Scoring is deterministic, local, and reproducible: six criteria over three-valued evidence, integer weights, and no model call. This is recorded in `docs/adr/0005-no-external-model.md` and enforced by `marketplace/check.js`.
+- **No model in the scoring path.** Scoring is deterministic, local, and reproducible: six criteria over three-valued evidence, integer weights, and no model call. This is recorded in `docs/ADR.md#adr-0005` and enforced by `marketplace/check.js`.
 - **Rovo agent.** The optional Rovo agent uses Atlassian's hosted agent runtime to restate the engine's output. Its prompt forbids it from computing a score; it must repeat the panel's criteria and weights, and must refuse a grade when coverage is thin. The agent is a read-only narrator, not a second scorer.
 - **No outbound calls from the app.** The manifest requests no external fetch, and the privacy policy states that no content is sent outside Atlassian.
 
 ## What a reviewer can verify
 
 - `npm test` — 288 assertions; `npm run check` — local gate.
-- `docs/adr/0005-no-external-model.md` — why scoring has no model.
+- `docs/ADR.md#adr-0005` — why scoring has no model.
 - `preview/video/narrate.py` — exact TTS voice and settings.
 - `preview/video/build.py` — how the video is assembled from real captures and cards.
 - `submission/gallery/captions.md` — which gallery images are live captures.

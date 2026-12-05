@@ -13,20 +13,20 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 | **两个站点** | `one-atlas-ngpq` MOBL（30 条 live 跑批）· 第二站点 `guyuezheng33` KAN-1（全新安装后渲染） | `runs/real-audit-mobl-30.json`；`docs/INSTALL-SECOND-SITE.md` |
 | **三种判定** | 有记录且现行 / 无记录（`NO RECORD`）/ 不可判（`UNVERIFIABLE · NO SCORE`，拒绝打分并点名缺哪一段） | `src/engine/tri.js`；`preview/real-panel-mobl56-en.png` |
 | **一条命令** | `npm test && node verify.js` 复跑全部结论：281 断言 · 34 套 | `verify.js`；`docs/verification.md` |
-| **判定路径无模型** | 六条判据、整数权重、三值证据，无外呼；Rovo agent 只复述不计算 | `docs/adr/0005-no-external-model.md`；`docs/adr/0003-agent-does-not-compute.md` |
+| **判定路径无模型** | 六条判据、整数权重、三值证据，无外呼；Rovo agent 只复述不计算 | `docs/ADR.md#adr-0005`；`docs/ADR.md#adr-0003` |
 | **第三站点，我们不拥有** | `issues.apache.org/jira` KAFKA 30 条匿名只读：**30/30 拒绝判定**。该项目的记录形态与本产品要读的不同，引擎不编造 finding——这是边界在起作用，不是客户证据 | `runs/real-audit-kafka-30.json`（`anonymous: true`）；`test/third-site.test.js` |
 
 ## 官方五维自检（2026 规则原文 → 本作证据 → 可核对位置）
 
-来源：Codegeist 2026 官方规则 §6（`codegeist2026.devpost.com/rules`，本轮核实；完整规则事实见 `docs/OFFICIAL-RULES.md`）。Stage Two 五维各 20%；Stage One 为 pass/fail。此表让评委按官方口径逐条核对，不代替评委打分。
+来源：Codegeist 2026 官方规则 §6（`codegeist2026.devpost.com/rules`，2026-12-05 核实）。Stage Two 五维各 20%；Stage One 为 pass/fail。此表让评委按官方口径逐条核对，不代替评委打分。
 
 | 官方维度（原文要点） | 本作可核对证据 | 位置 / 命令 |
 |---|---|---|
 | **Technological Implementation** — "genuine, working, non-trivial… not a shallow wrapper or a single hardcoded demo path" | 纯函数引擎 + 六判据 + 三值证据；TWG 与 REST 双 port 共享契约测试；Clock/Single-flight/缓存 epoch 等 hardening；批量 scan 25 项一次往返 | `src/engine/`；`test/ports.test.js`、`test/hardening.test.js`；`npm run verify` 281/281 |
 | **Design** — "complete, coherent product experience — not just a technical proof of concept" | 项目页首屏是一条计数带 + 单列表（行首标 接着干 / 先补纸 / 先问人），不展开详情也能动作；issue 面板保留四事实收据与可展开 checks（权重之和等于显示分）；缺证据时降级为 `UNVERIFIABLE · NO SCORE` | `src/ui/src/app.js`、`src/ui/src/copy.json`；`preview/real-panel-mobl57-en.png`；`docs/GALLERY.md` 5 张 live 图 |
 | **Potential Impact** — "credible, specific case for solving a real problem for a real audience — and does the solution actually address that problem based on what's demonstrated" | 明确用户（delivery lead / PMO / auditor）；live 租户 30 条实测 28 missing / 1 stale(1703d) / 1 unscorable；**状态对照：28 条有正常 workflow 状态却无任何授权记录、1 条状态正常但授权 1703 天未复核**（`node tools/status-contrast.js` 从 live JSON 现算）；四端口径统一。**真人 pilot 未跑，不声称节省时间或采纳率** | `docs/IMPACT.md`；`runs/real-audit-mobl-30.json`；`node tools/status-contrast.js`；`pilot/scorecard.csv` 0/20（协议在、实验未跑；分析脚本 2026-12-05 裁撤） |
-| **Innovation/Idea** — "creative and novel… differ from existing concepts" | 三值证据（仅 absent 触发、unknown 抑制）；分数永不违反映据；agent 不算分只复述；点名 3 家竞品逐条区分（均产生新审批事件，本作不产生） | `docs/METHOD.md` §1–2；`docs/COMPETITORS.md`（URL + 能力词已核）；`docs/adr/0003-agent-does-not-compute.md` |
-| **Presentation** — "video clearly demonstrates the project working end-to-end… what problem, who, and why" | 90s 英文成片：0:00 真实 Jira 首帧、0:20 差异化前置、1:03 NO SCORE 非 happy path、5 张全 live 截图 | `docs/VIDEO-CUT.md`；`preview/video/mandate-90s.mp4`（82.6s 本地成片）；**YouTube public 上传待 owner** |
+| **Innovation/Idea** — "creative and novel… differ from existing concepts" | 三值证据（仅 absent 触发、unknown 抑制）；分数永不违反映据；agent 不算分只复述；点名 3 家竞品逐条区分（均产生新审批事件，本作不产生） | `docs/METHOD.md` §1–2；`docs/COMPETITORS.md`（URL + 能力词已核）；`docs/ADR.md#adr-0003` |
+| **Presentation** — "video clearly demonstrates the project working end-to-end… what problem, who, and why" | 80s 英文字幕片：0:00 接手第一天的项目页（真实渲染）、0:14 计数带 0/1/28/1、0:28 行首标签与三栏、0:42 NO SCORE 非 happy path、0:56 三张纸导出 | `preview/video/handover-pack-80s.mp4`（80s / 1080p / 5.6 MB）；分镜见 `docs/VIDEO-CUT.md` §2；**无旁白，YouTube public 上传待 owner** |
 
 ## 证据表：主张 → 可核对位置 → 实测输出
 
@@ -41,9 +41,7 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 | 四端判决一致（fixture） | `docs/surface-matrix.md`；`test/surface-matrix.test.js` | KAN-3 四端 debt/grade/criteria/coverage 全等；4/4 pass |
 | 四端判决一致（live MOBL-57） | `npm run matrix:live`；`docs/surface-matrix-live.md` | MOBL-57 四端全等 PASS |
 | live 租户 30 条审计结果 | `runs/real-audit-mobl-30.json` | missing 28 · stale 1（MOBL-57）· unknown 1；项目债务 24 · watch |
-| 离线试用包一条命令跑通 | `node tools/trial/run.js`；`tools/trial/EXPECTED-OUTPUT.md` | 5 条 / 计入 4 / 不可知 1 / 覆盖率 80% / 债务 24 / watch / 3 条带缺口 |
 | 公开契约可独立核对 | `docs/SPEC-decision-debt.md`、`schemas/decision-debt.schema.json`、`tools/dd-audit/audit.js`；`test/dd-audit.test.js` | 10/10 pass；同输入两次输出字节相同；CLI 与引擎逐字段一致 |
-| B2 标签标注台（未真人填） | `tools/label-ui/`；`test/label-ui.test.js` | 7/7 pass；只写 human_label / human_note，不预填默认值 |
 | 三名真实竞品点名 + 能力词 | `docs/COMPETITORS.md`；`test/submission-rules.test.js` | 竞品行 PASS（Group Sign-Off / Approval Path / SealDoc + URL + 核实能力词） |
 | 权重稳健性如实报告 | `docs/METHOD.md` F6 行 | F6 实测后撤回：11/42 扰动翻转 top-5。工具与报告 2026-12-05 作为死重裁撤，结论与语料保留；不声称 robust / calibrated |
 | 同源样本评估 ≠ 校准 | `docs/evaluation.md`；`docs/METHOD.md` 边界节 | F1 1、95% 区间 [0.024, 0.235]，n=21，标签同源；没有校准样本，权重是工程初始值 |
@@ -67,13 +65,13 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 - **真人 pilot 未做**：`pilot/scorecard.csv` 仍为 0/20（分析脚本已裁撤，避免被读成"跑过"）；无评分表、无经同意引语、无认同率统计。现有 eval 是生成器同源样本，不能外推为真实准确率。
 - **真实标签校准未做**：21 条真实 seed 的 human_label/human_note 待 owner 填；在此之前权重是工程初始值，**不声称 calibrated、robust 或具备外部准确率**。
 - **第二站点安装实测已完成**：`guyuezheng33.atlassian.net` 已安装并出 KAN-1 收据（见 `docs/INSTALL-SECOND-SITE.md`）；签名安装链接提交前按最新版本重生成并过探针。
-- **D4 / D10 待裁决**：`write:jira-work` 真实还款事件、Forge storage/scheduledTrigger 与「不持久化」立场的取舍，由 owner 拍板（`docs/DECISIONS-PENDING.md`）。
+- **D4 / D10 待裁决**：`write:jira-work` 真实还款事件、Forge storage/scheduledTrigger 与「不持久化」立场的取舍，由 owner 拍板（本轮未拍板，故实现保持只读）。
 - **GitHub 已推送并 CI 绿**：远端 master HEAD 与 CI 结论见 `docs/STATUS.md` GitHub 行，CI conclusion=success（Node 20 远端复跑通过）。
 - **TWG live 抓包与视频 25s agent 段**：需 Forge 运行时 / 录制，owner 侧完成。
 
 **未验证（如实标注，不补结论）**
 
-- 全新 Windows 机器从零装 Node、克隆、跑通的端到端耗时：**未验证**（见 `docs/TRIAL-DRYRUN.md`；20 分钟是目标上限，不是实测承诺）。
+- 全新 Windows 机器从零装 Node、克隆、跑通的端到端耗时：**未验证**（20 分钟是目标上限，不是实测承诺；自测记录随试用包一起于 2026-12-05 裁撤）。
 - 离线 fixture 结论与真实站点表现的一致性：**未验证**，需 B1/B2 真实样本到位后判断。
 - 真实站点上 P2 hit 样本：受日期门约束（记录编辑 2026-11-23 + 14 天，最早 2026-12-07，且需 asOf 推进）；当前 `P2_ASSERT=judged` PASS，`P2_ASSERT=hit` 尚无样本。
 
@@ -85,5 +83,4 @@ node verify.js           # total 行见上方证据表
 npm run ci               # exit 0（build + manifest + verify + bench）
 npm run marketplace      # 9/9 READY
 npm run matrix:live      # live MOBL-57 四端全等
-node tools/trial/run.js  # 离线 fixture 试用，无需 Jira 账号
 ```
