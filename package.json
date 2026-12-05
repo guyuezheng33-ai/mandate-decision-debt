@@ -31,7 +31,8 @@
     "impact:contrast": "node tools/status-contrast.js",
     "twg:check": "node tools/twg-provenance-check.js",
     "ci": "npm run ui:build && node manifest.check.js && node verify.js && node bench.js",
-    "ci:release": "node release.js"
+    "ci:release": "node release.js",
+    "pack": "node tools/pack.js"
   },
   "engines": {
     "node": ">=20"
