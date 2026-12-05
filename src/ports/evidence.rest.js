@@ -226,7 +226,14 @@ function createRestPort({ client, cache = null, timeoutMs = 4_000, concurrency =
     async listBundles(projectKey, limit = 25, opts = {}) {
       const requested = Math.min(Number(limit) || 25, 50);
       const wanted = Math.min(requested, REST_SCAN_CAP);
-      const ids = await guarded(() => client.searchIssues(projectKey, wanted), { timeoutMs: timeoutMs * 2 });
+      let ids = [];
+      try {
+        ids = await guarded(() => client.searchIssues(projectKey, wanted), { timeoutMs: timeoutMs * 2 });
+      } catch (err) {
+        console.log('[mandate] scan search failed', projectKey, err && err.status, err && err.message);
+        throw err;
+      }
+      console.log('[mandate] scan search', projectKey, 'wanted=' + wanted, 'ids=' + (ids || []).length);
       const out = await mapLimit((ids || []).slice(0, wanted), concurrency, (id) => this.getBundle(id, { ...opts, scan: true }));
       // 预算写在结果上，而不是藏在注释里：聚合层、payload、界面都要能说出"这次只算了 8 条"。
       out.scan = {

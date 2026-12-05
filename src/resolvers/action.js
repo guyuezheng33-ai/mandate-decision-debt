@@ -98,6 +98,7 @@ function createActions({ evidencePort, repairPort = null, defaultProfile = 'soft
 
     try {
       const bundles = await evidencePort.listBundles(projectKey, Math.min(limit, 25), { userId, profile: p.key });
+      console.log('[mandate] project', projectKey, 'rows=' + (bundles ? bundles.length : 'null'), 'scan=' + JSON.stringify(bundles?.scan || null));
       if (!bundles.length) {
         return {
           ...makeError('E_PARTIAL', { detail: lang === 'zh' ? '该项目没有取到条目' : 'no work items came back for this project', lang }),
@@ -111,6 +112,7 @@ function createActions({ evidencePort, repairPort = null, defaultProfile = 'soft
       out.dataSource = evidencePort.status?.().source ?? 'unknown';
       return enforceBudget(out).payload;
     } catch (err) {
+      console.log('[mandate] project failed', projectKey, err && err.stack ? err.stack : String(err));
       return { ...classifyOf(err, lang), projectKey };
     }
   }

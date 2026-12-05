@@ -213,9 +213,11 @@ function createJiraClient({ api = null } = {}) {
       const safe = [...new Set(keys.map(String).filter((k) => KEY_RE.test(k)))].slice(0, 50);
       if (!safe.length) return [];
       const q = `key in (${safe.join(',')})`;
+      // 新 /search/jql 不指定 fields 时只回 issue id，不保证回 key：
+      // 曾经因此把 8 条结果 map 成 0 个 key，项目页整页空白。
       const raw = await requestAny([
-        routeFor`/rest/api/3/search/jql?jql=${q}&maxResults=${safe.length}`,
-        routeFor`/rest/api/3/search?jql=${q}&maxResults=${safe.length}`,
+        routeFor`/rest/api/3/search/jql?jql=${q}&fields=${ISSUE_FIELDS}&maxResults=${safe.length}`,
+        routeFor`/rest/api/3/search?jql=${q}&fields=${ISSUE_FIELDS}&maxResults=${safe.length}`,
       ]);
       return (raw?.issues || []).map(shapeIssue);
     },
@@ -223,12 +225,24 @@ function createJiraClient({ api = null } = {}) {
     async searchIssues(projectKey, limit = 25) {
       const jql = `project = "${String(projectKey).replace(/"/g, '')}" ORDER BY updated DESC`;
       const capped = Math.min(Number(limit) || 25, 50);
+      // fields 必须显式给：新 /search/jql 省略 fields 时只回 id，不回 key，
+      // map(i=>i.key) 会静默得到 0 条——项目页就变成"一条都没有"。
       const raw = await requestAny([
-        routeFor`/rest/api/3/search/jql?jql=${jql}&maxResults=${capped}`,
-        routeFor`/rest/api/3/search?jql=${jql}&maxResults=${capped}`,
+        routeFor`/rest/api/3/search/jql?jql=${jql}&fields=summary&maxResults=${capped}`,
+        routeFor`/rest/api/3/search?jql=${jql}&fields=summary&maxResults=${capped}`,
       ]);
-      const issues = raw?.issues ?? [];
-      return issues.map((i) => i.key).filter(Boolean);
+      let issues = raw?.issues ?? [];
+      const keys = issues.map((i) => i.key).filter(Boolean);
+      // 拿回 N 行却一个 key 都没有，说明平台没按 fields 回 key（新 /search/jql 的历史行为）。
+      // 这时返回 [] 会把"平台没给 key"说成"这个项目没有工作项"，是本产品明令禁止的结论：
+      // 宁可报 E_PARTIAL 让人看见，也不许静默归零。
+      if (!keys.length && issues.length) {
+        const err = new Error(`search returned ${issues.length} rows without keys`);
+        err.code = 'E_PARTIAL';
+        throw err;
+      }
+      console.log('[mandate] scan search', projectKey, 'wanted=' + capped, 'keys=' + keys.length);
+      return keys;
     },
 
     async getComments(key) {

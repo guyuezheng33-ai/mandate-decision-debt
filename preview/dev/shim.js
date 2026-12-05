@@ -24,7 +24,7 @@ export const view = {
       // project 样本走项目页上下文（没有 issue，只有 project）——两个入口的 context 形状本来就不同
       // project 样本走项目页上下文（没有 issue，只有 project）——两个入口的 context 形状本来就不同。
       // projectrest 是"REST 降级扫描"的同一页：每行只有依据页可知，分数带 †。
-      extension: currentKey === 'project' || currentKey === 'projectrest' || currentKey === 'seed' ? { project: { key: currentKey === 'seed' ? 'DEL' : 'KAN' } } : { issue: { key: KEY_LABEL[currentKey] || 'KAN-3' } },
+      extension: currentKey === 'project' || currentKey === 'projectrest' || currentKey === 'seed' || currentKey === 'kafka' ? { project: { key: currentKey === 'seed' ? 'DEL' : currentKey === 'kafka' ? 'KAFKA' : 'KAN' } } : { issue: { key: KEY_LABEL[currentKey] || 'KAN-3' } },
       demo: true,
       locale: (typeof window !== 'undefined' && /lang=zh/.test(window.location.search)) ? 'zh' : 'en',
     }),

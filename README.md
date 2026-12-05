@@ -112,7 +112,7 @@ In one line: **it never reports "not there" when the truth is "could not see".**
 ## Run it (no Forge CLI, no site required)
 
 ```bash
-npm run verify       # 304 assertions, one line of output
+npm run verify       # 313 assertions, one line of output
 npm run seed:dry     # self-test for the seed grader (fictional samples)
 npm run preview      # renders preview/panel.html — open it in a browser
 npm run ui:build     # bundles the real Forge panel UI (esbuild)
@@ -146,10 +146,10 @@ Before this goes on a real site there is one gate: **`npm run seed`**. Load 21 r
 
 ```
 verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 9/9  compact 10/10  contract 9/9  copy 7/7
-                   data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 3/3
-                   hardening 11/11  hydrate-batch 6/6  ports 20/20  profiles 4/4  property 4/4
+                   data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 4/4
+                   hardening 11/11  hydrate-batch 8/8  ports 20/20  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
-                   |  total 304/304  => PASS
+                   |  total 313/313  => PASS
 bench  500 items × 3 lenses · 1500 scores · p50 117.9ms (min 84.8 / max 132.7, 7 rounds, budget 300ms) · aggregate 932KB → project payload 4KB (cap 200KB)
        issue payload max 3KB avg 2KB · single-score p95 0.10ms
 ```
@@ -179,7 +179,7 @@ src/
 ├─ agent/      Rovo agent prompt + the three action handlers (same contract as the panel)
 ├─ ui/         the Forge panel + project page (custom UI, bundled with esbuild)
 └─ fixtures/   KAN-3 drift · KAN-7 conflict · KAN-9 no mandate · KAN-11 all unknown · KAN-20 lens difference
-test/          304 assertions · 38 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
+test/          313 assertions · 39 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
 verify.js      one command for everything
 ```
 

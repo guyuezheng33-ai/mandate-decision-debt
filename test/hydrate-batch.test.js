@@ -89,6 +89,35 @@ test('批量补水：失败只记缺口，不逐条兜底、不抛错', async ()
   }
 });
 
+test('searchIssues：必须显式要 fields，回行不带 key 时报错而不是空数组', async () => {
+  const seen = [];
+  const api = {
+    asUser: () => ({
+      requestJira: async (path) => {
+        seen.push(String(path));
+        // 模拟新 /search/jql 的历史行为：不给 fields 时只回 id
+        return { ok: true, json: async () => ({ issues: [{ id: '10001' }, { id: '10002' }] }) };
+      },
+    }),
+  };
+  const client = createJiraClient({ api });
+  await assert.rejects(() => client.searchIssues('MOBL', 8), /without keys/);
+  assert.match(seen[0], /fields=/, 'JQL 搜索必须显式带 fields，否则平台只回 id');
+});
+
+test('searchIssues：正常返回时把 key 交出去（项目页扫描的唯一入口）', async () => {
+  const api = {
+    asUser: () => ({
+      requestJira: async () => ({
+        ok: true,
+        json: async () => ({ issues: [{ key: 'MOBL-57' }, { key: 'MOBL-53' }, { id: 'x' }] }),
+      }),
+    }),
+  };
+  const client = createJiraClient({ api });
+  assert.deepEqual(await client.searchIssues('MOBL', 8), ['MOBL-57', 'MOBL-53']);
+});
+
 test('getIssues：一条 JQL 拿整页、丢弃非法 key、上限 50', async () => {
   const seen = [];
   const api = {
