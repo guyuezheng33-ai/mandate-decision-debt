@@ -2,7 +2,7 @@
 
 **CI:** [verify workflow](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Try it out:** [Install Mandate on Jira](https://telegra.ph/Install-Mandate-on-Jira-11-23) · **90s demo:** YouTube public link to be added after upload · **Source:** this repository (proprietary, all rights reserved).
 
-> You take over a running project on Monday. Thirty-seven items are moving. **Which can you pick up tomorrow, which can you ship this week, and who do you ask before you touch the rest?**
+> You take over a running project on Monday. Thirty items are moving. **Which can you pick up tomorrow, which can you ship this week, and who do you ask before you touch the rest?**
 > Mandate answers that with one pack — not a score.
 
 Mandate is a Forge app for Jira that reads the record behind each item and sorts it into three routes: pick up, ship, or ask first. It hands back a **pick-up list**, a **sign-off sheet** and an **ask-first list**, from one deterministic read per item, inside a **300 ms** budget (**P50 30–43 ms**); the **30-item MOBL** sample is reproducible by one command.

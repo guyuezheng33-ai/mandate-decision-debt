@@ -15,22 +15,24 @@
 | 数据标注 | 离线 fixture 镜头右下角持续小字 `Sample data`；真实站点镜头不标 | sourceHonesty 闸门 |
 | 旁白音色 | `en-US-AndrewNeural`，rate `+12%`，pitch `-2Hz`（AI 披露已登记） | `preview/video/narrate.py`、`docs/AI-DISCLOSURE.md` |
 
-## 2. 90s 逐镜时间轴
+## 2. 90s 逐镜时间轴（v2 · 2026-12-05 · 主题＝接手包）
+
+> v2 变更：前 30 秒改为「接手第一天 + 生成三张纸」，0:30 之后才是证据层。**0:00–0:30 的四个镜头依赖 GATE 5 实现「三栏分拣 + 导出」；实现前不得录制**——不许用旧面板画面配音冒充新动作。
+> 三栏在 live 租户上的真实分配：能接着干 **0** · 先问谁 **1**（MOBL-57，1,703 天）· 别动 **28**（无记录）· 没法分 **1**（MOBL-27）。第一栏是空的，这是片子的 punchline，不许改数、不许补假条目。
 
 | # | 时间码 | 画面（真实操作 / 素材） | 旁白要点 | 字幕要点 | 标记 |
 |---|---|---|---|---|---|
-| 1 | 0:00–0:08 | 真实 `MOBL-57` issue 页全屏，浏览器 chrome 与 Jira 顶栏在；鼠标停在 Mandate 面板 | Every ticket says it was approved. Almost none can show by whom, or whether that approval still holds. | `Approved. Or was it?` · `LIVE JIRA · MOBL-57` | **重做**：旧 scene1 是深色标题卡，首帧不是 Jira；开场改为真实页面录屏。素材 `preview/real-screen-mobl57-en.png` |
-| 2 | 0:08–0:18 | 推近授权收据；四格依次 hover：Authorised by `Alana Grant` → Approved on `26 Mar 2022` → Recorded in linked approval record → Still valid `No` | Mandate opens with a receipt, not a dashboard: who authorised it, when, in which record, and whether it still holds. | `AUTHORITY RECEIPT` · who · when · where · still valid | 保留旧 scene2/3 结构；字幕逐格核对 `preview/real-panel-mobl57-en.png` |
-| 3 | 0:18–0:30 | 解释卡（深色卡片，明确标注 explanation card）：左「approval apps collect new votes / signatures」，右「Mandate audits the authority behind work already in flight」；P2 时间差示意（记录最后编辑 vs 工作开始，之后无确认） | Approval apps collect new votes and signatures. Mandate creates no event. It audits whether the authority behind work already in flight still holds. | `Not another approval app` · `audit authority, don't collect votes` | **新增/前置**：旧片差异化在 1:06 之后；按评审口径必须落在 **0:20–0:40**。竞品口径以 `docs/COMPETITORS.md` 为准（Group Sign-Off / Approval Path / SealDoc 均产生新审批事件） |
-| 4 | 0:30–0:40 | 回到 MOBL-57 收据：`1,703` 天数大字 + 时间线 `26 MAR 2022` → `TODAY · still open` | This approval is 1,703 days old. The work is still open, and nobody has re-confirmed it since. That gap is Decision Debt. | `1,703 DAYS · NO RE-CONFIRMATION` | 保留旧 scene4；天数/日期/负责人以 live 收据与 `real-audit-mobl-30.json` 为准，不手抄旧稿 |
-| 5 | 0:40–0:50 | 双卡对比：authority current → 0–100 chip；authority stale → 天数事实；旁白「0 分 beside out-of-date is a lie」 | When authority is current, the corner shows the debt score. When it is stale, it shows the fact that decides the case. | `The score never contradicts the receipt` | 保留旧 scene5 |
-| 6 | 0:50–0:58 | 真实 `MOBL-56` 收据：`NO RECORD`；零授权记录 | When there is no record at all, it says so. Zero authority records is a finding, not a clean bill. | `NO RECORD` · `absence of evidence is the finding` | 保留旧 scene6；素材 `preview/real-panel-mobl56-en.png` |
-| 7 | 0:58–1:06 | **离线 fixture** KAN-11：`UNVERIFIABLE · NO SCORE`，四格全 `Unknown`；右下角持续 `Sample data` | When evidence is unreachable, it refuses to score. Unknown is not clean — it names the missing edges, then recomputes. | `NO SCORE ≠ clean` | **补拍**：旧片缺 NO SCORE 镜头；07 §1 的「NO SCORE at 1:03」依赖此镜头。若不补，必须删掉 07 该句，不留假槽。素材 harness `?sample=kan11` |
-| 8 | 1:06–1:18 | 四端图：issue panel / project module / Rovo agent / MCP 同一 JSON；底部 live audit 条 `30 issues · 28 no record · 1 stale · 1,703 days · 1 unscorable`；脚注 `Not a customer export, not a benchmark` | The same receipt reaches the panel, the project page, the Rovo agent and MCP: read-only, deterministic, no model in the scoring path. | `One engine · four surfaces` · audit 条数字对账 `real-audit-mobl-30.json` | 保留旧 scene8；四端命名与 07 §2 一致；audit 条只引 counts，不念项目均分（24/watch 仅见于 Judge Packet） |
-| 9 | 1:18–1:24 | 收据尾部：one owner `Alana Grant` · one action `Re-confirm the approval` · one note `Copy audit note` | Every finding ends with one named owner, one action, and a note you can paste into the review. | `One owner · one action` | 旧 scene7 后移至此 |
-| 10 | 1:24–1:30 | 产品名 + 定位；**不放假截图、不放网址/二维码/功能图标** | Status tells you the work is moving. Mandate tells you whether it is still allowed to. | `MANDATE` · `Authority audit for Jira` | 保留旧 scene9 |
+| 1 | 0:00–0:08 | 真实 `MOBL` 项目页全屏，浏览器 chrome 与 Jira 顶栏在；30 条 issue 列表滚动一屏 | You take over this project on Monday. Thirty items are moving, and nobody hands you a note. | `DAY ONE` · `MOBL · 30 ITEMS` | **重做**：首帧仍是真实 Jira（§1 硬约束不变）；旧 scene1 深色标题卡不用 |
+| 2 | 0:08–0:16 | 点 `Build handover pack`；三栏当场展开：Pick up / Ask first / Do not touch | One click sorts every item into three routes: pick up, ask first, do not touch. | `PICK UP · ASK FIRST · DO NOT TOUCH` | **新拍**：依赖 GATE 5 的三栏聚合视图 |
+| 3 | 0:16–0:24 | 三张纸出现；鼠标停在放行单的空签名位，浮出一个人名 `Alana Grant` 与日期 | You get three sheets: what you can pick up, what needs a signature this week, and the one person to ask about the rest. | `3 SHEETS · 5 NAMES · 3 EMPTY SLOTS` | **新拍**：依赖 GATE 5 的导出 |
+| 4 | 0:24–0:30 | 名单发出（邮件/打印预览一闪）；回到三栏，第一栏是空的 | Nothing here can be picked up tomorrow. That is what a handover looks like. | `0 CAN BE PICKED UP TODAY` | **新拍**：空栏必须真拍，不做动画填充 |
+| 5 | 0:30–0:42 | 压到 `MOBL-57` 一条：`1,703` 天 + `26 MAR 2022` → `TODAY` + 灰字页脚（页 ID · 版本日期 · 作者） | Why does one item land in "ask first"? Its approval is 1,703 days old and nobody re-confirmed it since. The footer says where that comes from. | `WHY THIS SPLIT` · `1,703 DAYS` | 原镜头 4 降级为证据层；页脚即审计的唯一露面位置 |
+| 6 | 0:42–0:52 | 真实 `MOBL-56`：`NO RECORD`，零授权记录 → 落进「别动」栏 | When there is nothing to check, the item goes to "do not touch". Absence is the finding, not a clean bill. | `NO RECORD → DO NOT TOUCH` | 原镜头 6；素材 `preview/real-panel-mobl56-en.png` |
+| 7 | 0:52–1:02 | **离线 fixture** KAN-11：`UNVERIFIABLE · NO SCORE`，四格全 `Unknown`，右下角持续 `Sample data` | When the record cannot be read, it refuses to sort the item at all, and names what is missing. | `CANNOT SORT ≠ SAFE` | 原镜头 7 补拍项不变 |
+| 8 | 1:02–1:14 | 四端图：issue panel / project page / Rovo agent / MCP 同一份结果；底部条 `30 items · 28 no record · 1 stale · 1,703 days · 1 unscorable`；脚注 `Not a customer export, not a benchmark` | The same pack comes out of the panel, the project page, the Rovo agent and MCP: read-only, deterministic, no model in the path. | `ONE ENGINE · FOUR SURFACES` | 数字对账 `real-audit-mobl-30.json` |
+| 9 | 1:14–1:24 | 收尾页：`MANDATE` · `Handover Pack for Jira`；不放假截图、不放二维码 | Monday you inherit a project. Monday you hand back a pack. | `MANDATE` · `HANDOVER PACK FOR JIRA` | 原镜头 10；副题已换，不得再出现 `Authority audit for Jira` |
 
-## 3. 与旧成片 `mandate-90s.mp4` 的对照
+## 3. 与旧成片 `mandate-90s.mp4` 的对照（v1 编号，仅作素材沿用记录）
 
 旧片 9 场景时长：8.32 / 10.35 / 9.36 / 8.52 / 14.57 / 6.51 / 9.05 / 12.08 / 9.32（合计 88.08s）。
 
