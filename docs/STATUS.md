@@ -8,14 +8,14 @@
 
 | 事实 | 状态（2026-12-05） | 谁来做 |
 |---|---|---|
-| 断言与闸门 | 288 条断言全过（verify ×2 一致）；`npm run ci` exit 0；full-check 11/12——唯一 FAIL 为 submission（videoHost 待 YouTube public 链接）；校准文档与工具已裁撤，docs 闸门不再有 DRIFT；marketplace 9/9、matrix:live MOBL-57 四端全等 PASS | 纯工程线已绿；FAIL 均为 owner 项，见下 |
+| 断言与闸门 | 289 条断言全过（verify ×2 一致）；`npm run ci` exit 0；full-check 11/12——唯一 FAIL 为 submission（videoHost 待 YouTube public 链接）；校准文档与工具已裁撤，docs 闸门不再有 DRIFT；marketplace 9/9、matrix:live MOBL-57 四端全等 PASS | 纯工程线已绿；FAIL 均为 owner 项，见下 |
 | 演示片（12-05） | **已录成 80 秒可播版**：`preview/video/handover-pack-80s.mp4`（1920×1080 · 24fps · H.264 · 无旁白 · 字幕烧录 · 5.8 MB），六段全部由已上线界面按 `runs/real-audit-mobl-30.json` 渲染，fixture 镜头自带 `Sample data`；README 首行与 `docs/VIDEO-CUT.md` §0 已对应。Devpost 的 Video 字段仍需 YouTube public 链接，`videoHost` 闸门照旧 FAIL | owner 上传 public 后回填 07 Video 槽 |
 | 减面（12-05） | docs 44→22 个文件、tools 23→21（删标注台 / 试用包 / 三份内部笔记，19 份 ADR 合成 1 份）；`docs/` 只剩评委真会打开的东西；新增两道闸门（`test/doc-links.test.js` 文档路径必须存在；`test/theme-card.test.js` 主题卡八条 + 分母与 live 跑批一致），一次抓出 3 条真死链（STATUS / IMPACT / VIDEO-CUT） | 已完成 |
 | 减面后面板复测（12-05 13:00） | cross 两轮各 12 评委：**4.7 / 4.7 / 4.7（devpost / equal / conservative），最低维 4.5**；Impact 中位 4.5（一票 3.5，理由为缺真实受益方观测数据），Presentation 中位 4.75（一票 3.5，仍无旁白）。判定仍 `INELIGIBLE`，只差 `cohort` 与 `calibration`，开评前不可满足 | 记录 |
 | 视频 | 旧 90 秒片（82.6s · 英文旁白）已于 2026-12-05 删除并归档到仓库外；当前唯一成片是 `preview/video/handover-pack-80s.mp4`（80s · 1920×1080 · 无旁白 · 字幕烧录），见第 12 行 | owner（YouTube 上传） |
 | 截图 | gallery 5 张 live + 封面已落盘（00-cover / 01-receipt / 02-checks / 03-no-record / 04-live-context / 05-second-site-kan1），fixture 已移除、gallery 闸门 PASS；项目页完整表与 MOBL-27 面板图为可选补图 | 可选补图由 owner 决定 |
 | 视频排版修复（12-04） | scene7 `NO SCORE` 120pt 实测溢出 6px 已改 108pt，`rev-56-fixed.png` 单帧验证无裁切；**成片未重渲染**（本环境无 imageio_ffmpeg），旧片哈希 `845b535bf…` 仍在用 | 在有 ffmpeg 的环境重跑 `python preview/video/build.py` 并重抽帧 QC，不计入已完成 |
-| 状态对照工具（12-04） | `tools/status-contrast.js` + `npm run impact:contrast` 从 live JSON 现算：28 条有 workflow 状态却无授权记录、1 条状态正常但授权 1703 天；288 条断言已计入总数 | 完成 |
+| 状态对照工具（12-04） | `tools/status-contrast.js` + `npm run impact:contrast` 从 live JSON 现算：28 条有 workflow 状态却无授权记录、1 条状态正常但授权 1703 天；289 条断言已计入总数 | 完成 |
 | 安装链接 | 第二站点已实测安装（KAN-1 收据）；签名安装链接提交前需在 Console Distribution 按最新版本重生成并过探针，过期签名死链不得出现 | owner |
 | live 审计 | `runs/real-audit-mobl-30.json`：28 missing / 1 stale / 1 unknown；P2_ASSERT=judged PASS；P2 hit 受日期门（记录编辑 2026-11-23 + 14 天，最早 2026-12-07，且需 asOf 推进） | 工程届时复跑 P2_ASSERT=hit |
 | 四端矩阵 | `docs/surface-matrix.md`（fixture KAN-3）与 `docs/surface-matrix-live.md`（MOBL-57）均 PASS；NO SCORE 发布口径统一为 debt=null | 完成 |
@@ -24,7 +24,7 @@
 | 权重稳健性 | **F6 已被证伪并撤回**：六权重 ±20% 扰动在 simulated corpus 上 **11/42 翻转 top-5**（software 3/14、launch 4/14、portfolio 4/14）。工具、报告与闸门 2026-12-05 作为死重裁撤，结论保留在 `docs/METHOD.md` F6 行。不声称权重 calibrated 或 robust | 真实标签到位后可重建权重；在此之前任何精度声明都不成立 |
 | AI 披露 | 已完成：`docs/AI-DISCLOSURE.md` + 07 §11.6 | 完成 |
 | 本轮工程交付（T1–T5，2026-11-28；2026-12-05 裁撤标注台、试用包与 pilot 分析脚本） | ① 公开契约 `docs/SPEC-decision-debt.md` + `schemas/decision-debt.schema.json` + 独立审计 CLI `tools/dd-audit/`（唯一保留的离线复现入口）；② 评审单页 `docs/JUDGE-PACKET.md`（摘要 ≤300 字、证据表、live 收据、边界声明）；③ 视频分镜 `docs/VIDEO-CUT.md`（80s 版已录成，见 §0）；④ TWG provenance 校验 `tools/twg-provenance-check.js`（拒绝 REST/fixture 改标 twg）；⑤ 第二站点安装收据 `docs/INSTALL-SECOND-SITE.md`。标注台 `tools/label-ui/`、试用包 `tools/trial/`、一页版说明与试跑记录已随 2026-12-05 减面删除（没人跑过的东西留着只会被读成跑过）。断言总数见本表首行与 `docs/verification.md` | 完成 |
-| GitHub | 先前本地/远端 master HEAD `6c2d5b9` 已推送且远端 CI conclusion=success（Node 20 通过）。本轮 12-04 加固 commit `8d01e88` 及后续本地 commit 尚未 push。本地 Node 22：`npm test` 288 pass / 0 fail、`verify.js` 288/288 PASS、`npm run ci` exit 0；本轮环境无 Node 20，未做 Node 20 复验 | 完成（push 待 owner 凭据） |
+| GitHub | 先前本地/远端 master HEAD `6c2d5b9` 已推送且远端 CI conclusion=success（Node 20 通过）。本轮 12-04 加固 commit `8d01e88` 及后续本地 commit 尚未 push。本地 Node 22：`npm test` 289 pass / 0 fail、`verify.js` 289/289 PASS、`npm run ci` exit 0；本轮环境无 Node 20，未做 Node 20 复验 | 完成（push 待 owner 凭据） |
 | Marketplace | 已提交审核（pending approval）：listing `1796581168`（https://marketplace.atlassian.com/apps/1796581168），P&S 工单 **ECOHELP-192113**；工程自检 9/9 READY，文案 / 隐私条款公开 URL（200）/ 图标 48+144 / scope 说明 / P&S 问答齐备；6.13.0/6013000 私有旧版本审批后归档 | 完成；审批结论待 Atlassian |
 | Devpost | 07 草稿已于 12-04 从快照原文级恢复并按当时基线同步（断言数随闸门变化，以 `docs/verification.md` 为准；ticket 凭证、5 张 live 图、官方五维自检与 4 家竞品对照齐备）；表单提交待 owner | owner |
 | 部署 | production 环境 `696b5366-aa30-42fd-8cd6-1f4b2e7c8383`（appVersion 6）；已装于 `one-atlas-ngpq.atlassian.net` 与 `guyuezheng33.atlassian.net`；项目页正确路由 `/jira/software/projects/MOBL/apps/<appId>/<envId>` | 完成 |
