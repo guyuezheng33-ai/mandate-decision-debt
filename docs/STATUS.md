@@ -13,7 +13,8 @@
 | 减面（12-05） | docs 44→22 个文件、tools 23→21（删标注台 / 试用包 / 三份内部笔记，19 份 ADR 合成 1 份）；`docs/` 只剩评委真会打开的东西；新增两道闸门（`test/doc-links.test.js` 文档路径必须存在；`test/theme-card.test.js` 主题卡八条 + 分母与 live 跑批一致），一次抓出 3 条真死链（STATUS / IMPACT / VIDEO-CUT） | 已完成 |
 | 减面后面板复测（12-05 13:00） | cross 两轮各 12 评委：**4.7 / 4.7 / 4.7（devpost / equal / conservative），最低维 4.5**；Impact 中位 4.5（一票 3.5，理由为缺真实受益方观测数据），Presentation 中位 4.75（一票 3.5，仍无旁白）。判定仍 `INELIGIBLE`，只差 `cohort` 与 `calibration`，开评前不可满足 | 记录 |
 | 视频 | 旧 90 秒片（82.6s · 英文旁白）已于 2026-12-05 删除并归档到仓库外；当前唯一成片是 `preview/video/handover-pack-80s.mp4`（80s · 1920×1080 · 无旁白 · 字幕烧录），见第 12 行 | owner（YouTube 上传） |
-| 产物层自检（12-05） | 抽帧逐张读图抓到三处：0:56 那张"导出物"落后于引擎（只有四段清单，没有放行单与名单）→ 导出顺序改为放行单 / 问询名单 / 明细，`shot-doc.png` 改为由 `preview/pack-en.md` 现渲染并加一致性断言；0:56 字幕第三行被截、"One read per item … with a name" 承诺了画面里没有的人名 → 两句都改短；KAN-3/KAN-11 面板底部裁掉 `Sample data` 半行 → 裁切下沿放宽。成片已重渲染（80.00s），断言 289→291 | 完成 |
+| 产物层自检（12-05） | 抽帧逐张读图抓到三处：0:56 那张"导出物"落后于引擎（只有四段清单，没有放行单与名单）→ 导出顺序改为放行单 / 问询名单 / 明细，`shot-doc.png` 改为由 `preview/pack-en.md` 现渲染并加一致性断言；0:56 字幕第三行被截、"One read per item … with a name" 承诺了画面里没有的人名 → 两句都改短；KAN-3/KAN-11 面板底部裁掉 `Sample data` 半行 → 裁切下沿放宽。成片已重渲染（80.00s），断言 289→292 | 完成 |
+| 自检后面板复测（12-05 13:43） | cross 两轮各 12 评委：**4.70 / 4.65，均值 4.675，最低维 4.5**（round-2 的 Presentation 中位回落到 4.5，仍是那票"无旁白"的 3.5）。判定 `INELIGIBLE` 不变，缺口仍是 `cohort` / `calibration` / `forecast` 与 owner_tasks，均非本轮可解 | 记录 |
 | 截图 | gallery 5 张 live + 封面已落盘（00-cover / 01-receipt / 02-checks / 03-no-record / 04-live-context / 05-second-site-kan1），fixture 已移除、gallery 闸门 PASS；项目页完整表与 MOBL-27 面板图为可选补图 | 可选补图由 owner 决定 |
 | 视频排版修复（12-04） | scene7 `NO SCORE` 120pt 实测溢出 6px 已改 108pt，`rev-56-fixed.png` 单帧验证无裁切；**成片未重渲染**（本环境无 imageio_ffmpeg），旧片哈希 `845b535bf…` 仍在用 | 在有 ffmpeg 的环境重跑 `python preview/video/build.py` 并重抽帧 QC，不计入已完成 |
 | 状态对照工具（12-04） | `tools/status-contrast.js` + `npm run impact:contrast` 从 live JSON 现算：28 条有 workflow 状态却无授权记录、1 条状态正常但授权 1703 天；292 条断言已计入总数 | 完成 |
