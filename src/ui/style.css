@@ -144,14 +144,7 @@ button.primary:hover{filter:brightness(.96)}
 .checksnote{font-size:9.5px;line-height:1.4;color:var(--sub);margin:6px 0 0}
 
 /* ---------- project page ---------- */
-.projecthero{
-  border:1px solid var(--line);border-radius:4px;background:var(--paper);box-shadow:var(--shadow);
-  padding:11px 12px 9px;
-}
-.projecthero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.projecthero h2{font-size:22px;line-height:1.1;margin:5px 0 0;font-variant-numeric:tabular-nums}
-.projecthero h2 small{font-size:9px;color:var(--sub);font-weight:500;letter-spacing:.04em;text-transform:uppercase;margin-left:3px}
-.projecthero-foot{font-size:10px;line-height:1.4;color:var(--sub);border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
+/* 旧 hero（大分数 + 等级章）随 projectBlock 一起删了：接手包第一眼是计数带。 */
 .plist{margin-top:9px;border-top:1px solid var(--line)}
 .packmeta{font-size:11px;color:var(--sub);margin-top:8px}
 .packstrip{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
