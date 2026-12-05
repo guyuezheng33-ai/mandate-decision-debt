@@ -15,7 +15,8 @@
 | 0:00 | `MOBL` 项目页：计数带 `0 / 1 / 28 / 1` + 30 行单列表 | §2 镜头 1–2 |
 | 0:14 | 同一页下滚：行首标签 + 要问的人名 | §2 镜头 3 |
 | 0:28 | issue 面板 `KAN-3`（离线 fixture）：第一句就是可以直接发出去的话；页脚 `coverage 3/3 · source fixture · Sample data` | §2 镜头 5 |
-| 0:42 | issue 面板 `KAN-11`（离线 fixture）：`UNVERIFIABLE`，拒绝排序并点名缺哪一段；页脚 `coverage 0/3 · source twg · Sample data`——`source twg` 是 fixture 模拟的图谱端口，不是 live TWG 抓包 | §2 镜头 7 |
+| 0:42 | issue 面板 `KAN-11`（离线 fixture）：`UNVERIFIABLE`，拒绝排序并点名缺哪一段；页脚 `coverage 0/3 · source fixture · Sample data` | §2 镜头 7 前半 |
+| 0:49 | **真实站点** `issues.apache.org/jira`（匿名、无 token，`runs/real-audit-kafka-30.json`）：项目页 `0 Pick up · 0 Ask first · 0 Get it on record · 30 Cannot sort`，每行 `NO SCORE · UNKNOWN · not visible: the decision page, the goal link, the review trace`；角标写 `anonymous · no token` | 与 0:42 同一句旁白的下半段 |
 | 0:56 | 导出的 `handover-mobl.md`：放行单 3/9、九勾、三个空签名位、问询名单在前，28 条明细在后 | §2 镜头 3 的导出 |
 | 1:10 | 收尾卡：30 items · 28 with no record · 1 record 1,703 days old | §2 镜头 9 |
 
@@ -30,7 +31,7 @@
 | 旁白来源 | Doubao 文生音频（ByteDance）合成语音，单一男声、纪录片读法；逐字稿 `preview/video/narration.txt`，已在 `docs/AI-DISCLOSURE.md` 登记 |
 | 字幕 | 英文，烧录在画面内，六段各一行，随镜头切换 |
 | 首帧 | 0:00 为真实 Jira 项目页（MOBL），不是标题卡 |
-| 数据标注 | 0:28 / 0:42 两个 fixture 面板页脚带 `Sample data`；真实站点镜头不标 |
+| 数据标注 | 0:28 / 0:42 两个 fixture 面板页脚带 `Sample data`；0:49 是真实 KAFKA 运行，角标写 `anonymous · no token`，不标 Sample data |
 | 12-05 重拍 | 面板两帧（0:28 KAN-3 / 0:42 KAN-11）由 headless Edge 重拍：预览 payload 的 `source` 改为 `fixture`，页脚不再声称读过 TWG；裁切下沿 1010 px，页脚行完整。1:10 收尾卡加三行真实两跑输出 |
 | 旧版本 | 无声字幕版已移出仓库归档（不在 git 内）；90 秒旁白版从未录制 |
 ## 2. 早期 90s 逐镜计划（已被 §0 的 80s 实拍版取代，保留备查）

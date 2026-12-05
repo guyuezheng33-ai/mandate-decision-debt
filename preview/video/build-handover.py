@@ -65,6 +65,7 @@ pack_rows = card(shot('shot-rows.png').crop((0, 0, 1880, 1500)), width=1240)
 panel3 = card(shot('shot-kan3.png').crop((0, 16, 1376, 1010)), width=680)
 panel11 = card(shot('shot-kan11.png').crop((0, 16, 1376, 1010)), width=680)
 doc = card(shot('shot-doc.png').crop((0, 0, 1960, 1400)), width=1180)
+kafka = card(shot('shot-kafka.png').crop((0, 0, 1456, 997)), width=1240)
 
 
 def s1(t, dur):
@@ -97,6 +98,12 @@ def s3(t, dur):
 def s4(t, dur):
     return centered(panel11, "An unreadable record is not clean: it refuses to sort, and names the gap.",
                     "issue panel · KAN-11 · sample data", t, dur)
+
+
+def s4b(t, dur):
+    # 真的站点，真的拒绝：runs/real-audit-kafka-30.json，匿名无 token，30 条全 unknown。
+    return frame(kafka, "An unreadable record is not clean: it refuses to sort, and names the gap.",
+                 "issues.apache.org/jira · anonymous · no token", "30 of 30 cannot sort", t=t, dur=dur)
 
 
 def s5(t, dur):
@@ -141,8 +148,8 @@ def s6(t, dur):
     return base.convert('RGB')
 
 
-SCENES = [s1, s2, s3, s4, s5, s6]
-DURS = [14.0, 14.0, 14.0, 14.0, 14.0, 10.0]
+SCENES = [s1, s2, s3, s4, s4b, s5, s6]
+DURS = [14.0, 14.0, 14.0, 7.0, 7.0, 14.0, 10.0]
 
 
 def render():
