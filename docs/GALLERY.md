@@ -55,6 +55,25 @@ the one-line next action first and folded the authority receipt behind a disclos
 the same verdicts and facts, in the earlier expanded layout. The cover (`00-cover.png`) still carries
 the earlier headline "Who approved this — and is it still valid?". Recapturing is an owner action.
 
+### Why the 2026-12-07 recapture attempt produced nothing
+
+Not a decision to leave the old frames in place — three capture routes were tried and each one
+failed for a different, verifiable reason:
+
+1. **Debug port on the real profile.** Edge 158 ignores `--remote-debugging-port` when
+   `--user-data-dir` is the default one; the port never opened.
+2. **Copy of the profile, headless.** The debug port opened and CDP connected, but navigating to the
+   project page landed on `id.atlassian.com/login`: current Edge app-binds cookie encryption, so a
+   copied profile cannot decrypt the session.
+3. **Window capture.** `PrintWindow` returns a blank content area for Chromium (GPU compositing);
+   `CopyFromScreen` does capture real pixels, but the window in this session is the logged-out one.
+
+The cause is the same one that blocked 2026-12-05: the signed-in browser lives in a different
+Windows desktop session from the automation. No new image was produced and no old image was
+presented as current. To unblock, launch Edge in the signed-in session with
+`--remote-debugging-port=9222 --user-data-dir=<a copy of that session's profile>`, or keep that window
+on screen and let the automation capture it.
+
 ## Bad captures excluded (A5)
 
 Three blank 205-byte console captures (application click, distribution route, issue route) were excluded from any selection and are not retained in the repository.
