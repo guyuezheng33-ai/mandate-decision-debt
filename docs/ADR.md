@@ -287,7 +287,7 @@ The REST fallback has a hard budget of **8 items per load** (`REST_SCAN_CAP`), e
 - the map over ids is bounded by the same constant;
 - the result array carries `scan: { source, requested, fetched, cap, capped, requestsPerItem }`.
 
-That metadata travels through `aggregate()` → `compactProject()` → the panel, so the project page prints `8 of 25 scanned · REST caps at 8 per load` next to the coverage line. The number the user sees is the number we actually looked at.
+That metadata travels through `aggregate()` → `compactProject()` → the panel, so the project page prints `only 8 of 25 requested scanned · REST caps at 8 per load · more work items exist than this page shows` on its own footer line under the score, not folded into the coverage sentence. `test/copy.test.js` fails if the page stops referencing that copy, because a string that only lives in `copy.json` discloses nothing. The number the user sees is the number we actually looked at — and the 30-item run quoted in the demo comes from the paged audit path (`npm run pack`), which is a different budget on the same engine.
 
 TWG keeps `MAX_SCAN = 50`, because one graph call genuinely covers 50 items.
 

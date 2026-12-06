@@ -76,7 +76,7 @@ Mandate 是一个 Forge 应用：每条工作项读一次记录，分到四条�
 - 只有 `absent` 能触发"无依据"这类断言
 - `unknown` 一律压制断言，并且面板会说出来：缺的是哪条边、需要哪个 scope
 - 项目扫描永远印覆盖率（"18/25 有据，7 条不可知"），而一条已知边都没有的 bundle **不出分**
-- 扫描预算也印出来（"本次扫描 8/25 条 · REST 每次上限 8 条"）——只算了一部分的分数，就是一部分的分数
+- 扫描预算也印出来，单独一行印在分数下面（"本次只扫了 8 条（请求 25 条）· REST 降级每次上限 8 条 · 该项目还有未显示的条目"），并且有断言盯着页面不许删掉这句——只算了一部分的分数，就是一部分的分数
 - 扫描不读评论，所以还会印一句"扫描不读复核痕迹"。单条面板与项目页唯一可能合法不一致的地方，写在页面上让人看见，而不是等人自己发现
 - 每个分数都能被拆开：折叠的六行表逐条写着 `hit` / `clear` / `unknown` 与各自权重，命中的权重之和必须等于屏幕上那个数字（有断言）
 - 项目页同时回答第二个问题：`债的构成：P1 26% · P2 21%`——按权重贡献算，不按命中次数算，一条 P1（25）不会被两条 P6（8）投掉
@@ -89,7 +89,7 @@ Mandate 是一个 Forge 应用：每条工作项读一次记录，分到四条�
 ## 跑起来（不需要 Forge CLI，不需要站点）
 
 ```bash
-npm run verify       # 313 条断言，输出一行结论
+npm run verify       # 314 条断言，输出一行结论
 npm run seed:dry     # 自检 seed 判定器（虚构样本）
 npm run preview      # 生成 preview/panel.html，双击即看
 npm run ui:build     # 打包真正的 Forge 面板 UI（esbuild）
@@ -119,11 +119,11 @@ MCP 客户端实际拿到什么——三个工具的 schema、三次真实请求
 `verify` 输出大致长这样：
 
 ```
-verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 9/9  compact 10/10  contract 9/9  copy 7/7
+verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 9/9  compact 10/10  contract 9/9  copy 8/8
                    data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 4/4
                    hardening 11/11  hydrate-batch 8/8  ports 20/20  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
-                   |  total 313/313  => PASS
+                   |  total 314/314  => PASS
 bench  500 items × 3 lenses · 1500 scores · p50 117.9ms（min 84.8 / max 132.7，7 轮，预算 300ms；2026-12-05 `npm run ci` 实测）· aggregate 932KB → project payload 4KB（上限 200KB）
        issue payload max 3KB 均值 2KB · single-score p95 0.10ms
 ```
@@ -153,7 +153,7 @@ src/
 ├─ agent/      Rovo agent 提示词 + 三个 action handler（与面板同一契约）
 ├─ ui/         Forge 面板 + 项目页（自定义 UI，esbuild 打包）
 └─ fixtures/   KAN-3 漂移 · KAN-7 冲突 · KAN-9 无依据 · KAN-11 全不可知 · KAN-20 口径差异
-test/          313 条断言 · 36 套（rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …）
+test/          314 条断言 · 36 套（rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …）
 verify.js      一条命令跑完
 ```
 

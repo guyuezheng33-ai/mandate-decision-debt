@@ -99,7 +99,7 @@ So every edge carries one of three states: `present` / `absent` / `unknown`.
 - Only `absent` can trigger a "no mandate" style finding
 - `unknown` always suppresses the finding, and the panel says so: which edge is missing, which scope is needed
 - Project scans always print coverage ("18/25 items covered, 7 unknown"), and a bundle with no known edge produces **no score at all**
-- The scan budget is printed too ("8 of 25 scanned · REST caps at 8 per load"); every **score** stays inside a **300 ms** budget (p50 62–132 ms across five runs on 2026-12-05, `npm run bench`), because a score computed on a subset is a subset score
+- The scan budget is printed too ("only 8 of 25 requested scanned · REST caps at 8 per load · more work items exist than this page shows"), on its own line under the project score, and a test fails if the page stops printing it; every **score** stays inside a **300 ms** budget (p50 62–132 ms across five runs on 2026-12-05, `npm run bench`), because a score computed on a subset is a subset score
 - A scan does not read comments, so it also prints `confirmations not read in a scan` — the one place where the item panel and the project page can legitimately disagree is named on the page instead of left to be discovered
 - Every score can be taken apart: a folded six-row table lists each criterion as `hit` / `clear` / `unknown` with its weight, and the weights that hit must sum to the number on screen (asserted)
 - A project page answers the second question too: `Debt mix: P1 26% · P2 21%` — weight contribution, not hit count, so one P1 (25) is not outvoted by two P6 (8)
@@ -112,7 +112,7 @@ In one line: **it never reports "not there" when the truth is "could not see".**
 ## Run it (no Forge CLI, no site required)
 
 ```bash
-npm run verify       # 313 assertions, one line of output
+npm run verify       # 314 assertions, one line of output
 npm run seed:dry     # self-test for the seed grader (fictional samples)
 npm run preview      # renders preview/panel.html — open it in a browser
 npm run ui:build     # bundles the real Forge panel UI (esbuild)
@@ -145,11 +145,11 @@ Before this goes on a real site there is one gate: **`npm run seed`**. Load 21 r
 `verify` prints something like:
 
 ```
-verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 9/9  compact 10/10  contract 9/9  copy 7/7
+verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 9/9  compact 10/10  contract 9/9  copy 8/8
                    data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 4/4
                    hardening 11/11  hydrate-batch 8/8  ports 20/20  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
-                   |  total 313/313  => PASS
+                   |  total 314/314  => PASS
 bench  500 items × 3 lenses · 1500 scores · p50 117.9ms (min 84.8 / max 132.7, 7 rounds, budget 300ms) · aggregate 932KB → project payload 4KB (cap 200KB)
        issue payload max 3KB avg 2KB · single-score p95 0.10ms
 ```
@@ -179,7 +179,7 @@ src/
 ├─ agent/      Rovo agent prompt + the three action handlers (same contract as the panel)
 ├─ ui/         the Forge panel + project page (custom UI, bundled with esbuild)
 └─ fixtures/   KAN-3 drift · KAN-7 conflict · KAN-9 no mandate · KAN-11 all unknown · KAN-20 lens difference
-test/          313 assertions · 39 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
+test/          314 assertions · 39 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
 verify.js      one command for everything
 ```
 
@@ -201,7 +201,7 @@ Not "it runs" — the ways this product can quietly become wrong:
 | The trace writes a comment, the score never moves | `write`: comment → `lastConfirmAt` → `debtBefore 28 / debtAfter 8`, through the real ADF round trip |
 | A retried click writes a second trace | `write`: fingerprint excludes `lastConfirmAt`, so the second stamp returns `skipped` |
 | A write reports success that cannot be read back | `write`: `E_WRITE_UNVERIFIED` instead of a green tick; a 500 is `E_SERVER`, not `No write permission` |
-| The REST scan issues 51 requests while claiming not to | `ports`: 20 ids in, JQL asked for 8, 8 `getIssue` calls out; the project page prints `8 of 25 scanned` |
+| The REST scan issues 51 requests while claiming not to | `ports`: 20 ids in, JQL asked for 8, 8 `getIssue` calls out; the project page prints `only 8 of 25 requested scanned` |
 | Two surfaces open the same item at the same second, and both hit the graph | `cache`: single-flight — five concurrent reads execute the loader once; a failure does not stick |
 | A stamp lands, then an in-flight read writes the pre-stamp world back into cache | `cache`: read captures the cache epoch on departure; after `dropWhere` the stale token is refused, so the number cannot bounce back for 60 seconds |
 | A project row with no score says "no criterion hit" (= "nothing wrong") | `compact`: an `unknown` item must carry the names of the missing edges |

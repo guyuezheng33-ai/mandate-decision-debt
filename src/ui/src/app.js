@@ -418,6 +418,23 @@ function projectCoverageText(d) {
   return [gap, flagged, part].filter(Boolean).join(' · ') + degraded;
 }
 
+/**
+ * 扫描预算必须自己说出来，而且必须和分数印在同一块页脚里。
+ * 只扫了 8 条却印「4/8 项可计」，读者会以为 8 是这个项目的全部；
+ * 演示里那 30 条来自分页跑批（tools/ 下的抓取），不是这一页。
+ * 两句话分开印：一句说这次扫了多少（上限多少），一句说这页不是全部。
+ */
+function projectScanText(d) {
+  const s = d && d.scan;
+  if (!s) return '';
+  const bits = [];
+  if (s.capped && s.fetched != null && s.requested != null && s.cap != null) {
+    bits.push(t().scanCapped.replace('{f}', s.fetched).replace('{r}', s.requested).replace('{cap}', s.cap));
+  }
+  if (s.capped || s.hasMore) bits.push(t().scanMore);
+  return bits.join(' · ');
+}
+
 function projectRow(i) {
   const unknown = i.grade === 'unknown' || i.debt == null;
   const route = i.route || 'unsorted';
@@ -515,7 +532,9 @@ function projectRows(d) {
     </div>`;
   // 顺序就是接手第一天的顺序：先看 30 条怎么分（strip）→ 该问谁（who）→ 逐条看（list）
   // → 最后才是这一页的分数怎么来的（meta，灰字）。分数留在页面底部，不占第一眼。
-  return `${strip}${who}${actions}${shownNote}<div class="plist">${sorted.map(projectRow).join('')}</div>${releaseBlock(d)}${meta}`;
+  // 扫描上限紧跟 meta：这一页看到的是几条，必须和「4/8 项可计」印在一起。
+  const scanNote = projectScanText(d);
+  return `${strip}${who}${actions}${shownNote}<div class="plist">${sorted.map(projectRow).join('')}</div>${releaseBlock(d)}${meta}${scanNote ? `<div class="packscan">${esc(scanNote)}</div>` : ''}`;
 }
 
 /**

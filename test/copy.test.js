@@ -11,6 +11,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const fs = require('node:fs');
 
 const COPY = require('../src/ui/src/copy.json');
 const { CODES } = require('../src/io/errors');
@@ -103,4 +104,17 @@ test('项目页披露文案齐全，且两种语言的占位符一一对应', ()
     const zh = COPY.zh.panels[k] !== undefined ? COPY.zh.panels[k] : COPY.zh[k];
     assert.deepEqual(holes(en), holes(zh), `${k} 的中英文占位符不一致：en=${holes(en)} zh=${holes(zh)}`);
   }
+});
+
+/**
+ * 文案齐了但没人引用，等于没披露。项目页只印「4/8 项可计」而把「这一页只扫了 8 条」
+ * 留在 copy.json 里，读起来就是这个项目只有 8 条 —— 这正是 2026-12 修掉的那处口径差。
+ * 断言页面源码里真的引用了这两句，并真的渲染出 packscan 那一行。
+ */
+test('项目页页脚真的引用了扫描上限文案', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'ui', 'src', 'app.js'), 'utf8');
+  for (const k of ['scanCapped', 'scanMore']) {
+    assert.match(src, new RegExp(`t\\(\\)\\.${k}`), `app.js 没有引用 ${k}`);
+  }
+  assert.match(src, /class="packscan"/, '项目页没有渲染扫描上限那一行');
 });

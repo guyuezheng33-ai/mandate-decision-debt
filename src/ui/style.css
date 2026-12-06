@@ -147,6 +147,8 @@ button.primary:hover{filter:brightness(.96)}
 /* 旧 hero（大分数 + 等级章）随 projectBlock 一起删了：接手包第一眼是计数带。 */
 .plist{margin-top:9px;border-top:1px solid var(--line)}
 .packmeta{font-size:11px;color:var(--sub);margin-top:8px}
+/* 扫描预算：和 packmeta 同一块灰字，但单独一行 —— 它是「这页不是全部」的凭据。 */
+.packscan{margin-top:3px;font-size:10.5px;color:var(--sub);font-variant-numeric:tabular-nums}
 .packstrip{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .stripitem{display:flex;align-items:baseline;gap:4px;padding:3px 7px;border:1px solid var(--line);border-radius:2px;font-size:10.5px;color:var(--sub)}
 .stripitem b{font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums}
