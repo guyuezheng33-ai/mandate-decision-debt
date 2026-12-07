@@ -56,7 +56,7 @@ const verification = read('docs/verification.md');
 const countMatch = verification.match(/(\d+)\s+assertions\s+·\s+all passing/);
 const VERIFY = countMatch ? Number(countMatch[1]) : null;
 
-const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, galleryCheck, a7FieldsCheck } = require('./submission-rules');
+const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, galleryCheck, a7FieldsCheck, fiveCriteriaCheck } = require('./submission-rules');
 
 // 1) 断言数：提交面文档里任何 "N assertions / N 条断言" 都必须等于证明文件的数字
 {
@@ -221,6 +221,12 @@ const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck
 {
   const r = a7FieldsCheck(devpost);
   record('a7Fields', r.status, r.detail);
+}
+
+// 15) 官方五维逐维对照（F8：评委按五维等权打分，07 必须逐维直接回应）
+{
+  const r = fiveCriteriaCheck(devpost);
+  record('fiveCriteria', r.status, r.detail);
 }
 
 const width = Math.max(...rows.map((r) => r.name.length));

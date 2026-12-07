@@ -208,4 +208,38 @@ function a7FieldsCheck(devpostText) {
   return { status: 'PASS', detail: 'Software Teams + 描述/AI 披露/Built with + 4 bonus 齐备，无占位（提交=owner）' };
 }
 
-module.exports = { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, galleryCheck, a7FieldsCheck, ALLOWED_VIDEO_HOSTS };
+/**
+ * F8 · 评委按 Stage Two 五维等权打分，提交稿必须逐维直接回应。
+ * 07 的 §1.5「How this answers the five judging criteria」缺任一维、
+ * 或五维行退化成空标题（无证据数字），都判 FAIL——防止把逐维对照删空仍绿灯。
+ */
+function fiveCriteriaCheck(devpostText) {
+  const dev = String(devpostText || '');
+  const start = dev.indexOf('## 1.5');
+  if (start === -1) {
+    return { status: 'FAIL', detail: '07 缺 §1.5 官方五维逐维对照节' };
+  }
+  const rest = dev.slice(start);
+  const next = rest.slice(6).search(/^##\s/m);
+  const section = next === -1 ? rest : rest.slice(0, next + 6);
+  const dims = [
+    ['Technological Implementation', /Technological Implementation/i],
+    ['Design', /\bDesign\b/i],
+    ['Potential Impact', /Potential Impact/i],
+    ['Innovation/Idea', /Innovation\s*\/\s*Idea/i],
+    ['Presentation', /\bPresentation\b/i],
+  ];
+  const missing = dims.filter(([, re]) => !re.test(section)).map(([n]) => n);
+  if (missing.length) {
+    return { status: 'FAIL', detail: `§1.5 缺维度：${missing.join(' / ')}` };
+  }
+  // 每维必须有可核对的数字出处，不写「我们做得很好」这类空话
+  const anchors = [/\b\d+\s+assertions\b/i, /\b28\b/, /1,?703\b/, /\b0\s+of\s+30\b/i, /\b80[- ]second\b/i];
+  const weak = anchors.filter((re) => !re.test(section)).length;
+  if (weak > 1) {
+    return { status: 'FAIL', detail: '§1.5 证据数字不足（五维须挂可核对出处，非空话）' };
+  }
+  return { status: 'PASS', detail: '五维逐维对照齐全 + 证据数字在位（F8）' };
+}
+
+module.exports = { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, galleryCheck, a7FieldsCheck, fiveCriteriaCheck, ALLOWED_VIDEO_HOSTS };

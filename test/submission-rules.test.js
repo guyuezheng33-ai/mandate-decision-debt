@@ -7,7 +7,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, galleryCheck, a7FieldsCheck } = require('../tools/submission-rules');
+const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, galleryCheck, a7FieldsCheck, fiveCriteriaCheck } = require('../tools/submission-rules');
 
 const vp = (url) => `| Video | [90-second demo](${url}) — happy path included |\n`;
 
@@ -192,4 +192,39 @@ test('a7Fields：缺 AI 披露 → FAIL', () => {
 test('a7Fields：勾 Best Marketplace 但 REPLACE_WITH_ 残留 → FAIL', () => {
   const r = a7FieldsCheck(A7_OK + '\nREPLACE_WITH_X');
   assert.equal(r.status, 'FAIL');
+});
+
+const FIVE_OK = [
+  '## 1.5 How this answers the five judging criteria',
+  '1. Technological Implementation — 329 assertions across 43 suites',
+  '2. Design — count band',
+  '3. Potential Impact — 28 with no record, 1,703-day-old approval',
+  '4. Innovation/Idea — 0 of 30',
+  '5. Presentation — 80-second demo',
+  '',
+  '## 2. Elevator pitch',
+].join('\n');
+
+test('fiveCriteria：五维齐全 + 证据数字 → PASS', () => {
+  assert.equal(fiveCriteriaCheck(FIVE_OK).status, 'PASS');
+});
+
+test('fiveCriteria：缺 §1.5 整节 → FAIL（F8 反例）', () => {
+  assert.equal(fiveCriteriaCheck('## 2. Elevator pitch\nno criteria section').status, 'FAIL');
+});
+
+test('fiveCriteria：删掉 Potential Impact 一维 → FAIL', () => {
+  const r = fiveCriteriaCheck(FIVE_OK.replace(/3\. Potential Impact.*\n/, ''));
+  assert.equal(r.status, 'FAIL');
+  assert.ok(r.detail.includes('Potential Impact'));
+});
+
+test('fiveCriteria：五维只剩空标题、无证据数字 → FAIL（防退化）', () => {
+  const empty = ['## 1.5 five criteria', '1. Technological Implementation', '2. Design', '3. Potential Impact', '4. Innovation/Idea', '5. Presentation', '', '## 2. next'].join('\n');
+  assert.equal(fiveCriteriaCheck(empty).status, 'FAIL');
+});
+
+test('fiveCriteria：维度写在 §2 之后不算（只认 §1.5 节内）', () => {
+  const misplaced = '## 2. Elevator pitch\nTechnological Design Potential Impact Innovation/Idea Presentation 28 1,703 0 of 30 80-second 329 assertions';
+  assert.equal(fiveCriteriaCheck(misplaced).status, 'FAIL');
 });
