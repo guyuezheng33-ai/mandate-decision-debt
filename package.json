@@ -29,6 +29,7 @@
     "matrix": "node tools/surface-matrix.js",
     "matrix:live": "node tools/matrix-live.js",
     "impact:contrast": "node tools/status-contrast.js",
+    "p2:gate": "node tools/p2-date-gate.js",
     "twg:check": "node tools/twg-provenance-check.js",
     "ci": "npm run ui:build && node manifest.check.js && node verify.js && node bench.js",
     "ci:release": "node release.js",

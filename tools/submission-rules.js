@@ -90,7 +90,7 @@ function sourceHonestyCheck(mcpText) {
 }
 
 /**
- * D3 · 竞品必须点名：07 与 docs/COMPETITORS.md 都要出现四个真实产品名 + Marketplace URL。
+ * D3 · 竞品必须点名：07 与 docs/COMPETITORS.md 都要出现五个真实产品名 + Marketplace URL。
  * 「某审批应用 / some approval app」这类不点名写法直接 FAIL。
  * 2026-12-04 加严：DecisionChain 是本作最近邻（依赖变更的下游审查），漏掉它会让「差异化」站不住。
  */
@@ -99,6 +99,9 @@ const COMPETITORS = [
   { name: 'Approval Path', url: 'marketplace.atlassian.com/apps/1220490', cap: 'Rovo' },
   { name: 'SealDoc', url: 'marketplace.atlassian.com/apps/2595855992', cap: 'Revert on Edit' },
   { name: 'DecisionChain', url: 'marketplace.atlassian.com/apps/291389670', cap: 'downstream impact' },
+  // 2026-12-07 加严：Handoff Receipt 是「接手留痕」最近邻，07 与 COMPETITORS.md 都已点名，
+  // 闸门必须同样点名，避免评委看到第五家而我们自己的检查仍停在四家。
+  { name: 'Handoff Receipt', url: 'marketplace.atlassian.com/apps/78864803', cap: 'changelog' },
 ];
 
 function competitorsCheck(devpostText, competitorsText) {
@@ -118,7 +121,7 @@ function competitorsCheck(devpostText, competitorsText) {
     problems.push('07 出现不点名的「某审批应用」类写法');
   }
   if (problems.length) return { status: 'FAIL', detail: problems.join(' · ') };
-  return { status: 'PASS', detail: '四个真实竞品点名 + URL + 核实能力词（07 与 COMPETITORS.md 一致）' };
+  return { status: 'PASS', detail: '五个真实竞品点名 + URL + 核实能力词（07 与 COMPETITORS.md 一致）' };
 }
 
 /**

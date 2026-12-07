@@ -1,0 +1,25 @@
+{
+  "generatedBy": "preview/make-cover.py",
+  "kind": "designed cover graphic, not a live site capture",
+  "output": "preview/devpost-cover.png",
+  "outputSha256": "5b220ed58e5e98edaeb6b84da8c3e8b0ca1e4a9a09759c2b609282c4851dbfb4",
+  "inputs": {
+    "audit": "runs/real-audit-mobl-30.json",
+    "auditSha256": "a898370b0b7c700a8fef9f132ac39138db3b42044e86268cea4e8c33163706c7",
+    "appView": "preview/shot-top.png",
+    "appViewSha256": "71d31b4f97c5d2090e5ced24087ff7e0e5662bb703522903f04d768cfc5f9020"
+  },
+  "numbers": [
+    0,
+    1,
+    28,
+    1
+  ],
+  "labels": [
+    "pick up",
+    "ask first",
+    "get on record",
+    "cannot sort"
+  ],
+  "headline": "Monday you inherit a project. Monday you hand back a pack."
+}

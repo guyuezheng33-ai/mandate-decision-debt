@@ -4,7 +4,7 @@
 
 ## 摘要（≤300 字）
 
-Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一眼看清 30 条工作项里哪些明天能接着干、哪些得先补一张纸才发得出去、其余动之前该问谁，并把三张纸（接手清单 / 九项放行单 / 问询名单）一键导出成一份 Markdown。判定来自每条工作项记录的一次确定性读取（三值证据，仅 absent 触发），判定路径无外部模型，面板、agent、MCP、独立 audit CLI 四端同判决。工程线：314 条断言全过、ci exit 0、marketplace 9/9、full-check 11/12（唯一 FAIL 为 videoHost）。live 租户 30 条：0 接着干 / 1 先问人 / 28 先补纸 / 1 未分类。真人 pilot、真实标签校准、YouTube 公网视频未完成（owner 项）；Marketplace 已提交审核待 approval。
+Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一眼看清 30 条工作项里哪些明天能接着干、哪些得先补一张纸才发得出去、其余动之前该问谁，并把三张纸（接手清单 / 九项放行单 / 问询名单）一键导出成一份 Markdown。判定来自每条工作项记录的一次确定性读取（三值证据，仅 absent 触发），判定路径无外部模型，面板、agent、MCP、独立 audit CLI 四端同判决。工程线：324 条断言全过、ci exit 0、marketplace 9/9、full-check 11/12（唯一 FAIL 为 videoHost）。live 租户 30 条：0 接着干 / 1 先问人 / 28 先补纸 / 1 未分类。真人 pilot、真实标签校准、YouTube 公网视频未完成（owner 项）；Marketplace 已提交审核待 approval。
 
 ## 第一页四行（三十秒可核）
 
@@ -12,7 +12,7 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 |---|---|---|
 | **两个站点** | `one-atlas-ngpq` MOBL（30 条 live 跑批）· 第二站点 `guyuezheng33` KAN-1（全新安装后渲染） | `runs/real-audit-mobl-30.json`；`docs/INSTALL-SECOND-SITE.md` |
 | **三种判定** | 有记录且现行 / 无记录（`NO RECORD`）/ 不可判（`UNVERIFIABLE · NO SCORE`，拒绝打分并点名缺哪一段） | `src/engine/tri.js`；`preview/real-panel-mobl56-en.png` |
-| **一条命令** | `npm test && node verify.js` 复跑全部结论：314 条断言 · 39 suites | `verify.js`；`docs/verification.md` |
+| **一条命令** | `npm test && node verify.js` 复跑全部结论：324 条断言 · 41 suites | `verify.js`；`docs/verification.md` |
 | **判定路径无模型** | 六条判据、整数权重、三值证据，无外呼；Rovo agent 只复述不计算 | `docs/ADR.md#adr-0005`；`docs/ADR.md#adr-0003` |
 | **第三站点，我们不拥有** | `issues.apache.org/jira` KAFKA 30 条匿名只读：**30/30 拒绝判定**。该项目的记录形态与本产品要读的不同，引擎不编造 finding——这是边界在起作用，不是客户证据 | `runs/real-audit-kafka-30.json`（`anonymous: true`）；`test/third-site.test.js` |
 
@@ -22,17 +22,17 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 
 | 官方维度（原文要点） | 本作可核对证据 | 位置 / 命令 |
 |---|---|---|
-| **Technological Implementation** — "genuine, working, non-trivial… not a shallow wrapper or a single hardcoded demo path" | 纯函数引擎 + 六判据 + 三值证据；TWG 与 REST 双 port 共享契约测试；Clock/Single-flight/缓存 epoch 等 hardening；批量 scan 25 项一次往返 | `src/engine/`；`test/ports.test.js`、`test/hardening.test.js`；`npm run verify` 314/314 PASS |
+| **Technological Implementation** — "genuine, working, non-trivial… not a shallow wrapper or a single hardcoded demo path" | 纯函数引擎 + 六判据 + 三值证据；TWG 与 REST 双 port 共享契约测试；Clock/Single-flight/缓存 epoch 等 hardening；批量 scan 25 项一次往返 | `src/engine/`；`test/ports.test.js`、`test/hardening.test.js`；`npm run verify` 324/324 PASS |
 | **Design** — "complete, coherent product experience — not just a technical proof of concept" | 项目页首屏是一条计数带 + 单列表（行首标 接着干 / 先补纸 / 先问人），不展开详情也能动作；issue 面板保留四事实收据与可展开 checks（权重之和等于显示分）；缺证据时降级为 `UNVERIFIABLE · NO SCORE` | `src/ui/src/app.js`、`src/ui/src/copy.json`；`preview/real-panel-mobl57-en.png`；`docs/GALLERY.md` 5 张 live 图 |
 | **Potential Impact** — "credible, specific case for solving a real problem for a real audience — and does the solution actually address that problem based on what's demonstrated" | 明确用户（delivery lead / PMO / auditor）；live 租户 30 条实测 28 missing / 1 stale(1703d) / 1 unscorable；**状态对照：28 条有正常 workflow 状态却无任何授权记录、1 条状态正常但授权 1703 天未复核**（`node tools/status-contrast.js` 从 live JSON 现算）；四端口径统一。**真人 pilot 未跑，不声称节省时间或采纳率** | `docs/IMPACT.md`；`runs/real-audit-mobl-30.json`；`node tools/status-contrast.js`；`pilot/scorecard.csv` 0/20（协议在、实验未跑；分析脚本 2026-12-05 裁撤） |
-| **Innovation/Idea** — "creative and novel… differ from existing concepts" | 三值证据（仅 absent 触发、unknown 抑制）；分数永不违反映据；agent 不算分只复述；点名 4 家竞品逐条区分（Group Sign-Off / Approval Path / SealDoc 需要新审批事件，DecisionChain 需要登记决策与声明依赖；本作两者都不需要） | `docs/METHOD.md` §1–2；`docs/COMPETITORS.md`（URL + 能力词已核）；`docs/ADR.md#adr-0003` |
-| **Presentation** — "video clearly demonstrates the project working end-to-end… what problem, who, and why" | 80s 英文旁白 + 字幕片：0:00 接手第一天的项目页（真实渲染）、0:14 计数带 0/1/28/1、0:28 行首标签与三栏、0:42 NO SCORE 非 happy path、0:56 三张纸导出（放行单 3/9 在前） | `preview/video/handover-pack-80s.mp4`（80s / 1080p / 7.0 MB / 英文合成旁白）；分镜见 `docs/VIDEO-CUT.md` §0；**YouTube public 上传待 owner** |
+| **Innovation/Idea** — "creative and novel… differ from existing concepts" | 三值证据（仅 absent 触发、unknown 抑制）；分数永不违反映据；agent 不算分只复述；点名 5 家竞品逐条区分（Group Sign-Off / Approval Path / SealDoc 需要新审批事件，DecisionChain 需要登记决策与声明依赖，Handoff Receipt 只记保管留痕；本作三者都不需要） | `docs/METHOD.md` §1–2；`docs/COMPETITORS.md`（URL + 能力词已核）；`docs/ADR.md#adr-0003` |
+| **Presentation** — "video clearly demonstrates the project working end-to-end… what problem, who, and why" | 80s 英文旁白 + 字幕片：0:00 接手第一天的项目页（真实渲染）、0:14 计数带 0/1/28/1、0:28 行首标签与三栏、0:42 NO SCORE 非 happy path、0:56 三张纸导出（放行单 3/9 在前） | `preview/video/handover-pack-80s.mp4`（80s / 1080p / 7.0 MB / 英文合成旁白）；分镜见 `docs/VIDEO-CUT.md` §0；封面同为 v2（真实四数、哈希锁定、标注非 live 截图，`preview/cover-spec.json`）；**YouTube public 上传待 owner** |
 
 ## 证据表：主张 → 可核对位置 → 实测输出
 
 | 主张 | 文件 / 命令 | 实测输出（本地复跑 2026-12-05，Node 22.22.0；30 条 live 跑批为 2026-11-28） |
 |---|---|---|
-| 断言全过，无回归 | `node verify.js`；`docs/verification.md` | `total 314/314  => PASS`（39 suites） |
+| 断言全过，无回归 | `node verify.js`；`docs/verification.md` | `total 324/324  => PASS`（41 suites） |
 | 工程一键闸门通过 | `npm run ci` | exit 0；manifest OK（3 actions · 4 functions · 3 scopes）；bench 500×3 口径 1500 分，预算 300ms；2026-12-05 同机 5 次实测 p50 = 66.2 / 62 / 131.7 / 73.1 / 117.9 ms（全部在预算内，随机器负载波动） |
 | 上架工程自检就绪 | `npm run marketplace` | 工程 9/9 · 账号待填 0 → READY |
 | 三值证据：unknown 抑制断言、不报假 clear | `src/engine/tri.js`、`rules.js`；`test/tri.test.js`、`rules.test.js` | 6/6、27/27 pass；全不可知时六条规则全抑制 |
@@ -43,7 +43,7 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 | live 租户 30 条审计结果 | `runs/real-audit-mobl-30.json` | missing 28 · stale 1（MOBL-57）· unknown 1；项目债务 24 · watch |
 | 公开契约可独立核对 | `docs/SPEC-decision-debt.md`、`schemas/decision-debt.schema.json`、`tools/dd-audit/audit.js`；`test/dd-audit.test.js` | 10/10 pass；同输入两次输出字节相同；CLI 与引擎逐字段一致 |
 | 图库 5 张 live 均有仓库内源文件 | `docs/GALLERY.md`；`npm run submission`（gallery 行） | `图库 5 张 live + 封面，无 fixture 冒充`（第 5 张源文件 `preview/real-panel-kan1-second-site.png` 于 2026-12-05 入库） |
-| 四名真实竞品点名 + 能力词 | `docs/COMPETITORS.md`；`test/submission-rules.test.js` | 竞品行 PASS（Group Sign-Off / Approval Path / SealDoc / DecisionChain + URL + 核实能力词） |
+| 五名真实竞品点名 + 能力词 | `docs/COMPETITORS.md`；`test/submission-rules.test.js` | 竞品行 PASS（Group Sign-Off / Approval Path / SealDoc / DecisionChain / Handoff Receipt + URL + 核实能力词；2026-12-07 加严到五家） |
 | 权重稳健性如实报告 | `docs/METHOD.md` F6 行 | F6 实测后撤回：11/42 扰动翻转 top-5。工具与报告 2026-12-05 作为死重裁撤，结论与语料保留；不声称 robust / calibrated |
 | 同源样本评估 ≠ 校准 | `docs/evaluation.md`；`docs/METHOD.md` 边界节 | F1 1、95% 区间 [0.024, 0.235]，n=21，标签同源；没有校准样本，权重是工程初始值 |
 
@@ -74,7 +74,7 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 
 - 全新 Windows 机器从零装 Node、克隆、跑通的端到端耗时：**未验证**（20 分钟是目标上限，不是实测承诺；自测记录随试用包一起于 2026-12-05 裁撤）。
 - 离线 fixture 结论与真实站点表现的一致性：**未验证**，需 B1/B2 真实样本到位后判断。
-- 真实站点上 P2 hit 样本：受日期门约束（记录编辑 2026-11-23 + 14 天，最早 2026-12-07，且需 asOf 推进）；当前 `P2_ASSERT=judged` PASS，`P2_ASSERT=hit` 尚无样本。
+- 真实站点上 P2 hit 样本：**日期门已过但尚无 live 重跑样本**。`npm run p2:gate` 用已抓到的服务器 editedAt（2026-11-23T09:16:22.636Z）现算：2026-12-07 的 asOf 与编辑相隔 14 天，阈值 14 天 → OPEN，且无复核留痕；2026-11-28 / 12-06 为 5 / 13 天 → CLOSED。这证明门槛时间已到，**不是** `P2_ASSERT=hit` 的 live 样本：完整 bundle 重跑需 JIRA_TOKEN（本机不可用，匿名读 MOBL-57 返回 404），故不宣称已取得该样本。工具与 5 条反例测试：`tools/p2-date-gate.js`、`test/p2-date-gate.test.js`。
 
 ## 可复现入口
 

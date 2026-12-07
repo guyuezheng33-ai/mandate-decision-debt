@@ -73,10 +73,11 @@ const FULL_DEV = [
   'Approval Path https://marketplace.atlassian.com/apps/1220490/approval-path-for-jira Rovo agent',
   'SealDoc https://marketplace.atlassian.com/apps/2595855992/sealdoc-electronic-signatures-audit-trails Revert on Edit',
   'DecisionChain https://marketplace.atlassian.com/apps/291389670/decisionchain downstream impact',
+  'Handoff Receipt https://marketplace.atlassian.com/apps/78864803/handoff-receipt-assignee-change-tracking-for-jira changelog',
 ].join('\n');
 const FULL_COMP = FULL_DEV;
 
-test('competitors：四名 + URL + 能力词齐全 → PASS', () => {
+test('competitors：五名 + URL + 能力词齐全 → PASS', () => {
   assert.equal(competitorsCheck(FULL_DEV, FULL_COMP).status, 'PASS');
 });
 
@@ -87,12 +88,20 @@ test('competitors：漏掉最近邻 DecisionChain → FAIL（2026-12-04 加严�
   assert.ok(r.detail.includes('DecisionChain'));
 });
 
+test('competitors：漏掉接手留痕近邻 Handoff Receipt → FAIL（2026-12-07 加严）', () => {
+  const missing = FULL_DEV.replace(/^Handoff Receipt.*$/m, '');
+  const r = competitorsCheck(missing, missing);
+  assert.equal(r.status, 'FAIL');
+  assert.ok(r.detail.includes('Handoff Receipt'));
+});
+
 test('competitors：笼统写「它们不审计」而无真实能力词 → FAIL（B6 反例）', () => {
   const vague = FULL_DEV
     .replace('full decision history', 'they do not audit drift')
     .replace('Rovo agent', 'they do not audit drift')
     .replace('Revert on Edit', 'they do not audit drift')
-    .replace('downstream impact', 'they do not audit drift');
+    .replace('downstream impact', 'they do not audit drift')
+    .replace('changelog', 'they do not audit drift');
   const r = competitorsCheck(vague, FULL_COMP);
   assert.equal(r.status, 'FAIL');
   assert.ok(r.detail.includes('能力词'));
