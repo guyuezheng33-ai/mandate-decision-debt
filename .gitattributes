@@ -1,0 +1,3 @@
+# 保持 runs 下 JSON 按 LF 存储：cover-spec 用例对 runs/real-audit-mobl-30.json 做 sha256 校验，
+# 若 checkout 时被转成 CRLF（core.autocrlf=true 的默认行为）该断言在干净克隆上必然失败。
+runs/*.json text eol=lf
