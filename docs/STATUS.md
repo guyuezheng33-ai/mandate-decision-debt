@@ -47,3 +47,15 @@
 - 任何文档写状态前先对本表；对不上就改文档，不改本表来迁就文档。
 - 本表更新时改基线日期，并同步 00 / 07 / 10 头部的基线引用。
 - 程序断言：`tools/doc-structure.js` 的 `statusBaselineCheck`（缺日期、缺引用、相反陈述 → FAIL）。
+
+## 2026-12-08 — Marketplace review unblocked
+
+- The three required actions in ECOHELP-192128 are submitted: Partner Verification identity
+  form, Privacy & Security tab, Security Questionnaire.
+- The privacy policy URL that had been declared on the listing (telegra.ph/Privacy-Policy--Mandate-11-25)
+  returned 404; a real page now exists at telegra.ph/Privacy-Policy--Mandate-12-08-2, plus a security
+  policy at telegra.ph/Security-Policy--Mandate-12-08. The listing details field is read-only while
+  the app is pending approval, so the replacement URL was sent to the review team in the ticket.
+- Version state: 6.14.0 (build 6014000) is PUBLIC as the version held for review, 6.19.0 (6014010)
+  and 6.13.0 (6013000) are private. Functional review is quoted at roughly 10 business days from the
+  completion of the required actions.
