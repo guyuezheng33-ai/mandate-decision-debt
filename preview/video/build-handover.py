@@ -96,13 +96,13 @@ def s3(t, dur):
 
 
 def s4(t, dur):
-    return centered(panel11, "An unreadable record is not clean: it refuses to sort, and names the gap.",
+    return centered(panel11, "No score and no clean tick: it refuses to sort, and names the gap.",
                     "issue panel · KAN-11 · sample data", t, dur)
 
 
 def s4b(t, dur):
     # 真的站点，真的拒绝：runs/real-audit-kafka-30.json，匿名无 token，30 条全 unknown。
-    return frame(kafka, "An unreadable record is not clean: it refuses to sort, and names the gap.",
+    return frame(kafka, "No score and no clean tick: it refuses to sort, and names the gap.",
                  "issues.apache.org/jira · anonymous · no token", "30 of 30 cannot sort", t=t, dur=dur)
 
 
@@ -145,6 +145,13 @@ def s6(t, dur):
         if b:
             B.text(d, (x0 + lab_w, by), b, mono, (168, 180, 196))
         by += 42
+
+    # 收尾给评委两条真链接：没有这一步，片子看完也不知道去哪儿装。
+    k2 = B.ease(max(0.0, (t - 2.2) / 1.2))
+    B.text(d, (W / 2, H - 168), "Install: telegra.ph/Install-Mandate-on-Jira-11-23",
+           B.font('sans', 26), (150, 200, 255) if k2 > 0.5 else (120, 132, 148), anchor='ma')
+    B.text(d, (W / 2, H - 132), "Source: github.com/guyuezheng33-ai/mandate-decision-debt",
+           B.font('sans', 22), (110, 122, 138), anchor='ma')
     return base.convert('RGB')
 
 
