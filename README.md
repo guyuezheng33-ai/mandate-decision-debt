@@ -128,7 +128,7 @@ npm run corpus            # 21-sample corpus × 3 lenses → docs/corpus-report.
 npm run eval              # baseline / 95% CI / time holdout / P2 counterfactual → docs/evaluation.md
 npm run eval:incremental  # watermark replay: 21 → 0 new → 1 new → 0 new at 10× → docs/incremental-eval.json
 npm run docs:check        # fails if any doc still quotes an old assertion count
-npm run check             # everything, twice: verify ×2, corpus ×2, eval, incremental, bench p50, probe, marketplace, submission
+npm run check             # everything, twice: verify ×2, corpus ×2, eval, incremental, bench p50, probe, marketplace, submission (submission reads the owner-side 07 doc; on a fresh clone it reports OWNER-DOCS-ABSENT)
 pwsh scripts/check.ps1    # one-command entry on Windows (runs npm run check)
 make check                # one-command entry on macOS/Linux (runs npm run check)
 npm run ci                # ui:build + manifest + verify + bench
@@ -158,12 +158,13 @@ bench  500 items × 3 lenses · 1500 scores · p50 117.9ms (min 84.8 / max 132.7
 
 `npm run corpus` runs the 21-sample evidence corpus through all three lenses and writes [`docs/corpus-report.md`](docs/corpus-report.md): per-lens project numbers side by side, the grade distribution, the 21 rows with their flags, top-of-list precision (does the ranked page put the items with gaps first), and every place the engine and the corpus's own labels disagree. It also re-checks the corpus manifest sha256 (26/26) on each run. The report states in its own first paragraph that the corpus is simulated and that label agreement is pipe-consistency, not calibration — a number without that sentence would be overselling.
 
-`npm run check` is the one command to trust, and it runs things **twice** on purpose: `verify ×2` (same assertions, same totals), `corpus ×2` (byte-identical report), `eval` + `incremental` (same counts on re-run), `bench` as a p50 over 7 rounds, the corpus probe, and the marketplace audit. It ends in one of three states, because conflating them is what makes a rerun look broken:
+`npm run check` is the one command to trust, and it runs things **twice** on purpose: `verify ×2` (same assertions, same totals), `corpus ×2` (byte-identical report), `eval` + `incremental` (same counts on re-run), `bench` as a p50 over 7 rounds, the corpus probe, and the marketplace audit. The submission step reads `07_Devpost提交稿.md` from the owner workspace one level above this repo; on a fresh clone that file is absent by design, so the step reports `OWNER-DOCS-ABSENT` (SKIP) rather than failing — run `npm run submission` in the owner workspace for the full 15-check. It ends in one of four states, because conflating them is what makes a rerun look broken:
 
 | verdict | meaning | exit |
 |---|---|---|
 | `CLEAN` | everything passed | 0 |
 | `CLEAN-EXCEPT-PLACEHOLDERS` | engineering passed; only fields that require a registered site/account remain (`app.id`, icon URL, support email, privacy URL) | 0 |
+| `CLEAN-EXCEPT-SKIPS` | engineering passed; a material-only check had nothing to read on this machine (corpus inbox, or the owner-side submission docs on a fresh clone) | 0 |
 | `BLOCKED` | a real regression | 1 |
 
 `bench` is deliberately a median, not a single reading: one number that swings between 67ms and 330ms on a busy laptop cannot gate a 300ms budget without turning machine load into a fake red.

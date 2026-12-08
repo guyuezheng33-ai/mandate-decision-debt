@@ -19,6 +19,7 @@
  *  10. competitors  07 与 COMPETITORS.md 点名三个真实竞品 + Marketplace URL
  *
  * 退出码：0 = PASS 或只剩账号项（TODO）；1 = 有自相矛盾/假 claim（FAIL）
+ *   干净 clone（07 不在仓库上一级）：输出 OWNER-DOCS-ABSENT 并退出 0，full-check 记 SKIP
  *   node tools/submission-check.js
  *   node tools/submission-check.js --strict   # TODO 也算失败（临提交前用）
  */
@@ -52,6 +53,15 @@ const listing = read('marketplace/listing.md');
 const privacy = read('marketplace/privacy-policy.md');
 const manifest = read('manifest.yml');
 const verification = read('docs/verification.md');
+
+// 0) 提交面材料（07/06）住在仓库上一级的 owner 工作区，干净 clone 上必然不在。
+//    与 full-check 对 probe 的 SKIP 同一原则：缺的是材料，不是代码——
+//    不能把「找不到文件」打扮成「材料不合规」。owner 工作区里 07 在，走完整 15 项。
+if (!devpost.trim()) {
+  process.stdout.write('SKIP  submission-docs  07_Devpost提交稿.md 在仓库外（owner 工作区）；干净 clone 跳过提交面检查\n');
+  process.stdout.write('\nsubmission check  OWNER-DOCS-ABSENT · 提交面材料在 owner 工作区；在那里跑 npm run submission 得到完整 15 项\n');
+  process.exit(0);
+}
 
 const countMatch = verification.match(/(\d+)\s+assertions\s+·\s+all passing/);
 const VERIFY = countMatch ? Number(countMatch[1]) : null;

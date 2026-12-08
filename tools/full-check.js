@@ -147,7 +147,7 @@ const totals = (text) => {
 //    这是"代码没问题但材料扣分"的那一类，单列，不混进工程口径。
 {
   const r = run(path.join('tools', 'submission-check.js'));
-  const status = r.code === 0 ? (/(TODO)/.test(r.out) ? 'TODO' : 'PASS') : 'FAIL';
+  const status = r.code === 0 ? (/OWNER-DOCS-ABSENT/.test(r.out) ? 'SKIP' : /(TODO)/.test(r.out) ? 'TODO' : 'PASS') : 'FAIL';
   const verdict = (r.out.match(/^submission check.*$/m) || [r.last])[0];
   record('submission', status, verdict);
 }
