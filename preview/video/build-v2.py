@@ -11,7 +11,7 @@ W, H, FPS = B.W, B.H, B.FPS
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PREV = os.path.dirname(ROOT)
 LIVE = os.path.join(PREV, 'jira-live')
-VO = os.path.join(ROOT, 'vo2')
+VO = os.path.join(ROOT, 'vo3')
 OUT = os.path.join(ROOT, 'handover-pack-80s-silent.mp4')
 TIMING = os.path.join(ROOT, 'timing.json')
 FF = r'C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v9.0.2.exe'
@@ -67,6 +67,8 @@ footer = fit(src_footer, 1420, 400)
 
 panel3 = fit(shot(os.path.join(PREV, 'shot-kan3.png')).crop((0, 16, 1376, 1010)), 900, 860)
 doc = fit(shot(os.path.join(PREV, 'shot-doc.png')).crop((0, 0, 1960, 1400)), 1240, 860)
+btns = fit(shot(os.path.join(LIVE, 'app-buttons.png')), 1400, 420)
+doc_tail = fit(shot(os.path.join(PREV, 'doc-tail.png')), 1400, 620)
 kafka = fit(shot(os.path.join(PREV, 'shot-kafka.png')).crop((0, 0, 1456, 997)), 1080, 860)
 
 
@@ -146,16 +148,18 @@ SCENES = [
           "MOBL \u00b7 page footer", "8 of 25", amount=0.03, anchor=0.5),
     scene(panel3, "Open one item, and you get a sentence you can send, plus the authority behind it.",
           "issue panel \u00b7 KAN-3 \u00b7 sample data", None, amount=0.05, anchor=0.15),
+    scene(btns, "Press copy. The file lands on my disk, not in someone else's inbox.",
+          "MOBL \u00b7 the two buttons, as rendered", "press copy", amount=0.03, anchor=0.5),
+    scene(doc_tail, "If a delivery lead has to answer who signed off on this, this page is the answer.",
+          "handover-mobl.md \u00b7 the file, after copy", "who to ask", amount=0.03, anchor=0.4),
     scene(kafka, "A Jira we do not own: thirty of thirty refused, not guessed.",
           "issues.apache.org/jira \u00b7 anonymous, no token", "30 of 30 cannot sort", amount=0.04, anchor=0.3),
-    scene(doc, "One file leaves the screen. Nine checks, the names, and the items that carry no record.",
-          "handover-mobl.md", "9 checks", amount=0.04, anchor=0.2),
     s_tail,
 ]
 
-VO_FILES = ['v1.wav', 'v2.wav', 'v3.wav', 'v4.wav', 'v5.wav', 'v6.wav', 'v7.wav']
-LEAD = 0.55
-TAIL = 1.0
+VO_FILES = ['v1.wav', 'v2.wav', 'v3.wav', 'v4.wav', 'v5.wav', 'v8.wav', 'v6.wav', 'v9.wav']
+LEAD = 0.62
+TAIL = 1.30
 
 durs, offs, acc = [], [], 0.0
 for name in VO_FILES:
