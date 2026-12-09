@@ -12,8 +12,8 @@
 
 | 时间 | 画面 | 对应本文件镜头 |
 |---|---|---|
-| 0:00 | `MOBL` 项目页：计数带 `0 / 1 / 28 / 1` + 30 行单列表 | §2 镜头 1–2 |
-| 0:14 | 同一页下滚：行首标签 + 要问的人名 | §2 镜头 3 |
+| 0:00 | `MOBL` 项目页：计数带 `0 / 1 / 28 / 1` + 30 行单列表；**0:08 起推近到计数带与头四行**（同一张真图的细节裁切，不是另做的示意图） | §2 镜头 1–2 |
+| 0:14 | 同一页下滚：行首标签 + 要问的人名；**0:21 起推近到单行**（路线 / 编号 / `25† WATCH` / `NO RECORD` 标签放大到可读） | §2 镜头 3 |
 | 0:28 | issue 面板 `KAN-3`（离线 fixture）：第一句就是可以直接发出去的话；页脚 `coverage 3/3 · source fixture · Sample data` | §2 镜头 5 |
 | 0:42 | issue 面板 `KAN-11`（离线 fixture）：`UNVERIFIABLE`，拒绝排序并点名缺哪一段；页脚 `coverage 0/3 · source fixture · Sample data` | §2 镜头 7 前半 |
 | 0:49 | **真实站点** `issues.apache.org/jira`（匿名、无 token，`runs/real-audit-kafka-30.json`）：项目页 `0 Pick up · 0 Ask first · 0 Get it on record · 30 Cannot sort`，每行 `NO SCORE · UNKNOWN · not visible: the decision page, the goal link, the review trace`；角标写 `anonymous · no token` | 与 0:42 同一句旁白的下半段 |
@@ -25,7 +25,7 @@
 
 | 项 | 实际值 |
 |---|---|
-| 文件 | `preview/video/handover-pack-80s.mp4` · 8,058,052 字节（7.7 MiB） |
+| 文件 | `preview/video/handover-pack-80s.mp4` · 7,945,428 字节（7.6 MiB） |
 | 时长 / 画幅 | 80.00 s · 24 fps · 1920×1080 · H.264（视频流直接从无声版 copy，未二次压缩） |
 | 音轨 | 英文旁白 AAC 48 kHz 单声道 128 kbps；无音乐、无音效；整体 -19.5 dB mean / -1.1 dB peak |
 | 旁白来源 | Doubao 文生音频（ByteDance）合成语音，单一男声、纪录片读法；逐字稿 `preview/video/narration.txt`，已在 `docs/AI-DISCLOSURE.md` 登记 |

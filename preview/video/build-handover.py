@@ -60,39 +60,87 @@ def frame(img, caption, tag, right=None, zoom=True, t=0.0, dur=1.0):
     return base.convert('RGB')
 
 
-pack_top = card(shot('shot-top.png').crop((0, 0, 1880, 1500)), width=1240)
-pack_rows = card(shot('shot-rows.png').crop((0, 0, 1880, 1500)), width=1240)
-panel3 = card(shot('shot-kan3.png').crop((0, 16, 1376, 1010)), width=680)
+src_top = shot('shot-top.png').crop((0, 0, 1880, 1500))
+src_rows = shot('shot-rows.png').crop((0, 0, 1880, 1500))
+src_kan3 = shot('shot-kan3.png').crop((0, 16, 1376, 1010))
+src_doc = shot('shot-doc.png').crop((0, 0, 1960, 1400))
+pack_top = card(src_top, width=1240)
+pack_rows = card(src_rows, width=1240)
+panel3 = card(src_kan3, width=680)
 panel11 = card(shot('shot-kan11.png').crop((0, 16, 1376, 1010)), width=680)
-doc = card(shot('shot-doc.png').crop((0, 0, 1960, 1400)), width=1180)
+doc = card(src_doc, width=1180)
 kafka = card(shot('shot-kafka.png').crop((0, 0, 1456, 997)), width=1240)
 
 
-def s1(t, dur):
-    return frame(pack_top, "Monday: thirty items are moving, and no note says which are safe.",
-                 "MOBL · project page", "30 items · 0 can be picked up", t=t, dur=dur)
+def zoom(img, box):
+    """按比例框裁一块再放大到卡片宽度：同一张真图的细节，不是另做的示意图。"""
+    w, h = img.size
+    x0, y0, x1, y1 = box
+    return img.crop((int(x0 * w), int(y0 * h), int(x1 * w), int(y1 * h)))
 
 
-def s2(t, dur):
-    return frame(pack_rows, "One read per item: pick up, ask first, or get it on record.",
-                 "MOBL · the same page, one screen down", "28 of 30 carry no record", t=t, dur=dur)
+top_detail = card(zoom(src_top, (0.00, 0.05, 0.62, 0.40)), width=1560)
+rows_detail = card(zoom(src_rows, (0.00, 0.08, 0.70, 0.42)), width=1500)
+kan3_detail = card(zoom(src_kan3, (0.02, 0.16, 0.98, 0.86)), width=880)
+doc_detail = card(zoom(src_doc, (0.02, 0.10, 0.55, 0.62)), width=1000)
+
+
+def blend_scene(fa, fb, split, fade=0.45):
+    """前半段看全貌，后半段推近到真正被讲解的那一排字。"""
+    def f(t, dur):
+        if t < split - fade:
+            return fa(t, dur)
+        if t > split:
+            return fb(t, dur)
+        k = B.ease((t - (split - fade)) / fade)
+        return Image.blend(fa(t, dur).convert('RGB'), fb(t, dur).convert('RGB'), k)
+    return f
+
+
+CAP1 = "Monday: thirty items are moving, and no note says which are safe."
+
+
+def s1_wide(t, dur):
+    return frame(pack_top, CAP1, "MOBL · project page", "30 items · 0 can be picked up", t=t, dur=dur)
+
+
+def s1_close(t, dur):
+    return centered(top_detail, CAP1, "MOBL · the counts strip, closer", t, dur)
+
+
+CAP2 = "One read per item: pick up, ask first, or get it on record."
+
+
+def s2_wide(t, dur):
+    return frame(pack_rows, CAP2, "MOBL · the same page, one screen down",
+                 "28 of 30 carry no record", t=t, dur=dur)
+
+
+def s2_close(t, dur):
+    return centered(rows_detail, CAP2, "MOBL · one row: route, person, age of the record", t, dur)
 
 
 def centered(img, caption, tag, t, dur):
     base = BG.copy().convert('RGBA')
     c = motion(img, t, dur, 0.03)
     x = (W - c.width) // 2
-    y = max(TOP_Y + 10, (H - 128 - c.height) // 2)
+    y = max(TOP_Y + 56, (H - 128 - c.height) // 2)
     B.shadow_card(base, c, (x, y), radius=12, border=(52, 60, 72), shadow=0.5)
     d = ImageDraw.Draw(base)
-    B.text(d, (W / 2, y - 34), tag.upper(), B.font('sansb', 20), (120, 132, 148), tracking=1.6, anchor='ma')
+    B.text(d, (W / 2, y - 40), tag.upper(), B.font('sansb', 20), (120, 132, 148), tracking=1.6, anchor='ma')
     base = B.caption_band(base.convert('RGBA'), caption)
     return base.convert('RGB')
 
 
-def s3(t, dur):
-    return centered(panel3, "On sample data: the panel opens with a sentence you can send.",
-                    "issue panel · KAN-3", t, dur)
+CAP3 = "On sample data: the panel opens with a sentence you can send."
+
+
+def s3_wide(t, dur):
+    return centered(panel3, CAP3, "issue panel · KAN-3", t, dur)
+
+
+def s3_close(t, dur):
+    return centered(kan3_detail, CAP3, "issue panel · KAN-3 · the sentence and the receipt", t, dur)
 
 
 def s4(t, dur):
@@ -106,9 +154,15 @@ def s4b(t, dur):
                  "issues.apache.org/jira · anonymous · no token", "30 of 30 cannot sort", t=t, dur=dur)
 
 
-def s5(t, dur):
-    return frame(doc, "One file leaves the screen: the nine checks, the names, the items.",
-                 "handover-mobl.md", "0 pick up · 1 ask first · 28 on record", t=t, dur=dur)
+CAP5 = "One file leaves the screen: the nine checks, the names, the items."
+
+
+def s5_wide(t, dur):
+    return frame(doc, CAP5, "handover-mobl.md", "0 pick up · 1 ask first · 28 on record", t=t, dur=dur)
+
+
+def s5_close(t, dur):
+    return centered(doc_detail, CAP5, "handover-mobl.md · the release sheet, 3 of 9", t, dur)
 
 
 def s6(t, dur):
@@ -155,7 +209,14 @@ def s6(t, dur):
     return base.convert('RGB')
 
 
-SCENES = [s1, s2, s3, s4, s4b, s5, s6]
+SCENES = [
+    blend_scene(s1_wide, s1_close, 8.0),
+    blend_scene(s2_wide, s2_close, 7.0),
+    blend_scene(s3_wide, s3_close, 7.0),
+    s4, s4b,
+    blend_scene(s5_wide, s5_close, 7.0),
+    s6,
+]
 DURS = [14.0, 14.0, 14.0, 7.0, 7.0, 14.0, 10.0]
 
 
