@@ -146,12 +146,18 @@ test('bonusEvidence：勾 Best MCP 却无 mcp-examples 指针 → FAIL', () => {
 });
 
 test('installLink：含死链 http://6.12.0.0 → FAIL（A4 反例）', () => {
-  const r = installLinkCheck('| Try it out | https://telegra.ph/Install-Mandate-on-Jira-11-23 |\nhttp://6.12.0.0');
+  const r = installLinkCheck('| Try it out | https://developer.atlassian.com/console/install/af8ffd49-a3a0-4a5f-90ef-6b42f95038d0?signature=abc123&product=jira |\nhttp://6.12.0.0');
   assert.equal(r.status, 'FAIL');
 });
 
-test('installLink：Try it out 指向公开说明页且无死链 → PASS', () => {
-  assert.equal(installLinkCheck('| Try it out | https://telegra.ph/Install-Mandate-on-Jira-11-23 |').status, 'PASS');
+test('installLink：Try it out 直接给副本 app 的签名链接 → PASS', () => {
+  const line = '| Try it out | `https://developer.atlassian.com/console/install/af8ffd49-a3a0-4a5f-90ef-6b42f95038d0?signature=abc123&product=jira` |';
+  assert.equal(installLinkCheck(line).status, 'PASS');
+});
+
+test('installLink：只剩旧 telegra.ph 说明页 → FAIL（页内按钮已失效）', () => {
+  const r = installLinkCheck('| Try it out | https://telegra.ph/Install-Mandate-on-Jira-11-23 |');
+  assert.equal(r.status, 'FAIL');
 });
 
 test('installLink：Try it out 缺失 → FAIL', () => {

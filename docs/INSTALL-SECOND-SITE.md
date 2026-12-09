@@ -28,7 +28,7 @@
 
 ## 验收（回填后工程复跑核对）
 
-1. `node tools/install-link-probe.js`：页内按钮是签名 `console/install` 链接，appId 与 signature 齐，无死链 `http://6.12.0.0`。
+1. `node tools/install-link-probe.js`：README 首屏是副本 app 的签名 `console/install` 链接（appId + signature + product=jira 三样齐），且不再指向旧的 telegra.ph 说明页。
 2. 第二站点打开任意 issue，Mandate 面板出现真实收据（四格事实齐全；不可知条目按 `NO SCORE` 呈现，不编日期）。——**已核对**：KAN-1 面板四格齐全（授权人 / 最后修改 / 记录在 / 今天仍有效），缺记录按无记录呈现。
 3. 收据事实与第二站点页面历史 / Jira 时间线可回查，不引用第一站点 `one-atlas-ngpq` 的截图或数字。——**已核对**：截图 URL 为 `guyuezheng33.atlassian.net/browse/KAN-1`，未复用第一站点截图或数字。
 

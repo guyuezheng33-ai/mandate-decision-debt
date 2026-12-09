@@ -8,7 +8,7 @@
 
 ## 0. 已录成的版本（2026-12-09 · v4）
 
-`preview/video/handover-pack-80s.mp4`：74.54 秒 · 1920×1080 · 24fps · H.264 · **英文合成旁白（AAC 48k mono）+ 英文字幕烧录**。八镜、九条旁白（第 8 镜尾卡只有画外音、无字幕）。前三镜是**同一个真实页面**：`one-atlas-ngpq.atlassian.net` 的 MOBL 项目，登录态下抓的整幅截图 `preview/jira-live/jira-app-en.png`（1216×915，含 Jira 顶部导航、Spaces 面包屑、Summary/Timeline/Backlog 标签行、侧栏与外层 layout），所以画面上能直接看出"这是 Jira 里的一个 app"，不是白底卡片。面板段与导出段仍是已上线界面渲染的实拍帧（fixture 自带 `Sample data` 行）；0:55 是真实 `issues.apache.org/jira` 匿名运行。
+`preview/video/handover-pack-80s.mp4`：73.60 秒 · 1920×1080 · 24fps · H.264 · **英文合成旁白（AAC 48k mono）+ 英文字幕烧录**。八镜、九条旁白（第 8 镜尾卡只有画外音、无字幕）。前三镜是**同一个真实页面**：`one-atlas-ngpq.atlassian.net` 的 MOBL 项目，登录态下抓的整幅截图 `preview/jira-live/jira-app-en.png`（1216×915，含 Jira 顶部导航、Spaces 面包屑、Summary/Timeline/Backlog 标签行、侧栏与外层 layout），所以画面上能直接看出"这是 Jira 里的一个 app"，不是白底卡片。面板段与导出段仍是已上线界面渲染的实拍帧（fixture 自带 `Sample data` 行）；0:55 是真实 `issues.apache.org/jira` 匿名运行。
 
 | 时间 | 画面 | 旁白要点 |
 |---|---|---|
@@ -27,8 +27,8 @@
 
 | 项 | 实际值 |
 |---|---|
-| 文件 | `preview/video/handover-pack-80s.mp4` · 2,925,357 字节（2.8 MiB） |
-| 时长 / 画幅 | 74.54 s · 24 fps · 1920×1080 · H.264（画面走 rawvideo 管道直编，混音阶段视频流 copy，未二次压缩）；画面段内完全静止，只在镜头交界做 0.34s 溶解——不做逐帧推近，整数裁切会让文字和表格线每秒抖一次 |
+| 文件 | `preview/video/handover-pack-80s.mp4` · 2,873,943 字节（2.7 MiB） |
+| 时长 / 画幅 | 73.60 s · 24 fps · 1920×1080 · H.264（画面走 rawvideo 管道直编，混音阶段视频流 copy，未二次压缩）；画面段内完全静止，只在镜头交界做 0.34s 溶解——不做逐帧推近，整数裁切会让文字和表格线每秒抖一次 |
 | 音轨 | 英文旁白 AAC 48 kHz 单声道 128 kbps；无音乐、无音效 |
 | 旁白来源 | Doubao 文生音频（ByteDance）合成语音，单一男声；按镜分九条 `vo3/v1..v9`（`v5` 复制件、`v8` 责任归属、`v9` 尾卡为新录），已在 `docs/AI-DISCLOSURE.md` 登记 |
 | 字幕 | 英文，烧录在画面内，字幕就是旁白原句，不删词：30px、每行 52 字符、最多三行；旁白稿与字幕同一份文本，两者逐字一致 |

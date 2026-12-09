@@ -163,7 +163,15 @@ function installLinkCheck(devpostText) {
   if (/http:\/\/6\.12\.0\.0/.test(dev)) problems.push('07 含已知死链 http://6.12.0.0');
   if (/http:\/\/\d+\.\d+\.\d+\.\d+/.test(dev)) problems.push('07 含 IP 形态安装死链');
   const tryLine = dev.split(/\r?\n/).find((l) => /\|\s*Try it out\s*\|/.test(l));
-  if (!tryLine || !/telegra\.ph\/Install-Mandate/.test(tryLine)) problems.push('Try it out 未指向公开安装说明页');
+  // 2026-12-09 变更：主 app 已送审 Marketplace，按 Atlassian 规则不能再走安装链接，
+  // 对外分发的是同代码未授权副本，链接形如
+  //   https://developer.atlassian.com/console/install/<appId>?signature=...&product=jira
+  // 旧的 telegra.ph 说明页里那颗按钮已失效，不再作为通过条件。
+  const signed = /developer\.atlassian\.com\/console\/install\/[0-9a-f-]{36}\?[^\s|)]*signature=[^\s|)]+/.test(tryLine || '')
+    && /product=jira/.test(tryLine || '');
+  if (!tryLine) problems.push('07 缺 Try it out 行');
+  else if (!signed) problems.push('Try it out 未直接给签名安装链接（console/install + signature + product=jira）');
+  if (/telegra\.ph\/Install-Mandate/.test(tryLine || '')) problems.push('Try it out 仍指向已失效的 telegra.ph 安装页');
   if (problems.length) return { status: 'FAIL', detail: problems.join(' · ') };
   return { status: 'PASS', detail: 'Try it out 指向公开说明页，无已知死链（第二站点实测=owner）' };
 }

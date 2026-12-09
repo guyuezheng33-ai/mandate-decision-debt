@@ -132,7 +132,7 @@ def s_tail(t, dur):
             B.text(d, (x0 + lab_w, by), b, mono, (168, 180, 196))
         by += 42
 
-    B.text(d, (W / 2, H - 150), "Install: telegra.ph/Install-Mandate-on-Jira-11-23",
+    B.text(d, (W / 2, H - 150), "Install: the Try it out link on the Devpost page",
            B.font('sans', 26), (150, 200, 255), anchor='ma')
     B.text(d, (W / 2, H - 114), "Source: github.com/guyuezheng33-ai/mandate-decision-debt",
            B.font('sans', 22), (110, 122, 138), anchor='ma')
