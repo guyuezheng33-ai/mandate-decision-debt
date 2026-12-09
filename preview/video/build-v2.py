@@ -70,10 +70,12 @@ doc = fit(shot(os.path.join(PREV, 'shot-doc.png')).crop((0, 0, 1960, 1400)), 124
 kafka = fit(shot(os.path.join(PREV, 'shot-kafka.png')).crop((0, 0, 1456, 997)), 1080, 860)
 
 
-def scene(img, caption, tag, right=None, amount=0.05, anchor=0.4):
+def scene(img, caption, tag, right=None, amount=0.0, anchor=0.4):
+    # 不做逐帧裁切缩放：整数裁切会让文字与表格线每秒抖一次。
+    # 画面在整段内保持静止，只用镜头之间的溶解交代切换。
     def f(t, dur):
         base = BG.copy().convert('RGBA')
-        place(base, motion(img, t, dur, amount, anchor), tag, right)
+        place(base, img, tag, right)
         base = B.caption_band(base, caption)
         return base.convert('RGB')
     return f

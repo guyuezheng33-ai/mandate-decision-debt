@@ -26,8 +26,8 @@
 
 | 项 | 实际值 |
 |---|---|
-| 文件 | `preview/video/handover-pack-80s.mp4` · 7,174,675 字节（6.8 MiB） |
-| 时长 / 画幅 | 62.75 s · 24 fps · 1920×1080 · H.264（画面走 rawvideo 管道直编，混音阶段视频流 copy，未二次压缩） |
+| 文件 | `preview/video/handover-pack-80s.mp4` · 2,679,725 字节（2.6 MiB） |
+| 时长 / 画幅 | 62.75 s · 24 fps · 1920×1080 · H.264（画面走 rawvideo 管道直编，混音阶段视频流 copy，未二次压缩）；画面段内完全静止，只在镜头交界做 0.34s 溶解——不做逐帧推近，整数裁切会让文字和表格线每秒抖一次 |
 | 音轨 | 英文旁白 AAC 48 kHz 单声道 128 kbps；无音乐、无音效 |
 | 旁白来源 | Doubao 文生音频（ByteDance）合成语音，单一男声；按镜分七条 `vo2/v1..v7.wav`，已在 `docs/AI-DISCLOSURE.md` 登记 |
 | 字幕 | 英文，烧录在画面内，每镜一行到两行（通道宽 42 字符 × 2 行，超出即截断，故稿子按 84 字符上限写） |
@@ -113,4 +113,6 @@ node tools/mandate_probe.js   # 重跑探针并刷新 provenance 记录
 - **修复**：`preview/video/build.py` scene7 字号 120 → 108（右边界 1869，留 51px 余量）。
 - **验证方式**：当时用 `build.scene7()` 单帧复渲染核对（右边界 1869，留 51px 余量）；该帧与旧成片一同归档，当前成片不含此镜头，故不再作为证据链的一环。
 - **已由 80 秒版取代**：`mandate-90s.mp4` 于 2026-12-05 删除，成片改为 `preview/video/handover-pack-80s.mp4`（由 `preview/video/build-handover.py` 渲染，ffmpeg 取自 `imageio_ffmpeg` 自带二进制，本机可用）。0:42 的 NO SCORE 画面直接来自整幅 live 面板截图（2128×1520 等比缩放），不存在 120pt 文字溢出问题，故本节的排版修复不再适用于当前成片——保留这段是为了记录当时的测量与判断。
+
+
 
