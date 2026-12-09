@@ -38,7 +38,7 @@ live tenant, 0:49 shows a real anonymous run against `issues.apache.org/jira`.
 
 ## Fixture frames in the demo video (not in the gallery)
 
-The gallery above has no fixture image. The 80-second demo (`preview/video/handover-pack-80s.mp4`)
+The gallery above has no fixture image. The 63-second demo (`preview/video/handover-pack-80s.mp4`)
 does contain two offline fixture panels. Both carry the product's own `Sample data` marker in the
 panel footer (string `demo` in `src/ui/src/copy.json`):
 

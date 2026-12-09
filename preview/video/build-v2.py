@@ -1,0 +1,186 @@
+# v2 cut: every frame is a capture of the shipped app running inside Jira on a real tenant
+# (preview/jira-live/app-en.png). No redrawn mock-ups. Narration is mixed in by mix2.py,
+# which reads the offsets this script writes to preview/video/timing.json.
+import os, sys, json, wave, subprocess
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build as B
+
+W, H, FPS = B.W, B.H, B.FPS
+ROOT = os.path.dirname(os.path.abspath(__file__))
+PREV = os.path.dirname(ROOT)
+LIVE = os.path.join(PREV, 'jira-live')
+VO = os.path.join(ROOT, 'vo2')
+OUT = os.path.join(ROOT, 'handover-pack-80s-silent.mp4')
+TIMING = os.path.join(ROOT, 'timing.json')
+FF = r'C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v9.0.2.exe'
+
+CARD_W = 1460
+TOP_Y = 92
+BG = B.bg_dark()
+CARD_W_X = (W - CARD_W) // 2
+
+
+def wav_dur(p):
+    with wave.open(p, 'rb') as f:
+        return f.getnframes() / float(f.getframerate())
+
+
+def shot(name):
+    return Image.open(name).convert('RGB')
+
+
+def fit(img, max_w, max_h):
+    r = min(max_w / img.width, max_h / img.height)
+    return img.resize((int(img.width * r), int(img.height * r)), Image.LANCZOS)
+
+
+def motion(img, t, dur, amount=0.05, anchor=0.4):
+    k = B.ease(t / dur) * amount
+    w, h = int(img.width * (1 - k)), int(img.height * (1 - k))
+    x = (img.width - w) // 2
+    y = int((img.height - h) * anchor)
+    return img.crop((x, y, x + w, y + h)).resize(img.size, Image.LANCZOS)
+
+
+def place(base, img, tag=None, right=None):
+    x = (W - img.width) // 2
+    y = TOP_Y + max(0, (H - 128 - TOP_Y - 24 - img.height) // 2)
+    B.shadow_card(base, img, (x, y), radius=12, border=(52, 60, 72), shadow=0.5)
+    d = ImageDraw.Draw(base)
+    ty = y - 38
+    if tag:
+        B.text(d, (x, ty), tag.upper(), B.font('sansb', 20), (120, 132, 148), tracking=1.6)
+    if right:
+        B.text(d, (x + img.width, ty), right, B.font('sans', 20), (96, 108, 124), anchor='ra')
+    return base
+
+
+# 一张真图，四个镜头：全页 / 八行 / 页脚 / 细节，全部同一张实拍裁出来
+src_page = shot(os.path.join(LIVE, 'app-page.png'))
+src_rows = shot(os.path.join(LIVE, 'app-rows2.png'))
+src_footer = shot(os.path.join(LIVE, 'app-bottom.png'))
+page = fit(src_page, CARD_W, H - 128 - TOP_Y - 60)
+rows = fit(src_rows, 1420, H - 128 - TOP_Y - 60)
+footer = fit(src_footer, 1420, 400)
+
+panel3 = fit(shot(os.path.join(PREV, 'shot-kan3.png')).crop((0, 16, 1376, 1010)), 900, 860)
+doc = fit(shot(os.path.join(PREV, 'shot-doc.png')).crop((0, 0, 1960, 1400)), 1240, 860)
+kafka = fit(shot(os.path.join(PREV, 'shot-kafka.png')).crop((0, 0, 1456, 997)), 1080, 860)
+
+
+def scene(img, caption, tag, right=None, amount=0.05, anchor=0.4):
+    def f(t, dur):
+        base = BG.copy().convert('RGBA')
+        place(base, motion(img, t, dur, amount, anchor), tag, right)
+        base = B.caption_band(base, caption)
+        return base.convert('RGB')
+    return f
+
+
+def s_tail(t, dur):
+    base = BG.copy().convert('RGBA')
+    d = ImageDraw.Draw(base)
+    k = B.ease(t / 1.2)
+    y = int(H * 0.26 + (1 - k) * 20)
+    B.text(d, (W / 2, y), "MANDATE", B.font('sansb', 92), (255, 255, 255), tracking=8, anchor='ma')
+    B.text(d, (W / 2, y + 116), "Handover Pack for Jira", B.font('sansl', 44), (168, 180, 196), anchor='ma')
+    rows_txt = [
+        ("25 items on the page \u00b7 8 read per load \u00b7 4 cannot be scored", (226, 232, 240)),
+        ("read-only \u00b7 deterministic \u00b7 no model in the path", (140, 152, 168)),
+        ("a Jira we do not own: 30 of 30 refused, not guessed", (140, 152, 168)),
+    ]
+    yy = y + 204
+    for txt, col in rows_txt:
+        B.text(d, (W / 2, yy), txt, B.font('sans', 30), col, anchor='ma')
+        yy += 54
+
+    mono = B.font('mono', 26)
+    rows2 = [
+        ('$ npm run pack -- --history', ''),
+        ('first handover', 'no earlier pack to compare against'),
+        ('next handover', 'Since the last handover: no item changed route'),
+    ]
+    lab_w = max(d.textlength(a, font=mono) for a, _ in rows2) + 24
+    total_w = lab_w + max(d.textlength(b, font=mono) for _, b in rows2)
+    x0 = (W - total_w) / 2
+    by = yy + 34
+    for a, b in rows2:
+        B.text(d, (x0, by), a, mono, (130, 142, 158))
+        if b:
+            B.text(d, (x0 + lab_w, by), b, mono, (168, 180, 196))
+        by += 42
+
+    B.text(d, (W / 2, H - 150), "Install: telegra.ph/Install-Mandate-on-Jira-11-23",
+           B.font('sans', 26), (150, 200, 255), anchor='ma')
+    B.text(d, (W / 2, H - 114), "Source: github.com/guyuezheng33-ai/mandate-decision-debt",
+           B.font('sans', 22), (110, 122, 138), anchor='ma')
+    return base.convert('RGB')
+
+
+SCENES = [
+    scene(page, "Twenty-five items here. The page reads eight per load, and says so.",
+          "MOBL \u00b7 project page \u00b7 inside Jira", "0 pick up \u00b7 1 ask first", amount=0.05, anchor=0.33),
+    scene(rows, "Four of the eight cannot be scored, so it says unknown, not a guess.",
+          "MOBL \u00b7 the eight rows, as rendered", "4 cannot sort", amount=0.04, anchor=0.2),
+    scene(footer, "Eight of twenty-five, in the product's own words.",
+          "MOBL \u00b7 page footer", "8 of 25", amount=0.03, anchor=0.5),
+    scene(panel3, "Open an item: one sentence to send, and its authority.",
+          "issue panel \u00b7 KAN-3 \u00b7 sample data", None, amount=0.05, anchor=0.15),
+    scene(kafka, "A Jira we do not own: thirty of thirty refused, not guessed.",
+          "issues.apache.org/jira \u00b7 anonymous, no token", "30 of 30 cannot sort", amount=0.04, anchor=0.3),
+    scene(doc, "One file leaves: nine checks, the names, the items with no record.",
+          "handover-mobl.md", "9 checks", amount=0.04, anchor=0.2),
+    s_tail,
+]
+
+VO_FILES = ['v1.wav', 'v2.wav', 'v3.wav', 'v4.wav', 'v5.wav', 'v6.wav', 'v7.wav']
+LEAD = 0.55
+TAIL = 1.0
+
+durs, offs, acc = [], [], 0.0
+for name in VO_FILES:
+    d = wav_dur(os.path.join(VO, name))
+    total = round(LEAD + d + TAIL, 3)
+    offs.append(round(acc + LEAD, 3))
+    durs.append(total)
+    acc += total
+TOTAL = round(acc, 3)
+DURS = durs
+
+
+def render():
+    cmd = [FF, '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+           '-t', f'{TOTAL:.3f}', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20',
+           '-pix_fmt', 'yuv420p', '-movflags', '+faststart', OUT]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    n = int(round(TOTAL * FPS))
+    starts, a = [], 0.0
+    for d in DURS:
+        starts.append(a); a += d
+    for f in range(n):
+        tg = f / FPS
+        i = 0
+        while i + 1 < len(DURS) and tg >= starts[i + 1]:
+            i += 1
+        local = tg - starts[i]
+        img = SCENES[i](local, DURS[i])
+        if i + 1 < len(DURS) and local > DURS[i] - 0.34:
+            k = B.ease((local - (DURS[i] - 0.34)) / 0.34)
+            nxt = SCENES[i + 1](0.0, DURS[i + 1])
+            img = Image.blend(img.convert('RGB'), nxt.convert('RGB'), k * 0.85)
+        proc.stdin.write(img.convert('RGB').tobytes())
+        if f % 240 == 0:
+            print(f'{f}/{n} {tg:.1f}s', flush=True)
+    proc.stdin.close()
+    proc.wait()
+    json.dump({'durs': DURS, 'offsets': offs, 'total': TOTAL, 'vo': VO_FILES},
+              open(TIMING, 'w'), indent=1)
+    print('video', OUT, os.path.getsize(OUT), 'total', TOTAL)
+    for i, (d, o) in enumerate(zip(DURS, offs)):
+        print(f'  scene {i+1}: dur {d:6.2f}  vo at {o:6.2f}')
+
+
+if __name__ == '__main__':
+    render()

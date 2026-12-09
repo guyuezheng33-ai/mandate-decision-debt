@@ -1,6 +1,6 @@
 # Mandate · Handover Pack
 
-**CI:** [workflow](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Try it out:** [Install Mandate on Jira](https://telegra.ph/Install-Mandate-on-Jira-11-23) · **Demo (80 s, synthetic narration, captions burned in):** [`preview/video/handover-pack-80s.mp4`](preview/video/handover-pack-80s.mp4) — 0:00 the project page, 0:14 the three routes, 0:28 the sentence you can send, 0:42 the refusal, 0:56 the exported pack. Rebuild it with `python preview/video/build-handover.py`; every frame is the shipped UI rendered against `runs/real-audit-mobl-30.json`, and the fixture shots carry the product's own `Sample data` line. · **Source:** this repository (proprietary, all rights reserved).
+**CI:** [workflow](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Try it out:** [Install Mandate on Jira](https://telegra.ph/Install-Mandate-on-Jira-11-23) · **Demo (63 s, synthetic narration, captions burned in):** [`preview/video/handover-pack-80s.mp4`](preview/video/handover-pack-80s.mp4) — 0:00 the project page inside Jira, 0:10 the eight rows, 0:20 the page footer, 0:30 the sentence you can send, 0:38 the refusal, 0:45 the exported pack. Rebuild it with `python preview/video/build-v2.py` + `mix2.py`; the first three shots are one capture of the app running inside a real tenant (`preview/jira-live/jira-app-en.png`), the rest is the shipped UI rendered against `runs/real-audit-mobl-30.json`, and the fixture shots carry the product's own `Sample data` line. · **Source:** this repository (proprietary, all rights reserved).
 
 > You take over a running project on Monday. Thirty items are moving. **Which can you pick up tomorrow, which need a record before anyone can ship them, and who do you ask before you touch the rest?**
 > Mandate answers that with one pack — not a score.
@@ -236,4 +236,5 @@ Nineteen short records, now one file, in [`docs/ADR.md`](docs/ADR.md): three-val
 - Page edit timestamps and contributor sets only come from TWG; on the REST fallback P2/P6 report `unknown` rather than guessing
 - `manifest.yml` wiring is verified offline by `npm run manifest` (action → function → handler export, `mcp.tools` → action keys); `forge lint` itself needs a login and a registered app id
 - Graph access needs two registered persisted queries (`MANDATE_QK_BUNDLE`, `MANDATE_QK_SCAN`). Without them the app runs on Jira REST and says so — it does not fail
+
 
