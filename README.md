@@ -1,6 +1,6 @@
 # Mandate · Handover Pack
 
-**CI:** [workflow](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Try it out:** [Install Mandate on Jira](https://developer.atlassian.com/console/install/af8ffd49-a3a0-4a5f-90ef-6b42f95038d0?signature=AYABeMta1hVs6aYPx0ozRSshB9IAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB3HadLqxYiIMfCGp6%2F%2Fed2QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDKKx6FhSqxOnb9%2FvyAIBEIA7TmEcMs1DoK%2BOZHgr7d7FI4TEU7jODZA6Pr7kDhS34fZ381CYOqTXRC99%2FdFfEtDx6uwjv6uJl7rOvMYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHXU7HytocmvZHYSAM3iovyAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMTy9yY1o%2BKZaDPAfkAgEQgDvXGICy3OVFrwK0rO0HKWz3oUa6N9UUvJXGX%2F3cPRJghRDfU2caMaGTErVizJ1%2F68s%2FnsmLvQMdOUmEOAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASvhLn2%2Bnl5DuYpevUThhGYAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAylHfSADY8ytSxwzHICARCAO1oaluZmS9l2p1X1o9qli5%2FLdMLJIW3PowOeUreqlOslYK8UkB8hNtH79i73LonJeztVXoF%2BYXihE3HRAgAAAAAMAAAQAAAAAAAAAAAAAAAAAEhGX1qjObd0KQAdmTWai5f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJL5mbwK%2Bd9HD4wn27lMhbTzUaulZRe05xxGiwUSVvzJ%2FGKXMx9ykue2j6P22G%2FWim%2BYxuiPgDHCwOw2ERkseVsMOk%3D&product=jira) · **Demo (74 s, synthetic narration, captions burned in):** [`preview/video/handover-pack-80s.mp4`](preview/video/handover-pack-80s.mp4) — 0:00 the project page inside Jira, 0:11 the eight rows, 0:22 the page footer, 0:32 the sentence you can send, 0:40 press copy, 0:48 who signed off, 0:55 the refusal. Rebuild it with `python preview/video/build-v2.py` + `mix2.py`; the first three shots are one capture of the app running inside a real tenant (`preview/jira-live/jira-app-en.png`), the rest is the shipped UI rendered against `runs/real-audit-mobl-30.json`, and the fixture shots carry the product's own `Sample data` line. · **Source:** this repository (proprietary, all rights reserved).
+**CI:** [workflow](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Try it out:** [Install Mandate on Jira](https://developer.atlassian.com/console/install/af8ffd49-a3a0-4a5f-90ef-6b42f95038d0?signature=AYABeMta1hVs6aYPx0ozRSshB9IAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB3HadLqxYiIMfCGp6%2F%2Fed2QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDKKx6FhSqxOnb9%2FvyAIBEIA7TmEcMs1DoK%2BOZHgr7d7FI4TEU7jODZA6Pr7kDhS34fZ381CYOqTXRC99%2FdFfEtDx6uwjv6uJl7rOvMYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHXU7HytocmvZHYSAM3iovyAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMTy9yY1o%2BKZaDPAfkAgEQgDvXGICy3OVFrwK0rO0HKWz3oUa6N9UUvJXGX%2F3cPRJghRDfU2caMaGTErVizJ1%2F68s%2FnsmLvQMdOUmEOAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASvhLn2%2Bnl5DuYpevUThhGYAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAylHfSADY8ytSxwzHICARCAO1oaluZmS9l2p1X1o9qli5%2FLdMLJIW3PowOeUreqlOslYK8UkB8hNtH79i73LonJeztVXoF%2BYXihE3HRAgAAAAAMAAAQAAAAAAAAAAAAAAAAAEhGX1qjObd0KQAdmTWai5f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJL5mbwK%2Bd9HD4wn27lMhbTzUaulZRe05xxGiwUSVvzJ%2FGKXMx9ykue2j6P22G%2FWim%2BYxuiPgDHCwOw2ERkseVsMOk%3D&product=jira) · **Demo (73 s, synthetic narration, captions burned in):** [`preview/video/handover-pack-80s.mp4`](preview/video/handover-pack-80s.mp4) — 0:00 the project page inside Jira, 0:11 the eight rows, 0:22 the page footer, 0:32 the sentence you can send, 0:40 press copy, 0:48 the file that came back, 0:55 the refusal. Rebuild it with `python preview/video/build-v2.py` + `mix2.py`; the first three shots are one capture of the app running inside a real tenant (`preview/jira-live/jira-app-en.png`), the export shot is the `handover-mobl.md` that a real download produced on 2026-12-09 (byte-for-byte `preview/pack-en.md`), and the panel shot carries the product's own `Sample data` line. · **Source:** this repository (proprietary, all rights reserved).
 
 > You take over a running project on Monday. Thirty items are moving. **Which can you pick up tomorrow, which need a record before anyone can ship them, and who do you ask before you touch the rest?**
 > Mandate answers that with one pack — not a score.
@@ -11,7 +11,7 @@ Mandate is a Forge app for Jira that reads the record behind each item and sorts
 
 **The 60-second path (judge-facing, no install required to follow):**
 
-1. Open the project page. A counts strip reads `0 pick up · 1 ask first · 28 on record · 1 cannot sort` on the 30-item MOBL sample — the same numbers the JSON audit prints.
+1. Open the project page. The counts strip reads `0 pick up · 1 ask first · 3 on record · 4 cannot sort` — that is one REST load, and the footer says so in the product's own words: `8 of 25 requested scanned · REST caps at 8 per load`. The strip is not a summary of the project; it is a summary of what was actually read.
 2. Each row carries its route label, the person to ask, and the age of the record. The score sits at the bottom of the row, folded away.
 3. Press **Copy handover pack** (or download `.md`). One file, three sheets in the order a successor reads them: the release sheet (3 of 9 checks pass on MOBL, and the six that fail are named), the who-to-ask list with the one name this run can actually name, then the item list. Example: `preview/pack-en.md`.
 4. Nothing is written to Jira. The only write verb in `src/` ships commented out, and `npm run marketplace` asserts it.
@@ -26,7 +26,7 @@ Canonical definition (formal model, category, value, proof obligations): [`docs/
 
 **Where the evidence lives (it stays in the background):** the pack itself carries no audit vocabulary — one header line names the project and how many items were read. The evidence sits on the issue panel behind a collapsed receipt row: the record, its date and its owner. The panel's verdicts are five states, not a binary: `CURRENT`, `NOT CURRENT`, `CONTESTED`, `NO RECORD`, `UNVERIFIABLE · NO SCORE`. `NO RECORD` means the absence is the finding; `UNVERIFIABLE` refuses to split the item and names what scope to restore. The 80-second demo shows the `UNVERIFIABLE` case at 0:42, not only the happy path.
 
-**Measured on the live tenant (run saved 2026-11-28, `runs/real-audit-mobl-30.json`):** 30 issues → 28 `missing`, 1 `stale` (`MOBL-57`, 1,703 days), 1 unscorable (`NO SCORE`). Scope: one seeded demo project, REST-only; not a benchmark of all Jira sites.
+**Measured on the live tenant (run saved 2026-11-28, `runs/real-audit-mobl-30.json`):** 30 issues → 28 `missing`, 1 `stale` (`MOBL-57`, 1,703 days), 1 unscorable (`NO SCORE`). That run predates the per-load cap the page now prints for itself, so it stays labelled as a saved run, not as "what the page shows today". Scope: one seeded demo project, REST-only; not a benchmark of all Jira sites.
 
 **Measured on a site we do not own (2026-12-05):** `issues.apache.org/jira`, project KAFKA, 30 issues, anonymous read, no account. Result: **30 of 30 `UNVERIFIABLE · NO SCORE`**. That project keeps no records in the shape Mandate reads, so the engine refuses to judge any of them instead of printing a wall of findings. It is the boundary doing its job, not a result to brag about — and it is the reason the pack never leaves the page without saying what it could not read.
 
@@ -34,7 +34,7 @@ Canonical definition (formal model, category, value, proof obligations): [`docs/
 
 Built for Atlassian Codegeist 2026. Primary user: the **delivery lead** — someone running several workstreams who has to explain "why is this being built" every week.
 
-**What changes for that person, in one week.** Before: the new owner opens 30 items on Monday and asks 28 questions in chat, because 28 of them carry no record of who approved what — and the answers come back as opinion, per person, again next quarter. After: one page reads `0 pick up · 1 ask this person · 28 need a signature first`, with the one name the record actually names and the six failed checks named, so the first conversation is "sign this" instead of "what is this". The pack is a file, so the next person who inherits the project gets the same page without the meeting — and any team can produce it from their own run JSON with `npm run pack`, no install.
+**What changes for that person, in one week.** Before: the new owner opens the project page and asks 25 questions in chat, because the items carry no record of who approved what — and the answers come back as opinion, per person, again next quarter. After: one pack reads `0 pick up · 1 ask this person · 3 need a record first · 4 nobody can sort`, with the one name the record actually names, the six failed checks named, and the gap printed as a gap — so the first conversation is "sign this" instead of "what is this". The pack is a file, so the next person who inherits the project gets the same page without the meeting — and any team can produce it from their own run JSON with `npm run pack`, no install.
 
 Architecture (read path, write path, offline evaluation): [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
@@ -112,7 +112,7 @@ In one line: **it never reports "not there" when the truth is "could not see".**
 ## Run it (no Forge CLI, no site required)
 
 ```bash
-npm run verify       # 334 assertions, one line of output
+npm run verify       # 336 assertions, one line of output
 npm run seed:dry     # self-test for the seed grader (fictional samples)
 npm run preview      # renders preview/panel.html — open it in a browser
 npm run ui:build     # bundles the real Forge panel UI (esbuild)
@@ -149,7 +149,7 @@ verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 9/9  compact 10/10  contr
                    data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 4/4
                    hardening 11/11  hydrate-batch 8/8  ports 20/20  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
-                   |  total 334/334  => PASS
+                   |  total 336/336  => PASS
 bench  500 items × 3 lenses · 1500 scores · p50 117.9ms (min 84.8 / max 132.7, 7 rounds, budget 300ms) · aggregate 932KB → project payload 4KB (cap 200KB)
        issue payload max 3KB avg 2KB · single-score p95 0.10ms
 ```
@@ -180,7 +180,7 @@ src/
 ├─ agent/      Rovo agent prompt + the three action handlers (same contract as the panel)
 ├─ ui/         the Forge panel + project page (custom UI, bundled with esbuild)
 └─ fixtures/   KAN-3 drift · KAN-7 conflict · KAN-9 no mandate · KAN-11 all unknown · KAN-20 lens difference
-test/          334 assertions · 43 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
+test/          336 assertions · 43 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
 verify.js      one command for everything
 ```
 

@@ -2,18 +2,19 @@
   "generatedBy": "preview/make-cover.py",
   "kind": "designed cover graphic, not a live site capture",
   "output": "preview/devpost-cover.png",
-  "outputSha256": "5b220ed58e5e98edaeb6b84da8c3e8b0ca1e4a9a09759c2b609282c4851dbfb4",
+  "outputSha256": "889e642f615653bf4973e5dd951936d91215b86b096beb16c6d10776ff82882f",
   "inputs": {
-    "audit": "runs/real-audit-mobl-30.json",
-    "auditSha256": "a898370b0b7c700a8fef9f132ac39138db3b42044e86268cea4e8c33163706c7",
-    "appView": "preview/shot-top.png",
-    "appViewSha256": "71d31b4f97c5d2090e5ced24087ff7e0e5662bb703522903f04d768cfc5f9020"
+    "pack": "preview/pack-en.md",
+    "packSha256": "a9f1b16aa0d08dde8bcd8c921f0f8ab2324ed4f11a4b58f9946b1db0b1aa6de3",
+    "packScanned": 8,
+    "appView": "preview/jira-live/app-page.png",
+    "appViewSha256": "242556d83c7087e93338d73699627add6cdd6d8c192043435edbe8328cca7b49"
   },
   "numbers": [
     0,
     1,
-    28,
-    1
+    3,
+    4
   ],
   "labels": [
     "pick up",

@@ -1,6 +1,9 @@
 'use strict';
 
-/** 封面设计图的可判定守卫：数字必须来自 live 审计、哈希必须对得上、v1 标题不得回潮。 */
+/**
+ * 封面设计图的可判定守卫：数字必须来自真实导出件（preview/pack-en.md）、
+ * 哈希必须对得上、v1 标题不得回潮。
+ */
 
 const test = require('node:test');
 const assert = require('node:assert');
@@ -10,28 +13,47 @@ const crypto = require('node:crypto');
 
 const ROOT = path.join(__dirname, '..');
 const SPEC = path.join(ROOT, 'preview', 'cover-spec.json');
+const PACK = path.join(ROOT, 'preview', 'pack-en.md');
 
 const spec = JSON.parse(fs.readFileSync(SPEC, 'utf8'));
-const run = JSON.parse(fs.readFileSync(path.join(ROOT, 'runs', 'real-audit-mobl-30.json'), 'utf8'));
+const pack = fs.readFileSync(PACK, 'utf8');
 
 function sha256(file) {
   return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 }
 
-test('cover-spec：四个数字由 live 审计现算，不接受手改', () => {
+function sectionCount(name) {
+  const m = pack.match(new RegExp('^## ' + name + ' \\((\\d+)\\)\\s*$', 'm'));
+  assert.ok(m, `pack is missing section: ${name}`);
+  return Number(m[1]);
+}
+
+test('cover-spec：四个数字由真实导出件现算，不接受手改', () => {
   const expected = [
-    run.rows.length - run.counts.missing - run.counts.stale - run.counts.unknown,
-    run.counts.stale,
-    run.counts.missing,
-    run.counts.unknown,
+    sectionCount('Pick up'),
+    sectionCount('Ask first'),
+    sectionCount('Get it on record'),
+    sectionCount('Cannot sort'),
   ];
   assert.deepEqual(spec.numbers, expected);
   assert.deepEqual(spec.labels, ['pick up', 'ask first', 'get on record', 'cannot sort']);
 });
 
+test('cover-spec：导出件自己写明这一页有几条，四个数字必须加得回来', () => {
+  const m = pack.match(/^This page shows (\d+) of (\d+) items\s*$/m);
+  assert.ok(m, 'pack is missing the "This page shows N of M items" line');
+  const shown = Number(m[1]);
+  assert.equal(spec.numbers.reduce((a, b) => a + b, 0), shown);
+  assert.equal(spec.inputs.packScanned, Number(m[2]));
+});
+
 test('cover-spec：输入与输出哈希与磁盘文件逐字节相等', () => {
-  assert.equal(spec.inputs.auditSha256, sha256(path.join(ROOT, 'runs', 'real-audit-mobl-30.json')));
-  assert.equal(spec.inputs.appViewSha256, sha256(path.join(ROOT, 'preview', 'shot-top.png')));
+  assert.equal(spec.inputs.pack, 'preview/pack-en.md');
+  assert.equal(spec.inputs.packSha256, sha256(PACK));
+  assert.equal(
+    spec.inputs.appViewSha256,
+    sha256(path.join(ROOT, 'preview', 'jira-live', 'app-page.png')),
+  );
   assert.equal(spec.outputSha256, sha256(path.join(ROOT, 'preview', 'devpost-cover.png')));
 });
 

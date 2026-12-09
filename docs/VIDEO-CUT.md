@@ -1,14 +1,14 @@
 # VIDEO-CUT · 评审视频剪辑点（脚本与分镜）
 
-> **已录成 74 秒字幕版**：见 §0（2026-12-09 v4，八镜、九条旁白）。§2 是早期 90s 计划稿，未录。
+> **已录成 73 秒字幕版**：见 §0（2026-12-09 v5，八镜、九条旁白，导出件换成真实下载的那一份）。§2 是早期 90s 计划稿，未录。
 
 > 基线 2026-11-28。本文件只给时间轴、旁白要点、字幕要点、素材来源与重做标记；**不在此导出 MP4**。
-> 每个画面数字都能回查到 `runs/real-audit-mobl-30.json` 或 `docs/GALLERY.md`；回查不到的结论标「未验证」。
+> 每个画面数字都能回查到 `preview/pack-en.md`（真实导出件）、`runs/real-audit-mobl-30.json` 或 `docs/GALLERY.md`；回查不到的结论标「未验证」。
 > 旧 90 秒片（88.08s · 9 场景）已于 2026-12-05 删除——它讲的是"审计可不可信"，与本作冻结后的接手主题不符。§3 的镜头对照只作素材沿用记录。
 
 ## 0. 已录成的版本（2026-12-09 · v4）
 
-`preview/video/handover-pack-80s.mp4`：73.60 秒 · 1920×1080 · 24fps · H.264 · **英文合成旁白（AAC 48k mono）+ 英文字幕烧录**。八镜、九条旁白（第 8 镜尾卡只有画外音、无字幕）。前三镜是**同一个真实页面**：`one-atlas-ngpq.atlassian.net` 的 MOBL 项目，登录态下抓的整幅截图 `preview/jira-live/jira-app-en.png`（1216×915，含 Jira 顶部导航、Spaces 面包屑、Summary/Timeline/Backlog 标签行、侧栏与外层 layout），所以画面上能直接看出"这是 Jira 里的一个 app"，不是白底卡片。面板段与导出段仍是已上线界面渲染的实拍帧（fixture 自带 `Sample data` 行）；0:55 是真实 `issues.apache.org/jira` 匿名运行。
+`preview/video/handover-pack-80s.mp4`：73.00 秒 · 1920×1080 · 24fps · H.264 · **英文合成旁白（AAC 48k mono）+ 英文字幕烧录**。八镜、九条旁白（第 8 镜尾卡只有画外音、无字幕）。前三镜是**同一个真实页面**：`one-atlas-ngpq.atlassian.net` 的 MOBL 项目，登录态下抓的整幅截图 `preview/jira-live/jira-app-en.png`（1216×915，含 Jira 顶部导航、Spaces 面包屑、Summary/Timeline/Backlog 标签行、侧栏与外层 layout），所以画面上能直接看出"这是 Jira 里的一个 app"，不是白底卡片。面板段是已上线界面渲染的实拍帧（fixture 自带 `Sample data` 行）；0:48 起的导出件**是 2026-12-09 在真站点上按下 `Download .md` 落盘的那一份**（`handover-mobl.md`，830 字节，逐字节等于 `preview/pack-en.md`）；0:55 是真实 `issues.apache.org/jira` 匿名运行。
 
 | 时间 | 画面 | 旁白要点 |
 |---|---|---|
@@ -17,24 +17,24 @@
 | 0:22 | 同一页的通栏底部：`Release sheet 3 of 9 checked`、`0 Decision debt · healthy · 4/8 countable · 4 unknown`、页脚 `8 of 25 requested scanned · REST caps at 8 per load · more work items exist than this page shows` | 8 of 25 是产品自己写的，缺口留在屏幕上，不藏进脚注 |
 | 0:32 | issue 面板 `KAN-3`（离线 fixture）：第一句就是能直接发出去的话 + `AUTHORITY RECEIPT`；页脚 `Sample data` | 打开一条：一句可以发出去的话，和它背后的依据 |
 | 0:40 | 同一真页的按钮区（`app-buttons.png`）：计数带 + `Copy pack` / `Download .md`，右上角 `press copy` | 按下复制：文件落在我的磁盘上，不进别人的收件箱 |
-| 0:48 | 导出件 `handover-mobl.md` 的尾部裁切：`All nine have to be ticked before the three lines get a name.` + `## Who to ask` · `Alana Grant · MOBL-57 · 1703 days since the record last changed` | 交接负责人要回答"谁签的字"时，这一页就是答案 |
+| 0:48 | 真下载下来的 `handover-mobl.md` 两屏：先是第一屏 `This page shows 8 of 8 items` + `## Release sheet (3/9)`（`(7)`/`(1)`/`(4)` 全是这一页的实数），2.4s 处硬切到尾屏：`Nothing is left unreadable (4)` + `All nine have to be ticked before the three lines get a name.` + `## Who to ask` · `Alana Grant · MOBL-57 · 1703 days since the record last changed` | 交接负责人要回答"谁签的字"时，这一页就是答案 |
 | 0:55 | **真实站点** `issues.apache.org/jira`（匿名、无 token，`runs/real-audit-kafka-30.json`）：`0/0/0/30`，每行 `NO SCORE · UNKNOWN · not visible: the decision page, the goal link, the review trace` | 不是自己的 Jira 上，30 条全拒答，不猜 |
 | 1:02 | 收尾卡：`25 items on the page · 8 read per load · 4 cannot be scored` / read-only · deterministic · no model in the path / a Jira we do not own: 30 of 30 refused, not guessed；两跑 diff；安装页与仓库链接 | read only，deterministic，路径里没有模型；安装步骤在屏幕上，源码在 GitHub（仅画外音） |
 
-重录（全部入库）：① `python preview/video/build-v2.py` 出无声画面，同时把每段的时长与旁白起点写进 `preview/video/timing.json`；② 九段旁白稿存在 `preview/video/vo3/`（`v1..v9`，按镜头顺序；Doubao 文生音频，单男声），`python preview/video/mix2.py` 按 `timing.json` 的偏移逐段落位、混音、封装。画面素材：`preview/jira-live/jira-app-en.png` 是 Jira 内整幅实拍，`app-page.png / app-rows2.png / app-bottom.png / app-buttons.png` 是它的四块裁切（同一张图，不是另做的示意图）；面板帧是 `preview/shot-kan3.png`，导出帧是 `preview/doc-tail.png`（`preview/shot-doc.png` 的尾部裁切），真实运行为 `preview/shot-kafka.png`。**Devpost 的 Video 字段仍需 YouTube public 链接**，本文件是仓库内的可播版本，不是赛事合规版本。
+重录（全部入库）：① `python preview/video/build-v2.py` 出无声画面，同时把每段的时长与旁白起点写进 `preview/video/timing.json`；② 九段旁白稿存在 `preview/video/vo3/`（`v1..v9`，按镜头顺序；Doubao 文生音频，单男声），`python preview/video/mix2.py` 按 `timing.json` 的偏移逐段落位、混音、封装。画面素材：`preview/jira-live/jira-app-en.png` 是 Jira 内整幅实拍，`app-page.png / app-rows2.png / app-bottom.png / app-buttons.png` 是它的四块裁切（同一张图，不是另做的示意图）；面板帧是 `preview/shot-kan3.png`，导出帧是 `preview/shot-doc.png` 的两块（头部 `0..700` 直接入镜，尾屏是 `doc-tail.png`，由同一张图裁 `y=861..1260`），两者都由 `preview/video/make-doc-shot.py` 从 `preview/pack-en.md` 渲染——而 `pack-en.md` 就是真站点下载的那份 `handover-mobl.md`；真实运行为 `preview/shot-kafka.png`。**Devpost 的 Video 字段仍需 YouTube public 链接**，本文件是仓库内的可播版本，不是赛事合规版本。
 
 ## 1. 成片规格（已入库，2026-12-09）
 
 | 项 | 实际值 |
 |---|---|
-| 文件 | `preview/video/handover-pack-80s.mp4` · 2,873,943 字节（2.7 MiB） |
-| 时长 / 画幅 | 73.60 s · 24 fps · 1920×1080 · H.264（画面走 rawvideo 管道直编，混音阶段视频流 copy，未二次压缩）；画面段内完全静止，只在镜头交界做 0.34s 溶解——不做逐帧推近，整数裁切会让文字和表格线每秒抖一次 |
+| 文件 | `preview/video/handover-pack-80s.mp4` · 2,918,307 字节（2.8 MiB） |
+| 时长 / 画幅 | 73.00 s · 24 fps · 1920×1080 · H.264（画面走 rawvideo 管道直编，混音阶段视频流 copy，未二次压缩）；画面段内完全静止，只在镜头交界做 0.34s 溶解——不做逐帧推近，整数裁切会让文字和表格线每秒抖一次 |
 | 音轨 | 英文旁白 AAC 48 kHz 单声道 128 kbps；无音乐、无音效 |
 | 旁白来源 | Doubao 文生音频（ByteDance）合成语音，单一男声；按镜分九条 `vo3/v1..v9`（`v5` 复制件、`v8` 责任归属、`v9` 尾卡为新录），已在 `docs/AI-DISCLOSURE.md` 登记 |
 | 字幕 | 英文，烧录在画面内，字幕就是旁白原句，不删词：30px、每行 52 字符、最多三行；旁白稿与字幕同一份文本，两者逐字一致 |
 | 首帧 | 0:00 为 Jira 内的 MOBL 项目页，带真实 Jira 外壳，不是标题卡 |
 | 数据标注 | 0:32 面板页脚带 `Sample data`；0:55 是真实 KAFKA 运行，角标 `anonymous · no token` |
-| 与上一版的差别 | v3 的 63 秒版只有七个镜头、结尾声称"安装链接就在屏幕上"（链接已失效，属假话）；v4 删掉该句、补两镜（按复制 / 谁签的字）、把导出件镜头从满页改为尾部裁切——满页 head 里印的是 30 条口径，与前三镜的 8 of 25 打架 |
+| 与上一版的差别 | v4 删掉 v3 那句假话、补两镜（按复制 / 谁签的字）、把导出件镜头从满页改为尾部裁切；v5（本版）把导出件换成 2026-12-09 真站点下载的 `handover-mobl.md`，于是 0:48 能正着给出 `This page shows 8 of 8 items` 与放行单实数 `(7)/(1)/(4)`，8 of 25 的口径在全片只剩一种 |
 ## 2. 早期 90s 逐镜计划（已被 §0 的 80s 实拍版取代，保留备查）
 
 > v2 变更：前 30 秒改为「接手第一天 + 生成三张纸」，0:30 之后才是证据层。**0:00–0:30 的四个镜头依赖 GATE 5 实现「三栏分拣 + 导出」；实现前不得录制**——不许用旧面板画面配音冒充新动作。

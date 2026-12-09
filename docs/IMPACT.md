@@ -82,8 +82,11 @@ and `MOBL` is a seeded demo project, not a customer. Every number below points a
    (`runs/real-audit-mobl-30.json` lines 3296, 3303, 3308, 3309). By hand, this looks like "has a page";
    the product says it cannot sort it.
 5. With the app, the same facts arrive as one file: release sheet 3 of 9, one name to ask, 0 to pick up,
-   28 to get on record, 1 that cannot be sorted (`preview/pack-en.md` lines 5, 18–19, 21–22, 27, 57–58;
-   `npm run pack` reproduces it).
+   1 to ask first, 3 to get on record, 4 that cannot be sorted (`preview/pack-en.md` lines 3, 5, 18–19,
+   21–30; that file is byte-for-byte the `handover-mobl.md` a real download produced on 2026-12-09). It is
+   one page of the project — `This page shows 8 of 8 items`, because the REST scan caps at 8 per load — so
+   the pack says 8, not 25; the offline path (`npm run pack` on `runs/real-audit-mobl-30.json`) prints the
+   same three sheets for a saved 30-item run.
 6. On a second, empty site the first item opened (`KAN-1`) reads `NO RECORD`, coverage 1/3, source rest,
    instead of a clean bill (`docs/INSTALL-SECOND-SITE.md` lines 11, 13, 23, 26).
 

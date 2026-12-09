@@ -22,6 +22,8 @@ test('包里有三张纸：清单、放行单、问询名单', () => {
   assert.match(text, /## Get it on record \(28\)/);
   assert.match(text, /## Who to ask/);
   assert.match(text, /## Release sheet \(3\/9\)/);
+  // 离线路径不变：30 条跑批仍然生成 30 of 30 的包，和真站点那一页的 8 of 8 是两条路。
+  assert.match(text, /^This page shows 30 of 30 items$/m);
 });
 
 test('放行单与名单排在那 28 条明细之前（第一页就说清能不能放行、先去问谁）', () => {
@@ -32,14 +34,22 @@ test('放行单与名单排在那 28 条明细之前（第一页就说清能不�
   assert.ok(at(/## Who to ask/) < at(/## Get it on record/), '名单在明细前');
 });
 
-test('入库的 preview/pack-en.md 与 CLI 现算的一致', () => {
-  // 演示片 0:56 与评委点开的示例文件都指向这份 md：
-  // 它一旦落后于引擎，画面上的"三张纸"就变成了文案。跑 npm run pack 即可修好。
-  const run = JSON.parse(fs.readFileSync(RUN, 'utf8'));
-  const { text } = buildPack(run, 'en');
+test('入库的 preview/pack-en.md 就是 2026-12-09 从真站点下载的那一份', () => {
+  // 演示片 0:48 与评委点开的示例文件都指向这份 md。它不是 CLI 现算出来的，
+  // 是从 one-atlas-ngpq 的 MOBL 项目页按下 Download .md 落盘的原件：
+  // 原件留在 preview/handover-mobl-2026-12-09.md，两者必须逐字节相同。
   const onDisk = fs.readFileSync(path.join(__dirname, '..', 'preview', 'pack-en.md'), 'utf8');
-  assert.equal(onDisk.replace(/\r\n/g, '\n').trimEnd(), `${text}`.trimEnd());
+  const raw = fs.readFileSync(
+    path.join(__dirname, '..', 'preview', 'handover-mobl-2026-12-09.md'),
+    'utf8',
+  );
+  assert.equal(onDisk.replace(/\r\n/g, '\n'), raw.replace(/\r\n/g, '\n'));
+  assert.match(onDisk, /^This page shows 8 of 8 items$/m);
   assert.match(onDisk, /## Release sheet \(3\/9\)/);
+  const sum = ['Pick up', 'Ask first', 'Get it on record', 'Cannot sort']
+    .map((n) => Number((onDisk.match(new RegExp('^## ' + n + ' \\((\\d+)\\)$', 'm')) || [])[1]))
+    .reduce((a, b) => a + b, 0);
+  assert.equal(sum, 8, '四路线之和必须等于包自己写的 8 of 8');
 });
 
 test('30 条一条不少，计数与跑批一致', () => {

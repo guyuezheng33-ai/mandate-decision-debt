@@ -69,6 +69,8 @@ panel3 = fit(shot(os.path.join(PREV, 'shot-kan3.png')).crop((0, 16, 1376, 1010))
 doc = fit(shot(os.path.join(PREV, 'shot-doc.png')).crop((0, 0, 1960, 1400)), 1240, 860)
 btns = fit(shot(os.path.join(LIVE, 'app-buttons.png')), 1400, 420)
 doc_tail = fit(shot(os.path.join(PREV, 'doc-tail.png')), 1400, 620)
+# 同一份导出件的头部：真下载下来的 handover-mobl.md，第一屏就写着 "This page shows 8 of 8 items"
+doc_head = fit(shot(os.path.join(PREV, 'shot-doc.png')).crop((0, 0, 1960, 700)), 1400, 560)
 kafka = fit(shot(os.path.join(PREV, 'shot-kafka.png')).crop((0, 0, 1456, 997)), 1080, 860)
 
 
@@ -97,6 +99,19 @@ def scene(img, caption, tag, right=None, amount=0.0, anchor=0.4):
         base = cap_band(base, caption)
         return base.convert('RGB')
     return f
+
+
+def s_doc(t, dur):
+    """先给导出件第一屏（8 of 8、放行单 3/9），再落到谁签的字。硬切，不做叠化：
+    两张是同一个文件的两屏，尺寸不同，叠化会糊成重影。"""
+    cap = "If a delivery lead has to answer who signed off on this, this page is the answer."
+    base = BG.copy().convert('RGBA')
+    if t < 2.4:
+        place(base, doc_head, "handover-mobl.md \u00b7 the file that just downloaded", "8 of 8 items")
+    else:
+        place(base, doc_tail, "handover-mobl.md \u00b7 the file, after copy", "who to ask")
+    base = cap_band(base, cap)
+    return base.convert('RGB')
 
 
 def s_tail(t, dur):
@@ -150,8 +165,7 @@ SCENES = [
           "issue panel \u00b7 KAN-3 \u00b7 sample data", None, amount=0.05, anchor=0.15),
     scene(btns, "Press copy. The file lands on my disk, not in someone else's inbox.",
           "MOBL \u00b7 the two buttons, as rendered", "press copy", amount=0.03, anchor=0.5),
-    scene(doc_tail, "If a delivery lead has to answer who signed off on this, this page is the answer.",
-          "handover-mobl.md \u00b7 the file, after copy", "who to ask", amount=0.03, anchor=0.4),
+    s_doc,
     scene(kafka, "A Jira we do not own: thirty of thirty refused, not guessed.",
           "issues.apache.org/jira \u00b7 anonymous, no token", "30 of 30 cannot sort", amount=0.04, anchor=0.3),
     s_tail,
