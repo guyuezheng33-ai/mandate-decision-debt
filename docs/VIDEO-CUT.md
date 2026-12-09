@@ -26,7 +26,7 @@
 
 | 项 | 实际值 |
 |---|---|
-| 文件 | `preview/video/handover-pack-80s.mp4` · 2,758,709 字节（2.6 MiB） |
+| 文件 | `preview/video/handover-pack-80s.mp4` · 2,809,040 字节（2.6 MiB） |
 | 时长 / 画幅 | 62.75 s · 24 fps · 1920×1080 · H.264（画面走 rawvideo 管道直编，混音阶段视频流 copy，未二次压缩）；画面段内完全静止，只在镜头交界做 0.34s 溶解——不做逐帧推近，整数裁切会让文字和表格线每秒抖一次 |
 | 音轨 | 英文旁白 AAC 48 kHz 单声道 128 kbps；无音乐、无音效 |
 | 旁白来源 | Doubao 文生音频（ByteDance）合成语音，单一男声；按镜分七条 `vo2/v1..v7.wav`，已在 `docs/AI-DISCLOSURE.md` 登记 |

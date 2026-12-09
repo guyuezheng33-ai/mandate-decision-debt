@@ -71,14 +71,14 @@ kafka = fit(shot(os.path.join(PREV, 'shot-kafka.png')).crop((0, 0, 1456, 997)), 
 
 
 def cap_band(im, caption):
-    """字幕就是旁白原句：26px、每行 52 字符、最多三行，宁可三行也不删词。"""
-    band_h = 134
+    """字幕就是旁白原句：30px、每行 52 字符、最多三行，宁可三行也不删词。"""
+    band_h = 152
     ov = Image.new('RGBA', (W, band_h), (7, 9, 12, 205))
     im.alpha_composite(ov, (0, H - band_h))
     d = ImageDraw.Draw(im)
     lines = textwrap.wrap(caption, 52)[:3]
-    f = B.font('sans', 26)
-    lh = 26 * 1.34
+    f = B.font('sans', 30)
+    lh = 30 * 1.34
     y = H - band_h + (band_h - lh * len(lines)) / 2
     for ln in lines:
         B.text(d, (W / 2, y), ln, f, (255, 255, 255), anchor='ma')
