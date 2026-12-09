@@ -1,7 +1,7 @@
 # v2 cut: every frame is a capture of the shipped app running inside Jira on a real tenant
 # (preview/jira-live/app-en.png). No redrawn mock-ups. Narration is mixed in by mix2.py,
 # which reads the offsets this script writes to preview/video/timing.json.
-import os, sys, json, wave, subprocess
+import os, sys, json, wave, subprocess, textwrap
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -70,13 +70,29 @@ doc = fit(shot(os.path.join(PREV, 'shot-doc.png')).crop((0, 0, 1960, 1400)), 124
 kafka = fit(shot(os.path.join(PREV, 'shot-kafka.png')).crop((0, 0, 1456, 997)), 1080, 860)
 
 
+def cap_band(im, caption):
+    """字幕就是旁白原句：26px、每行 52 字符、最多三行，宁可三行也不删词。"""
+    band_h = 134
+    ov = Image.new('RGBA', (W, band_h), (7, 9, 12, 205))
+    im.alpha_composite(ov, (0, H - band_h))
+    d = ImageDraw.Draw(im)
+    lines = textwrap.wrap(caption, 52)[:3]
+    f = B.font('sans', 26)
+    lh = 26 * 1.34
+    y = H - band_h + (band_h - lh * len(lines)) / 2
+    for ln in lines:
+        B.text(d, (W / 2, y), ln, f, (255, 255, 255), anchor='ma')
+        y += lh
+    return im
+
+
 def scene(img, caption, tag, right=None, amount=0.0, anchor=0.4):
     # 不做逐帧裁切缩放：整数裁切会让文字与表格线每秒抖一次。
     # 画面在整段内保持静止，只用镜头之间的溶解交代切换。
     def f(t, dur):
         base = BG.copy().convert('RGBA')
         place(base, img, tag, right)
-        base = B.caption_band(base, caption)
+        base = cap_band(base, caption)
         return base.convert('RGB')
     return f
 
@@ -122,17 +138,17 @@ def s_tail(t, dur):
 
 
 SCENES = [
-    scene(page, "Twenty-five items here. The page reads eight per load, and says so.",
+    scene(page, "Monday. Twenty-five work items on a project I do not own. The page reads eight at a time, and it prints that limit where I can see it.",
           "MOBL \u00b7 project page \u00b7 inside Jira", "0 pick up \u00b7 1 ask first", amount=0.05, anchor=0.33),
-    scene(rows, "Four of the eight cannot be scored, so it says unknown, not a guess.",
+    scene(rows, "Four of those eight cannot be scored. The goal link and the review trace are not visible, so it says unknown instead of guessing.",
           "MOBL \u00b7 the eight rows, as rendered", "4 cannot sort", amount=0.04, anchor=0.2),
-    scene(footer, "Eight of twenty-five, in the product's own words.",
+    scene(footer, "Eight of twenty-five, in the product's own words. The gap stays on the screen, not in a footnote.",
           "MOBL \u00b7 page footer", "8 of 25", amount=0.03, anchor=0.5),
-    scene(panel3, "Open an item: one sentence to send, and its authority.",
+    scene(panel3, "Open one item, and you get a sentence you can send, plus the authority behind it.",
           "issue panel \u00b7 KAN-3 \u00b7 sample data", None, amount=0.05, anchor=0.15),
     scene(kafka, "A Jira we do not own: thirty of thirty refused, not guessed.",
           "issues.apache.org/jira \u00b7 anonymous, no token", "30 of 30 cannot sort", amount=0.04, anchor=0.3),
-    scene(doc, "One file leaves: nine checks, the names, the items with no record.",
+    scene(doc, "One file leaves the screen. Nine checks, the names, and the items that carry no record.",
           "handover-mobl.md", "9 checks", amount=0.04, anchor=0.2),
     s_tail,
 ]
@@ -186,3 +202,4 @@ def render():
 
 if __name__ == '__main__':
     render()
+

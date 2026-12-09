@@ -26,7 +26,7 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 | **Design** — "complete, coherent product experience — not just a technical proof of concept" | 项目页首屏是一条计数带 + 单列表（行首标 接着干 / 先补纸 / 先问人），不展开详情也能动作；issue 面板保留四事实收据与可展开 checks（权重之和等于显示分）；缺证据时降级为 `UNVERIFIABLE · NO SCORE` | `src/ui/src/app.js`、`src/ui/src/copy.json`；`preview/real-panel-mobl57-en.png`；`docs/GALLERY.md` 5 张 live 图 |
 | **Potential Impact** — "credible, specific case for solving a real problem for a real audience — and does the solution actually address that problem based on what's demonstrated" | 明确用户（delivery lead / PMO / auditor）；live 租户 30 条实测 28 missing / 1 stale(1703d) / 1 unscorable；**状态对照：28 条有正常 workflow 状态却无任何授权记录、1 条状态正常但授权 1703 天未复核**（`node tools/status-contrast.js` 从 live JSON 现算）；四端口径统一；**跨站对照：同一引擎在陌生公开站点匿名跑 30 条 → 30 unknown、0 finding，不编造 missing/stale**（`npm run impact:crosssite`，两站点均非客户、不是 impact 证据）。**真人 pilot 未跑，不声称节省时间或采纳率** | `docs/IMPACT.md`；`runs/real-audit-mobl-30.json`；`npm run impact:contrast`；`npm run impact:crosssite`；`pilot/scorecard.csv` 0/20（协议在、实验未跑；分析脚本 2026-12-05 裁撤） |
 | **Innovation/Idea** — "creative and novel… differ from existing concepts" | 三值证据（仅 absent 触发、unknown 抑制）；分数永不违反映据；agent 不算分只复述；点名 5 家竞品逐条区分（Group Sign-Off / Approval Path / SealDoc 需要新审批事件，DecisionChain 需要登记决策与声明依赖，Handoff Receipt 只记保管留痕；本作三者都不需要） | `docs/METHOD.md` §1–2；`docs/COMPETITORS.md`（URL + 能力词已核）；`docs/ADR.md#adr-0003` |
-| **Presentation** — "video clearly demonstrates the project working end-to-end… what problem, who, and why" | 63s 英文旁白 + 字幕片：0:00 Jira 内的 MOBL 项目页（真实租户实拍，带顶部导航/面包屑/标签行）、0:10 八行明细与 `unknown`、0:20 页脚 `8 of 25 requested scanned`、0:30 面板里可直接发出的一句话、0:38 匿名 Jira 上 30 条全拒答、0:45 导出的纸 | `preview/video/handover-pack-80s.mp4`（62.75s / 1080p / 2.7 MB / 英文合成旁白，前三镜是同一张 Jira 内实拍的裁切，收尾卡带安装页与仓库链接）；分镜见 `docs/VIDEO-CUT.md` §0；封面同为 v2（真实四数、哈希锁定、标注非 live 截图，`preview/cover-spec.json`）；**YouTube public 上传待 owner** |
+| **Presentation** — "video clearly demonstrates the project working end-to-end… what problem, who, and why" | 63s 英文旁白 + 字幕片：0:00 Jira 内的 MOBL 项目页（真实租户实拍，带顶部导航/面包屑/标签行）、0:10 八行明细与 `unknown`、0:20 页脚 `8 of 25 requested scanned`、0:30 面板里可直接发出的一句话、0:38 匿名 Jira 上 30 条全拒答、0:45 导出的纸 | `preview/video/handover-pack-80s.mp4`（62.75s / 1080p / 2.8 MB / 英文合成旁白，前三镜是同一张 Jira 内实拍的裁切，收尾卡带安装页与仓库链接）；分镜见 `docs/VIDEO-CUT.md` §0；封面同为 v2（真实四数、哈希锁定、标注非 live 截图，`preview/cover-spec.json`）；**YouTube public 上传待 owner** |
 
 ## 证据表：主张 → 可核对位置 → 实测输出
 
@@ -89,4 +89,5 @@ npm run impact:contrast  # 28 条有 workflow 状态却无授权记录
 npm run impact:crosssite # 同一引擎两站点：0/1/28/1 与 30 unknown，均非客户
 npm run submission       # 提交面 13/15：videoHost 待 owner、video 占位；五维对照 fiveCriteria PASS
 ```
+
 
