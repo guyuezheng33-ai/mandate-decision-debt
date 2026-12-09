@@ -63,11 +63,11 @@ src_rows = shot(os.path.join(LIVE, 'app-rows2.png'))
 src_footer = shot(os.path.join(LIVE, 'app-bottom.png'))
 page = fit(src_page, CARD_W, H - 128 - TOP_Y - 60)
 rows = fit(src_rows, 1420, H - 128 - TOP_Y - 60)
-footer = fit(src_footer, 1420, 400)
+footer = fit(src_footer, 1700, 470)
 
 panel3 = fit(shot(os.path.join(PREV, 'shot-kan3.png')).crop((0, 16, 1376, 1010)), 900, 860)
 doc = fit(shot(os.path.join(PREV, 'shot-doc.png')).crop((0, 0, 1960, 1400)), 1240, 860)
-btns = fit(shot(os.path.join(LIVE, 'app-buttons.png')), 1400, 420)
+btns = fit(shot(os.path.join(LIVE, 'app-buttons.png')), 1650, 460)
 doc_tail = fit(shot(os.path.join(PREV, 'doc-tail.png')), 1400, 620)
 # 同一份导出件的头部：真下载下来的 handover-mobl.md，第一屏就写着 "This page shows 8 of 8 items"
 doc_head = fit(shot(os.path.join(PREV, 'shot-doc.png')).crop((0, 0, 1960, 700)), 1400, 560)
@@ -172,8 +172,8 @@ SCENES = [
 ]
 
 VO_FILES = ['v1.wav', 'v2.wav', 'v3.wav', 'v4.wav', 'v5.wav', 'v8.wav', 'v6.wav', 'v9.wav']
-LEAD = 0.62
-TAIL = 1.30
+LEAD = 0.45
+TAIL = 0.72
 
 durs, offs, acc = [], [], 0.0
 for name in VO_FILES:

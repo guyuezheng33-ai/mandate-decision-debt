@@ -20,7 +20,7 @@ for i, (v, o) in enumerate(zip(vos, offs), start=1):
     ms = int(round(o * 1000))
     parts.append(f'[{i}:a]aformat=sample_rates=48000:channel_layouts=mono,adelay={ms}|{ms}[a{i}]')
     labels.append(f'[a{i}]')
-flt = ';'.join(parts) + ';' + ''.join(labels) + f'amix=inputs={len(vos)}:duration=longest:normalize=0,volume=1.4[aout]'
+flt = ';'.join(parts) + ';' + ''.join(labels) + f'amix=inputs={len(vos)}:duration=longest:normalize=0,volume=1.35,alimiter=limit=0.84:attack=5:release=80:level=false[aout]'
 cmd += ['-filter_complex', flt, '-map', '0:v', '-map', '[aout]',
         '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '1',
         '-movflags', '+faststart', '-t', str(t['total']), OUT]
