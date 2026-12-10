@@ -641,25 +641,72 @@ function render() {
         g.textContent = 'Ctrl+C';
         return;
       }
-      g.textContent = t().copied;
+      g.textContent = t().downloaded || 'Downloaded';
     };
   const c = root().querySelector('[data-act="copy"]');
   if (c) {
     c.onclick = async () => {
-      const text = c.getAttribute('data-copy') || '';
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(decodeURIComponent(text));
-        else throw new Error('no clipboard');
+      const text = decodeURIComponent(c.getAttribute('data-copy') || '');
+      const s = root().querySelector('.copy-state');
+      const done = await copyToClipboard(text);
+      if (done) {
         c.textContent = t().copied;
-        const s = root().querySelector('.copy-state');
         if (s) s.textContent = t().copied;
         if (copyTimer) clearTimeout(copyTimer);
         copyTimer = setTimeout(() => render(), 1600);
-      } catch {
-        const s = root().querySelector('.copy-state');
-        if (s) s.textContent = 'Ctrl+C';
+      } else {
+        // 复制没成功就不要说成功：把话说明白，并给出可走的路。
+        c.textContent = 'Ctrl+C';
+        if (s) s.textContent = t().copyBlocked;
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => render(), 4000);
       }
     };
+  }
+}
+
+// 剪贴板写入：先走选区 + execCommand（iframe 里最稳），再退 Clipboard API。
+// 任何一步没确认落进剪贴板，都返回 false —— 按钮不许乐观显示成功。
+function legacyCopy(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    const prev = document.activeElement;
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (prev && prev.focus) prev.focus();
+    return Boolean(ok);
+  } catch {
+    return false;
+  }
+}
+
+async function copyToClipboard(text) {
+  if (legacyCopy(text)) return true;
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return false;
+    await navigator.clipboard.writeText(text);
+    // 有的环境 writeText 会 resolve 但没写进去，能读回就核对一次。
+    if (navigator.clipboard.readText) {
+      try {
+        const back = await navigator.clipboard.readText();
+        if (back !== text) return false;
+      } catch {
+        /* 读不回（无权限）时不当作失败 */
+      }
+    }
+    return true;
+  } catch {
+    return false;
   }
 }
 
