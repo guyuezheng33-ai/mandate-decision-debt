@@ -19,11 +19,14 @@
 function gradeWordFor(d, labels = {}) {
   const grade = d && d.grade;
   const unknown = Number(d && d.disclosure && d.disclosure.unknown);
+  const counted = Number(d && d.disclosure && d.disclosure.counted);
   const names = labels.gradeNames || {};
   if (grade === 'healthy' && Number.isFinite(unknown) && unknown > 0) {
     // 有条目读不出来时不许自称 healthy：说清「有分的是哪些、没读的是几条」。
-    const tpl = labels.scoredUnread != null ? String(labels.scoredUnread) : '{u} unread';
-    return tpl.replace('{u}', String(unknown));
+    // 分数条数必须报真值：写死 0 会和同一行的 certainty 打脸（有 4 条计分才谈得上确定度）。
+    const scored = Number.isFinite(counted) ? counted : 0;
+    const tpl = labels.scoredUnread != null ? String(labels.scoredUnread) : '{s} scored · {u} unread';
+    return tpl.replace('{s}', String(scored)).replace('{u}', String(unknown));
   }
   return names[grade] || grade || '';
 }

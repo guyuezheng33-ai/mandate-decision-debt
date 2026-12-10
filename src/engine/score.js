@@ -212,9 +212,11 @@ function aggregate(bundles, profile) {
     debt: enough ? avg : null,
     grade: g,
     // 项目页的 certainty：有分条目的平均确定度。界面上"这份看板有多可信"就靠它。
+    // 一条都没判出来时它不存在（null）：同一行已经写着「0 scored · N unread」，
+    // 再补一个 32% 就是自相矛盾 —— 没判过的页面没有"确定度"可谈。
     certainty: counted.length
       ? Math.round(counted.reduce((s, i) => s + (i.certainty || 0), 0) / counted.length * 100) / 100
-      : 0,
+      : null,
     // 有多少条真的带缺口：均分会把 4 条干净条目和 17 条有债条目揉成一个 14。
     // 不披露这个比例，项目页就只剩一个平均数，读者无法知道"是普发还是个例"。
     flaggedCount: flagged.length,

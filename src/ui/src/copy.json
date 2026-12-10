@@ -200,7 +200,7 @@
       "at_risk": "at risk",
       "critical": "critical"
     },
-    "scoredUnread": "0 scored · {u} unread",
+    "scoredUnread": "{s} scored · {u} unread",
     "join": ", ",
     "partialNote": "† missing criteria — “partial” means under half the weight could be judged; hover the number to see which",
     "partialHover": "not judged: ",
@@ -408,7 +408,7 @@
       "at_risk": "高危",
       "critical": "严重"
     },
-    "scoredUnread": "0 条有分 · {u} 条未读",
+    "scoredUnread": "{s} 条有分 · {u} 条未读",
     "join": "、",
     "partialNote": "† 缺判据——「判据不足」表示可判权重不到一半；悬停分数可看缺哪几条",
     "partialHover": "未判：",
