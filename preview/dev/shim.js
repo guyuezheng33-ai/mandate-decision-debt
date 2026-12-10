@@ -43,3 +43,5 @@ export const invoke = (name, payload = {}) => {
 export const setSample = (k) => {
   currentKey = k;
 };
+
+export const router = { open: async (url) => { try { window.open(url, '_blank', 'noopener'); } catch { /* noop */ } } };
