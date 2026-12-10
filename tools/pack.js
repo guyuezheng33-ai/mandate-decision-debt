@@ -27,6 +27,7 @@ function labelsFor(lang) {
   const base = {
     title: labels.exTitle,
     scope: labels.exScope,
+    exScanCap: labels.exScanCap,
     generated: labels.exGenerated,
     none: labels.exNone,
     age: labels.exAge,
@@ -63,7 +64,7 @@ function buildPack(run, lang = 'en', maxItems = 50) {
   const view = compactProject(agg, { maxItems: Math.min(bundles.length || maxItems, maxItems) });
   // 投影里的行首标签是界面语言写死的；命令行换了语言时要跟着换，否则一份英文包里会掉出中文。
   const word = (lang === 'zh'
-    ? { pick: '接着干', ask: '先问人', file: '先补纸', unsorted: '未分类' }
+    ? { pick: '接着干', ask: '先问人', file: '待补记录', unsorted: '未分类' }
     : { pick: 'pick up', ask: 'ask first', file: 'get it on record', unsorted: 'unsorted' });
   for (const it of view.items || []) {
     const label = it.label || '';

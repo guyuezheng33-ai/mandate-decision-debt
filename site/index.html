@@ -110,7 +110,7 @@
   <div class="shot">
     <img src="assets/jira-page.png" alt="The Mandate app running inside a real Jira Cloud project page, showing four decision counts and a list of work items." width="1216" height="658" />
   </div>
-  <p class="caption">A real Jira Cloud project page (MOBL, English UI), captured 9 December 2026. Nothing on this page is a mock-up.</p>
+  <p class="caption">A real Jira Cloud project page (MOBL, English UI), captured 9 December 2026 — a screen capture, not a redraw. In this capture the tab row reads <span class="mono">Calendar · Mandate · More</span>; the live site has since gained the <span class="mono">List</span> tab and now puts Mandate right after it, which is what step 2 below describes. We kept the older capture and labelled it rather than retouch it.</p>
 
   <div class="counts">
     <div class="count pick"><b>0</b><span>Pick up</span></div>
@@ -151,6 +151,7 @@
       </div>
     </div>
     <p class="guarantee">Read-only. Deterministic. No model in the path — every number comes from a rule you can read in the source.</p>
+    <p class="fine">Why the install screen asks for a second, Graph permission: the review trace is a Teamwork Graph user edge (<span class="mono">read:graph:user:atlassian</span>), and without that scope the trace is invisible and the item is scored <span class="mono">unknown</span> instead of guessed. The scope is used, and only there.</p>
   </section>
 
   <section>

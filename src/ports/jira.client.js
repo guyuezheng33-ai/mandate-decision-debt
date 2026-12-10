@@ -82,7 +82,7 @@ function shapeLinks(raw) {
  * Jira issue 里，收据才有可核验的时间和授权人，而不是永远 UNVERIFIABLE。
  * 只认带 MANDATE 标记的关联，普通 "relates to" 不会被误判成依据。
  */
-function shapeDecisionIssue(raw) {
+function shapeDecisionIssue(raw, siteUrl) {
   const f = raw?.fields || {};
   const key = raw?.key;
   const text = textOfBody(f.description);
@@ -90,12 +90,18 @@ function shapeDecisionIssue(raw) {
   const date = text.match(/approved\s*[:=]\s*([0-9]{4}-[0-9]{2}-[0-9]{2})/i);
   if (!date) return null;
   const ownerName = text.match(/owner\s*[:=]\s*([^\n\r]+)/i);
-  const self = String(raw?.self || '');
-  const base = self.split('/rest/api/3/')[0];
+  // 链接基址**只能**用调用方给的站点地址（context.siteUrl）。
+  // 不能再用 raw.self 反推：REST 走的是 api.atlassian.com/ex/jira/<cloudId>，
+  // 在它后面拼 /browse/KEY 得到的是 API 域上的 404（真机上回一段 JSON）。
+  // 拿不到站点地址时宁可不给链接（url: null，界面降级成纯文本），
+  // 也不吐一个点了必错的地址——「证据点不开」比「没有链接」更伤信任。
+  const site = typeof siteUrl === 'string' ? siteUrl.trim().replace(/\/+$/, '') : '';
+  const base = /^https:\/\/[^\s/]+$/i.test(site) ? site : null;
+  const linkable = Boolean(base && key && KEY_RE.test(String(key)));
   return {
     globalId: `jira:${key}`,
     title: f.summary || key,
-    url: key && base ? `${base}/browse/${key}` : null,
+    url: linkable ? `${base}/browse/${key}` : null,
     updated: date[1],
     // 服务器时间：这条授权记录最近一次被编辑的真实时刻。P2 的"变更未传导"
     // 必须建立在它上面，而不是描述里人手写的 approved 日期（后者可以被写成任何一天）。
@@ -116,9 +122,10 @@ function linkedKeysOf(raw) {
 /**
  * @param {object} deps
  * @param {object} [deps.api] 注入 @forge/api（测试时传假对象）
+ * @param {string} [deps.siteUrl] 站点基址（context.siteUrl），用于把授权记录拼回可点的 browse 链接
  * @returns {null | {getIssue,getIssueLinks,searchIssues,getComments}}
  */
-function createJiraClient({ api = null } = {}) {
+function createJiraClient({ api = null, siteUrl = null } = {}) {
   const forge = api || loadApi();
   if (!forge || typeof forge.asUser !== 'function') return null;
 
@@ -202,7 +209,8 @@ function createJiraClient({ api = null } = {}) {
         }
       }
       // 授权记录优先于普通页面链接：前者带 approved 日期与 owner，收据才可核验。
-      return [...linked.map(shapeDecisionIssue).filter(Boolean), ...shapeLinks(remoteRaw)];
+      // siteUrl 必须一路传到 shapeDecisionIssue：否则记录链接会落回 API 主机。
+      return [...linked.map((r) => shapeDecisionIssue(r, siteUrl)).filter(Boolean), ...shapeLinks(remoteRaw)];
     },
 
     /**

@@ -39,14 +39,17 @@ function buildPort(context) {
     return injected;
   }
   const scopes = (context?.scopes || []).map(String);
+  // 站点基址：授权记录的 /browse/KEY 链接只能从它拼。
+  // 用 REST 返回的 self（api.atlassian.com/ex/jira/<cloudId>）拼，在真机上就是 404 JSON。
+  const siteUrl = context?.siteUrl || context?.siteBaseUrl || null;
 
   // 面板进来时 context 里可能带 product client；Rovo action / MCP 的 context 里没有，
   // 这时退回 asUser 的 REST 客户端 —— 否则 agent 与 MCP 两条入口在真站点上一定失败。
   // 只有真的实现了 getIssue 的对象才被当成 client，避免"有个对象但方法不存在"的半可用状态。
-  const jira = context?.jira && typeof context.jira.getIssue === 'function' ? context.jira : createJiraClient();
+  const jira = context?.jira && typeof context.jira.getIssue === 'function' ? context.jira : createJiraClient({ siteUrl });
   // 面板注入的 context.jira 只保证 getIssue；remote links / 批量 / JQL 不保证有。
   // 这些能力统一走 asUser REST 客户端，否则真站点上 decisions 永远 unknown。
-  const restJira = createJiraClient();
+  const restJira = createJiraClient({ siteUrl });
 
   async function issueOf(key) {
     if (jira && typeof jira.getIssue === 'function') {
@@ -200,11 +203,24 @@ function withIdentity(payload, context) {
   return { ...(payload || {}), userId: context?.accountId ?? context?.principal?.accountId ?? null };
 }
 
+/**
+ * Forge resolver 的 context 并不保证带 siteUrl（Rovo / MCP 入口尤其没有），
+ * 但面板一定知道自己在哪个站点。所以面板把 siteBase 放进 payload，
+ * 这里并回 context：没有它就拼不出正确的 /browse/KEY 链接，只能吐 null。
+ */
+function withSiteUrl(context, payload) {
+  const ctx = { ...(context || {}) };
+  if (!ctx.siteUrl && payload && typeof payload.siteUrl === 'string' && payload.siteUrl) {
+    ctx.siteUrl = payload.siteUrl;
+  }
+  return ctx;
+}
+
 /** 保留一个纯函数入口，方便离线复现与测试（不经过 Forge 运行时）。 */
 async function resolve(event) {
   const payload = event?.payload ?? {};
   const { functionKey } = payload;
-  const context = event?.context ?? {};
+  const context = withSiteUrl(event?.context ?? {}, payload);
   const actions = buildActions(context);
   const handler = actions[functionKey];
   if (typeof handler !== 'function') {
@@ -216,7 +232,7 @@ async function resolve(event) {
 const resolver = new Resolver();
 for (const name of ACTIONS) {
   resolver.define(name, async (req) => {
-    const context = req?.context ?? {};
+    const context = withSiteUrl(req?.context ?? {}, req?.payload);
     const actions = buildActions(context);
     return actions[name]({ inputs: withIdentity(req?.payload, context) });
   });

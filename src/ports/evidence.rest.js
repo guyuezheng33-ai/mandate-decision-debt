@@ -28,6 +28,10 @@ const { withStamps } = require('./confirm');
  */
 const REST_SCAN_CAP = 8;
 
+// 「请求多少条」只有一个来源：src/io/scan-budget.js。界面提交 payload 也读它，
+// 所以页脚的 8 of 25 与导出件的 asked for 25 不可能各写各的。
+const { PROJECT_SCAN_REQUEST } = require('../io/scan-budget');
+
 function isPageLink(link) {
   const url = String(link?.url || link?.object?.url || '');
   return /\/wiki\/|confluence|\.atlassian\.net\/wiki/i.test(url);
@@ -223,8 +227,8 @@ function createRestPort({ client, cache = null, timeoutMs = 4_000, concurrency =
       return ck && typeof cache.single === 'function' ? cache.single(ck, build) : build();
     },
 
-    async listBundles(projectKey, limit = 25, opts = {}) {
-      const requested = Math.min(Number(limit) || 25, 50);
+    async listBundles(projectKey, limit = PROJECT_SCAN_REQUEST, opts = {}) {
+      const requested = Math.min(Number(limit) || PROJECT_SCAN_REQUEST, 50);
       const wanted = Math.min(requested, REST_SCAN_CAP);
       let ids = [];
       try {

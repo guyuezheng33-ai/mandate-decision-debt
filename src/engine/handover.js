@@ -7,7 +7,7 @@
  * 换一个说话方式：
  *   CURRENT            → pick    （能接着干）
  *   NOT CURRENT / CONTESTED → ask（先去问这个人）
- *   NO RECORD          → file    （先补一张纸：缺的是记录，不是人）
+ *   NO RECORD          → file    （待补记录：缺的是记录，不是人）
  *   判不了 (NO SCORE)   → unsorted（不许猜落在哪栏）
  *
  * 所以判据变了，三栏自动跟着变；三栏永远不能比引擎知道得更多。
@@ -98,6 +98,13 @@ function packText(view, L = {}) {
   out.push(`# ${say('title', 'Handover pack')} · ${v.projectKey || ''}`.trim());
   out.push('');
   out.push(say('scope', 'Page shows {n} of {m}', { n: shown, m: total }));
+  // 页上写着「只扫了 8 条 / 请求 25 条」，导出件里必须同样写着。
+  // 不然拿走这张纸的人只看到 "8 of 8 items"，会把一页当成整个项目——
+  // 而这恰好是本产品对外最硬的那句承诺（缺口留在屏幕上）。没有 scan 数据就不印，不许补 25。
+  const scan = v.scan || null;
+  if (scan && scan.capped && scan.requested != null && scan.cap != null) {
+    out.push(say('exScanCap', 'Project asked for {r}; this page reads {c} per load.', { r: scan.requested, c: scan.cap }));
+  }
   if (v.generatedAt) out.push(say('generated', 'Generated {d}', { d: v.generatedAt }));
 
   // 第二份纸才有的东西：跟上一份比，动了没有。

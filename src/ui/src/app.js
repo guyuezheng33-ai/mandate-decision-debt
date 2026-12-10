@@ -1,5 +1,8 @@
 import { invoke, view, router } from '@forge/bridge';
 import { safeUrl } from '../../io/safe';
+import { canonicalRecordUrl } from '../../io/record-link';
+import { gradeWordFor } from '../../engine/statline';
+import { PROJECT_SCAN_REQUEST } from '../../io/scan-budget';
 import { packText } from '../../engine/handover';
 
 import COPY from './copy.json';
@@ -165,7 +168,9 @@ function whoText(a) {
 function whereText(a) {
   if (!a.title && a.verdict === 'unknown') return `<span class="muted">${esc(t().unknownValue)}</span>`;
   if (!a.title) return `<span class="muted">${esc(t().noRecord)}</span>`;
-  const href = safeUrl(a.url);
+  // 证据链接必须落在站点域名上：payload 里可能还带 api.atlassian.com 的旧地址，
+  // 那种地址点开是 404 JSON，所以统一过一遍 canonicalRecordUrl。
+  const href = canonicalRecordUrl(a.url, siteBase);
   const title = esc(a.title);
   return href
     ? `<a class="record-link" data-ext="1" href="${esc(href)}" target="_blank" rel="noreferrer">${title}<span class="arrow">↗</span></a>`
@@ -305,7 +310,7 @@ function issueAction(d) {
   if (a.verdict === 'missing') return t().missingAction;
   if (a.verdict === 'contested') return t().contestedAction;
   const action = a.verdict === 'unknown' ? t().unknownAction : flags.length ? flags[0].action : null;
-  const recordHref = safeUrl(a.url);
+  const recordHref = canonicalRecordUrl(a.url, siteBase);
   const issueHref = siteBase && ISSUE_KEY_RE.test(String(d.issueKey || '')) ? `${siteBase}/browse/${d.issueKey}` : null;
   const whoPlain =
     a.verdict === 'unknown' ? t().unknownValue
@@ -496,7 +501,10 @@ function projectRows(d) {
   // projectCoverageText 自己就带分隔点，拼进这行前先折掉重复的"· ·"，
   // 否则接手第一天看到的第一句话是"· · 29 条中 28 条有命中"。
   const cover = projectCoverageText(d).replace(/\s*·\s*(?:·\s*)+/g, ' · ').replace(/^·\s*/, '');
-  const meta = `<div class="packmeta">${esc(String(d.debt == null ? '–' : d.debt))} <small>${esc(t().score)}</small> · ${esc(gradeLabel(d.grade))}${cover ? ` · ${esc(cover)}` : ''}</div>`;
+  // 这一行的等级词不能靠 certainty 兜底：真机那一页 4/8 = 0.5，正好卡在 PARTIAL 之外。
+  // 只要还有条目读不出来（unknown > 0），就不许自称 healthy（见 engine/statline.js）。
+  const gradeWord = gradeWordFor(d, { gradeNames: t().gradeNames || {}, scoredUnread: t().scoredUnread });
+  const meta = `<div class="packmeta">${esc(String(d.debt == null ? '–' : d.debt))} <small>${esc(t().score)}</small> · ${esc(gradeWord)}${cover ? ` · ${esc(cover)}` : ''}</div>`;
   // 页上只摆前 N 条时必须自己说出来，否则 25 条会被读成"这个项目只有 25 条"。
   const shownNote =
     pack && p.shown != null && pack.total != null && p.shown < pack.total
@@ -756,7 +764,11 @@ async function load() {
   }
   try {
     const target = issueKey ? 'getIssueProvenance' : 'listContextDebt';
-    const payload = issueKey ? { issueKey, profile: lens, lang } : { projectKey, profile: lens, lang, limit: 40 };
+    // siteUrl 跟着 payload 进 resolver：Forge 的 context 并不保证带站点地址，
+    // 而没有它就只能把记录链接吐成 null（不能拿 API 主机拼 /browse/）。
+    const payload = issueKey
+      ? { issueKey, profile: lens, lang, siteUrl: siteBase || undefined }
+      : { projectKey, profile: lens, lang, siteUrl: siteBase || undefined, limit: PROJECT_SCAN_REQUEST };
     const res = await invoke(target, payload);
     if (!res || !res.ok) {
       state = { loading: false, data: null, error: { code: (res && res.code) || 'E_UNKNOWN_ISSUE', msg: (res && res.hint) || t().loadFailed } };
