@@ -125,7 +125,7 @@ node tools/mandate-receipt.js gate   --now receipts/this-week.json --since recei
 
 `gate` subtracts two receipts by issue key: new items that carry criteria are "new debt", and the default ceiling is 0. Receipts from different projects are refused rather than silently subtracted. `npm run ci` runs `receipt:check` on every committed receipt, so a hand-edited receipt turns CI red.
 
-**No terminal? The receipt verifies itself in a browser.** [`site/receipt.html`](site/receipt.html) embeds one real receipt verbatim and re-derives every number in the tab with Web Crypto — no request, no token, no model. Edit a digit and the page names the row that stops following. The browser verifier is not a second set of rules: `test/site-receipt.test.js` runs it and `src/engine/receipt.js` on both real receipts and requires the same id and the same verdict, and `node tools/receipt-page.js --check` fails CI when the published page is stale.
+**No terminal? The receipt verifies itself in a browser.** [`site/receipt.html`](site/receipt.html) embeds one real receipt verbatim and re-derives every number in the tab with Web Crypto — no request, no token, no model. Edit a digit and the page names the row that stops following. [`site/receipt-zero-scored.html`](site/receipt-zero-scored.html) does the same for the receipt from a Jira we do not own: it verifies perfectly and scores nothing, which is the difference between checking integrity and checking for good news. The browser verifier is not a second set of rules: `test/site-receipt.test.js` runs it and `src/engine/receipt.js` on both real receipts and requires the same id and the same verdict, and `node tools/receipt-page.js --check` fails CI when a published page is stale.
 
 Full contract, real output, and what a receipt does **not** prove: [`docs/RECEIPT.md`](docs/RECEIPT.md).
 
@@ -134,7 +134,7 @@ Full contract, real output, and what a receipt does **not** prove: [`docs/RECEIP
 ## Run it (no Forge CLI, no site required)
 
 ```bash
-npm run verify       # 390 assertions, one line of output
+npm run verify       # 391 assertions, one line of output
 npm run seed:dry     # self-test for the seed grader (fictional samples)
 npm run preview      # renders preview/panel.html — open it in a browser
 npm run ui:build     # bundles the real Forge panel UI (esbuild)
@@ -172,7 +172,7 @@ verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 9/9  compact 10/10  contr
                    data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 4/4
                    hardening 11/11  hydrate-batch 8/8  ports 20/20  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
-                   |  total 390/390  => PASS
+                   |  total 391/391  => PASS
 bench  500 items × 3 lenses · 1500 scores · p50 117.9ms (min 84.8 / max 132.7, 7 rounds, budget 300ms) · aggregate 932KB → project payload 4KB (cap 200KB)
        issue payload max 3KB avg 2KB · single-score p95 0.10ms
 ```
@@ -203,7 +203,7 @@ src/
 ├─ agent/      Rovo agent prompt + the three action handlers (same contract as the panel)
 ├─ ui/         the Forge panel + project page (custom UI, bundled with esbuild)
 └─ fixtures/   KAN-3 drift · KAN-7 conflict · KAN-9 no mandate · KAN-11 all unknown · KAN-20 lens difference
-test/          390 assertions · 49 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
+test/          391 assertions · 49 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
 verify.js      one command for everything
 ```
 

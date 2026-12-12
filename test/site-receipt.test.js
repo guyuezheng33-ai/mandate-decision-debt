@@ -131,12 +131,25 @@ test('页面是刚生成的，且内嵌的就是 receipts 里那份', () => {
   const html = fs.readFileSync(pagePath, 'utf8');
   assert.equal(
     html,
-    page.render(molText.trim(), mol),
+    page.render(molText.trim(), mol, { jsonPath: 'receipts/mobl-2026-11-28.json' }),
     'site/receipt.html 与 receipts/mobl-2026-11-28.json 不同步，重跑 node tools/receipt-page.js',
   );
   assert.deepEqual(embedded(html), mol);
   assert.match(html, /assets\/receipt-check\.js/);
   assert.match(html, /no network call, no Jira token, no model/i);
+});
+
+test('第二张页面：一份 0 分的收据也验得过，而且它自己说出来', () => {
+  const p = path.join(root, 'site', 'receipt-zero-scored.html');
+  const html = fs.readFileSync(p, 'utf8');
+  assert.equal(
+    html,
+    page.render(fs.readFileSync(kafkaPath, 'utf8').trim(), kafka, { jsonPath: 'receipts/kafka-2026-11-28.json' }),
+    'site/receipt-zero-scored.html 与 receipts/kafka-2026-11-28.json 不同步',
+  );
+  assert.deepEqual(embedded(html), kafka);
+  assert.match(html, /This receipt proves nothing\. It still verifies\./);
+  assert.match(html, /scores nothing, on purpose/);
 });
 
 test('落地页指向校验页（否则页面等于没写）', () => {

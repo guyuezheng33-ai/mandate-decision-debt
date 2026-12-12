@@ -125,6 +125,7 @@ That is the same shape as a test suite: the first run tells you where you are, e
 A receipt that only a person with Node installed can check is still a receipt that asks for trust. So the same file is published as a page a judge can open and break:
 
 - `site/receipt.html` embeds `receipts/mobl-2026-11-28.json` verbatim, re-derives every number in the tab with Web Crypto, and renders each check as a row (schema · content hash · 30 items · project totals · id). No request goes out: no Jira call, no token, no model.
+- `site/receipt-zero-scored.html` does the same for `receipts/kafka-2026-11-28.json` — the receipt that scores nothing. It verifies, and it says what that is worth: zero.
 - `site/assets/receipt-check.js` is that verifier. It is **not** a second implementation of the rules — `test/site-receipt.test.js` loads it and `src/engine/receipt.js` on both real receipts and asserts the same id, the same verdict, the same summary, and that a re-sealed forgery is caught by arithmetic in both. If the two ever drift, the suite fails instead of the page quietly disagreeing with the CLI.
 - `tools/receipt-page.js` generates the page from the receipt file; `node tools/receipt-page.js --check` fails CI when the embedded copy is stale. A page that verifies yesterday's byte-for-byte copy is worse than no page.
 

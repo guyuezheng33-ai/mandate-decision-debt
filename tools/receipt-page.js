@@ -16,20 +16,24 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
-const DEFAULTS = {
-  input: path.join(ROOT, 'receipts', 'mobl-2026-11-28.json'),
-  out: path.join(ROOT, 'site', 'receipt.html'),
-};
+
+// 两张页面，对应两份真实收据：一张有分，一张 0 分。后者是故意的——
+// 一张"什么也没读到"的收据也能验过，正是"验完整性 ≠ 验好消息"的现场证据。
+const PAGES = [
+  { input: 'receipts/mobl-2026-11-28.json', out: 'site/receipt.html' },
+  { input: 'receipts/kafka-2026-11-28.json', out: 'site/receipt-zero-scored.html' },
+];
 
 function parseArgs(argv) {
-  const out = { check: false, ...DEFAULTS };
+  const out = { check: false, input: null, out: null };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--check') out.check = true;
-    else if (a === '--input') out.input = path.resolve(argv[++i]);
-    else if (a === '--out') out.out = path.resolve(argv[++i]);
+    else if (a === '--input') out.input = path.resolve(ROOT, argv[++i]);
+    else if (a === '--out') out.out = path.resolve(ROOT, argv[++i]);
     else throw new Error(`unknown argument: ${a}`);
   }
+  if (out.input && !out.out) throw new Error('--input needs --out');
   return out;
 }
 
@@ -39,9 +43,15 @@ function escapeJsonForScript(text) {
   return text.replace(/<\//g, '<\\/');
 }
 
-function render(receiptText, receipt) {
+function render(receiptText, receipt, opts = {}) {
   const s = receipt.result || {};
   const when = receipt.at || '(no date)';
+  const json = (opts.jsonPath || 'receipts/mobl-2026-11-28.json').replace(/\\/g, '/');
+  // 一张"什么也没读到"的收据：允许页脚指向它自己的 JSON，而不是主收据。
+  const zero = Number(s.countedCount ?? 0) === 0;
+  const lede = zero
+    ? `Below is the whole receipt for project <b>${receipt.projectKey || '(none)'}</b>, written ${when}, ${(receipt.items || []).length} items, lens <span class="mono">${receipt.profile || 'software'}</span>. It verifies perfectly — and it scores nothing, on purpose. A public Jira nobody gave us access to returns no readable record, so the engine refuses to grade all of it instead of inventing a number.`
+    : `Below is the whole receipt for project <b>${receipt.projectKey || '(none)'}</b>, written ${when}, ${(receipt.items || []).length} items, lens <span class="mono">${receipt.profile || 'software'}</span>. Every number on this page is recomputed by your browser from the evidence listed in the file.`;
   const itemRows = (receipt.items || [])
     .map(
       (it) =>
@@ -122,8 +132,8 @@ function render(receiptText, receipt) {
   </header>
 
   <p class="eyebrow">Decision receipt · ${s.grade || 'unknown'} · debt ${s.debt === null ? 'null' : s.debt}</p>
-  <h1>Do not take the score on trust. This page re-derives it.</h1>
-  <p class="lede">Below is the whole receipt for project <b>${receipt.projectKey || '(none)'}</b>, written ${when}, ${(receipt.items || []).length} items, lens <span class="mono">${receipt.profile || 'software'}</span>. Every number on this page is recomputed by your browser from the evidence listed in the file.</p>
+  <h1>${zero ? 'This receipt proves nothing. It still verifies.' : 'Do not take the score on trust. This page re-derives it.'}</h1>
+  <p class="lede">${lede}</p>
   <p class="lede sub">No network call, no Jira token, no model. Change one digit in the JSON at the bottom and press <b>Verify</b> — the page names the row that stops following.</p>
 
   <div class="verdict" id="verdict">
@@ -162,9 +172,10 @@ ${itemRows}
   <footer>
     <a href="./index.html">← The app</a>
     <span class="sp"></span>
-    <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/receipts/mobl-2026-11-28.json">This receipt, as JSON</a>
+    <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/${json}">This receipt, as JSON</a>
     <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/docs/RECEIPT.md">What a receipt does not prove</a>
     <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/site/assets/receipt-check.js">The verifier, in full</a>
+    <a href="./receipt-zero-scored.html">The same test on a receipt that scores nothing</a>
   </footer>
 
 </div>
@@ -269,23 +280,34 @@ ${itemRows}
 
 function main() {
   const args = parseArgs(process.argv.slice(2));
-  const receiptText = fs.readFileSync(args.input, 'utf8');
-  const receipt = JSON.parse(receiptText);
-  const html = render(receiptText.trim(), receipt);
+  const jobs = args.input
+    ? [{ input: path.relative(ROOT, args.input), out: path.relative(ROOT, args.out) }]
+    : PAGES;
 
-  if (args.check) {
-    const current = fs.existsSync(args.out) ? fs.readFileSync(args.out, 'utf8') : '';
-    if (current !== html) {
-      console.error(`STALE  ${path.relative(ROOT, args.out)} does not match ${path.relative(ROOT, args.input)}`);
-      process.exit(1);
+  let stale = 0;
+  for (const job of jobs) {
+    const inPath = path.resolve(ROOT, job.input);
+    const outPath = path.resolve(ROOT, job.out);
+    const receiptText = fs.readFileSync(inPath, 'utf8');
+    const receipt = JSON.parse(receiptText);
+    const html = render(receiptText.trim(), receipt, { jsonPath: job.input });
+
+    if (args.check) {
+      const current = fs.existsSync(outPath) ? fs.readFileSync(outPath, 'utf8') : '';
+      if (current !== html) {
+        console.error(`STALE  ${job.out} does not match ${job.input}`);
+        stale += 1;
+      } else {
+        console.log(`OK     ${job.out} matches ${job.input}`);
+      }
+      continue;
     }
-    console.log(`OK     ${path.relative(ROOT, args.out)} matches ${path.relative(ROOT, args.input)}`);
-    return;
-  }
 
-  fs.mkdirSync(path.dirname(args.out), { recursive: true });
-  fs.writeFileSync(args.out, html, 'utf8');
-  console.log(`WROTE  ${path.relative(ROOT, args.out)}  ${html.length} bytes  ${receipt.receiptId}`);
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, html, 'utf8');
+    console.log(`WROTE  ${job.out}  ${html.length} bytes  ${receipt.receiptId}`);
+  }
+  if (stale) process.exit(1);
 }
 
 if (require.main === module) {
