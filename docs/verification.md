@@ -227,6 +227,7 @@ not a claim. Re-run it yourself: `npm run ci` prints one line, `npm run proof` r
 | `receipt.test.js` | 同样的输入与时间给同一张收据；时间变了 id 就变 | pass |
 | `receipt.test.js` | 新生成的收据自校验通过，且逐条数字与判据权重和一致 | pass |
 | `receipt.test.js` | 仓库里两张真实收据都能离线验过（MOBL 30 条 / KAFKA 30 条） | pass |
+| `receipt.test.js` | 一条都计入的收据会明说"它只证明什么也没读到" | pass |
 | `receipt.test.js` | 改一个字节就报错：改等级、改分数、改 id、删条目都会被哈希抓到 | pass |
 | `receipt.test.js` | 改完再自己重算哈希也躲不过：算术会被重算 | pass |
 | `receipt.test.js` | 非收据对象与错误 schema 直接判不合格 | pass |
