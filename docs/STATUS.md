@@ -107,4 +107,16 @@
 | 反证 | 改一位 → 两边都报 `content hash does not match` + 该条 `debt` 与判据之和不符；连哈希一起重封 → 两边都**只**靠算术抓住，id 一致 |
 | 防漂移 | `tools/receipt-page.js` 从收据文件生成页面，`--check` 进 `npm run ci` 与 CI（"Receipt page matches the receipt it embeds"）；页面内嵌旧收据即红 |
 | 实测渲染 | 无头 Chrome 加载本地静态服务实测：`VERIFIED` · `r-49553646aa00b4b9` · 5 行检查全绿 · 30 行表格渲染正常（首版把 detail 写进了圆点 span，导致整块重叠，已修） |
-| 第二张页 | `site/receipt-zero-scored.html`：KAFKA 那份 0 分收据也验得过，标题直接写 "This receipt proves nothing. It still verifies."；`tools/receipt-page.js` 默认生成两张（PAGES 表），`--check` 两张都比 |`n| 入口 | `site/index.html` 收据节新增 "Open this receipt in your browser →"；README / `docs/RECEIPT.md` 各加一节 |
+| 第二张页 | `site/receipt-zero-scored.html`：KAFKA 那份 0 分收据也验得过，标题直接写 "This receipt proves nothing. It still verifies."；`tools/receipt-page.js` 默认生成两张（PAGES 表），`--check` 两张都比 |
+| 入口 | `site/index.html` 收据节新增 "Open this receipt in your browser →"；README / `docs/RECEIPT.md` 各加一节 |
+
+### 2026-12-12（第二轮自检）— 机器痕迹、过期数字、首屏可读性
+
+| 事实 | 实测值 |
+|---|---|
+| 机器痕迹 | 仓库内不再有本机绝对路径：`docs/evaluation.json` 的 `input.path` 改为相对 inbox，`docs/incremental-eval.json` 的 cache 只留文件名，`test/scan-budget.test.js` 改成 env 覆盖 + 仓库上一级，`tools/authority-eval.js` / `tools/matrix-live.js` / `tools/mandate_probe.js` 的提示与 docstring 去掉盘符路径，`tools/cdp-shot.js` 与 `tools/drop-check.js` 改按 `CHROME_PATH` + `ProgramFiles` 找 Chrome，`preview/video/build-v2.py` 等三支脚本改读 `FFMPEG` 环境变量 |
+| 过期数字 | `docs/VIDEO-CUT.md` §6 从 334/43 套改为 410/53；`marketplace/CONSOLE-CHECKLIST.md` 从 369 改为 410/53（两处都标了 2026-12-12） |
+| 表格破损 | `docs/STATUS.md` 末行残留一处写坏的换行转义（本该换行，却被写成行内代码），把"入口"整行压在上一行里；已拆成两行 |
+| 首屏 | README 第 3 行原把 4 KB 签名安装链接塞进一句话；现在首屏是 Site / Demo（六个时间码）/ Install（锚点）/ CI，签名链接单独成 `## Install on your Jira` 一节，`tools/install-link-probe.js` 仍 PASS |
+| gallery | `g4-check-any-receipt.png` 从 1752×606 的窄条重拍为 1440×691（2 倍 2880×1382），四张同宽；画面仍是 "Check a receipt you were given" 与 "Break it on purpose" 两节原文 |
+| 复跑 | `verify 410/410`、`npm run check` CLEAN 12/12、`npm run links` 18/18 全 200、`node tools/receipt-page.js --check` 两页一致、`node tools/drop-check.js` 线上 DROP PATH OK、`npm run devpost:claims` production 6.30.0 · 410 · all numbers agree；CI（c94b9df / 30ba7aa / 13ff9a4）全 success，线上三页与安装链接、YouTube 均 200 |
