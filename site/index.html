@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Mandate — a handover pack for Jira</title>
-<meta name="description" content="A read-only Jira app that turns a project into a handover pack: five decisions, a release sheet, and the items it refuses to score because nobody recorded who decided." />
+<meta name="description" content="A read-only Jira app that turns a project into a handover pack: what can be picked up, what needs asking, what needs a record — and the items it refuses to score because nobody recorded who decided." />
 <meta property="og:title" content="Mandate — a handover pack for Jira" />
 <meta property="og:description" content="25 work items on a project I do not own. The page shows 8, and it says so on the screen." />
 <meta property="og:image" content="https://guyuezheng33-ai.github.io/mandate-decision-debt/assets/jira-page.png" />
@@ -128,7 +128,7 @@
         <p>One scan of the project through your own permissions. No credentials, no admin token, no copy of your data leaving the site.</p>
       </div>
       <div>
-        <h3>Sorts five decisions</h3>
+        <h3>Sorts four ways</h3>
         <p>Pick up, ask first, get it on record, cannot sort — plus a release sheet of nine checks with the counts that failed them.</p>
       </div>
       <div>
@@ -151,6 +151,7 @@
       </div>
     </div>
     <p class="guarantee">Read-only. Deterministic. No model in the path — every number comes from a rule you can read in the source.</p>
+    <p class="fine">The same three tools are also exposed over Atlassian's MCP endpoint, so a Rovo agent or an IDE client can ask the same question the panel asks. On the deployed app a third-party MCP client got the live payloads back on 12 December 2026 — three tools, all read-only, nothing writable: <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/docs/mcp-examples.md">the transcript is in the repo</a>.</p>
     <p class="fine">Why the install screen asks for a second, Graph permission: the review trace is a Teamwork Graph user edge (<span class="mono">read:graph:user:atlassian</span>), and without that scope the trace is invisible and the item is scored <span class="mono">unknown</span> instead of guessed. The scope is used, and only there.</p>
   </section>
 
