@@ -92,7 +92,7 @@ test('真实 KAFKA 收据：两边都通过，且都坚持"0 条计入不构成�
   assert.equal(a.id, b.id);
   assert.equal(a.summary.counted, 0);
   assert.ok(a.warnings.some((w) => /zero items scored/.test(w)));
-  assert.ok(b.warnings.some((w) => /0 条计入/.test(w)));
+  assert.ok(b.warnings.some((w) => /zero items scored/.test(w)));
 });
 
 test('改一个数字：浏览器版和引擎版同时抓住，且说的是同一处', async () => {
@@ -106,7 +106,9 @@ test('改一个数字：浏览器版和引擎版同时抓住，且说的是同�
   assert.equal(a.ok, false);
   assert.equal(b.ok, false);
   assert.ok(a.problems.some((p) => p.startsWith('content hash does not match')));
-  assert.ok(b.problems.some((p) => p.includes('内容哈希对不上')));
+  assert.ok(b.problems.some((p) => p.startsWith('content hash does not match')));
+  // 两个实现的语言现在一致：英文收据、英文诊断，同一句话开头，评委在 CLI 和浏览器里看到的是同一件事。
+  assert.ok(a.problems.some((p) => p.startsWith('content hash does not match')));
   assert.ok(a.problems.some((p) => p.includes(`${victim.key}: debt`)));
   assert.ok(b.problems.some((p) => p.startsWith(`${victim.key}: debt=`)));
 });

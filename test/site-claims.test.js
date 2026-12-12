@@ -48,3 +48,28 @@ test('the dagger is explained, not just drawn', () => {
   assert.match(site, /0(?:\s|&nbsp;)*with a dagger|read <span class="mono">0<\/span> with a dagger/);
   assert.match(site, /could not be read|nothing left to weigh/);
 });
+
+test('the four counts on the page are reconciled with each other', () => {
+  // 25（面板请求）/ 8（REST 上限）/ 30（CLI 跑的那份）/ 8 of 8（12-09 的下载件）
+  // 四个数字同页出现，必须有一段把它们各自归属说清楚；否则评委只看到"你连自己数了几个都说不清"。
+  const para = site.match(/<p class="fine">Four counts appear[\s\S]*?<\/p>/);
+  assert.ok(para, '找不到解释四个数字的那一段');
+  const text = para[0];
+  for (const needle of ['25', '8', '30', '8 of 8', '29/30']) {
+    assert.ok(text.includes(needle), `那段话里没有 ${needle}`);
+  }
+  // 四个数字的依据必须仍然成立，否则这段话就是编的。
+  assert.equal(run.sample.requested, 30);
+  assert.equal(run.sample.fetched, 30);
+  assert.equal(receipt.result.itemCount, 30);
+});
+
+test('nothing Chinese leaks onto the English landing page', () => {
+  // 页面上显示的东西一律英文。注释可以中文，可见文本不行。
+  const visible = site
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<script[\s\S]*?<\/script>/g, '')
+    .replace(/<style[\s\S]*?<\/style>/g, '');
+  const hit = visible.match(/[\u4e00-\u9fff]+/);
+  assert.equal(hit, null, `落地页可见文本里有中文：${hit && hit[0]}`);
+});

@@ -78,22 +78,22 @@ The KAFKA receipt is the interesting one: 30 items from a public Jira nobody gav
 ```text
 receipt r-49553646aa00b4b9 · MOBL · 30 items · watch · debt 24
 
-只改字段（不重算哈希）：
-caught  改项目等级 watch → healthy          内容哈希对不上：文件写的是 r-49553646aa00b4b9
-caught  改项目分数 24 → 3                   内容哈希对不上：文件写的是 r-49553646aa00b4b9
-caught  把一条条目的分数 +5                    内容哈希对不上：文件写的是 r-49553646aa00b4b9
-caught  删掉一条条目                         内容哈希对不上：文件写的是 r-49553646aa00b4b9
-caught  换掉收据 id                        内容哈希对不上：文件写的是 r-0000000000000000
+Field edits, hash left alone:
+caught  grade watch → healthy          content hash does not match: the file says r-49553646aa00b4b9
+caught  project debt 24 → 25           content hash does not match: the file says r-49553646aa00b4b9
+caught  one item +5                    content hash does not match: the file says r-49553646aa00b4b9
+caught  drop one item                  content hash does not match: the file says r-49553646aa00b4b9
+caught  swap the receipt id            content hash does not match: the file says r-0000000000000000
 
-连哈希一起重算（假设对手知道算法）：
-caught  重算哈希后改等级                       项目 grade=healthy
-caught  重算哈希后改项目分数                     项目 debt=34
-caught  重算哈希后把一条清成 0                   MOBL-25: debt=0
-caught  重算哈希后改 certainty               certainty=0.95
-caught  重算哈希后删一条                       项目 debt=24
-caught  重算哈希后改计数                       countedCount=31
+Re-sealed, as if the opponent knows the algorithm:
+caught  re-sealed, grade changed       project grade=healthy
+caught  re-sealed, project debt +10    project debt=34
+caught  re-sealed, one item zeroed     MOBL-25: debt=0 but the listed criteria sum to 25
+caught  re-sealed, certainty raised    certainty=0.95
+caught  re-sealed, one item dropped    project debt=24
+caught  re-sealed, counts rewritten    countedCount=31
 
-ALL CAUGHT  11 种改动
+ALL CAUGHT  11 changes
 ```
 
 The second block is the one that matters. If an attacker knows the hash function and re-seals the file, the hash stops helping — and the arithmetic still catches them, because the numbers in the file no longer reproduce the numbers in the file.

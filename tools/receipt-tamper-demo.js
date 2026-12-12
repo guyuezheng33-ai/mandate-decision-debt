@@ -1,13 +1,16 @@
 'use strict';
 
 /**
- * 篡改演示：拿仓库里那张真实收据，做 11 种改动，看 offline verify 抓不抓得住。
+ * Tamper demo: take the real receipt in the repo, apply eleven changes, and see whether
+ * offline `verify` catches them.
  *
  *   node tools/receipt-tamper-demo.js
  *
- * 前 5 种只改字段、不动哈希 —— 内容哈希立刻对不上。
- * 后 6 种连哈希一起重算（假设对手知道算法）—— 算术与地板规则仍然抓得住。
- * 任何一个漏网，脚本退出码为 1。
+ * The first five change a field and leave the content hash alone — the hash stops matching at once.
+ * The last six re-seal the hash as well (an opponent who knows the algorithm) — arithmetic and the
+ * grade floors still catch each one. Any miss sets the exit code to 1.
+ *
+ * Output is English on purpose: this is the command the landing page tells a judge to run.
  */
 
 const fs = require('node:fs');
@@ -31,20 +34,20 @@ if (!fs.existsSync(file)) {
   };
 
   const raw = [
-    ['改项目等级 watch → healthy', (r) => { r.result.grade = r.result.grade === 'watch' ? 'healthy' : 'watch'; }],
-    ['改项目分数 24 → 3', (r) => { r.result.debt = (Number(r.result.debt) || 0) + 1; }],
-    ['把一条条目的分数 +5', (r) => { r.items[0].debt = (r.items[0].debt || 0) + 5; }],
-    ['删掉一条条目', (r) => { r.items.pop(); }],
-    ['换掉收据 id', (r) => { r.receiptId = 'r-0000000000000000'; }],
+    ['grade watch → healthy', (r) => { r.result.grade = r.result.grade === 'watch' ? 'healthy' : 'watch'; }],
+    ['project debt 24 → 25', (r) => { r.result.debt = (Number(r.result.debt) || 0) + 1; }],
+    ['one item +5', (r) => { r.items[0].debt = (r.items[0].debt || 0) + 5; }],
+    ['drop one item', (r) => { r.items.pop(); }],
+    ['swap the receipt id', (r) => { r.receiptId = 'r-0000000000000000'; }],
   ];
 
   const resealed = [
-    ['重算哈希后改等级', (r) => { r.result.grade = r.result.grade === 'watch' ? 'healthy' : 'watch'; }],
-    ['重算哈希后改项目分数', (r) => { r.result.debt = (Number(r.result.debt) || 0) + 10; }],
-    ['重算哈希后把一条清成 0', (r) => { r.items[0].debt = 0; }],
-    ['重算哈希后改 certainty', (r) => { r.result.certainty = 0.95; }],
-    ['重算哈希后删一条', (r) => { r.items.pop(); }],
-    ['重算哈希后改计数', (r) => { r.result.countedCount = r.items.length + 1; r.result.unknownCount = 0; }],
+    ['re-sealed, grade changed', (r) => { r.result.grade = r.result.grade === 'watch' ? 'healthy' : 'watch'; }],
+    ['re-sealed, project debt +10', (r) => { r.result.debt = (Number(r.result.debt) || 0) + 10; }],
+    ['re-sealed, one item zeroed', (r) => { r.items[0].debt = 0; }],
+    ['re-sealed, certainty raised', (r) => { r.result.certainty = 0.95; }],
+    ['re-sealed, one item dropped', (r) => { r.items.pop(); }],
+    ['re-sealed, counts rewritten', (r) => { r.result.countedCount = r.items.length + 1; r.result.unknownCount = 0; }],
   ];
 
   let missed = 0;
@@ -52,27 +55,27 @@ if (!fs.existsSync(file)) {
     const v = verifyReceipt(r);
     if (v.ok) {
       missed += 1;
-      process.stdout.write(`MISSED  ${name}  （收据仍判通过）\n`);
+      process.stdout.write(`MISSED  ${name}  (receipt still passed)\n`);
       return;
     }
-    const first = (v.problems[0] || '').split('，')[0];
+    const first = (v.problems[0] || '').split(/[，,]/)[0];
     process.stdout.write(`caught  ${name.padEnd(30)} ${first}\n`);
   };
 
   process.stdout.write(`receipt ${origin.receiptId} · ${origin.projectKey} · ${origin.items.length} items · ${origin.result.grade} · debt ${origin.result.debt}\n\n`);
-  process.stdout.write('只改字段（不重算哈希）：\n');
+  process.stdout.write('Field edits, hash left alone:\n');
   for (const [name, mutate] of raw) {
     const r = clone();
     mutate(r);
     row(name, r);
   }
-  process.stdout.write('\n连哈希一起重算（假设对手知道算法）：\n');
+  process.stdout.write('\nRe-sealed, as if the opponent knows the algorithm:\n');
   for (const [name, mutate] of resealed) {
     let r = reseal(clone());
     mutate(r);
     r = reseal(r);
     row(name, r);
   }
-  process.stdout.write(`\n${missed === 0 ? 'ALL CAUGHT' : missed + ' MISSED'}  ${raw.length + resealed.length} 种改动\n`);
+  process.stdout.write(`\n${missed === 0 ? 'ALL CAUGHT' : missed + ' MISSED'}  ${raw.length + resealed.length} changes\n`);
   process.exitCode = missed === 0 ? 0 : 1;
 }

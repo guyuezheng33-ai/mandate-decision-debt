@@ -105,14 +105,14 @@ function checkItem(item, problems) {
   const weights = (item.flags || []).reduce((s, f) => s + (Number(f.w) || 0), 0);
   const debt = Math.max(0, Math.min(100, Math.round(weights)));
   if (debt !== item.debt) {
-    problems.push(`${key}: debt=${item.debt}，但列出的判据权重和为 ${debt}`);
+    problems.push(`${key}: debt=${item.debt} but the listed criteria sum to ${debt}`);
   }
 
   const applicable = (item.criteria || []).reduce((s, c) => s + (Number(c.w) || 0), 0);
   const unknownW = (item.criteria || []).reduce((s, c) => s + (c.state === 'unknown' ? Number(c.w) || 0 : 0), 0);
   const certainty = applicable ? round2((applicable - unknownW) / applicable) : 0;
   if (Math.abs((item.certainty ?? 0) - certainty) > 0.011) {
-    problems.push(`${key}: certainty=${item.certainty}，按六条判据重算是 ${certainty}`);
+    problems.push(`${key}: certainty=${item.certainty} but the six criteria re-derive ${certainty}`);
   }
 
   const unknowable = (item.coverage?.known ?? 0) === 0;
@@ -128,7 +128,7 @@ function checkItem(item, problems) {
   const verdict = item.authority?.verdict;
   if (expected !== 'unknown' && (verdict === 'missing' || verdict === 'stale')) expected = maxGrade(expected, 'watch');
   if (expected !== item.grade) {
-    problems.push(`${key}: grade=${item.grade}，按分数与地板重算是 ${expected}`);
+    problems.push(`${key}: grade=${item.grade} but the score and the floors give ${expected}`);
   }
   return { debt: item.debt, grade: item.grade, certainty: item.certainty, partial: unknownW > 0 };
 }
@@ -137,26 +137,26 @@ function checkItem(item, problems) {
 function verifyReceipt(receipt) {
   const problems = [];
   const warnings = [];
-  if (!receipt || typeof receipt !== 'object') return { ok: false, problems: ['不是收据对象'], warnings, id: null };
-  if (receipt.schema !== SCHEMA) problems.push(`schema=${receipt.schema}，期望 ${SCHEMA}`);
+  if (!receipt || typeof receipt !== 'object') return { ok: false, problems: ['not a receipt object'], warnings, id: null };
+  if (receipt.schema !== SCHEMA) problems.push(`schema=${receipt.schema}, expected ${SCHEMA}`);
 
   const { receiptId, ...body } = receipt;
   const expectedId = 'r-' + sha256(stableStringify(body)).slice(0, 16);
   if (receiptId !== expectedId) {
-    problems.push(`内容哈希对不上：文件写的是 ${receiptId}，重算是 ${expectedId}（文件被改过）`);
+    problems.push(`content hash does not match: the file says ${receiptId}, re-derived ${expectedId} (the file was edited)`);
   }
 
   const items = Array.isArray(receipt.items) ? receipt.items : [];
-  if (!items.length) problems.push('没有任何条目，收据无法成立');
+  if (!items.length) problems.push('no items — a receipt with no items cannot hold');
 
   const legacyCount = items.filter((it) => it.edges?.decisions == null).length;
   items.forEach((it) => checkItem(it, problems));
   if (legacyCount) {
-    warnings.push(`${legacyCount}/${items.length} 条没有记录边的可见性，可判性由 P2 判据 + 依据状态反推（早期收据）`);
+    warnings.push(`${legacyCount}/${items.length} items do not record edge visibility; scoreability is re-derived from the P2 criterion plus the authority state (early receipts)`);
   }
   const scoredCount = items.filter((it) => it.grade !== 'unknown').length;
   if (items.length && scoredCount === 0) {
-    warnings.push('0 条计入：这张收据只证明"什么也没读到"，不构成任何关于项目的结论');
+    warnings.push('zero items scored: this receipt proves only that nothing could be read, so it supports no conclusion about the project');
   }
   const counted = items.filter((it) => it.grade !== 'unknown');
   const unknown = items.length - counted.length;
@@ -175,20 +175,20 @@ function verifyReceipt(receipt) {
 
   const result = receipt.result || {};
   const expectDebt = enough ? avg : null;
-  if (result.debt !== expectDebt) problems.push(`项目 debt=${result.debt}，按条目重算是 ${expectDebt}`);
-  if (result.grade !== g) problems.push(`项目 grade=${result.grade}，按条目重算是 ${g}`);
-  if (Number(result.itemCount) !== items.length) problems.push(`itemCount=${result.itemCount}，文件里有 ${items.length} 条`);
-  if (Number(result.countedCount) !== counted.length) problems.push(`countedCount=${result.countedCount}，按条目重算是 ${counted.length}`);
-  if (Number(result.unknownCount) !== unknown) problems.push(`unknownCount=${result.unknownCount}，按条目重算是 ${unknown}`);
-  if (Number(result.partialCount ?? 0) !== partialCount) problems.push(`partialCount=${result.partialCount}，按条目重算是 ${partialCount}`);
+  if (result.debt !== expectDebt) problems.push(`project debt=${result.debt}, re-derived from the items ${expectDebt}`);
+  if (result.grade !== g) problems.push(`project grade=${result.grade}, re-derived from the items ${g}`);
+  if (Number(result.itemCount) !== items.length) problems.push(`itemCount=${result.itemCount}, the file holds ${items.length}`);
+  if (Number(result.countedCount) !== counted.length) problems.push(`countedCount=${result.countedCount}, re-derived ${counted.length}`);
+  if (Number(result.unknownCount) !== unknown) problems.push(`unknownCount=${result.unknownCount}, re-derived ${unknown}`);
+  if (Number(result.partialCount ?? 0) !== partialCount) problems.push(`partialCount=${result.partialCount}, re-derived ${partialCount}`);
 
   const expectCertainty = counted.length ? round2(counted.reduce((s, it) => s + (Number(it.certainty) || 0), 0) / counted.length) : 0;
   if ((result.certainty ?? null) !== expectCertainty) {
-    problems.push(`certainty=${result.certainty}，按条目重算是 ${expectCertainty}`);
+    problems.push(`certainty=${result.certainty}, re-derived from the items ${expectCertainty}`);
   }
 
   const known = ['healthy', 'watch', 'at_risk', 'critical', 'unknown', 'partial'];
-  if (!known.includes(result.grade)) warnings.push(`grade=${result.grade} 不在已公布的六个取值里`);
+  if (!known.includes(result.grade)) warnings.push(`grade=${result.grade} is not one of the six published values`);
 
   return {
     ok: problems.length === 0,

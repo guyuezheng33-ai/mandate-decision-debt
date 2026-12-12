@@ -166,10 +166,11 @@
       <span class="cmd">$ node tools/mandate-receipt.js verify receipts/mobl-2026-11-28.json</span>
       <span class="ok">PASS  MOBL · watch · debt 24 · 29/30 scored · 1 unread · r-49553646aa00b4b9</span>
       <span class="cmd">$ node tools/receipt-tamper-demo.js</span>
-      <span class="ok">ALL CAUGHT  11 种改动</span>
+      <span class="ok">ALL CAUGHT  11 changes</span>
     </div>
     <p class="fine"><a href="./receipt.html"><b>Open this receipt in your browser →</b></a> The page re-derives every number in the tab — no request, no token, no model — and if you edit a digit it names the row that stops following. It runs the same arithmetic as <span class="mono">verify</span>, and a test compares the two on both real receipts so they cannot drift. There is a <a href="./receipt-zero-scored.html">second page for the receipt that scores nothing</a>: it verifies perfectly and says so, which is the difference between checking integrity and checking for good news. The page also takes a file: any receipt this engine wrote — another project, another team — can be dropped in and re-derived there instead.</p>
     <p class="fine">Two real receipts ship in the repo: thirty items from our demo tenant (watch, debt 24), and thirty from a public Apache Jira nobody gave us access to — <b>zero scored, debt null, unknown</b>. That second one verifies perfectly and proves nothing, which is the point: verifying integrity is not the same as verifying good news. What a receipt does not prove is written down in <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/docs/RECEIPT.md">docs/RECEIPT.md</a>.</p>
+    <p class="fine">Four counts appear on this page on purpose, and they belong to four different artefacts — each one prints what it actually holds, and none reports another's number as its own. The panel asks for <b>25</b> and, inside Jira's own REST cap, reads <b>8</b>; the cap is printed under the list rather than left for you to notice. The CLI run committed in the repo covers <b>30</b> keys, which is why the receipt above reads <span class="mono">29/30 scored</span> and debt 24. The download from 9 December holds <b>8 of 8</b>, because that file only ever held the eight the panel could read.</p>
   </section>
 
   <section>
