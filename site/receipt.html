@@ -16,6 +16,10 @@
   body{background:var(--bg);color:var(--text);
     font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
     -webkit-font-smoothing:antialiased}
+  body.dragging{outline:2px dashed #3fb27f;outline-offset:-12px}
+  body.dragging .wrap::before{content:"Drop the receipt anywhere";position:fixed;left:50%;top:18px;transform:translateX(-50%);
+    background:#0e1f18;color:#3fb27f;border:1px solid #255c45;border-radius:999px;padding:7px 16px;font-size:13px;
+    letter-spacing:.14em;text-transform:uppercase;z-index:9}
   .wrap{max-width:900px;margin:0 auto;padding:0 28px 96px}
   a{color:#8fb8e8;text-decoration:none}
   a:hover{text-decoration:underline}
@@ -130,7 +134,7 @@
   <p class="lede sub">Any receipt this engine wrote can be checked here — another project, another day, another team. It loads into the box below and the verdict above is recomputed from it, in this tab. Nothing is uploaded anywhere: the file never leaves the browser.</p>
   <div class="row">
     <input id="file" type="file" accept=".json,application/json" />
-    <span class="fine" id="file-status">Pick any <span class="mono">.json</span> receipt this engine wrote.</span>
+    <span class="fine" id="file-status">Pick any <span class="mono">.json</span> receipt this engine wrote — or drop one anywhere on this page.</span>
   </div>
 
   <h2>Break it on purpose</h2>
@@ -3841,15 +3845,42 @@
   });
 
   // 任何一份本引擎写出的收据都能在这里现场验：换项目、换日期、换团队都行。
-  // 文件不上传——FileReader 读进 textarea，验算仍在这个标签页里完成。
-  $('file').addEventListener('change', async () => {
-    const f = $('file').files && $('file').files[0];
+  // 文件不上传——只在本标签页里读成文本，验算也在这个标签页里完成。
+  async function loadFile(f) {
     if (!f) return;
     const text = await f.text();
     box.value = text;
     $('file-status').textContent = `${f.name} · ${Math.max(1, Math.round(text.length / 1024))} KB — checked below, not uploaded.`;
     await run();
     $('verdict').scrollIntoView({ block: 'center' });
+  }
+
+  $('file').addEventListener('change', () => {
+    const f = $('file').files && $('file').files[0];
+    loadFile(f);
+  });
+
+  // 拖到页面任意位置都算：评委手上那份 json 不该要求他先找到按钮。
+  // 只接管文件拖拽，页面内选中文字再拖不受影响。
+  let dragDepth = 0;
+  addEventListener('dragenter', (e) => {
+    if (!e.dataTransfer || !Array.from(e.dataTransfer.types || []).includes('Files')) return;
+    dragDepth += 1;
+    document.body.classList.add('dragging');
+  });
+  addEventListener('dragover', (e) => {
+    if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) e.preventDefault();
+  });
+  addEventListener('dragleave', () => {
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (!dragDepth) document.body.classList.remove('dragging');
+  });
+  addEventListener('drop', (e) => {
+    if (!e.dataTransfer || !e.dataTransfer.files || !e.dataTransfer.files.length) return;
+    e.preventDefault();
+    dragDepth = 0;
+    document.body.classList.remove('dragging');
+    loadFile(e.dataTransfer.files[0]);
   });
 
   if (!globalThis.crypto || !crypto.subtle) {

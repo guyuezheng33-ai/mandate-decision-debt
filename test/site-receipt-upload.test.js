@@ -34,6 +34,20 @@ test('the generator is the source of both pages', () => {
   assert.match(gen, /Check a receipt you were given/, '生成器里没有这一节，页面只是被手改过');
 });
 
+test('a dropped file is checked the same way as a picked one', () => {
+  // 拖拽与选择必须走同一个函数；两条路径各写一遍，迟早只有一条被修。
+  const gen = fs.readFileSync(path.join(ROOT, 'tools', 'receipt-page.js'), 'utf8');
+  assert.match(gen, /async function loadFile\(f\)/, '没有统一的 loadFile');
+  assert.match(gen, /addEventListener\('drop'/, '没有接管 drop');
+  assert.match(gen, /dataTransfer\.files\[0\]/, 'drop 后没有取第一个文件');
+  assert.equal(
+    (gen.match(/box\.value = text/g) || []).length,
+    1,
+    '读文件写进验算框的地方不止一处，两条路径会漂移',
+  );
+  assert.ok(!/fetch\(|XMLHttpRequest/.test(gen), '生成器里出现了网络请求');
+});
+
 test('the two receipt pages link to each other, not to themselves', () => {
   const pairs = [
     { file: 'site/receipt.html', sibling: './receipt-zero-scored.html', self: './receipt.html' },
