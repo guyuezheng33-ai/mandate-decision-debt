@@ -126,6 +126,13 @@
   </table>
   <p class="fine">Debt is the sum of the criteria that fired; grade is that sum placed in a band (≤15 healthy, ≤35 watch, ≤60 at risk), then raised by three floors: a non-low flag cannot be healthy, a missing or stale authority cannot be healthy, and an item whose goal link or review trace is invisible is <span class="mono">unknown</span> rather than scored. Certainty is (applicable − unknown) ÷ applicable across the six criteria.</p>
 
+  <h2>Check a receipt you were given</h2>
+  <p class="lede sub">Any receipt this engine wrote can be checked here — another project, another day, another team. It loads into the box below and the verdict above is recomputed from it, in this tab. Nothing is uploaded anywhere: the file never leaves the browser.</p>
+  <div class="row">
+    <input id="file" type="file" accept=".json,application/json" />
+    <span class="fine" id="file-status">Pick any <span class="mono">.json</span> receipt this engine wrote.</span>
+  </div>
+
   <h2>Break it on purpose</h2>
   <p class="lede sub">Edit the JSON and press Verify. Three things can happen, and all three are the point: the content hash stops matching, an item's debt no longer equals the criteria that are listed for it, or the project total no longer equals its items.</p>
   <textarea id="json" spellcheck="false">{
@@ -3495,6 +3502,18 @@
   $('reset').addEventListener('click', () => {
     box.value = source;
     run();
+  });
+
+  // 任何一份本引擎写出的收据都能在这里现场验：换项目、换日期、换团队都行。
+  // 文件不上传——FileReader 读进 textarea，验算仍在这个标签页里完成。
+  $('file').addEventListener('change', async () => {
+    const f = $('file').files && $('file').files[0];
+    if (!f) return;
+    const text = await f.text();
+    box.value = text;
+    $('file-status').textContent = `${f.name} · ${Math.max(1, Math.round(text.length / 1024))} KB — checked below, not uploaded.`;
+    await run();
+    $('verdict').scrollIntoView({ block: 'center' });
   });
 
   if (!globalThis.crypto || !crypto.subtle) {
