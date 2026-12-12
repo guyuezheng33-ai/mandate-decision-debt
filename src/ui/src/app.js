@@ -504,7 +504,12 @@ function projectRows(d) {
   // 这一行的等级词不能靠 certainty 兜底：真机那一页 4/8 = 0.5，正好卡在 PARTIAL 之外。
   // 只要还有条目读不出来（unknown > 0），就不许自称 healthy（见 engine/statline.js）。
   const gradeWord = gradeWordFor(d, { gradeNames: t().gradeNames || {}, scoredUnread: t().scoredUnread });
-  const meta = `<div class="packmeta">${esc(String(d.debt == null ? '–' : d.debt))} <small>${esc(t().score)}</small> · ${esc(gradeWord)}${cover ? ` · ${esc(cover)}` : ''}</div>`;
+  // 有条目读不出来时，debt 只统计已判的那几条。此时印裸的「0 Decision debt」会和同行的
+  // 「4 unknown」顶牛（0 债听起来等于没问题），所以同一个守卫下把标签改成「已确认」口径。
+  const unreadCount = Number(d && d.disclosure && d.disclosure.unknown);
+  const scoreLabel =
+    Number.isFinite(unreadCount) && unreadCount > 0 && t().scoreConfirmed ? t().scoreConfirmed : t().score;
+  const meta = `<div class="packmeta">${esc(String(d.debt == null ? '–' : d.debt))} <small>${esc(scoreLabel)}</small> · ${esc(gradeWord)}${cover ? ` · ${esc(cover)}` : ''}</div>`;
   // 页上只摆前 N 条时必须自己说出来，否则 25 条会被读成"这个项目只有 25 条"。
   const shownNote =
     pack && p.shown != null && pack.total != null && p.shown < pack.total

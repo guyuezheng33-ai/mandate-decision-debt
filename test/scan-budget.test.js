@@ -69,11 +69,25 @@ test('提交稿里的 "N of M requested scanned" 与常量一致', (t) => {
     return;
   }
   const doc = fs.readFileSync(SUBMISSION, 'utf8');
-  const hits = [...doc.matchAll(/(\d+)\s+of\s+(\d+)\s+requested scanned/g)];
-  assert.ok(hits.length > 0, '提交稿里找不到 "8 of 25 requested scanned"');
+  // 两种句式都算数：界面页脚与 .md 导出用的是 exScanCap
+  // （`Project asked for {r}; this page reads {c} per load.`），
+  // 早期提交稿用的是 `{f} of {r} requested scanned`。只认其中一种会让闸门假红。
+  const hits = [
+    ...[...doc.matchAll(/(\d+)\s+of\s+(\d+)\s+requested scanned/g)].map((h) => ({
+      f: Number(h[1]),
+      r: Number(h[2]),
+      raw: h[0],
+    })),
+    ...[...doc.matchAll(/asked for\s+(\d+);\s*this page reads\s+(\d+)/g)].map((h) => ({
+      f: Number(h[2]),
+      r: Number(h[1]),
+      raw: h[0],
+    })),
+  ];
+  assert.ok(hits.length > 0, '提交稿里找不到扫描上限句式（requested scanned 或 asked for … this page reads …）');
   for (const h of hits) {
-    assert.equal(Number(h[2]), PROJECT_SCAN_REQUEST, `提交稿写的是 ${h[0]}`);
-    assert.equal(Number(h[1]), 8, `提交稿写的每页条数不对：${h[0]}`);
+    assert.equal(h.r, PROJECT_SCAN_REQUEST, `提交稿写的是 ${h.raw}`);
+    assert.equal(h.f, 8, `提交稿写的每页条数不对：${h.raw}`);
   }
 });
 
