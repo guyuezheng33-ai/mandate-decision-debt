@@ -168,7 +168,7 @@
       <span class="cmd">$ node tools/receipt-tamper-demo.js</span>
       <span class="ok">ALL CAUGHT  11 changes</span>
       <span class="cmd">$ python verify_receipt.py receipts/*.json</span>
-      <span class="ok">VERIFIED  MOBL · 24 · watch   ·   KAFKA · None · unknown   ·   2/2</span>
+      <span class="ok">2/2 receipts verify with no third-party code</span>
     </div>
     <p class="fine"><a href="./receipt.html"><b>Open this receipt in your browser →</b></a> The page re-derives every number in the tab — no request, no token, no model — and if you edit a digit it names the row that stops following. It runs the same arithmetic as <span class="mono">verify</span>, and a test compares the two on both real receipts so they cannot drift. There is a <a href="./receipt-zero-scored.html">second page for the receipt that scores nothing</a>: it verifies perfectly and says so, which is the difference between checking integrity and checking for good news. The page also takes a file: any receipt this engine wrote — another project, another team — can be dropped in and re-derived there instead.</p>
     <p class="fine">If you do not run Node, the rules are written out once more in <span class="mono">verify_receipt.py</span> — standard library only, no shared code with the engine — and it has to print the same <span class="mono">receiptId</span>. A test holds the two implementations to the same verdict on both real receipts and on all eleven forgeries, and to the same number of problems for each one; if they ever disagree, one of them is wrong.</p>

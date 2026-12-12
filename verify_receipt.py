@@ -262,7 +262,9 @@ def main(argv):
 
     for report in reports:
         summary = report.get("summary") or {}
-        head = f"{report['file']}  {summary.get('projectKey')} · {summary.get('debt')} · {summary.get('grade')}"
+        debt = summary.get("debt")
+        debt = "null" if debt is None else debt
+        head = f"{report['file']}  {summary.get('projectKey')} · {debt} · {summary.get('grade')}"
         print(("VERIFIED  " if report["ok"] else "FAILED    ") + head)
         print(f"          id {report.get('id')}  · {summary.get('counted')} of {summary.get('items')} scored")
         for problem in report["problems"]:
