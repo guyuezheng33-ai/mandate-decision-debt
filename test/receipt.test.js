@@ -196,7 +196,7 @@ test('新进来一条带判据的条目才算"新增带债"，干净的新条目
   const bad = deltaOf(dirty, origin);
   assert.equal(bad.newDebt, 1);
   assert.equal(gate(bad).ok, false);
-  assert.match(gate(bad).failures.join(' '), /新增带债条目 1 条，上限 0/);
+  assert.match(gate(bad).failures.join(' '), /new debt items: 1, ceiling 0/);
 });
 
 test('门禁允许放宽上限，也允许自己认账（maxNew/maxWorse）', () => {
@@ -219,7 +219,7 @@ test('不同项目的两份收据不会被相减：直接判不可比', () => {
   assert.equal(d.comparable, false);
   const g = gate(d);
   assert.equal(g.ok, false);
-  assert.match(g.failures.join(' '), /不同项目/);
+  assert.match(g.failures.join(' '), /different projects/);
 });
 
 test('与同一张收据相比，差为空且门禁通过', () => {
@@ -242,4 +242,6 @@ test('RECEIPT.md 里贴的那段篡改转录，就是脚本此刻的真实输出
   assert.ok(m, 'RECEIPT.md 里找不到那段 text 块');
   assert.equal(m[1].trim(), out.trim(), '文档里的转录与脚本输出不一致');
   assert.doesNotMatch(m[1], /[\u4e00-\u9fff]/, '文档示例里又出现中文了');
+  // 整份文档都是给英文读者看的契约：正文也别夹中文。
+  assert.doesNotMatch(md, /[\u4e00-\u9fff]/, 'docs/RECEIPT.md 里出现中文了');
 });

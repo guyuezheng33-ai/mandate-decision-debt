@@ -34,9 +34,9 @@ function parseArgs(argv) {
     else if (a === '--max-new') opt.maxNew = Number(rest[++i]);
     else if (a === '--max-worse') opt.maxWorse = Number(rest[++i]);
     else if (a === '--json') opt.json = true;
-    else if (a.startsWith('--')) throw new Error(`未知参数：${a}`);
+    else if (a.startsWith('--')) throw new Error(`unknown option: ${a}`);
     else if (!opt.file) opt.file = path.resolve(a);
-    else throw new Error(`多余的参数：${a}`);
+    else throw new Error(`unexpected argument: ${a}`);
   }
   return opt;
 }
@@ -71,7 +71,7 @@ function printVerify(r, file) {
 
 function printDelta(d) {
   const lines = [];
-  if (d.comparable === false) return `不可比：${d.reason}`;
+  if (d.comparable === false) return `NOT COMPARABLE: ${d.reason}`;
   lines.push(`from ${d.from.id ?? '(none)'} (${d.from.grade ?? '?'} · debt ${d.from.debt ?? 'null'})`);
   lines.push(`  to ${d.to.id ?? '(none)'} (${d.to.grade ?? '?'} · debt ${d.to.debt ?? 'null'})`);
   lines.push(`  added ${d.added.length} (carrying ${d.newDebt}) · worse ${d.worse.length} · better ${d.better.length} · removed ${d.removed.length}`);
@@ -86,7 +86,7 @@ function main() {
   const opt = parseArgs(process.argv.slice(2));
 
   if (opt.cmd === 'build') {
-    if (!opt.input) throw new Error('build 需要 --input <扫描记录.json>');
+    if (!opt.input) throw new Error('build needs --input <scan.json>');
     const { project, profile, scannedAt } = projectFromFile(opt.input, opt.profile);
     const receipt = buildReceipt(project, profile, { at: opt.at || scannedAt || undefined });
     const text = JSON.stringify(receipt, null, 2) + '\n';
@@ -101,19 +101,19 @@ function main() {
   }
 
   if (opt.cmd === 'verify') {
-    if (!opt.file) throw new Error('verify 需要收据文件路径');
+    if (!opt.file) throw new Error('verify needs a receipt file path');
     const r = verifyReceipt(readJson(opt.file));
     process.stdout.write((opt.json ? JSON.stringify(r, null, 2) : printVerify(r, opt.file)) + '\n');
     return r.ok ? 0 : 1;
   }
 
   if (opt.cmd === 'gate') {
-    if (!opt.now) throw new Error('gate 需要 --now <本次收据>');
+    if (!opt.now) throw new Error('gate needs --now <this receipt>');
     const now = readJson(opt.now);
     if (!opt.since) {
       // 第一份收据是基线：没有可比的过去，就不该判"新增"。它只负责把今天钉住。
       process.stdout.write(`BASELINE  ${path.basename(opt.now)}  ${now.projectKey ?? '?'} · ${now.result?.grade ?? '?'} · debt ${now.result?.debt ?? 'null'} · ${now.receiptId ?? '(none)'}\n`);
-      process.stdout.write('GATE PASS  首次收据登记为基线（没有 --since，不做比较）。下一次交接带上 --since 它才有门禁。\n');
+      process.stdout.write('GATE PASS  first receipt recorded as the baseline (no --since, nothing to compare). The next handover needs --since before the gate means anything.\n');
       return 0;
     }
     const since = readJson(opt.since);
@@ -123,13 +123,18 @@ function main() {
       process.stdout.write(JSON.stringify({ ...delta, gate: g }, null, 2) + '\n');
     } else {
       process.stdout.write(printDelta(delta) + '\n');
-      process.stdout.write(`${g.ok ? 'GATE PASS' : 'GATE FAIL'}  新增带债 ${delta.newDebt}/${g.limits.maxNew} · 变差 ${delta.worsened}/${g.limits.maxWorse}\n`);
+      // 两份收据不可比时，绝不能打出"new debt 28/0"这种数字：那是把两套项目强行相减的幻觉。
+      process.stdout.write(
+        delta.comparable === false
+          ? 'GATE FAIL  not comparable — nothing was subtracted\n'
+          : `${g.ok ? 'GATE PASS' : 'GATE FAIL'}  new debt ${delta.newDebt}/${g.limits.maxNew} · worse ${delta.worsened}/${g.limits.maxWorse}\n`,
+      );
       for (const f of g.failures) process.stdout.write(`  ${f}\n`);
     }
     return g.ok ? 0 : 1;
   }
 
-  throw new Error(`未知命令：${opt.cmd ?? '(空)'}；可用 build / verify / gate`);
+  throw new Error(`unknown command: ${opt.cmd ?? '(none)'}; use build / verify / gate`);
 }
 
 if (require.main === module) {

@@ -244,7 +244,7 @@ function deltaOf(nowReceipt, sinceReceipt) {
   return {
     projectKey: toKey,
     comparable,
-    reason: comparable ? null : `两份收据属于不同项目（${fromKey} vs ${toKey}），不能相减`,
+    reason: comparable ? null : `the two receipts are for different projects (${fromKey} vs ${toKey}) and cannot be subtracted`,
     from: { id: sinceReceipt?.receiptId ?? null, at: sinceReceipt?.at ?? null, grade: sinceReceipt?.result?.grade ?? null, debt: sinceReceipt?.result?.debt ?? null },
     to: { id: nowReceipt?.receiptId ?? null, at: nowReceipt?.at ?? null, grade: nowReceipt?.result?.grade ?? null, debt: nowReceipt?.result?.debt ?? null },
     added,
@@ -263,9 +263,13 @@ function gate(delta, limits = {}) {
   const maxNew = Number.isFinite(limits.maxNew) ? limits.maxNew : 0;
   const maxWorse = Number.isFinite(limits.maxWorse) ? limits.maxWorse : 0;
   const failures = [];
-  if (delta.comparable === false) failures.push(delta.reason);
-  if (delta.newDebt > maxNew) failures.push(`新增带债条目 ${delta.newDebt} 条，上限 ${maxNew}`);
-  if (delta.worsened > maxWorse) failures.push(`变差条目 ${delta.worsened} 条，上限 ${maxWorse}`);
+  if (delta.comparable === false) {
+    // 不可比就没有"新增"可言：再算一遍数字只会造出一个不存在的 28。
+    failures.push(delta.reason);
+    return { ok: false, failures, limits: { maxNew, maxWorse } };
+  }
+  if (delta.newDebt > maxNew) failures.push(`new debt items: ${delta.newDebt}, ceiling ${maxNew}`);
+  if (delta.worsened > maxWorse) failures.push(`items that got worse: ${delta.worsened}, ceiling ${maxWorse}`);
   return { ok: failures.length === 0, failures, limits: { maxNew, maxWorse } };
 }
 

@@ -53,7 +53,7 @@ $ node tools/mandate-receipt.js verify receipts/mobl-2026-11-28.json
 PASS  mobl-2026-11-28.json  MOBL · software · 2026-11-28T08:46:14.566Z
       receipt r-49553646aa00b4b9
       debt 24 · grade watch · 29/30 scored · 1 unread
-  note  30/30 条没有记录边的可见性，可判性由 P2 判据 + 依据状态反推（早期收据）
+  note  30/30 items do not record edge visibility; scoreability is re-derived from the P2 criterion plus the authority state (early receipts)
 
 $ node tools/receipt-check.js
 PASS  kafka-2026-11-28.json        KAFKA  unknown  debt null 0/30 scored · 2026-12-05T04:07:00.239Z · r-0bf58e7af2e176fb
@@ -64,7 +64,7 @@ $ node tools/mandate-receipt.js gate --now receipts/mobl-2026-11-28.json --since
 from r-49553646aa00b4b9 (watch · debt 24)
   to r-49553646aa00b4b9 (watch · debt 24)
   added 0 (carrying 0) · worse 0 · better 0 · removed 0
-GATE PASS  新增带债 0/0 · 变差 0/0
+GATE PASS  new debt 0/0 · worse 0/0
 ```
 
 The `note` line is not decoration: those two scans predate the field that records edge visibility, so `verify` re-derives gradeability from two fields it does have and says so in the output instead of pretending the file is complete.
@@ -107,7 +107,7 @@ The second block is the one that matters. If an attacker knows the hash function
 Two consequences we accept, because the alternative is a number nobody can check:
 
 1. A receipt with 30 unreadable items verifies perfectly and scores 0. Verifying integrity is not verifying good news.
-2. The hash is not a signature, so a determined forger can rebuild a self-consistent receipt from invented criteria — including by marking items unreadable, which depresses the score instead of inflating it. The defence is not cryptography — it is that the receipt carries the raw criteria and the issue key, so a reader can ask *"where did this `hit` come from?"* and go look. A receipt that scores nothing also says so out loud: `verify` prints `0 条计入：这张收据只证明"什么也没读到"，不构成任何关于项目的结论`.
+2. The hash is not a signature, so a determined forger can rebuild a self-consistent receipt from invented criteria — including by marking items unreadable, which depresses the score instead of inflating it. The defence is not cryptography — it is that the receipt carries the raw criteria and the issue key, so a reader can ask *"where did this `hit` come from?"* and go look. A receipt that scores nothing also says so out loud: `verify` prints `zero items scored: this receipt proves only that nothing could be read, so it supports no conclusion about the project`.
 
 ## Why the gate is the part that changes behaviour
 
@@ -115,7 +115,7 @@ A one-off audit is a screenshot. A receipt per handover is a series:
 
 - first receipt = baseline (`gate --now X` with no `--since` prints `BASELINE`, exit 0 — it does not pretend 30 items are "new");
 - every later receipt = `gate --now this --since last`, default ceiling 0 new carrying items, 0 worsening;
-- receipts from **different projects are refused**, not silently subtracted (`不可比：两份收据属于不同项目（MOBL vs KAFKA）`, exit 1);
+- receipts from **different projects are refused**, not silently subtracted (`NOT COMPARABLE: the two receipts are for different projects (KAFKA vs MOBL) and cannot be subtracted`, exit 1);
 - `--max-new` / `--max-worse` exist so a team can raise the ceiling deliberately, in a diff, instead of drifting.
 
 That is the same shape as a test suite: the first run tells you where you are, every run after that tells you whether you made it worse. "Code has tests; decisions should have receipts."
