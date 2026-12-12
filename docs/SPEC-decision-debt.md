@@ -86,6 +86,10 @@
   - 任一 high / medium 判据命中，等级至少 `watch`（仅 low 的 P6 可留在健康带）。
   - 授权收据 verdict 为 `missing` 或 `stale`，等级至少 `watch`。
   - 一条可信边都没有，或主判据（口径 hero）不可知：grade = `unknown`，`debt` 对外发布为 `null`，不得发布 0。
+  - 项目级另有 **`partial`**：可判条目过半（`debt` 不是 `null`）、均分落在健康带，但仍有条目
+    `unknown` 或带 `partial` 标记时输出 `partial`，不输出 `healthy`。同一响应里的
+    `unknownCount` / `coverageRatio` / `certainty` 本来就把这件事写在明面上，等级不得与之相反。
+    页脚文案沿用 `N scored · M unread`，因此 `partial` 不改变对外那句话。
 - 授权收据 verdict：`current` / `stale` / `missing` / `contested` / `unknown`。
 
 ## 6. 可分性与天花板

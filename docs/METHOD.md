@@ -40,10 +40,11 @@ Six conditions, each three-valued (`present` / `absent` / `unknown`):
 
 ```text
 state(c) ∈ {present, absent, unknown}
-debt(w) = Σ weight(c) · [state(c) = absent]          (integer, higher = worse)
+debt(w) = Σ weight(c) · [state(c) = absent]          (item, integer, higher = worse)
+debt(P) = Σ debt(w) over graded items                (project, = null if < half graded)
 grade   = band(debt)                                 (healthy / watch / at_risk)
-project = band(mean of graded items)                 plus floor: severity, stale authority,
-                                                      and readability (`partial`)
+project = band(debt(P))
+          floored by  severity · stale authority · readability (`partial`)
 ```
 
 Rules that make the number defensible:
