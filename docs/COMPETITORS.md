@@ -115,6 +115,16 @@ that already exists behind each item, and refuses to score what it cannot see.
   the word "Seal" and the Forge platform, but its unit is a *controlled document*, not a
   Jira work item's authority. Do not confuse the two listings.
 
+- **Handoff Pulse — Shift Handover for Jira** (Vireltix; Marketplace app 3926526090, v2.0.0
+  released 2026-09-28, paid via Atlassian; listing checked 2026-12-12) is the closest product
+  by name: it creates and carries forward *typed* shift handovers — a person fills in owner,
+  priority, blockers, risks, next actions and links the issues, and unresolved items are carried
+  into the next shift. The unit is a form a human writes; the evidence is what that person
+  chose to type. Mandate's unit is the record that already exists on the item: nothing is typed,
+  nothing is carried, and when no record can be read it returns `NO SCORE` instead of an empty
+  form. The two are complementary rather than competing — Handoff Pulse hands over shift state,
+  Mandate shows which of the handed-over items still rest on an approval nobody has re-confirmed.
+
 ## Prior Codegeist winners as a judging frame (verified 2026-12-04)
 
 These are **past winners, not competitors**. They are listed because judges compare against what
