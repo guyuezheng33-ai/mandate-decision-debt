@@ -33,3 +33,18 @@ test('the generator is the source of both pages', () => {
   const gen = fs.readFileSync(path.join(ROOT, 'tools', 'receipt-page.js'), 'utf8');
   assert.match(gen, /Check a receipt you were given/, '生成器里没有这一节，页面只是被手改过');
 });
+
+test('the two receipt pages link to each other, not to themselves', () => {
+  const pairs = [
+    { file: 'site/receipt.html', sibling: './receipt-zero-scored.html', self: './receipt.html' },
+    { file: 'site/receipt-zero-scored.html', sibling: './receipt.html', self: './receipt-zero-scored.html' },
+  ];
+  for (const p of pairs) {
+    const html = fs.readFileSync(path.join(ROOT, p.file), 'utf8');
+    assert.ok(html.includes(`href="${p.sibling}"`), `${p.file} 没有链到另一张收据页`);
+    // 页脚那一条以前两张页都指向 0 分页，于是 0 分页链到自己——读者点了不动，像个坏站。
+    const footerLink = html.match(/<a href="([^"]+)">The same test on a receipt[^<]*<\/a>/);
+    assert.ok(footerLink, `${p.file} 页脚缺"The same test"那一条`);
+    assert.equal(footerLink[1], p.sibling, `${p.file} 的对照链接指向了 ${footerLink[1]}`);
+  }
+});

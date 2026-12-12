@@ -182,7 +182,7 @@ ${itemRows}
     <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/${json}">This receipt, as JSON</a>
     <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/docs/RECEIPT.md">What a receipt does not prove</a>
     <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/site/assets/receipt-check.js">The verifier, in full</a>
-    <a href="./receipt-zero-scored.html">The same test on a receipt that scores nothing</a>
+    <a href="${zero ? './receipt.html' : './receipt-zero-scored.html'}">${zero ? 'The same test on a receipt that scores thirty items' : 'The same test on a receipt that scores nothing'}</a>
   </footer>
 
 </div>
