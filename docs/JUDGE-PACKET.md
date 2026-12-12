@@ -4,7 +4,7 @@
 
 ## 摘要（≤300 字）
 
-Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一眼看清 30 条工作项里哪些明天能接着干、哪些得先补一张纸才发得出去、其余动之前该问谁，并把三张纸（接手清单 / 九项放行单 / 问询名单）一键导出成一份 Markdown。判定来自每条工作项记录的一次确定性读取（三值证据，仅 absent 触发），判定路径无外部模型，面板、agent、MCP、独立 audit CLI 四端同判决。工程线：382 条断言全过、ci exit 0、marketplace 9/9、full-check 11/12（唯一 FAIL 为 videoHost）。live 租户 30 条：0 接着干 / 1 先问人 / 28 先补纸 / 1 未分类。真人 pilot、真实标签校准、YouTube 公网视频未完成（owner 项）；Marketplace 已提交审核待 approval。
+Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一眼看清 30 条工作项里哪些明天能接着干、哪些得先补一张纸才发得出去、其余动之前该问谁，并把三张纸（接手清单 / 九项放行单 / 问询名单）一键导出成一份 Markdown。判定来自每条工作项记录的一次确定性读取（三值证据，仅 absent 触发），判定路径无外部模型，面板、agent、MCP、独立 audit CLI 四端同判决。工程线：390 条断言全过、ci exit 0、marketplace 9/9、full-check 11/12（唯一 FAIL 为 videoHost）。live 租户 30 条：0 接着干 / 1 先问人 / 28 先补纸 / 1 未分类。真人 pilot、真实标签校准、YouTube 公网视频未完成（owner 项）；Marketplace 已提交审核待 approval。
 
 ## 第一页四行（三十秒可核）
 
@@ -12,10 +12,11 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 |---|---|---|
 | **两个站点** | `one-atlas-ngpq` MOBL（30 条 live 跑批）· 第二站点 `guyuezheng33` KAN-1（全新安装后渲染） | `runs/real-audit-mobl-30.json`；`docs/INSTALL-SECOND-SITE.md` |
 | **三种判定** | 有记录且现行 / 无记录（`NO RECORD`）/ 不可判（`UNVERIFIABLE · NO SCORE`，拒绝打分并点名缺哪一段） | `src/engine/tri.js`；`preview/real-panel-mobl56-en.png` |
-| **一条命令** | `npm test && node verify.js` 复跑全部结论：382 条断言 · 48 suites | `verify.js`；`docs/verification.md` |
+| **一条命令** | `npm test && node verify.js` 复跑全部结论：390 条断言 · 49 suites | `verify.js`；`docs/verification.md` |
 | **判定路径无模型** | 六条判据、整数权重、三值证据，无外呼；Rovo agent 只复述不计算 | `docs/ADR.md#adr-0005`；`docs/ADR.md#adr-0003` |
 | **第三站点，我们不拥有** | `issues.apache.org/jira` KAFKA 30 条匿名只读：**30/30 拒绝判定**。该项目的记录形态与本产品要读的不同，引擎不编造 finding——这是边界在起作用，不是客户证据 | `runs/real-audit-kafka-30.json`（`anonymous: true`）；`test/third-site.test.js` |
 | **结论可被第三方离线重算** | 一次扫描 = 一张收据（`mandate.receipt/1`）：尺子 + 每条判据 + 哈希。`verify` 不联网重算全部数字；11 种伪造 11 种被抓（含"改完自己重算哈希"的 6 种）；`gate --since` 默认新增带债上限 0，跨项目拒比 | `node tools/mandate-receipt.js verify receipts/mobl-2026-11-28.json`；`node tools/receipt-tamper-demo.js`；`docs/RECEIPT.md` |
+| **收据在浏览器里当场自证** | `site/receipt.html` 内嵌那份收据原文，用 Web Crypto 在标签页里重算 schema / 内容哈希 / 30 条逐条 / 项目合计，不联网、无 token、无模型；改一位数字即点名崩在哪一行。校验器与引擎对跑同一批真实收据，同 id 同判决 | 打开 `site/receipt.html`；`node tools/receipt-page.js --check`；`test/site-receipt.test.js` |
 
 ## 官方五维自检（2026 规则原文 → 本作证据 → 可核对位置）
 
@@ -23,7 +24,7 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 
 | 官方维度（原文要点） | 本作可核对证据 | 位置 / 命令 |
 |---|---|---|
-| **Technological Implementation** — "genuine, working, non-trivial… not a shallow wrapper or a single hardcoded demo path" | 纯函数引擎 + 六判据 + 三值证据；TWG 与 REST 双 port 共享契约测试；Clock/Single-flight/缓存 epoch 等 hardening；批量 scan 25 项一次往返；**收据 + 离线校验 + CI 门禁**（同输入同收据 id，改一字节即失配，重封哈希仍被算术抓到） | `src/engine/`、`src/engine/receipt.js`；`test/ports.test.js`、`test/hardening.test.js`、`test/receipt.test.js`；`npm run verify` 382/382 PASS |
+| **Technological Implementation** — "genuine, working, non-trivial… not a shallow wrapper or a single hardcoded demo path" | 纯函数引擎 + 六判据 + 三值证据；TWG 与 REST 双 port 共享契约测试；Clock/Single-flight/缓存 epoch 等 hardening；批量 scan 25 项一次往返；**收据 + 离线校验 + CI 门禁**（同输入同收据 id，改一字节即失配，重封哈希仍被算术抓到） | `src/engine/`、`src/engine/receipt.js`；`test/ports.test.js`、`test/hardening.test.js`、`test/receipt.test.js`；`npm run verify` 390/390 PASS |
 | **Design** — "complete, coherent product experience — not just a technical proof of concept" | 项目页首屏是一条计数带 + 单列表（行首标 接着干 / 先补纸 / 先问人），不展开详情也能动作；issue 面板保留四事实收据与可展开 checks（权重之和等于显示分）；缺证据时降级为 `UNVERIFIABLE · NO SCORE` | `src/ui/src/app.js`、`src/ui/src/copy.json`；`preview/real-panel-mobl57-en.png`；`docs/GALLERY.md` 5 张 live 图 |
 | **Potential Impact** — "credible, specific case for solving a real problem for a real audience — and does the solution actually address that problem based on what's demonstrated" | 明确用户（delivery lead / PMO / auditor）；live 租户 30 条实测 28 missing / 1 stale(1703d) / 1 unscorable；**状态对照：28 条有正常 workflow 状态却无任何授权记录、1 条状态正常但授权 1703 天未复核**（`node tools/status-contrast.js` 从 live JSON 现算）；四端口径统一；**跨站对照：同一引擎在陌生公开站点匿名跑 30 条 → 30 unknown、0 finding，不编造 missing/stale**（`npm run impact:crosssite`，两站点均非客户、不是 impact 证据）。**真人 pilot 未跑，不声称节省时间或采纳率** | `docs/IMPACT.md`；`runs/real-audit-mobl-30.json`；`npm run impact:contrast`；`npm run impact:crosssite`；`pilot/scorecard.csv` 0/20（协议在、实验未跑；分析脚本 2026-12-05 裁撤） |
 | **Innovation/Idea** — "creative and novel… differ from existing concepts" | 三值证据（仅 absent 触发、unknown 抑制）；分数永不违反映据；agent 不算分只复述；点名 5 家竞品逐条区分（Group Sign-Off / Approval Path / SealDoc 需要新审批事件，DecisionChain 需要登记决策与声明依赖，Handoff Receipt 只记保管留痕；本作三者都不需要）；**AI 摘要类工具给出只能被信任的结论，收据给出可以被反对的结论** | `docs/METHOD.md` §1–2；`docs/COMPETITORS.md`（URL + 能力词已核）；`docs/ADR.md#adr-0003`；`docs/RECEIPT.md` |
@@ -33,7 +34,7 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 
 | 主张 | 文件 / 命令 | 实测输出（本地复跑 2026-12-05，Node 22.22.0；30 条 live 跑批为 2026-11-28） |
 |---|---|---|
-| 断言全过，无回归 | `node verify.js`；`docs/verification.md` | `total 382/382  => PASS`（48 suites） |
+| 断言全过，无回归 | `node verify.js`；`docs/verification.md` | `total 390/390  => PASS`（49 suites） |
 | 工程一键闸门通过 | `npm run ci` | exit 0；manifest OK（3 actions · 4 functions · 3 scopes）；bench 500×3 口径 1500 分，预算 300ms；2026-12-05 同机 5 次实测 p50 = 66.2 / 62 / 131.7 / 73.1 / 117.9 ms（全部在预算内，随机器负载波动） |
 | 上架工程自检就绪 | `npm run marketplace` | 工程 9/9 · 账号待填 0 → READY |
 | 三值证据：unknown 抑制断言、不报假 clear | `src/engine/tri.js`、`rules.js`；`test/tri.test.js`、`rules.test.js` | 6/6、27/27 pass；全不可知时六条规则全抑制 |
@@ -43,6 +44,7 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 | 四端判决一致（live MOBL-57） | `npm run matrix:live`；`docs/surface-matrix-live.md` | MOBL-57 四端全等 PASS |
 | live 租户 30 条审计结果 | `runs/real-audit-mobl-30.json` | missing 28 · stale 1（MOBL-57）· unknown 1；项目债务 24 · watch |
 | 公开契约可独立核对 | `docs/SPEC-decision-debt.md`、`schemas/decision-debt.schema.json`、`tools/dd-audit/audit.js`；`test/dd-audit.test.js` | 10/10 pass；同输入两次输出字节相同；CLI 与引擎逐字段一致 |
+| 浏览器校验器与 CLI 同判决 | `test/site-receipt.test.js`；`node tools/receipt-page.js --check` | 8/8 pass：两份真实收据 id 相同、summary 相同；重封后的伪造两边都由算术抓住；页面内嵌收据与 `receipts/` 不同步即 CI 红 |
 | 图库 5 张 live 均有仓库内源文件 | `docs/GALLERY.md`；`npm run submission`（gallery 行） | `图库 5 张 live + 封面，无 fixture 冒充`（第 5 张源文件 `preview/real-panel-kan1-second-site.png` 于 2026-12-05 入库） |
 | 五名真实竞品点名 + 能力词 | `docs/COMPETITORS.md`；`test/submission-rules.test.js` | 竞品行 PASS（Group Sign-Off / Approval Path / SealDoc / DecisionChain / Handoff Receipt + URL + 核实能力词；2026-12-07 加严到五家） |
 | 提交稿逐维回应官方五维（F8） | `07_Devpost提交稿.md` §1.5；`tools/submission-rules.js` `fiveCriteriaCheck`；`test/submission-rules.test.js` | 五维行 PASS：Technological Implementation / Design / Potential Impact / Innovation-Idea / Presentation 全在 §1.5 节内且各挂证据数字；5 条反例（缺节／缺一维／退化成空标题／错节位置）全被拒 |

@@ -33,5 +33,8 @@ jobs:
       - name: Receipt gate (baseline vs itself → 0 new)
         run: node tools/mandate-receipt.js gate --now receipts/mobl-2026-11-28.json --since receipts/mobl-2026-11-28.json
 
+      - name: Receipt page matches the receipt it embeds
+        run: node tools/receipt-page.js --check
+
       - name: Marketplace materials
         run: npm run marketplace

@@ -1,0 +1,300 @@
+'use strict';
+
+/**
+ * Generate site/receipt.html — the page that verifies a receipt in the browser.
+ *
+ * Why generate instead of hand-write: the page has to embed the receipt byte for
+ * byte. A hand-copied JSON blob drifts the first time anyone rebuilds a receipt,
+ * and a page that verifies a stale copy is worse than no page at all.
+ *
+ *   node tools/receipt-page.js                     # writes site/receipt.html
+ *   node tools/receipt-page.js --check             # exits 1 if the file is stale
+ *   node tools/receipt-page.js --input receipts/mobl-2026-11-28.json --out site/receipt.html
+ */
+
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.join(__dirname, '..');
+const DEFAULTS = {
+  input: path.join(ROOT, 'receipts', 'mobl-2026-11-28.json'),
+  out: path.join(ROOT, 'site', 'receipt.html'),
+};
+
+function parseArgs(argv) {
+  const out = { check: false, ...DEFAULTS };
+  for (let i = 0; i < argv.length; i += 1) {
+    const a = argv[i];
+    if (a === '--check') out.check = true;
+    else if (a === '--input') out.input = path.resolve(argv[++i]);
+    else if (a === '--out') out.out = path.resolve(argv[++i]);
+    else throw new Error(`unknown argument: ${a}`);
+  }
+  return out;
+}
+
+function escapeJsonForScript(text) {
+  // A receipt is a JSON document; keep it valid inside <script type="application/json">
+  // by breaking the only sequence that can close the tag early.
+  return text.replace(/<\//g, '<\\/');
+}
+
+function render(receiptText, receipt) {
+  const s = receipt.result || {};
+  const when = receipt.at || '(no date)';
+  const itemRows = (receipt.items || [])
+    .map(
+      (it) =>
+        `        <tr><td class="mono">${it.key}</td><td>${it.debt}</td><td>${it.grade}</td><td>${it.certainty}</td><td>${(it.flags || []).length}</td></tr>`,
+    )
+    .join('\n');
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mandate — receipt verifier</title>
+<meta name="description" content="A decision receipt that re-derives every number in your browser: no network, no Jira token, no model. Change a digit and the page names the line that stops following." />
+<meta name="robots" content="index" />
+<style>
+  :root{
+    --bg:#0a0e13; --panel:#111821; --line:#1e2a36; --text:#e8eef5;
+    --muted:#93a3b4; --dim:#6c7c8d; --ok:#3fb27f; --bad:#d9694f; --warn:#d9a13b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--text);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:0 28px 96px}
+  a{color:#8fb8e8;text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:26px 0 0;
+    font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--text);letter-spacing:.22em}
+  .mark{width:10px;height:10px;background:#e8eef5;transform:rotate(45deg)}
+  .eyebrow{margin:64px 0 16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+  h1{font-size:clamp(28px,4vw,44px);line-height:1.16;margin:0 0 20px;letter-spacing:-.01em;font-weight:650}
+  .lede{font-size:18px;color:#c2cfdb;max-width:720px;margin:0 0 12px}
+  .lede.sub{font-size:15.5px;color:var(--muted)}
+  h2{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
+     margin:44px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:600}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;letter-spacing:.02em}
+  .verdict{margin:34px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:26px 26px 22px}
+  .verdict .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:16px}
+  .badge{font-size:13px;letter-spacing:.16em;text-transform:uppercase;padding:5px 11px;border-radius:999px;border:1px solid}
+  .badge.ok{color:var(--ok);border-color:#255c45;background:#0e1f18}
+  .badge.bad{color:var(--bad);border-color:#5c2f25;background:#1f100e}
+  .badge.wait{color:var(--warn);border-color:#5c4a25;background:#1f180e}
+  .verdict p{margin:14px 0 0;color:var(--muted);font-size:14.5px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 0}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:600}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .check{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+  .check .dot{width:9px;height:9px;border-radius:50%;margin-top:9px;flex:0 0 9px}
+  .check .dot.ok{background:var(--ok)}
+  .check .dot.bad{background:var(--bad)}
+  .check b{display:block;font-size:14.5px;font-weight:600}
+  .check span{display:block;color:var(--muted);font-size:14px}
+  .note{border-left:2px solid #2f4a63;padding:2px 0 2px 18px;color:#c2cfdb;font-size:15px;margin:24px 0 0}
+  .warnbox{border:1px solid #4a3d22;background:#171208;border-radius:10px;padding:16px 18px;margin:18px 0 0;color:#e4cf9f;font-size:14.5px}
+  .warnbox ul{margin:8px 0 0;padding-left:20px}
+  textarea{width:100%;min-height:220px;margin:10px 0 0;padding:14px 16px;border-radius:10px;border:1px solid var(--line);
+    background:#0d141c;color:#cfe0f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;resize:vertical}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0 0}
+  button{font:inherit;font-size:14.5px;font-weight:600;padding:11px 20px;border-radius:8px;cursor:pointer;
+    border:1px solid var(--line);background:#e8eef5;color:#0a0e13}
+  button.ghost{background:transparent;color:var(--text)}
+  .fine{font-size:13px;color:var(--dim);margin:16px 0 0}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;gap:20px;font-size:13.5px;color:var(--dim)}
+  footer .sp{flex:1}
+  @media (max-width:720px){.wrap{padding:0 18px 72px}td,th{padding:8px 6px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="./index.html"><span class="mark"></span>Mandate</a>
+    <div>Receipt verifier</div>
+  </header>
+
+  <p class="eyebrow">Decision receipt · ${s.grade || 'unknown'} · debt ${s.debt === null ? 'null' : s.debt}</p>
+  <h1>Do not take the score on trust. This page re-derives it.</h1>
+  <p class="lede">Below is the whole receipt for project <b>${receipt.projectKey || '(none)'}</b>, written ${when}, ${(receipt.items || []).length} items, lens <span class="mono">${receipt.profile || 'software'}</span>. Every number on this page is recomputed by your browser from the evidence listed in the file.</p>
+  <p class="lede sub">No network call, no Jira token, no model. Change one digit in the JSON at the bottom and press <b>Verify</b> — the page names the row that stops following.</p>
+
+  <div class="verdict" id="verdict">
+    <div class="top">
+      <span class="badge wait" id="badge">checking…</span>
+      <span class="mono" id="rid">${receipt.receiptId}</span>
+    </div>
+    <p id="verdict-line">Running the same arithmetic the CLI runs.</p>
+  </div>
+
+  <h2>What was re-derived</h2>
+  <div id="checks"></div>
+
+  <div id="warnings"></div>
+
+  <h2>The ${(receipt.items || []).length} items, as written</h2>
+  <table>
+    <thead><tr><th>Key</th><th class="num">Debt</th><th>Grade</th><th class="num">Certainty</th><th class="num">Flagged</th></tr></thead>
+    <tbody>
+${itemRows}
+    </tbody>
+  </table>
+  <p class="fine">Debt is the sum of the criteria that fired; grade is that sum placed in a band (≤15 healthy, ≤35 watch, ≤60 at risk), then raised by three floors: a non-low flag cannot be healthy, a missing or stale authority cannot be healthy, and an item whose goal link or review trace is invisible is <span class="mono">unknown</span> rather than scored. Certainty is (applicable − unknown) ÷ applicable across the six criteria.</p>
+
+  <h2>Break it on purpose</h2>
+  <p class="lede sub">Edit the JSON and press Verify. Three things can happen, and all three are the point: the content hash stops matching, an item's debt no longer equals the criteria that are listed for it, or the project total no longer equals its items.</p>
+  <textarea id="json" spellcheck="false">${escapeJsonForScript(receiptText)}</textarea>
+  <div class="row">
+    <button id="verify" type="button">Verify</button>
+    <button id="reset" class="ghost" type="button">Reset to the file</button>
+  </div>
+  <p class="fine" id="status">Ready.</p>
+
+  <p class="note">A receipt is not a certificate. It cannot prove the Jira records exist — that needs your tenant. It proves that this file follows from the evidence it lists, and that nobody has edited it since. What it does not prove is written down in the repository.</p>
+
+  <footer>
+    <a href="./index.html">← The app</a>
+    <span class="sp"></span>
+    <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/receipts/mobl-2026-11-28.json">This receipt, as JSON</a>
+    <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/docs/RECEIPT.md">What a receipt does not prove</a>
+    <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/site/assets/receipt-check.js">The verifier, in full</a>
+  </footer>
+
+</div>
+
+<script type="application/json" id="receipt">${escapeJsonForScript(receiptText)}</script>
+<script type="module">
+  import { verifyReceipt } from './assets/receipt-check.js';
+
+  const $ = (id) => document.getElementById(id);
+  const source = $('receipt').textContent;
+  const box = $('json');
+  const badge = $('badge');
+  const stamp = () => new Date().toISOString().slice(11, 19) + 'Z';
+
+  function paint(result, parsed, error) {
+    $('checks').innerHTML = '';
+    $('warnings').innerHTML = '';
+    if (error) {
+      badge.className = 'badge bad';
+      badge.textContent = 'not a receipt';
+      $('rid').textContent = '—';
+      $('verdict-line').textContent = error;
+      return;
+    }
+    badge.className = 'badge ' + (result.ok ? 'ok' : 'bad');
+    badge.textContent = result.ok ? 'verified' : 'does not add up';
+    $('rid').textContent = result.id || '—';
+    const sm = result.summary;
+    $('verdict-line').textContent = result.ok
+      ? \`\${sm.projectKey} · \${sm.grade} · debt \${sm.debt === null ? 'null' : sm.debt} · \${sm.counted}/\${sm.items} scored · certainty \${sm.certainty}. Re-derived in this tab at \${stamp()}, no request sent.\`
+      : 'The file no longer follows from its own evidence. The rows below say where it stops.';
+
+    for (const c of result.checks) {
+      const row = document.createElement('div');
+      row.className = 'check';
+      row.innerHTML = \`<span class="dot \${c.ok ? 'ok' : 'bad'}"></span><div><b></b><span class="dt"></span></div>\`;
+      row.querySelector('b').textContent = c.label;
+      row.querySelector('.dt').textContent = c.detail;
+      $('checks').appendChild(row);
+    }
+    if (result.problems.length) {
+      const box2 = document.createElement('div');
+      box2.className = 'warnbox';
+      box2.innerHTML = '<b>Every disagreement, in order:</b><ul></ul>';
+      const ul = box2.querySelector('ul');
+      for (const p of result.problems) {
+        const li = document.createElement('li');
+        li.textContent = p;
+        ul.appendChild(li);
+      }
+      $('warnings').appendChild(box2);
+    }
+    if (result.warnings.length) {
+      const box3 = document.createElement('div');
+      box3.className = 'warnbox';
+      box3.innerHTML = '<b>True of this receipt, and worth reading before you trust the number:</b><ul></ul>';
+      const ul = box3.querySelector('ul');
+      for (const w of result.warnings) {
+        const li = document.createElement('li');
+        li.textContent = w;
+        ul.appendChild(li);
+      }
+      $('warnings').appendChild(box3);
+    }
+  }
+
+  async function run() {
+    $('status').textContent = 'Hashing the body and re-doing every item…';
+    let parsed = null;
+    try {
+      parsed = JSON.parse(box.value);
+    } catch (e) {
+      paint(null, null, 'This is not valid JSON: ' + e.message);
+      $('status').textContent = 'Not JSON, so not a receipt.';
+      return;
+    }
+    const result = await verifyReceipt(parsed);
+    paint(result, parsed, null);
+    $('status').textContent = result.ok
+      ? 'Hash matched, every item re-derived, totals agree. This is the same verdict the CLI prints.'
+      : \`\${result.problems.length} disagreement(s). Nothing was sent anywhere — the failures are arithmetic, not connectivity.\`;
+  }
+
+  $('verify').addEventListener('click', run);
+  $('reset').addEventListener('click', () => {
+    box.value = source;
+    run();
+  });
+
+  if (!globalThis.crypto || !crypto.subtle) {
+    badge.className = 'badge bad';
+    badge.textContent = 'cannot verify here';
+    $('verdict-line').textContent = 'This browser withholds Web Crypto on plain http. Open the page over https and reload.';
+  } else {
+    run();
+  }
+</script>
+</body>
+</html>
+`;
+}
+
+function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const receiptText = fs.readFileSync(args.input, 'utf8');
+  const receipt = JSON.parse(receiptText);
+  const html = render(receiptText.trim(), receipt);
+
+  if (args.check) {
+    const current = fs.existsSync(args.out) ? fs.readFileSync(args.out, 'utf8') : '';
+    if (current !== html) {
+      console.error(`STALE  ${path.relative(ROOT, args.out)} does not match ${path.relative(ROOT, args.input)}`);
+      process.exit(1);
+    }
+    console.log(`OK     ${path.relative(ROOT, args.out)} matches ${path.relative(ROOT, args.input)}`);
+    return;
+  }
+
+  fs.mkdirSync(path.dirname(args.out), { recursive: true });
+  fs.writeFileSync(args.out, html, 'utf8');
+  console.log(`WROTE  ${path.relative(ROOT, args.out)}  ${html.length} bytes  ${receipt.receiptId}`);
+}
+
+if (require.main === module) {
+  try {
+    main();
+  } catch (e) {
+    console.error('FAIL  ' + (e && e.message ? e.message : String(e)));
+    process.exit(1);
+  }
+}
+
+module.exports = { render, parseArgs };

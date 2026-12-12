@@ -120,11 +120,22 @@ A one-off audit is a screenshot. A receipt per handover is a series:
 
 That is the same shape as a test suite: the first run tells you where you are, every run after that tells you whether you made it worse. "Code has tests; decisions should have receipts."
 
+## Reading it without a terminal
+
+A receipt that only a person with Node installed can check is still a receipt that asks for trust. So the same file is published as a page a judge can open and break:
+
+- `site/receipt.html` embeds `receipts/mobl-2026-11-28.json` verbatim, re-derives every number in the tab with Web Crypto, and renders each check as a row (schema · content hash · 30 items · project totals · id). No request goes out: no Jira call, no token, no model.
+- `site/assets/receipt-check.js` is that verifier. It is **not** a second implementation of the rules — `test/site-receipt.test.js` loads it and `src/engine/receipt.js` on both real receipts and asserts the same id, the same verdict, the same summary, and that a re-sealed forgery is caught by arithmetic in both. If the two ever drift, the suite fails instead of the page quietly disagreeing with the CLI.
+- `tools/receipt-page.js` generates the page from the receipt file; `node tools/receipt-page.js --check` fails CI when the embedded copy is stale. A page that verifies yesterday's byte-for-byte copy is worse than no page.
+
 ## Files
 
 - `src/engine/receipt.js` — `buildReceipt`, `verifyReceipt`, `deltaOf`, `gate`, `rulerOf`
 - `tools/mandate-receipt.js` — `build` / `verify` / `gate`
 - `tools/receipt-check.js` — verify every file in `receipts/` (CI step)
 - `tools/receipt-tamper-demo.js` — the 11-edit demo above
+- `tools/receipt-page.js` — builds `site/receipt.html` from a receipt file (`--check` for CI)
+- `site/assets/receipt-check.js` — the browser verifier, used by that page
 - `test/receipt.test.js` — 13 assertions, including "re-sealed forgeries are still caught by arithmetic" and "a receipt that scored nothing says so"
+- `test/site-receipt.test.js` — 8 assertions that the browser verifier and the engine agree, and that the published page is not stale
 - `receipts/*.json` — two real receipts, both dated, both verifiable
