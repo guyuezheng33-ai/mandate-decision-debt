@@ -199,7 +199,8 @@
       "healthy": "healthy",
       "watch": "watch",
       "at_risk": "at risk",
-      "critical": "critical"
+      "critical": "critical",
+      "partial": "partial"
     },
     "scoredUnread": "{s} scored · {u} unread",
     "join": ", ",
@@ -408,7 +409,8 @@
       "healthy": "健康",
       "watch": "关注",
       "at_risk": "高危",
-      "critical": "严重"
+      "critical": "严重",
+      "partial": "部分可判"
     },
     "scoredUnread": "{s} 条有分 · {u} 条未读",
     "join": "、",

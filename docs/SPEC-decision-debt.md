@@ -122,7 +122,8 @@ ceiling(profile) = max(weight(P1), weight(P2)+weight(P3)+weight(P4)+weight(P5)+w
 
 - `issueKey` / `summary` / `status` / `profile`
 - `debt`：0–100 整数，或 `null`（不可知）
-- `grade`：healthy / watch / at_risk / critical / unknown
+- `grade`：healthy / watch / at_risk / critical / unknown；项目级另有 `partial`
+  （均分落在健康带、但有条目读不全时用它：能排序，结论只覆盖读得到的那几条）
 - `certainty`：0–1；`partial`：是否存在 unknown 判据；`unknownWeight`
 - `authority`：`verdict`、`owner`、`title`、`url`、`updatedAt`、`daysSinceUpdate`
 - `criteria`：恰好 6 行，每行 `{ p, w, state: hit|clear|unknown, label, why }`

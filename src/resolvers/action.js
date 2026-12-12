@@ -11,6 +11,39 @@ const { compactIssue, compactProject, enforceBudget, clip } = require('../io/com
 const { makeError, isErrorPayload, classify, CODES } = require('../io/errors');
 const { fingerprintOf } = require('../io/fingerprint');
 const { parseDate, maxDecided, daysBetween } = require('../engine/rules');
+const { canonicalRecordUrl, KEY_RE } = require('../io/record-link');
+
+/**
+ * 机器入口（MCP / agent）的 Forge context 不带 siteUrl，Jira 授权记录就只剩 id、没有 url。
+ * 同一份 payload 里的页面链接带着站点自己的主机，用这个主机拼 /browse/KEY 是安全的：
+ * 主机来自站点链接，不是从 API 域名反推（P0 那条死链就是拿 api.atlassian.com 拼 browse 拼出来的）。
+ */
+function siteBaseOf(items) {
+  for (const it of items || []) {
+    if (!it || typeof it.url !== 'string' || !it.url) continue;
+    let u;
+    try {
+      u = new URL(it.url);
+    } catch {
+      continue;
+    }
+    if (/\.atlassian\.net$/i.test(u.hostname) && !/^api\./i.test(u.hostname)) return u.origin;
+  }
+  return null;
+}
+
+/** 有 url 就先规范化（挡掉 API 主机死链），没有 url 且 id 是 jira:KEY 就按站点基址补。 */
+function recordSource(d, siteBase) {
+  const url = canonicalRecordUrl(d.url, siteBase) || buildBrowseUrl(d.id, siteBase);
+  return { id: d.id, url, updated: d.updated, editedAt: d.editedAt ?? null };
+}
+
+function buildBrowseUrl(id, siteBase) {
+  if (!siteBase) return null;
+  const m = /^jira:([A-Za-z][A-Za-z0-9_]*-[0-9]+)$/.exec(String(id || ''));
+  if (!m || !KEY_RE.test(m[1])) return null;
+  return `${siteBase}/browse/${m[1]}`;
+}
 
 function readInputs(payload) {
   const raw = payload?.inputs ?? payload?.context ?? payload ?? {};
@@ -144,8 +177,15 @@ function createActions({ evidencePort, repairPort = null, defaultProfile = 'soft
       }
       const confirmed = parseDate(bundle.lastConfirmAt);
       const propagated = confirmed != null && confirmed >= decided;
-      const gap = daysBetween(parseDate(bundle.asOf ?? bundle.updatedAt), decided);
+      // 「变更已过去几天」的观测点必须是**现在**。
+      // 原来拿 bundle.asOf ?? updatedAt 当观测时间：真实站点上没有 demo asOf 时，
+      // 它兜到的是 issue 自己的 updated，也就是变更本身的时间，相减恒为 0 ——
+      // 真机上依据 11-23 改过、10-01 就开工，却报 daysSinceChange: 0 / drifting: false。
+      // 把观测时间写进 payload，读的人不用从 0 里猜它到底在跟哪一天比。
+      const observedAt = Date.now();
+      const gap = daysBetween(observedAt, decided);
       const drifting = decided > started && !propagated && gap != null && gap >= p.driftDays;
+      const siteBase = siteBaseOf(edge.items);
 
       return enforceBudget({
         ok: true,
@@ -157,9 +197,10 @@ function createActions({ evidencePort, repairPort = null, defaultProfile = 'soft
         decidedAt: new Date(decided).toISOString(),
         inProgressSince: new Date(started).toISOString(),
         lastConfirmAt: bundle.lastConfirmAt,
+        observedAt: new Date(observedAt).toISOString(),
         daysSinceChange: gap,
         thresholdDays: p.driftDays,
-        sources: edge.items.slice(0, 3).map((d) => ({ id: d.id, url: d.url, updated: d.updated, editedAt: d.editedAt ?? null })),
+        sources: edge.items.slice(0, 3).map((d) => recordSource(d, siteBase)),
         summary: drifting
           ? clip(
               lang === 'zh'

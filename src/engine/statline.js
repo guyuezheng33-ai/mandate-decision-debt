@@ -21,7 +21,9 @@ function gradeWordFor(d, labels = {}) {
   const unknown = Number(d && d.disclosure && d.disclosure.unknown);
   const counted = Number(d && d.disclosure && d.disclosure.counted);
   const names = labels.gradeNames || {};
-  if (grade === 'healthy' && Number.isFinite(unknown) && unknown > 0) {
+  // partial 是引擎给出的"读不全"等级（见 engine/score.js 的 aggregate）：
+  // 它不印等级词，改印"几分有分、几份没读"，用同一句模板，历史和 healthy 守卫共用。
+  if (grade === 'partial' || (grade === 'healthy' && Number.isFinite(unknown) && unknown > 0)) {
     // 有条目读不出来时不许自称 healthy：说清「有分的是哪些、没读的是几条」。
     // 分数条数必须报真值：写死 0 会和同一行的 certainty 打脸（有 4 条计分才谈得上确定度）。
     const scored = Number.isFinite(counted) ? counted : 0;

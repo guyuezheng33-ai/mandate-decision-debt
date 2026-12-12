@@ -63,7 +63,7 @@
     },
     "grade": {
       "type": "string",
-      "enum": ["healthy", "watch", "at_risk", "critical", "unknown"]
+      "enum": ["healthy", "watch", "at_risk", "critical", "partial", "unknown"]
     },
     "authorityVerdict": {
       "type": "string",

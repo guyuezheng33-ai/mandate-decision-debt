@@ -190,6 +190,18 @@ function aggregate(bundles, profile) {
   let g = enough ? grade(avg) : 'unknown';
   if (enough && flaggedSevere.length > 0) g = maxGrade(g, 'watch');
   if (enough && flaggedShare >= 0.6 && avg >= 25) g = maxGrade(g, 'at_risk');
+  // 「读不全」不是「没问题」。
+  //
+  // 真机 MOBL 的项目页正好 4/8 = 0.5，卡在 enough 门槛之内：只按均分它会落进健康带，
+  // 而同一份 payload 里同时写着 unknownCount: 4 / coverageRatio: 0.5 / certainty: 0.32。
+  // 面板页脚早就在 statline.js 里拦这一句（unknown > 0 不许自称 healthy），MCP 与 agent
+  // 直接读 engine 的 grade，就绕过了那道守卫 —— 同一个数在两个入口说两句话。
+  // 所以在引擎侧给出独立的第 5 个等级：partial（能排序，但结论只覆盖读得到的那几条）。
+  // 用单独的等级而不是把它抬成 watch，是因为 watch 的意思是"有债要盯"，
+  // 而这里是"有一半条目根本没读出来"——两件事，混成一个词就又是一种含糊。
+  // partial 的条目也拦：它缺主判据，分数只是下界，不能拿来做"健康"的结论。
+  const partly = counted.filter((i) => i.partial).length;
+  if (enough && g === 'healthy' && (unknown > 0 || partly > 0)) g = 'partial';
 
   const driverMap = new Map();
   for (const it of counted) {
