@@ -42,6 +42,8 @@ Six conditions, each three-valued (`present` / `absent` / `unknown`):
 state(c) ∈ {present, absent, unknown}
 debt(w) = Σ weight(c) · [state(c) = absent]          (integer, higher = worse)
 grade   = band(debt)                                 (healthy / watch / at_risk)
+project = band(mean of graded items)                 plus floor: severity, stale authority,
+                                                      and readability (`partial`)
 ```
 
 Rules that make the number defensible:

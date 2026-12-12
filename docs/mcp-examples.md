@@ -239,6 +239,25 @@ If fewer than half the items can be graded, `debt` is `null` and `grade` is `unk
 (ADR 0017). A model must not average the known half and present it as the project score;
 the prompt has a project-level template for exactly that case.
 
+If half or more can be graded but some cannot, the grade is **`partial`** — not `healthy`.
+A project whose average falls in the healthy band while four of eight items could not be read
+is not "healthy with a caveat"; it is a number that covers half the page. Returning `healthy`
+there is the exact contradiction this product exists to remove: the same payload carries
+`unknownCount: 4`, `coverageRatio: 0.5` and `certainty: 0.32`. The panel footer and this JSON
+read from one function (`engine/score.js: aggregate`), so a caller never has to reconcile two
+answers:
+
+| field | value on the live `MOBL` project |
+|---|---|
+| `grade` | `partial` |
+| `debt` | `0` (sum of the four items that could be graded) |
+| `countedCount` / `unknownCount` | `4` / `4` |
+| `coverageRatio` / `certainty` | `0.5` / `0.32` |
+| footer (same payload) | `0 confirmed Decision debt · 4 scored · 4 unread · 4/8 countable · 4 unknown · 4 with a gap, certainty 32%` |
+
+`partial` is project-level only. An item is either graded or `unknown`; there is no
+"half item", so an item never carries this value.
+
 ## Call 3 — `trace-drift`
 
 Request:
@@ -300,3 +319,53 @@ and saved unmodified to `runs/live-provenance-mobl57.json`.
 
 The MCP endpoint above is Atlassian's, not ours; if their URL changes, this page changes with
 it and nothing in the app does.
+
+## Live transport check (2026-12-12, app 6.30.0)
+
+The payloads above are shaped like the real thing; these two were produced *by* the real thing,
+from a third-party MCP client with no Forge context and no local fixture:
+
+```text
+POST https://mcp.atlassian.com/forge/c3df8fe6-3626-4829-9025-47d55b1bde54
+  initialize   -> 200  serverInfo {"name":"integrations-service","version":"1.0"}   protocol 2025-03-26
+  tools/list   -> 200  exactly 3 tools, all readOnlyHint:true / destructiveHint:false
+  tools/call   -> 200  the JSON below, source:"rest", from the tenant
+```
+
+`list-context-debt {projectKey:"MOBL", limit:25}` (trimmed):
+
+```json
+{ "ok": true, "projectKey": "MOBL", "profile": "software", "debt": 0, "grade": "partial",
+  "itemCount": 8, "countedCount": 4, "unknownCount": 4,
+  "coverageRatio": 0.5, "certainty": 0.32, "partialCount": 4,
+  "flaggedCount": 0, "severeCount": 0,
+  "disclosure": { "counted": 4, "total": 8, "unknown": 4 },
+  "scan": { "source": "rest", "requested": 25, "fetched": 8, "cap": 8, "capped": true,
+            "hasMore": false, "degraded": false, "confirmLookup": "not-read" } }
+```
+
+`trace-drift {issueKey:"MOBL-57"}`:
+
+```json
+{ "ok": true, "issueKey": "MOBL-57", "profile": "software", "source": "rest", "timezoneNote": "UTC",
+  "drifting": true,
+  "decidedAt": "2026-11-23T09:16:22.636Z",
+  "inProgressSince": "2026-10-01T17:12:33.063Z",
+  "observedAt": "2026-12-12T07:43:59.029Z",
+  "daysSinceChange": 19, "thresholdDays": 14,
+  "sources": [
+    { "id": "jira:MDEMO-2", "url": "https://one-atlas-ngpq.atlassian.net/browse/MDEMO-2",
+      "updated": "2022-03-26T00:00:00.000Z", "editedAt": "2026-11-23T09:16:22.636Z" },
+    { "id": "link-1", "url": "https://one-atlas-ngpq.atlassian.net/wiki/spaces/MD/pages/3112996/Product+requirements",
+      "updated": null, "editedAt": null } ],
+  "summary": "The mandate changed on 2026-11-23 and the delivery side has not confirmed for 19 days." }
+```
+
+Two details this check forced:
+
+- `daysSinceChange` is measured from `observedAt` (the moment of the call), not from the issue's
+  own `updated`. Using the issue timestamp made a 19-day-old change read as `0` and `drifting`
+  as `false` — a silent under-report on the one number the product is named after.
+- `sources[].url` is filled for Jira-side records by reusing the site host carried by the
+  page link in the same payload. It is never derived from `api.atlassian.com`: that host has no
+  `/browse/` page, which is how the original dead link was produced.

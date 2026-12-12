@@ -14,7 +14,7 @@
 |---|---|---|
 | 0:00 | MOBL 项目页，Jira 外壳内：`0 Pick up · 1 Ask first · 3 Get it on record · 4 Cannot sort`，八行明细，`Copy pack / Download .md` | 这个项目有 25 条，页面一次只读 8 条，并且把这条上限印在页面上 |
 | 0:10 | 同一页的八行（整幅图的裁切，满宽 1420）：`PARTIAL`/`NO`/`NO RECORD`/`NO SCORE`/`UNKNOWN` | 八条里有四条无法评分：看不见 goal link 和 review trace，于是写 unknown，不给分数 |
-| 0:20 | 同一页的通栏底部：`Release sheet 3 of 9 checked`、`0 Decision debt · healthy · 4/8 countable · 4 unknown`、页脚 `8 of 25 requested scanned · REST caps at 8 per load · more work items exist than this page shows` | 8 of 25 是产品自己写的，缺口留在屏幕上，不藏进脚注 |
+| 0:20 | 同一页的通栏底部：`Release sheet 3 of 9 checked`、`0 Decision debt · healthy · 4/8 countable · 4 unknown`、页脚 `8 of 25 requested scanned · REST caps at 8 per load · more work items exist than this page shows` | 8 of 25 是产品自己写的，缺口留在屏幕上，不藏进脚注。**注**：这一帧录于 6.25 构建；6.30.0 起同一位置改印 `4 scored · 4 unread`（不再出现 healthy），因为"一半条目没读出来"不该自称健康。成片未重录，live 页以站点现值为准 |
 | 0:30 | issue 面板 `KAN-3`（离线 fixture）：第一句就是能直接发出去的话 + `AUTHORITY RECEIPT`；页脚 `Sample data` | 打开一条：一句可以发出去的话，和它背后的依据 |
 | 0:37 | 同一真页的按钮区（`app-buttons.png`）：计数带 + `Copy pack` / `Download .md`，右上角 `press copy` | 按下复制：文件落在我的磁盘上，不进别人的收件箱 |
 | 0:44 | 真下载下来的 `handover-mobl.md` 两屏：先是第一屏 `This page shows 8 of 8 items` + `## Release sheet (3/9)`（`(7)`/`(1)`/`(4)` 全是这一页的实数），2.4s 处硬切到尾屏：`Nothing is left unreadable (4)` + `All nine have to be ticked before the three lines get a name.` + `## Who to ask` · `Alana Grant · MOBL-57 · 1703 days since the record last changed` | 交接负责人要回答"谁签的字"时，这一页就是答案 |
