@@ -129,6 +129,22 @@ A receipt that only a person with Node installed can check is still a receipt th
 - `site/assets/receipt-check.js` is that verifier. It is **not** a second implementation of the rules — `test/site-receipt.test.js` loads it and `src/engine/receipt.js` on both real receipts and asserts the same id, the same verdict, the same summary, and that a re-sealed forgery is caught by arithmetic in both. If the two ever drift, the suite fails instead of the page quietly disagreeing with the CLI.
 - `tools/receipt-page.js` generates the page from the receipt file; `node tools/receipt-page.js --check` fails CI when the embedded copy is stale. A page that verifies yesterday's byte-for-byte copy is worse than no page.
 
+## A second implementation, in another language
+
+The browser verifier above deliberately shares the engine's rules rather than re-deriving them from the method note: it is the same arithmetic, published in a place you can click. That is convenient, and it is also the limit of what it proves — if the rules themselves are misread, one codebase misreads them twice.
+
+So `verify_receipt.py` is a genuine second implementation, written from `docs/METHOD.md` and this document rather than ported from `src/engine/receipt.js`:
+
+```bash
+python verify_receipt.py receipts/mobl-2026-11-28.json receipts/kafka-2026-11-28.json
+```
+
+- Standard library only (`hashlib`, `json`, `sys`, `math`). No Node, no npm install, no network.
+- It recomputes the same things: per-item debt from the listed weights, per-item certainty from the six criteria, the grade with its three floors, the project roll-up with the coverage/severe/flagged-share floors, and the content hash over the canonicalised body.
+- The content hash only agrees if it prints numbers and strings exactly the way `JSON.stringify` does — including the two places Python and JavaScript differ (negative zero, the exponent's leading zero). It does, on both receipts, which is why the ids match.
+- `test/python-parity.test.js` (3 assertions) runs both implementations over both real receipts **and** the eleven forgeries, and requires the same verdict **and the same number of problems** for each. A shared blind spot would have to be in the rules, not in one implementation's transcription of them.
+- It still proves nothing about Jira. Two implementations agreeing that a file is internally consistent is not evidence that the tenant contains the records.
+
 ## Files
 
 - `src/engine/receipt.js` — `buildReceipt`, `verifyReceipt`, `deltaOf`, `gate`, `rulerOf`
@@ -140,3 +156,5 @@ A receipt that only a person with Node installed can check is still a receipt th
 - `test/receipt.test.js` — 13 assertions, including "re-sealed forgeries are still caught by arithmetic" and "a receipt that scored nothing says so"
 - `test/site-receipt.test.js` — 8 assertions that the browser verifier and the engine agree, and that the published page is not stale
 - `receipts/*.json` — two real receipts, both dated, both verifiable
+- `verify_receipt.py` — the second implementation, stdlib only; `python verify_receipt.py receipts/*.json`
+- `test/python-parity.test.js` — 3 assertions that the two implementations agree on both receipts and on all eleven forgeries, case by case
