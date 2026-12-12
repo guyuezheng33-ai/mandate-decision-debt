@@ -27,5 +27,11 @@ jobs:
       - name: Build, manifest, verify, bench
         run: npm run ci
 
+      - name: Receipts verify offline
+        run: node tools/receipt-check.js
+
+      - name: Receipt gate (baseline vs itself → 0 new)
+        run: node tools/mandate-receipt.js gate --now receipts/mobl-2026-11-28.json --since receipts/mobl-2026-11-28.json
+
       - name: Marketplace materials
         run: npm run marketplace

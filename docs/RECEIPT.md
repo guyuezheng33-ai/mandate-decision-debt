@@ -1,0 +1,130 @@
+# Receipt — a decision record anyone can re-check without trusting us
+
+> Baseline: 2026-12-12. Three commands, no network, no tenant access, no model call.
+> Implementation: `src/engine/receipt.js`; CLI: `tools/mandate-receipt.js`; tests: `test/receipt.test.js`.
+> Sample receipts in this repo: `receipts/mobl-2026-11-28.json` (30 items, MOBL demo tenant), `receipts/kafka-2026-11-28.json` (30 items, `issues.apache.org/jira`, anonymous, no token).
+
+An app can show a score. It cannot make you believe the score. Mandate's answer is a **receipt**: one JSON file that contains the ruler, every counted item, and the arithmetic that turns them into a grade — written so that `verify` can redo the whole calculation offline and disagree with us.
+
+## The three commands
+
+```bash
+node tools/mandate-receipt.js build  --input runs/real-audit-mobl-30.json --out receipts/mobl-2026-11-28.json
+node tools/mandate-receipt.js verify receipts/mobl-2026-11-28.json
+node tools/mandate-receipt.js gate   --now receipts/this-handover.json --since receipts/last-handover.json
+```
+
+| command | what it does | needs network? |
+|---|---|---|
+| `build` | compresses one project scan into a canonical receipt | no (input is a saved scan) |
+| `verify` | re-derives every number, every grade, the project roll-up and the content hash | **no** |
+| `gate` | subtracts two receipts by issue key and fails if new debt appeared | no |
+
+Exit codes are 0/1, so the gate can be a CI step (`.github/workflows/ci.yml` runs it).
+
+## What is in the file
+
+| field | meaning |
+|---|---|
+| `schema` | `mandate.receipt/1` — versioned; a v2 receipt will not silently pass a v1 verifier |
+| `projectKey`, `profile`, `at` | which project, which criterion profile, which moment |
+| `ruler` | `weights`, `driftDays`, `bands` and `digest` (`rl-…`) — the exact ruler used |
+| `result` | `debt`, `grade`, `certainty`, `itemCount`, `countedCount`, `unknownCount`, `partialCount`, `flaggedCount`, `disclosure`, `scan` |
+| `items[]` | `key`, `debt`, `grade`, `certainty`, `partial`, `edges`, `coverage`, `criteria[p,w,state]`, `flags[p,w,s]`, `authority.verdict` |
+| `receiptId` | `r-` + first 16 hex of SHA-256 over the canonical body |
+
+Every item carries the criteria that produced its score, with their weights and states (`hit` / `clear` / `unknown`). That is what makes the file re-checkable instead of merely signed.
+
+## What `verify` re-derives
+
+1. **Content hash.** Recompute `receiptId` from the body; a field edited after the fact no longer matches.
+2. **Per-item score.** `debt = clamp(Σ weights of hit criteria, 0, 100)`.
+3. **Per-item certainty.** `(applicable − unknown weight) / applicable`, two decimals.
+4. **Per-item grade.** Band plus the three floors: any non-`low` flag → at least `watch`; authority `missing`/`stale` → at least `watch`; unreadable item, or `P2` unknown with a decision record present → `unknown`.
+5. **Project roll-up.** `countedCount`, `unknownCount`, `partialCount`, average debt over counted items, the 50% coverage floor, the severe-flag and flagged-share floors, and the `partial` rule.
+6. **Project certainty.** Mean of counted items' certainty.
+
+If any of those disagree with what the file says, `verify` prints the line and exits 1.
+
+## Real output, this repo
+
+```text
+$ node tools/mandate-receipt.js verify receipts/mobl-2026-11-28.json
+PASS  mobl-2026-11-28.json  MOBL · software · 2026-11-28T08:46:14.566Z
+      receipt r-49553646aa00b4b9
+      debt 24 · grade watch · 29/30 scored · 1 unread
+  note  30/30 条没有记录边的可见性，可判性由 P2 判据 + 依据状态反推（早期收据）
+
+$ node tools/receipt-check.js
+PASS  kafka-2026-11-28.json        KAFKA  unknown  debt null 0/30 scored · 2026-12-05T04:07:00.239Z · r-0bf58e7af2e176fb
+PASS  mobl-2026-11-28.json         MOBL   watch    debt 24   29/30 scored · 2026-11-28T08:46:14.566Z · r-49553646aa00b4b9
+receipts OK  2 file(s)
+
+$ node tools/mandate-receipt.js gate --now receipts/mobl-2026-11-28.json --since receipts/mobl-2026-11-28.json
+from r-49553646aa00b4b9 (watch · debt 24)
+  to r-49553646aa00b4b9 (watch · debt 24)
+  added 0 (carrying 0) · worse 0 · better 0 · removed 0
+GATE PASS  新增带债 0/0 · 变差 0/0
+```
+
+The `note` line is not decoration: those two scans predate the field that records edge visibility, so `verify` re-derives gradeability from two fields it does have and says so in the output instead of pretending the file is complete.
+
+The KAFKA receipt is the interesting one: 30 items from a public Jira nobody gave us access to, **0 scored**, `debt null`, grade `unknown`. A tool that wanted a nicer number would have called those items "missing evidence" and produced `debt 500`. The verifier accepts `null` because the scan said it saw nothing — and the file has to say that too.
+
+## Tampering
+
+`node tools/receipt-tamper-demo.js` takes the real MOBL receipt and tries 11 edits. Current output:
+
+```text
+receipt r-49553646aa00b4b9 · MOBL · 30 items · watch · debt 24
+
+只改字段（不重算哈希）：
+caught  改项目等级 watch → healthy          内容哈希对不上：文件写的是 r-49553646aa00b4b9
+caught  改项目分数 24 → 3                   内容哈希对不上：文件写的是 r-49553646aa00b4b9
+caught  把一条条目的分数 +5                    内容哈希对不上：文件写的是 r-49553646aa00b4b9
+caught  删掉一条条目                         内容哈希对不上：文件写的是 r-49553646aa00b4b9
+caught  换掉收据 id                        内容哈希对不上：文件写的是 r-0000000000000000
+
+连哈希一起重算（假设对手知道算法）：
+caught  重算哈希后改等级                       项目 grade=healthy
+caught  重算哈希后改项目分数                     项目 debt=34
+caught  重算哈希后把一条清成 0                   MOBL-25: debt=0
+caught  重算哈希后改 certainty               certainty=0.95
+caught  重算哈希后删一条                       项目 debt=24
+caught  重算哈希后改计数                       countedCount=31
+
+ALL CAUGHT  11 种改动
+```
+
+The second block is the one that matters. If an attacker knows the hash function and re-seals the file, the hash stops helping — and the arithmetic still catches them, because the numbers in the file no longer reproduce the numbers in the file.
+
+## What a receipt does **not** prove
+
+- **It does not prove the underlying Jira records exist.** That needs tenant access; the receipt is derived from a scan, and the scan is a claim about what was read.
+- **It is not signed.** There is no server and no private key, so it cannot *prevent* modification — it makes modification *visible*. That is why it is called a receipt, not a certificate.
+- **It does not make an unreadable item readable.** `unknown` is preserved as `unknown`, and `debt` can be `null`.
+
+Two consequences we accept, because the alternative is a number nobody can check:
+
+1. A receipt with 30 unreadable items verifies perfectly and scores 0. Verifying integrity is not verifying good news.
+2. The hash is not a signature, so a determined forger can rebuild a self-consistent receipt from invented criteria. The defence is not cryptography — it is that the receipt carries the raw criteria, so a reader can ask *"where did this `hit` come from?"* and go look. In the app, that question lands on an issue key and a URL.
+
+## Why the gate is the part that changes behaviour
+
+A one-off audit is a screenshot. A receipt per handover is a series:
+
+- first receipt = baseline (`gate --now X` with no `--since` prints `BASELINE`, exit 0 — it does not pretend 30 items are "new");
+- every later receipt = `gate --now this --since last`, default ceiling 0 new carrying items, 0 worsening;
+- receipts from **different projects are refused**, not silently subtracted (`不可比：两份收据属于不同项目（MOBL vs KAFKA）`, exit 1);
+- `--max-new` / `--max-worse` exist so a team can raise the ceiling deliberately, in a diff, instead of drifting.
+
+That is the same shape as a test suite: the first run tells you where you are, every run after that tells you whether you made it worse. "Code has tests; decisions should have receipts."
+
+## Files
+
+- `src/engine/receipt.js` — `buildReceipt`, `verifyReceipt`, `deltaOf`, `gate`, `rulerOf`
+- `tools/mandate-receipt.js` — `build` / `verify` / `gate`
+- `tools/receipt-check.js` — verify every file in `receipts/` (CI step)
+- `tools/receipt-tamper-demo.js` — the 11-edit demo above
+- `test/receipt.test.js` — 12 assertions, including "re-sealed forgeries are still caught by arithmetic"
+- `receipts/*.json` — two real receipts, both dated, both verifiable

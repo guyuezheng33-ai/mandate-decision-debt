@@ -86,10 +86,28 @@ Mandate 是一个 Forge 应用：每条工作项读一次记录，分到四条�
 
 ---
 
+## 收据：可以离线重算的分数
+
+要你相信的分数，你没法反驳。所以每次扫描都能压成一张**收据**——一份 JSON，装进尺子（`weights`、`driftDays`、`bands` 与摘要）、每一条计入条目的判据、以及一个内容哈希：
+
+```bash
+node tools/mandate-receipt.js build  --input runs/real-audit-mobl-30.json --out receipts/mobl-2026-11-28.json
+node tools/mandate-receipt.js verify receipts/mobl-2026-11-28.json   # 不联网、不读租户、不调模型
+node tools/mandate-receipt.js gate   --now receipts/this-week.json --since receipts/last-week.json
+```
+
+`verify` 会重算每条的分数（命中权重和，夹在 100）、确定性、等级（分级带 + 三条地板）、项目级汇总（计数、均值、50% 覆盖地板、严重与命中占比地板）以及哈希。改一个字节就报错；改完连哈希一起重算，算术仍然抓得住——11 种伪造全部落网（`node tools/receipt-tamper-demo.js`）。仓库里放了两张真实收据：MOBL（30 条，`watch`，24 分）与一个我们没有任何权限的公开 Apache Jira（30 条，**0 条计入**，`debt null`，`unknown`）——后一张验得干干净净，却什么也没证明，这正是要害。
+
+`gate` 按 issue key 把两份收据相减：新出现且带判据的条目才算"新债"，默认上限 0；不同项目的两份收据会被判不可比，而不是被悄悄相减。`npm run ci` 里带 `receipt:check`，手改过的收据会让 CI 变红。
+
+完整契约、真实输出，以及收据**不**证明什么：[`docs/RECEIPT.md`](docs/RECEIPT.md)。
+
+---
+
 ## 跑起来（不需要 Forge CLI，不需要站点）
 
 ```bash
-npm run verify       # 369 条断言，输出一行结论
+npm run verify       # 381 条断言，输出一行结论
 npm run seed:dry     # 自检 seed 判定器（虚构样本）
 npm run preview      # 生成 preview/panel.html，双击即看
 npm run ui:build     # 打包真正的 Forge 面板 UI（esbuild）
@@ -123,7 +141,7 @@ verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 9/9  compact 10/10  contr
                    data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 4/4
                    hardening 11/11  hydrate-batch 8/8  ports 20/20  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
-                   |  total 369/369  => PASS
+                   |  total 381/381  => PASS
 bench  500 items × 3 lenses · 1500 scores · p50 117.9ms（min 84.8 / max 132.7，7 轮，预算 300ms；2026-12-05 `npm run ci` 实测）· aggregate 932KB → project payload 4KB（上限 200KB）
        issue payload max 3KB 均值 2KB · single-score p95 0.10ms
 ```
@@ -153,7 +171,7 @@ src/
 ├─ agent/      Rovo agent 提示词 + 三个 action handler（与面板同一契约）
 ├─ ui/         Forge 面板 + 项目页（自定义 UI，esbuild 打包）
 └─ fixtures/   KAN-3 漂移 · KAN-7 冲突 · KAN-9 无依据 · KAN-11 全不可知 · KAN-20 口径差异
-test/          369 条断言 · 47 套（rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …）
+test/          381 条断言 · 47 套（rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …）
 verify.js      一条命令跑完
 ```
 

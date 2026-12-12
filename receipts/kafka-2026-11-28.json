@@ -1,0 +1,1633 @@
+{
+  "schema": "mandate.receipt/1",
+  "projectKey": "KAFKA",
+  "profile": "software",
+  "at": "2026-12-05T04:07:00.239Z",
+  "ruler": {
+    "profile": "software",
+    "weights": {
+      "P1": 25,
+      "P2": 20,
+      "P3": 15,
+      "P4": 18,
+      "P5": 10,
+      "P6": 8
+    },
+    "driftDays": 14,
+    "bands": {
+      "healthy": 15,
+      "watch": 35,
+      "at_risk": 60
+    },
+    "digest": "rl-70b418e008d7"
+  },
+  "result": {
+    "debt": null,
+    "grade": "unknown",
+    "certainty": 0,
+    "itemCount": 30,
+    "countedCount": 0,
+    "unknownCount": 30,
+    "partialCount": 0,
+    "flaggedCount": 0,
+    "disclosure": {
+      "counted": 0,
+      "total": 30,
+      "unknown": 30
+    },
+    "scan": null
+  },
+  "items": [
+    {
+      "key": "KAFKA-21721",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21722",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21723",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21724",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21725",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21726",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21727",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21728",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21729",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21730",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21731",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21732",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21733",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21734",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21735",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21736",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21737",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21738",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21739",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21740",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21741",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21742",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21743",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21744",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21745",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21746",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21747",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21748",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21749",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    },
+    {
+      "key": "KAFKA-21750",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 0,
+        "total": 3,
+        "ratio": 0
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "unknown"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "unknown"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "unknown"
+      }
+    }
+  ],
+  "receiptId": "r-0bf58e7af2e176fb"
+}

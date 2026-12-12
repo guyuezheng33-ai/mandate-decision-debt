@@ -1,0 +1,1801 @@
+{
+  "schema": "mandate.receipt/1",
+  "projectKey": "MOBL",
+  "profile": "software",
+  "at": "2026-11-28T08:46:14.566Z",
+  "ruler": {
+    "profile": "software",
+    "weights": {
+      "P1": 25,
+      "P2": 20,
+      "P3": 15,
+      "P4": 18,
+      "P5": 10,
+      "P6": 8
+    },
+    "driftDays": 14,
+    "bands": {
+      "healthy": 15,
+      "watch": 35,
+      "at_risk": 60
+    },
+    "digest": "rl-70b418e008d7"
+  },
+  "result": {
+    "debt": 24,
+    "grade": "watch",
+    "certainty": 0.8,
+    "itemCount": 30,
+    "countedCount": 29,
+    "unknownCount": 1,
+    "partialCount": 29,
+    "flaggedCount": 28,
+    "disclosure": {
+      "counted": 29,
+      "total": 30,
+      "unknown": 1
+    },
+    "scan": null
+  },
+  "items": [
+    {
+      "key": "MOBL-25",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-26",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-27",
+      "debt": 0,
+      "grade": "unknown",
+      "certainty": 0.6,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "clear"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "unknown"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "unknown",
+        "state": "present"
+      }
+    },
+    {
+      "key": "MOBL-28",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-29",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-30",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-31",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-32",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-36",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-37",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-38",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-39",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-40",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-41",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-42",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-43",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-44",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-45",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-46",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-47",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-48",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-49",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-50",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-51",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-52",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-53",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-54",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-55",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-56",
+      "debt": 25,
+      "grade": "watch",
+      "certainty": 0.81,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "hit"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "clear"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [
+        {
+          "p": "P1",
+          "w": 25,
+          "s": "high"
+        }
+      ],
+      "authority": {
+        "verdict": "missing",
+        "state": "absent"
+      }
+    },
+    {
+      "key": "MOBL-57",
+      "debt": 0,
+      "grade": "watch",
+      "certainty": 0.66,
+      "partial": true,
+      "edges": {
+        "decisions": null,
+        "goals": null
+      },
+      "coverage": {
+        "known": 2,
+        "total": 3,
+        "ratio": 0.6666666666666666
+      },
+      "criteria": [
+        {
+          "p": "P1",
+          "w": 25,
+          "state": "clear"
+        },
+        {
+          "p": "P2",
+          "w": 20,
+          "state": "clear"
+        },
+        {
+          "p": "P3",
+          "w": 15,
+          "state": "unknown"
+        },
+        {
+          "p": "P4",
+          "w": 18,
+          "state": "clear"
+        },
+        {
+          "p": "P5",
+          "w": 10,
+          "state": "unknown"
+        },
+        {
+          "p": "P6",
+          "w": 8,
+          "state": "unknown"
+        }
+      ],
+      "flags": [],
+      "authority": {
+        "verdict": "stale",
+        "state": "present"
+      }
+    }
+  ],
+  "receiptId": "r-49553646aa00b4b9"
+}

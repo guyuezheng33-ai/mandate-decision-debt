@@ -109,10 +109,28 @@ In one line: **it never reports "not there" when the truth is "could not see".**
 
 ---
 
+## Receipts: the score you can re-derive offline
+
+A grade you have to trust is a grade you cannot argue with. So every scan can be compressed into a **receipt** — one JSON file holding the ruler (`weights`, `driftDays`, `bands`, digest), every counted item with the criteria that produced its score, and a content hash:
+
+```bash
+node tools/mandate-receipt.js build  --input runs/real-audit-mobl-30.json --out receipts/mobl-2026-11-28.json
+node tools/mandate-receipt.js verify receipts/mobl-2026-11-28.json   # no network, no tenant, no model
+node tools/mandate-receipt.js gate   --now receipts/this-week.json --since receipts/last-week.json
+```
+
+`verify` recomputes per-item debt (`Σ hit weights`, clamped), certainty, grade (band + three floors), the project roll-up (counts, average, 50% coverage floor, severe/flagged-share floors) and the hash. Change one byte in the file and it fails; change a byte *and* re-seal the hash, and the arithmetic still fails — 11 forgeries, all caught (`node tools/receipt-tamper-demo.js`). Two real receipts ship in `receipts/`: MOBL (30 items, `watch`, debt 24) and a public Apache Jira nobody gave us access to (30 items, **0 scored**, `debt null`, `unknown`) — the second one verifies perfectly while proving nothing, which is the point.
+
+`gate` subtracts two receipts by issue key: new items that carry criteria are "new debt", and the default ceiling is 0. Receipts from different projects are refused rather than silently subtracted. `npm run ci` runs `receipt:check` on every committed receipt, so a hand-edited receipt turns CI red.
+
+Full contract, real output, and what a receipt does **not** prove: [`docs/RECEIPT.md`](docs/RECEIPT.md).
+
+---
+
 ## Run it (no Forge CLI, no site required)
 
 ```bash
-npm run verify       # 369 assertions, one line of output
+npm run verify       # 381 assertions, one line of output
 npm run seed:dry     # self-test for the seed grader (fictional samples)
 npm run preview      # renders preview/panel.html — open it in a browser
 npm run ui:build     # bundles the real Forge panel UI (esbuild)
@@ -131,7 +149,8 @@ npm run docs:check        # fails if any doc still quotes an old assertion count
 npm run check             # everything, twice: verify ×2, corpus ×2, eval, incremental, bench p50, probe, marketplace, submission (submission reads the owner-side 07 doc; on a fresh clone it reports OWNER-DOCS-ABSENT)
 pwsh scripts/check.ps1    # one-command entry on Windows (runs npm run check)
 make check                # one-command entry on macOS/Linux (runs npm run check)
-npm run ci                # ui:build + manifest + verify + bench
+npm run receipt:check # verify every committed receipt offline (also a CI step)
+npm run ci                # ui:build + manifest + verify + receipt:check + bench
 ```
 
 `preview/ui-harness.html` renders the **actual panel UI** (`src/ui/`) against fixture payloads, with no Jira tenant. `?sample=kan11` shows the unknown state, `?sample=degraded` shows the REST-degraded state (the one a trial org without Graph Preview will see), `?sample=project` shows the project page, `?lang=zh` shows the Chinese locale.
@@ -149,7 +168,7 @@ verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 9/9  compact 10/10  contr
                    data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 4/4
                    hardening 11/11  hydrate-batch 8/8  ports 20/20  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
-                   |  total 369/369  => PASS
+                   |  total 381/381  => PASS
 bench  500 items × 3 lenses · 1500 scores · p50 117.9ms (min 84.8 / max 132.7, 7 rounds, budget 300ms) · aggregate 932KB → project payload 4KB (cap 200KB)
        issue payload max 3KB avg 2KB · single-score p95 0.10ms
 ```
@@ -180,7 +199,7 @@ src/
 ├─ agent/      Rovo agent prompt + the three action handlers (same contract as the panel)
 ├─ ui/         the Forge panel + project page (custom UI, bundled with esbuild)
 └─ fixtures/   KAN-3 drift · KAN-7 conflict · KAN-9 no mandate · KAN-11 all unknown · KAN-20 lens difference
-test/          369 assertions · 47 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
+test/          381 assertions · 48 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
 verify.js      one command for everything
 ```
 

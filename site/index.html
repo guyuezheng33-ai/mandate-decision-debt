@@ -74,6 +74,9 @@
     padding:13px 24px;border-radius:8px;letter-spacing:.01em}
   .btn:hover{text-decoration:none;background:#fff}
   .fine{margin:18px 0 0;font-size:13px;color:var(--dim);max-width:640px}
+  .term{margin:22px 0 0;padding:15px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:grid;gap:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--muted);overflow-x:auto}
+  .term .cmd{color:var(--text)}
+  .term .ok{color:#5fd39a}
   .steps{margin:22px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px;max-width:660px}
   .steps li{margin:0 0 9px}
   .steps b{color:var(--text);font-weight:600}
@@ -136,6 +139,31 @@
         <p>A Markdown file with the sentence you can send, the person to ask, and the item history behind it. Copy it or download it; it lands on your disk.</p>
       </div>
     </div>
+  </section>
+
+  <section>
+    <h2>A receipt, not a score</h2>
+    <div class="grid">
+      <div>
+        <h3>One file holds the ruler</h3>
+        <p>Every scan can be written out as a receipt: the weights, the drift threshold, the grade bands, and the criteria that produced each score — plus a content hash. <span class="mono">mandate.receipt/1</span>.</p>
+      </div>
+      <div>
+        <h3>Re-derive it offline</h3>
+        <p><span class="mono">verify</span> redoes the whole calculation with no network, no tenant access and no model. Change one byte and it fails; change a byte and re-seal the hash, and the arithmetic still fails — eleven forgeries tried, eleven caught.</p>
+      </div>
+      <div>
+        <h3>A gate, not a screenshot</h3>
+        <p><span class="mono">gate --since last-week</span> subtracts two receipts by issue key: new items that carry criteria are new debt, and the default ceiling is zero. Receipts from different projects are refused rather than silently subtracted.</p>
+      </div>
+    </div>
+    <div class="term">
+      <span class="cmd">$ node tools/mandate-receipt.js verify receipts/mobl-2026-11-28.json</span>
+      <span class="ok">PASS  MOBL · watch · debt 24 · 29/30 scored · 1 unread · r-49553646aa00b4b9</span>
+      <span class="cmd">$ node tools/receipt-tamper-demo.js</span>
+      <span class="ok">ALL CAUGHT  11 种改动</span>
+    </div>
+    <p class="fine">Two real receipts ship in the repo: thirty items from our demo tenant (watch, debt 24), and thirty from a public Apache Jira nobody gave us access to — <b>zero scored, debt null, unknown</b>. That second one verifies perfectly and proves nothing, which is the point: verifying integrity is not the same as verifying good news. What a receipt does not prove is written down in <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/docs/RECEIPT.md">docs/RECEIPT.md</a>.</p>
   </section>
 
   <section>

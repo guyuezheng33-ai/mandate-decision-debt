@@ -31,8 +31,10 @@
     "impact:contrast": "node tools/status-contrast.js",
     "impact:crosssite": "node tools/cross-site-contrast.js",
     "p2:gate": "node tools/p2-date-gate.js",
+    "receipt": "node tools/mandate-receipt.js",
+    "receipt:check": "node tools/receipt-check.js",
     "twg:check": "node tools/twg-provenance-check.js",
-    "ci": "npm run ui:build && node manifest.check.js && node verify.js && node bench.js",
+    "ci": "npm run ui:build && node manifest.check.js && node verify.js && node tools/receipt-check.js && node bench.js",
     "ci:release": "node release.js",
     "pack": "node tools/pack.js",
     "pilot:stats": "node tools/pilot-stats.js"

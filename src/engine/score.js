@@ -157,6 +157,13 @@ function summarize(bundle, profile) {
     // 六条判据的逐条结论：hit / clear / unknown。分数只是这张表的和。
     criteria,
     coverage,
+    // 三条边的可见性随结论一起走。收据要在没有租户访问权的机器上被第三方重算，
+    // 而"能不能出等级"取决于主判据那条边看不看得见——不把它写进载荷，收据就只能被信任，
+    // 不能被检查。
+    edges: {
+      decisions: bundle.edges?.decisions?.state ?? null,
+      goals: bundle.edges?.goals?.state ?? null,
+    },
     source: bundle.source,
     // 降级来源要跟着分数一起走：一个来自 REST 的 28 和一个来自 TWG 的 28 不是同一句话。
     degraded: bundle.degraded || null,

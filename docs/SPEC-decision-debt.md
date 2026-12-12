@@ -150,3 +150,20 @@ ceiling(profile) = max(weight(P1), weight(P2)+weight(P3)+weight(P4)+weight(P5)+w
 - 分数是序数索引，不是失败概率；`28` 表示"watch，带这些具名缺口"，不表示 28% 风险。
 - 本契约不声明权重已校准；权重是否反映真实站点优先级，需真实标签样本（B2 管线）验证，目前没有校准样本。
 - 本契约不覆盖写操作：应用默认只读；`write:jira-work` 与 storage/scheduledTrigger 仍是未拍板项，因此实现保持只读。
+
+## 11. 派生物：决策收据
+
+第 8 节的 `AuditSummary` 可以被压成一张**收据**（`schema: mandate.receipt/1`），用于离线复核与跨次比对。它属于本契约的派生物，不是新规则：
+
+| 收据字段 | 来源 | 校验 |
+|---|---|---|
+| `ruler.weights` / `driftDays` / `bands` | 第 4、5、6 节的权重、漂移阈值、分级带 | `digest` = `rl-` + 前 12 位 hex |
+| `items[].debt` | 第 5 节：命中权重和，夹在 0–100 | 离线重算必相等 |
+| `items[].certainty` | 第 6 节：`(applicable − unknown) / applicable` | 两位小数 |
+| `items[].grade` | 第 6 节：分级带 + 三条地板 | 离线重推必相等 |
+| `result.*` | 第 8 节项目级聚合（含 50% 覆盖地板） | 离线重算必相等 |
+| `receiptId` | `r-` + sha256(canonical body) 前 16 位 | 改一字节即失配 |
+
+- **离线约束**：`verify` 不得联网、不得读租户、不得调用模型；违反其一即视为契约破坏（`test/receipt.test.js` 只读文件本身）。
+- **未记录边的旧记录**：早于 `edges` 字段的扫描（如 `runs/real-audit-mobl-30.json`）在 `verify` 里会输出一条 warning，说明"可判性由 P2 判据 + 依据状态反推"，而不是静默通过。
+- **不证明什么**：收据证明"这份文件内部自洽且未被改过"，不证明"租户里真有那些记录"，也不构成签名（无服务端、无私钥）。详见 `docs/RECEIPT.md`。
