@@ -121,6 +121,12 @@ function render(receiptText, receipt, opts = {}) {
   button{font:inherit;font-size:14.5px;font-weight:600;padding:11px 20px;border-radius:8px;cursor:pointer;
     border:1px solid var(--line);background:#e8eef5;color:#0a0e13}
   button.ghost{background:transparent;color:var(--text)}
+  /* 原生 file 输入在各家浏览器里长得不一样，还会跟着浏览器语言变成"选择文件"——
+     一页英文里冒出一句中文按钮，等于把"这是个 demo"写在脸上。改用它自己的按钮样式。 */
+  .hidden-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .filepick{display:inline-block;font-size:14.5px;font-weight:600;padding:11px 20px;border-radius:8px;cursor:pointer;
+    border:1px solid var(--line);background:#e8eef5;color:#0a0e13}
+  .hidden-file:focus-visible + .filepick{outline:2px solid #3fb27f;outline-offset:2px}
   .fine{font-size:13px;color:var(--dim);margin:16px 0 0}
   footer{margin-top:56px;border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;gap:20px;font-size:13.5px;color:var(--dim)}
   footer .sp{flex:1}
@@ -165,7 +171,8 @@ ${itemRows}
   <h2>Check a receipt you were given</h2>
   <p class="lede sub">Any receipt this engine wrote can be checked here — another project, another day, another team. It loads into the box below and the verdict above is recomputed from it, in this tab. Nothing is uploaded anywhere: the file never leaves the browser.</p>
   <div class="row">
-    <input id="file" type="file" accept=".json,application/json" />
+    <input id="file" type="file" accept=".json,application/json" class="hidden-file" />
+    <label class="filepick" for="file">Choose a receipt (.json)</label>
     <span class="fine" id="file-status">Pick any <span class="mono">.json</span> receipt this engine wrote — or drop one anywhere on this page.</span>
   </div>
 
