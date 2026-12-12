@@ -134,7 +134,7 @@ Full contract, real output, and what a receipt does **not** prove: [`docs/RECEIP
 ## Run it (no Forge CLI, no site required)
 
 ```bash
-npm run verify       # 401 assertions, one line of output
+npm run verify       # 405 assertions, one line of output
 npm run seed:dry     # self-test for the seed grader (fictional samples)
 npm run preview      # renders preview/panel.html — open it in a browser
 npm run ui:build     # bundles the real Forge panel UI (esbuild)
@@ -172,7 +172,7 @@ verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 9/9  compact 10/10  contr
                    data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 4/4
                    hardening 11/11  hydrate-batch 8/8  ports 20/20  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
-                   |  total 401/401  => PASS
+                   |  total 405/405  => PASS
 bench  500 items × 3 lenses · 1500 scores · p50 117.9ms (min 84.8 / max 132.7, 7 rounds, budget 300ms) · aggregate 932KB → project payload 4KB (cap 200KB)
        issue payload max 3KB avg 2KB · single-score p95 0.10ms
 ```
@@ -203,7 +203,7 @@ src/
 ├─ agent/      Rovo agent prompt + the three action handlers (same contract as the panel)
 ├─ ui/         the Forge panel + project page (custom UI, bundled with esbuild)
 └─ fixtures/   KAN-3 drift · KAN-7 conflict · KAN-9 no mandate · KAN-11 all unknown · KAN-20 lens difference
-test/          401 assertions · 52 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
+test/          405 assertions · 53 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
 verify.js      one command for everything
 ```
 

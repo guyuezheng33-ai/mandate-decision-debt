@@ -25,6 +25,7 @@
     "docs:sync": "node tools/sync-counts.js",
     "docs:check": "node tools/sync-counts.js --check",
     "links": "node tools/site-links.js",
+    "devpost:claims": "node tools/devpost-claims.js",
     "check": "node tools/full-check.js",
     "submission": "node tools/submission-check.js",
     "matrix": "node tools/surface-matrix.js",
