@@ -185,7 +185,7 @@ verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 9/9  compact 10/10  contr
                    data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 4/4
                    hardening 11/11  hydrate-batch 8/8  ports 20/20  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
-                   |  total 412/413  => FAIL
+                   |  total 413/413  => PASS
 bench  500 items × 3 lenses · 1500 scores · p50 117.9ms (min 84.8 / max 132.7, 7 rounds, budget 300ms) · aggregate 932KB → project payload 4KB (cap 200KB)
        issue payload max 3KB avg 2KB · single-score p95 0.10ms
 ```

@@ -67,7 +67,7 @@
 | 事实 | 2026-12-12 实测值 |
 |---|---|
 | 仓库 | HEAD `5ee2b64` = `origin/master`，工作树 clean；CI run [48947792682](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/runs/48947792682) conclusion=**success** |
-| 断言与闸门 | `npm run build`（ui:build + verify）**412/413 PASS**；`npm run submission` **15/15 READY**（含 videoHost / gallery / installLink 全部 PASS，12-05 那两条 FAIL 已消） |
+| 断言与闸门 | `npm run build`（ui:build + verify）**413/413 PASS**；`npm run submission` **15/15 READY**（含 videoHost / gallery / installLink 全部 PASS，12-05 那两条 FAIL 已消） |
 | 部署 | production **6.30.0**（`forge deploy -e production`，站点报 Up to date）。相对 6.28.0 的三处改动：项目级等级新增 `partial`（不再拿 healthy 盖住"4/8 读不出来"）、`trace-drift.daysSinceChange` 改以调用时刻为观测点、`sources[].url` 不再为空 |
 | MCP 真机 | 第三方 MCP 客户端连 `https://mcp.atlassian.com/forge/c3df8fe6-…`：initialize 200 · tools/list 恰好 3 个只读工具 · tools/call 三个全部 200 且取回租户真实数据。实跑 payload 见 `docs/mcp-examples.md` 末节。站点侧开关 `Expose tools to MCP-compatible apps` 已 Enabled（Atlassian 默认关闭，评委要连就必须开） |
 | 项目页页脚 | `0 confirmed Decision debt · 4 scored · 4 unread · 4/8 countable · 4 unknown · 4 with a gap, certainty 32%` —— 与 Devpost 正文逐字一致；`healthy` 已从该位置消失（`grade: partial`） |
