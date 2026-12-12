@@ -131,3 +131,13 @@
 | 数字同步 | 410/410 · 53 套 → **413/413 · 54 套**；`tools/sync-counts.js` 回填 8 个文件（含 07 / STATUS / JUDGE-PACKET / AI-DISCLOSURE），`npm run proof` 重生成 `docs/verification.md`，`npm run docs:check` 全绿 |
 | 入口 | 落地页收据节终端块加 `$ python verify_receipt.py receipts/*.json` 与一行输出，并加一段英文说明；README 增 "A third implementation, in another language"；`docs/RECEIPT.md` 增同名一节；07 §4.4b 追加第三段（owner 粘贴，纯追加） |
 | 复跑 | `verify 413/413`、`npm run check` CLEAN 12/12、`npm run links` 18/18、`npm run devpost:claims` production 6.30.0 · 413 · all numbers agree；`python verify_receipt.py` 2/2 VERIFIED |
+
+### 2026-12-13（第四轮）— 粘贴面压到一次，页面输出改为逐字
+
+| 事实 | 实测值 |
+|---|---|
+| 提交面 | 07 §4.4b 原为四段（收据 / 浏览器 / 另一种语言 / MCP），现并成**一段**，末尾带一句 MCP；四段合一只为减少 owner 半夜粘贴漏段的风险 |
+| 粘贴文件 | `08_线上追加段_粘贴用.md` 重写为「两步 + 逐句可核对表 + 贴完自检」：第 1 步两处查找替换（6.28.0 → 6.30.0、旧断言数 → 413 / 54），第 2 步一段粘贴，第 3 步两条自检命令 |
+| 对照表逐条实测过 | 表里引用的输出不是凭记忆写的：`verify` 实打 `PASS  mobl-2026-11-28.json  MOBL · software …` + `debt 24 · grade watch · 29/30 scored · 1 unread`；`gate` 跨项目实打 `NOT COMPARABLE: …（MOBL vs KAFKA）` + `GATE FAIL  not comparable — nothing was subtracted`，exit 1 |
+| 落地页 | 终端块里 `verify` 的输出原是把三行拼成一行的缩写，现改为 CLI 真实输出三行（首行 / debt 行 / receipt id 行），与 `node tools/mandate-receipt.js verify` 逐字一致 |
+| 复跑 | `verify 413/413`、`npm run check` CLEAN 12/12、`npm run devpost:claims` all numbers agree；移动端 390 宽复查终端块不溢出 |
