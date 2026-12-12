@@ -112,7 +112,7 @@ npm run ci:release        # 上一条 + 上架检查 + 证据文件，一条命�
 
 面板跟系统深色主题走（`prefers-color-scheme`）。Jira 不会替 Forge iframe 反色，所以深色调色板是我们在 `src/ui/style.css` 里自己声明的一套，不是默认就有的。
 
-MCP 客户端实际拿到什么——三个工具的 schema、三次真实请求、三份由 fixture 端口跑出来的响应，以及刻意**不**暴露的东西——见 [`docs/mcp-examples.md`](docs/mcp-examples.md)。站点上注册的图查询必须满足的列契约（每条判据需要哪个字段、字段缺失时会发生什么）见 [`docs/registered-queries.md`](docs/registered-queries.md)。
+MCP 客户端实际拿到什么——三个工具的 schema、三次真实请求、三份由 fixture 端口跑出来的响应，以及刻意**不**暴露的东西——见 [`docs/mcp-examples.md`](docs/mcp-examples.md)；该页末尾是 2026-12-12 的实连检查：第三方 MCP 客户端连到 `one-atlas-ngpq.atlassian.net` 上已部署的应用，取回租户真实数据（`grade: partial`、`drifting: true, 19 days`）。站点上注册的图查询必须满足的列契约（每条判据需要哪个字段、字段缺失时会发生什么）见 [`docs/registered-queries.md`](docs/registered-queries.md)。
 
 上真站点之前只有一道闸：**`npm run seed`**。拿 21 条真实工作项填进 `seed/seed-sheet.csv`（判定器 JSON / CSV 都收），它告诉你这些判据在这个站点上到底有没有材料。三条以上是空的，该换的是内容，不是阈值。
 

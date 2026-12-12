@@ -138,7 +138,7 @@ npm run ci                # ui:build + manifest + verify + bench
 
 The panel follows the system colour scheme (`prefers-color-scheme`); Jira does not re-theme a Forge iframe for you, so the dark palette is declared in `src/ui/style.css` rather than assumed.
 
-What MCP clients actually receive — three tool schemas, three real requests, three responses produced by the fixture port, and what is deliberately **not** exposed — is in [`docs/mcp-examples.md`](docs/mcp-examples.md). The column contract the site's registered query has to satisfy (which field each criterion needs, and what happens when it is missing) is in [`docs/registered-queries.md`](docs/registered-queries.md).
+What MCP clients actually receive — three tool schemas, three real requests, three responses produced by the fixture port, and what is deliberately **not** exposed — is in [`docs/mcp-examples.md`](docs/mcp-examples.md); the same page ends with a 2026-12-12 live check, where a third-party MCP client is connected to the deployed app on `one-atlas-ngpq.atlassian.net` and gets real tenant payloads back (`grade: partial`, `drifting: true, 19 days`). The column contract the site's registered query has to satisfy (which field each criterion needs, and what happens when it is missing) is in [`docs/registered-queries.md`](docs/registered-queries.md).
 
 Before this goes on a real site there is one gate: **`npm run seed`**. Load 21 real work items into `seed/seed-sheet.csv` (the grader accepts JSON or CSV), and it tells you whether the criteria have material on that site. If three or more criteria are empty, what must change is the content, not the thresholds.
 
