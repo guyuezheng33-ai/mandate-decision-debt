@@ -95,6 +95,10 @@
     .install{padding:26px}
     .wrap{padding:0 20px 72px}
   }
+    details.mcp{margin-top:16px;border-top:1px solid #e3ddd2;padding-top:14px}
+    details.mcp>summary{cursor:pointer;font-size:15px;color:#1d1b18}
+    details.mcp>summary::marker{color:#a09a8d}
+    details.mcp .steps{margin-top:12px}
 </style>
 </head>
 <body>
@@ -182,6 +186,15 @@
     <p class="guarantee">Read-only. Deterministic. No model in the path — every number comes from a rule you can read in the source.</p>
     <p class="fine">The same three tools are also exposed over Atlassian's MCP endpoint, so a Rovo agent or an IDE client can ask the same question the panel asks. On the deployed app a third-party MCP client got the live payloads back on 12 December 2026 — three tools, all read-only, nothing writable: <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/docs/mcp-examples.md">the transcript is in the repo</a>.</p>
     <p class="fine">Why the install screen asks for a second, Graph permission: the review trace is a Teamwork Graph user edge (<span class="mono">read:graph:user:atlassian</span>), and without that scope the trace is invisible and the item is scored <span class="mono">unknown</span> instead of guessed. The scope is used, and only there.</p>
+    <details class="mcp">
+      <summary><b>Judging the MCP bonus? Three steps, no extra install.</b></summary>
+      <ol class="steps">
+        <li>Install from the link above, then in Atlassian Administration open this app and turn on <b>Expose tools</b>. That switch is what publishes the app's tools to Rovo; without it the endpoint answers but lists nothing.</li>
+        <li>Point a client at <span class="mono">https://mcp.atlassian.com/forge/c3df8fe6-3626-4829-9025-47d55b1bde54</span> with the header <span class="mono">Mcp-Protocol-Version: 2025-06-18</span>. <span class="mono">tools/list</span> returns three: <span class="mono">get-issue-provenance</span>, <span class="mono">list-context-debt</span>, <span class="mono">trace-drift</span>.</li>
+        <li>Ask <span class="mono">list-context-debt</span> for a project key. The answer is the same object the panel renders — same grades, same counts, same <span class="mono">unknown</span>s — so an agent and a human cannot be reading two different truths.</li>
+      </ol>
+      <p class="fine">All three tools are read-only by construction: the app holds three <span class="mono">read:</span> scopes and no write scope, so there is no MCP call that can change your project. The captured <span class="mono">tools/list</span> schema and a live response are in <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/docs/mcp-examples.md">docs/mcp-examples.md</a>.</p>
+    </details>
   </section>
 
   <section>
