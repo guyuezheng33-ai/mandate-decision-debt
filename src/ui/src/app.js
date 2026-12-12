@@ -686,13 +686,28 @@ function render() {
     a.addEventListener('click', (ev) => {
       const url = a.getAttribute('href') || '';
       if (!url) return;
+      // 这里不能带 'noopener'：带了 window.open 一律返回 null，于是永远判不出成功，
+      // 只能退到原生 target=_blank（而 iframe 的 sandbox 常常把它也拦掉）。
       let opened = null;
       try {
-        opened = window.open(url, '_blank', 'noopener');
+        opened = window.open(url, '_blank');
       } catch {
         opened = null;
       }
-      if (opened) ev.preventDefault();
+      if (opened) {
+        opened.opener = null;
+        ev.preventDefault();
+        return;
+      }
+      // 开不出窗口时不要静默：原生 target=_blank 会再试一次，万一也被拦，
+      // 至少当场告诉人怎么打开，而不是点了没反应。
+      const hint = document.createElement('span');
+      hint.style.cssText = 'margin-left:8px;font-size:12px;color:#9aa4b2;';
+      hint.textContent = lang === 'zh' ? '按 Ctrl 点开' : 'Ctrl+click to open';
+      a.insertAdjacentElement('afterend', hint);
+      setTimeout(() => {
+        if (hint.parentNode) hint.parentNode.removeChild(hint);
+      }, 8000);
     });
   }
 }
