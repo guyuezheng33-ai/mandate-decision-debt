@@ -1,4 +1,4 @@
-import { invoke, view, router } from '@forge/bridge';
+import { invoke, view } from '@forge/bridge';
 import { safeUrl } from '../../io/safe';
 import { canonicalRecordUrl } from '../../io/record-link';
 import { gradeWordFor } from '../../engine/statline';
@@ -676,42 +676,27 @@ function render() {
       }
     };
   }
-  // 外链（工作项 key、依据页、Jira 历史）在 iframe 里点 target=_blank 有时会被吞掉：
-  // 走一次 bridge 的 router.open，再退 window.open，最后才是原地跳。
+  // 外链（工作项 key、依据页、Jira 历史）在 iframe 里点 target=_blank 有时会被吞掉，
+  // 所以要自己开一次窗。但只有真开出来时才拦默认行为：开不出来还拦，点击就彻底静默了
+  // ——线上实测过，RECORDED IN 点了没反应，因为 window.open 被 sandbox 拦、router.open
+  // 在 @forge/bridge 里不存在、location.assign 又被 iframe 的顶级跳转限制挡住。
   const exts = root().querySelectorAll('a[data-ext]');
   for (let i = 0; i < exts.length; i += 1) {
     const a = exts[i];
     a.addEventListener('click', (ev) => {
-      ev.preventDefault();
-      openExternal(a.getAttribute('href') || '');
+      const url = a.getAttribute('href') || '';
+      if (!url) return;
+      let opened = null;
+      try {
+        opened = window.open(url, '_blank', 'noopener');
+      } catch {
+        opened = null;
+      }
+      if (opened) ev.preventDefault();
     });
   }
 }
 
-async function openExternal(url) {
-  if (!url) return;
-  // 先同步开窗：还在点击手势里，浏览器才允许弹新标签。
-  try {
-    const w = window.open(url, '_blank', 'noopener');
-    if (w) return;
-  } catch {
-    /* 往下退 */
-  }
-  // 手势已丢或 iframe sandbox 拦了弹窗：交给 bridge，让宿主去开。
-  try {
-    if (router && typeof router.open === 'function') {
-      await router.open(url);
-      return;
-    }
-  } catch {
-    /* 往下退 */
-  }
-  try {
-    window.location.assign(url);
-  } catch {
-    /* 实在开不了就保持不动，不假装成功 */
-  }
-}
 
 // 剪贴板写入：先走选区 + execCommand（iframe 里最稳），再退 Clipboard API。
 // 任何一步没确认落进剪贴板，都返回 false —— 按钮不许乐观显示成功。
