@@ -54,7 +54,10 @@ function siteRequestedInWords() {
 }
 
 // 提交稿在仓库外（owner 的 07 稿）。有就读、没有就跳过——但绝不假装读过。
-const SUBMISSION = 'D:\\桌面\\Codegeist 2026\\07_Devpost提交稿.md';
+// 路径不写死本机绝对路径：可用 MANDATE_SUBMISSION_MD 覆盖，默认取仓库上一级。
+const SUBMISSION = process.env.MANDATE_SUBMISSION_MD
+  ? path.resolve(process.env.MANDATE_SUBMISSION_MD)
+  : path.join(ROOT, '..', '07_Devpost提交稿.md');
 
 test('落地页的两处数字与常量一致（数字写法 + 英文写法都查）', () => {
   assert.equal(siteRequested(), PROJECT_SCAN_REQUEST, '落地页 "N work items" 与常量不一致');

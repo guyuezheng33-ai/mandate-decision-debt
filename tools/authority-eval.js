@@ -205,7 +205,7 @@ function readAsOf() {
 function main() {
   const seedPath = path.join(INBOX, 'site', 'seed-21.csv');
   if (!fs.existsSync(seedPath)) {
-    console.error(`找不到评估样本：${seedPath}`);
+    console.error(`seed not found: ${seedPath} (pass the inbox as argv[2])`);
     process.exit(1);
   }
   log('evaluation.start', { seedPath });
@@ -242,7 +242,8 @@ function main() {
     as_of: readAsOf(),
     caveat: 'human_label 是生成器同源标签，不是真人校准；本评估只证明管道自洽，不证明判断正确。',
     input: {
-      path: seedPath,
+      // 相对 inbox 记录，避免把本机绝对路径写进公开仓库。
+      path: path.relative(INBOX, seedPath).split(path.sep).join('/'),
       rows: rows.length,
       positives: rows.filter(truthOf).length,
       negatives: rows.filter((r) => !truthOf(r)).length,
@@ -362,7 +363,7 @@ function main() {
     '## 5. 复现',
     '',
     '```powershell',
-    'cd "D:\\桌面\\Codegeist 2026\\decision-debt"',
+    'cd decision-debt',
     'npm run eval',
     '```',
     '',

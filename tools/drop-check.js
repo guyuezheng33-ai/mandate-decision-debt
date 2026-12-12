@@ -5,7 +5,12 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME = process.env.CHROME_PATH
+  || [process.env.ProgramFiles, process.env['ProgramFiles(x86)']]
+    .filter(Boolean)
+    .map((p) => path.join(p, 'Google', 'Chrome', 'Application', 'chrome.exe'))
+    .find((p) => fs.existsSync(p))
+  || 'chrome';
 const BASE = 'https://guyuezheng33-ai.github.io/mandate-decision-debt/';
 const port = 9800 + Math.floor(Math.random() * 100);
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'cdp-drop-'));

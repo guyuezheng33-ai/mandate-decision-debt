@@ -7,7 +7,7 @@
  * token 来源（按序）：
  *   1. 环境变量 JIRA_TOKEN
  *   2. JIRA_TOKEN_FILE 指向的文件
- *   3. 仓库上两级目录的 API.txt（本机约定：D:\桌面\API.txt 第 9 行 `AtlassianAPI<token>`）
+ *   3. API.txt two directories above the repo (owner-local convention: line 9, `AtlassianAPI<token>`)
  * 三者皆无 → 结构化报错退出码 2，绝不静默退回 fixture。
  *
  * 反例守卫：MODE 被改成 fixture 时本入口拒绝运行（live 可复现性不许被偷换）。
@@ -43,7 +43,7 @@ async function main() {
   }
   const token = readToken();
   if (!token) {
-    console.error('matrix:live 需要 JIRA_TOKEN（或 JIRA_TOKEN_FILE / D:\\桌面\\API.txt 第 9 行 AtlassianAPI<token>）');
+    console.error('matrix:live needs JIRA_TOKEN (or JIRA_TOKEN_FILE, or API.txt two levels above the repo: line 9, AtlassianAPI<token>)');
     process.exit(2);
   }
   process.env.JIRA_TOKEN = token;

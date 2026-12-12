@@ -133,7 +133,7 @@ function main() {
 
   const report = {
     schema: 'mandate/incremental-eval@1',
-    cache: CACHE,
+    cache: path.basename(CACHE),
     key: 'issue_key',
     watermark_column: 'updated',
     first_run: { rows: rows.length, processed: first.processed, reused: first.reused },

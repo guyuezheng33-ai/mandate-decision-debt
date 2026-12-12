@@ -6,7 +6,7 @@ SILENT = os.path.join(ROOT, 'handover-pack-80s-silent.mp4')
 OUT = os.path.join(ROOT, 'handover-pack-80s.mp4')
 TIM = os.path.join(ROOT, 'timing.json')
 VO = os.path.join(ROOT, 'vo3')
-FF = r'C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v9.0.2.exe'
+FF = os.environ.get('FFMPEG') or 'ffmpeg'  # set FFMPEG to a full path if ffmpeg is not on PATH
 
 t = json.load(open(TIM))
 offs, vos = t['offsets'], t['vo']

@@ -57,7 +57,7 @@ P2 反事实：把每条命中 P2 的决策页更新时间移到执行开始前�
 ## 5. 复现
 
 ```powershell
-cd "D:\桌面\Codegeist 2026\decision-debt"
+cd decision-debt
 npm run eval
 ```
 

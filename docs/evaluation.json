@@ -3,7 +3,7 @@
   "as_of": "2026-11-20",
   "caveat": "human_label 是生成器同源标签，不是真人校准；本评估只证明管道自洽，不证明判断正确。",
   "input": {
-    "path": "D:\\桌面\\Codegeist 2026\\data-inbox\\site\\seed-21.csv",
+    "path": "site/seed-21.csv",
     "rows": 21,
     "positives": 17,
     "negatives": 4,

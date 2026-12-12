@@ -1,6 +1,6 @@
 {
   "schema": "mandate/incremental-eval@1",
-  "cache": "C:\\Users\\Admin\\AppData\\Local\\Temp\\mandate-eval-cache.json",
+  "cache": "mandate-eval-cache.json",
   "key": "issue_key",
   "watermark_column": "updated",
   "first_run": {

@@ -11,7 +11,13 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+// Chrome 位置：优先 CHROME_PATH，其次按标准安装目录找，最后退回 PATH 里的 chrome。
+const CHROME = process.env.CHROME_PATH
+  || [process.env.ProgramFiles, process.env['ProgramFiles(x86)']]
+    .filter(Boolean)
+    .map((p) => path.join(p, 'Google', 'Chrome', 'Application', 'chrome.exe'))
+    .find((p) => fs.existsSync(p))
+  || 'chrome';
 
 function arg(name, dflt) {
   const i = process.argv.indexOf(`--${name}`);

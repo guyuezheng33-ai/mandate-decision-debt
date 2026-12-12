@@ -5,7 +5,7 @@
  *
  * 用法：
  *   node tools/mandate_probe.js
- *   node tools/mandate_probe.js --inbox "D:\桌面\Codegeist 2026\data-inbox" --out "D:\桌面\Codegeist 2026\outputs\mandate\probe.json"
+ *   node tools/mandate_probe.js --inbox "../data-inbox" --out "outputs/mandate/probe.json"
  *
  * 它回答四个问题：
  *   1. manifest 里的 sha256 与实际文件是否一致（数据包有没有被改过）；

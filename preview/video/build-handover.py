@@ -11,7 +11,7 @@ W, H, FPS = B.W, B.H, B.FPS
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PREV = os.path.dirname(ROOT)
 OUT = os.path.join(ROOT, 'handover-pack-80s.mp4')
-FF = r'C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v9.0.2.exe'
+FF = os.environ.get('FFMPEG') or 'ffmpeg'  # set FFMPEG to a full path if ffmpeg is not on PATH
 
 CARD_W = 1460
 TOP_Y = 92
