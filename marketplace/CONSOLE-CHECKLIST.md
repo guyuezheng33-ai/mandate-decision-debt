@@ -1,5 +1,9 @@
 # Marketplace Console 送审操作单（A3，倒排 12/05）
 
+> **2026-12-12 状态（先读这段）**：本单是 owner 在 Console 里点击的操作记录，不是评审材料；当前事实以 `docs/STATUS.md` 的 12-12 复核段为准。两处已过期，读下文时请替换：
+> 1. 断言数不是下表写的固定值，以 `docs/verification.md` 当前输出为准（`node verify.js` 现跑 369/369）。
+> 2. 下文 D 节写于 12-05，当时 Devpost 的 Try it out 指向 Marketplace。现在它指向公开说明页，安装走签名链接（私有副本，app id 以该链接为准），所以**评委装到的不由 Marketplace 在审版本决定**；Marketplace 仍在审（listing 1796581168 / ECOHELP-192128），送审版本 6.14.0，一旦上架需立刻把 6.30.0 推成可发布版本覆盖。D 节保留为当时的判断记录。
+
 口径：**工程侧前置已备齐（2026-12-01 核实）**；本单只列你本人在 Atlassian Partner Portal / Developer Console 里要做的点击与粘贴。
 文案原文、scope 说明、P&S 问答全部在 `listing.md`，本单只做字段映射。
 
@@ -7,7 +11,7 @@
 
 | 前置项 | 状态 | 出处 |
 |---|---|---|
-| 单元/引擎回归 | 292/292 PASS、`npm test` 292 pass / 0 fail，以 `docs/verification.md` 为准 | 2026-12-05 复跑 |
+| 单元/引擎回归 | `npm test` 全过，以 `docs/verification.md` 为准 | 2026-12-12 复跑 |
 | 远端 CI | master HEAD 与 CI 结论见 `docs/STATUS.md` GitHub 行；CI conclusion=**success** | GitHub Actions |
 | 上架工程自检 | `npm run marketplace` **9/9 READY**（无外部调用 / 不持久化 / 无写权限 / graph scope 在用 / 四入口在位 / 包内只有运行时文件） | `marketplace/check.js` |
 | 隐私政策 / 条款 / 安装说明 | 三个 telegra.ph URL 匿名 GET 均 **200** | `privacy-policy.md` / `terms-of-service.md` |
