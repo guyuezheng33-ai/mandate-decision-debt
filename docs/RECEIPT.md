@@ -107,7 +107,7 @@ The second block is the one that matters. If an attacker knows the hash function
 Two consequences we accept, because the alternative is a number nobody can check:
 
 1. A receipt with 30 unreadable items verifies perfectly and scores 0. Verifying integrity is not verifying good news.
-2. The hash is not a signature, so a determined forger can rebuild a self-consistent receipt from invented criteria. The defence is not cryptography — it is that the receipt carries the raw criteria, so a reader can ask *"where did this `hit` come from?"* and go look. In the app, that question lands on an issue key and a URL.
+2. The hash is not a signature, so a determined forger can rebuild a self-consistent receipt from invented criteria — including by marking items unreadable, which depresses the score instead of inflating it. The defence is not cryptography — it is that the receipt carries the raw criteria and the issue key, so a reader can ask *"where did this `hit` come from?"* and go look. A receipt that scores nothing also says so out loud: `verify` prints `0 条计入：这张收据只证明"什么也没读到"，不构成任何关于项目的结论`.
 
 ## Why the gate is the part that changes behaviour
 
@@ -126,5 +126,5 @@ That is the same shape as a test suite: the first run tells you where you are, e
 - `tools/mandate-receipt.js` — `build` / `verify` / `gate`
 - `tools/receipt-check.js` — verify every file in `receipts/` (CI step)
 - `tools/receipt-tamper-demo.js` — the 11-edit demo above
-- `test/receipt.test.js` — 12 assertions, including "re-sealed forgeries are still caught by arithmetic"
+- `test/receipt.test.js` — 13 assertions, including "re-sealed forgeries are still caught by arithmetic" and "a receipt that scored nothing says so"
 - `receipts/*.json` — two real receipts, both dated, both verifiable

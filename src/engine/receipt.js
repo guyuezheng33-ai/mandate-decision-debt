@@ -154,6 +154,10 @@ function verifyReceipt(receipt) {
   if (legacyCount) {
     warnings.push(`${legacyCount}/${items.length} 条没有记录边的可见性，可判性由 P2 判据 + 依据状态反推（早期收据）`);
   }
+  const scoredCount = items.filter((it) => it.grade !== 'unknown').length;
+  if (items.length && scoredCount === 0) {
+    warnings.push('0 条计入：这张收据只证明"什么也没读到"，不构成任何关于项目的结论');
+  }
   const counted = items.filter((it) => it.grade !== 'unknown');
   const unknown = items.length - counted.length;
   const enough = items.length > 0 && counted.length / items.length >= 0.5;

@@ -78,6 +78,14 @@ test('仓库里两张真实收据都能离线验过（MOBL 30 条 / KAFKA 30 条
   }
 });
 
+test('一条都计入的收据会明说"它只证明什么也没读到"', () => {
+  const file = path.join(root, 'receipts', 'kafka-2026-11-28.json');
+  if (!fs.existsSync(file)) return;
+  const v = verifyReceipt(JSON.parse(fs.readFileSync(file, 'utf8')));
+  assert.equal(v.summary.counted, 0);
+  assert.match(v.warnings.join(' '), /0 条计入/);
+});
+
 test('改一个字节就报错：改等级、改分数、改 id、删条目都会被哈希抓到', () => {
   const origin = buildReceipt(project(), soft, { at: '2026-12-12T00:00:00.000Z' });
   const mutations = [
