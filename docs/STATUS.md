@@ -73,7 +73,7 @@
 | 项目页页脚 | `0 confirmed Decision debt · 4 scored · 4 unread · 4/8 countable · 4 unknown · 4 with a gap, certainty 32%` —— 与 Devpost 正文逐字一致；`healthy` 已从该位置消失（`grade: partial`） |
 | 漂移实跑 | MOBL-57：`decidedAt 2026-11-23`、`inProgressSince 2026-10-01`、`observedAt 2026-12-12` → `daysSinceChange 19 ≥ 14`、`drifting: true`。这是第一份"日期门现算"之外的 live 结果 |
 | 演示片 | YouTube public `https://www.youtube.com/watch?v=12XCL4taGro`（1:07，2,939,610 B）；成片镜头 0:20 录于 6.25 构建，页脚帧与 6.30 现值不同，已在 `docs/VIDEO-CUT.md` 该行注明 |
-| Devpost | 已提交（项目页 https://devpost.com/software/mandate-eyszib）。**已知偏差**：正文写 "A Forge app in production (6.28.0)"，线上已 6.33.0（断言 423 · 56 套），待 owner 在编辑页改这两处数字并粘贴 `08` 的一段 |
+| Devpost | 已提交（项目页 https://devpost.com/software/mandate-eyszib）。**已知偏差**：正文写 "A Forge app in production (6.28.0)"，线上已 6.34.0（断言 424 · 56 套），待 owner 在编辑页改这两处数字并粘贴 `08` 的一段 |
 | Marketplace | 仍在审（listing 1796581168 / ECOHELP-192128）；送审版本 6.14.0，若获批上架的是旧构建，需立刻切 6.34.0 |
 | 仍缺 | 真人 pilot 0 次（Impact 唯一硬缺口）；gallery 01–04 为 v2 之前布局（重拍受站点会话隔离限制，需 owner 登录后截） |
 

@@ -1,5 +1,7 @@
 # GALLERY · five live captures across two tenants, no fixture
 
+> 两份别混：**GitHub 里引用的 live 证据**就是下面这五张（README 指向它们）；**往 Devpost 上传的那一组**是 2026-12-12 新拍的 `docs/gallery-1212/README.md`（g1–g5，替换 11 月旧图）。本文件不描述上传顺序。
+
 Rows 01–04 are captured from the live Jira tenant `one-atlas-ngpq.atlassian.net` (project MOBL),
 2026-11-24 / 2026-11-28. Row 05 is a second clean tenant `guyuezheng33.atlassian.net` (project KAN),
 captured 2026-12-01 to verify the app installs and renders a receipt on a fresh site. Every gallery
