@@ -81,3 +81,20 @@ test('两张收据页把判决静态渲染出来，且与 CLI 同一句', () => 
     assert.match(html, /function releaseCall\(sm\)/, `${rel} must re-derive the call in the tab`);
   }
 });
+
+/**
+ * 判决不只在命令行和收据页——评委第一眼看的是 Jira 里的项目页。
+ * 如果那里还在印一个分数而没有一句话，这个产品在评委眼里就只是个小检查器。
+ */
+test('Jira 项目页顶部也印同一句判决（同一个函数，不是另写一份）', () => {
+  const app = fs.readFileSync(path.join(ROOT, 'src', 'ui', 'src', 'app.js'), 'utf8');
+  assert.match(app, /from '\.\.\/\.\.\/engine\/release-call'/, 'app.js 没 import release-call');
+  assert.match(app, /releaseLine\(v\)/, 'app.js 没调用 releaseLine');
+  assert.match(app, /class="callband call-\$\{tone\}"/, 'app.js 没渲染 callband');
+  // 判决是项目级的：单条面板不该出现一句"能不能发"。
+  assert.match(app, /if \(!d \|\| !isProject\) return '';/, 'callband 必须只在项目页渲染');
+  const css = fs.readFileSync(path.join(ROOT, 'src', 'ui', 'style.css'), 'utf8');
+  assert.match(css, /\.callband\{/, 'style.css 没定义 .callband');
+  const copy = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'ui', 'src', 'copy.json'), 'utf8'));
+  assert.ok(copy.en.releaseCallLabel && copy.zh.releaseCallLabel, '两种语言都要有 releaseCallLabel');
+});

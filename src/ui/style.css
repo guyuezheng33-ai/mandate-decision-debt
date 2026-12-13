@@ -44,6 +44,19 @@ body{
 h1{font-size:14px;line-height:1.35;font-weight:600;margin:0;min-width:0;overflow-wrap:anywhere}
 .sub{color:var(--sub);font-size:12px;margin:2px 0 10px}
 
+/* ---------- release call band（项目页第一眼） ---------- */
+.callband{
+  --tone:var(--sub); --tone-bg:var(--panel);
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;
+  margin:0 0 10px;padding:7px 10px;border-radius:4px;
+  border:1px solid var(--line);border-left:4px solid var(--tone);background:var(--tone-bg);
+}
+.callband.call-ok{--tone:var(--ok);--tone-bg:var(--ok-bg)}
+.callband.call-med{--tone:var(--med);--tone-bg:var(--med-bg)}
+.callband.call-high{--tone:var(--high);--tone-bg:var(--hi-bg)}
+.callk{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--tone);white-space:nowrap}
+.callv{font-size:12px;line-height:1.4;font-weight:700;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+
 /* ---------- authority receipt ---------- */
 .receipt{
   --tone:var(--sub); --tone-bg:var(--panel);

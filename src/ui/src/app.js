@@ -2,6 +2,7 @@ import { invoke, view } from '@forge/bridge';
 import { safeUrl } from '../../io/safe';
 import { canonicalRecordUrl } from '../../io/record-link';
 import { gradeWordFor } from '../../engine/statline';
+import { releaseCall, releaseLine } from '../../engine/release-call';
 import { PROJECT_SCAN_REQUEST } from '../../io/scan-budget';
 import { packText } from '../../engine/handover';
 
@@ -377,6 +378,28 @@ function coverageLine(d) {
   return bits.join(' · ');
 }
 
+/* 项目页的第一眼要回答「这批东西能不能发」，不是「这个项目有几条债」。
+   规则来自 engine/release-call.js，与 CLI verdict、收据页、手交包首行同一份实现，
+   所以界面上这句话和命令行里那句话逐字相同，改一位数三处一起变。 */
+function callBand(d, isProject) {
+  if (!d || !isProject) return '';
+  const v = releaseCall({
+    debt: d.debt,
+    grade: d.grade,
+    countedCount: d.countedCount,
+    itemCount: d.itemCount
+  });
+  if (!v) return '';
+  // 项目页一次只读一页（REST 上限 8 条）：这时候 NO CALL 的原因有一半是"这页不是全部"，
+  // 不说出来就成了"这个项目判不出来"。所以把切片本身一起印在这一行里。
+  const slice = d.scan && (d.scan.capped || d.scan.hasMore) ? ` · ${t().scanMore}` : '';
+  const tone = v.call === 'SHIP' ? 'ok' : v.call === 'BLOCK' ? 'high' : 'med';
+  return `<div class="callband call-${tone}" role="status">
+    <span class="callk">${esc(t().releaseCallLabel)}</span>
+    <strong class="callv">${esc(releaseLine(v) + slice)}</strong>
+  </div>`;
+}
+
 function header(d, isProject) {
   const key = isProject ? (d && d.projectKey) || projectKey || 'preview' : (d && d.issueKey) || issueKey || 'preview';
   const summary = d && d.summary ? d.summary : '';
@@ -618,7 +641,7 @@ function render() {
     : isProject
       ? projectRows(d) + projectLegend(d)
       : issueBody(d);
-  root().innerHTML = `${header(d, isProject)}${body}${footer(d, isProject)}`;
+  root().innerHTML = `${header(d, isProject)}${callBand(d, isProject)}${body}${footer(d, isProject)}`;
 
   const sel = root().querySelector('[data-lens]');
   if (sel) {
