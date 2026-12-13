@@ -161,6 +161,15 @@ async function main() {
     generatedAt: new Date().toISOString(),
     site: BASE,
     project: PROJECT,
+    // 匿名跑批必须自己声明是匿名的，并且说清"不是客户、不是影响证据"。
+    // 这两个字段是产物的一部分，不是注释：docs/THIRD-PARTY.md 与
+    // test/third-party-table.test.js 都会读它们，缺了就当证据污染。
+    ...(ANON
+      ? {
+          anonymous: true,
+          note: `Public read-only Jira we do not own or work with. Not a customer, not impact evidence: all ${rows.length} items come back UNVERIFIABLE because this project has no records in the form Mandate reads. Included to show the engine refuses to invent a verdict on an unfamiliar site.`,
+        }
+      : {}),
     sample: { requested: LIMIT, fetched: rows.length },
     counts,
     aggregate: agg,

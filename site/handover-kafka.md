@@ -1,5 +1,7 @@
 # Handover pack ·
 
+NO CALL  0/30 scored — nothing was scored
+
 This page shows 30 of 30 items
 
 ## Release sheet (5/9)

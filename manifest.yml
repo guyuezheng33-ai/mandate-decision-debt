@@ -126,9 +126,11 @@ modules:
     - key: mandate-context-auditor
       name: Context Auditor
       description: Answers "which decision does this work rest on, and does it still
-        hold today" — and returns one action a named owner can take.
+        hold today" — and returns one action a named owner can take, or the release
+        call — SHIP, BLOCK, or NO CALL.
       prompt: resource:prompt;prompt.md
       conversationStarters:
+        - Can we ship this release — what would we be shipping on?
         - Which work in this project is resting on evidence that needs
           re-confirmation?
         - Why is KAN-3 flagged?

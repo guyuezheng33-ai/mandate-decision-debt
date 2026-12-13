@@ -273,6 +273,9 @@ function gate(delta, limits = {}) {
   return { ok: failures.length === 0, failures, limits: { maxNew, maxWorse } };
 }
 
+// 判决的逻辑放在 release-call.js（无依赖，界面 bundle 也能用），这里只做转出。
+const { releaseCall, releaseLine } = require('./release-call');
+
 module.exports = {
   SCHEMA,
   BANDS,
@@ -282,5 +285,7 @@ module.exports = {
   verifyReceipt,
   deltaOf,
   gate,
+  releaseCall,
+  releaseLine,
   sha256,
 };

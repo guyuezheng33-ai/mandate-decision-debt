@@ -1,5 +1,7 @@
 'use strict';
 
+const { releaseCall, releaseLine } = require('./release-call');
+
 /**
  * 接手包的三栏：pick / ask / file / unsorted。
  *
@@ -97,6 +99,12 @@ function packText(view, L = {}) {
   const out = [];
   out.push(`# ${say('title', 'Handover pack')} · ${v.projectKey || ''}`.trim());
   out.push('');
+  // 第一行就是结论：这份包到底在说"可以发"还是"先别发"。
+  // 它是项目汇总的纯函数，所以面板、导出纸、收据页说的是同一句话。
+  if (v.countedCount != null) {
+    out.push(releaseLine(releaseCall(v)));
+    out.push('');
+  }
   out.push(say('scope', 'Page shows {n} of {m}', { n: shown, m: total }));
   // 页上写着「只扫了 8 条 / 请求 25 条」，导出件里必须同样写着。
   // 不然拿走这张纸的人只看到 "8 of 8 items"，会把一页当成整个项目——

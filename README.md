@@ -141,6 +141,19 @@ It must print the same `receiptId` as the JS engine, byte for byte. `test/python
 
 Full contract, real output, and what a receipt does **not** prove: [`docs/RECEIPT.md`](docs/RECEIPT.md).
 
+### The receipt reduces to one line: the release call
+
+A receipt says what is true; a delivery lead needs to know what to do at 11pm. So the receipt folds into a single line:
+
+```bash
+node tools/mandate-receipt.js verdict receipts/mobl-2026-11-28.json
+# SHIP  debt 24 · watch · 29/30 scored  MOBL · r-49553646aa00b4b9
+node tools/mandate-receipt.js verdict receipts/kafka-2026-11-28.json
+# NO CALL  0/30 scored — nothing was scored  KAFKA · r-0bf58e7af2e176fb
+```
+
+`SHIP` / `BLOCK` / `NO CALL` is a pure function of the receipt: nothing scored → `NO CALL`; fewer than half the items scored → `NO CALL`; grade `partial` (a lower bound) → `NO CALL`; `at_risk` or `critical` → `BLOCK`; otherwise `SHIP` with the debt still printed. It is not stored in the receipt and not hashed, so any old receipt can be called again. Exit codes `0 / 1 / 3` make it usable as a release gate, the Python implementation prints the same line, both receipt pages render it (and recompute it in the tab, so a tampered file cannot keep a green call), and the handover pack opens with it. Rules and rationale: [`docs/RECEIPT.md`](docs/RECEIPT.md#the-release-call-one-line-four-rules).
+
 ---
 
 ## Run it (no Forge CLI, no site required)
@@ -148,6 +161,7 @@ Full contract, real output, and what a receipt does **not** prove: [`docs/RECEIP
 ```bash
 npm run verify       # 413 assertions, one line of output
 python verify_receipt.py receipts/*.json   # the same receipts, re-derived without Node
+node tools/mandate-receipt.js verdict receipts/mobl-2026-11-28.json   # the release call, one line
 npm run seed:dry     # self-test for the seed grader (fictional samples)
 npm run preview      # renders preview/panel.html — open it in a browser
 npm run ui:build     # bundles the real Forge panel UI (esbuild)

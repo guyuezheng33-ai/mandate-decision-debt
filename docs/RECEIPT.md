@@ -109,6 +109,41 @@ Two consequences we accept, because the alternative is a number nobody can check
 1. A receipt with 30 unreadable items verifies perfectly and scores 0. Verifying integrity is not verifying good news.
 2. The hash is not a signature, so a determined forger can rebuild a self-consistent receipt from invented criteria — including by marking items unreadable, which depresses the score instead of inflating it. The defence is not cryptography — it is that the receipt carries the raw criteria and the issue key, so a reader can ask *"where did this `hit` come from?"* and go look. A receipt that scores nothing also says so out loud: `verify` prints `zero items scored: this receipt proves only that nothing could be read, so it supports no conclusion about the project`.
 
+## The release call: one line, four rules
+
+A receipt answers "is this file self-consistent, and what does it say". It does not answer the
+question a delivery lead actually asks at 11pm: **can we ship this build.** So the receipt reduces
+to one line:
+
+```
+$ node tools/mandate-receipt.js verdict receipts/mobl-2026-11-28.json
+SHIP  debt 24 · watch · 29/30 scored  MOBL · r-49553646aa00b4b9
+
+$ node tools/mandate-receipt.js verdict receipts/kafka-2026-11-28.json
+NO CALL  0/30 scored — nothing was scored  KAFKA · r-0bf58e7af2e176fb
+```
+
+The call is a **pure function of the receipt**, checked in this order:
+
+| Condition | Call |
+|---|---|
+| `debt` is `null`, or nothing was scored | `NO CALL` |
+| fewer than half the items could be scored | `NO CALL` |
+| the grade is `partial` (a lower bound, not a grade) | `NO CALL` |
+| grade `at_risk` or `critical` | `BLOCK` |
+| anything else | `SHIP`, with the debt still printed |
+
+Three properties matter more than the wording:
+
+1. **It is not stored in the receipt and not hashed.** Any receipt written before this feature existed can be called again, and no old receipt has to be rebuilt to gain a call.
+2. **It is not a second opinion.** `SHIP` with debt 24 is not "fine" — it is "the debt is inside the band, and here is the number". A call that hides the debt would be worse than no call.
+3. **`NO CALL` is a result, not an error.** Half a page cannot certify a whole release, so the tool refuses to say `SHIP` on half a page — the same discipline that produces `unknown` instead of a guessed `missing`.
+
+Exit codes make it usable as a gate: `SHIP` → 0, `BLOCK` → 1, `NO CALL` → 3. The same string is
+printed by `verify_receipt.py` (`call  SHIP  debt 24 · watch · 29/30 scored`), rendered at the top of
+both receipt pages — recomputed in the tab, so a tampered file cannot keep a green call — and opens
+the release sheet in the handover pack.
+
 ## Why the gate is the part that changes behaviour
 
 A one-off audit is a screenshot. A receipt per handover is a series:

@@ -14,10 +14,11 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 | **三种判定** | 有记录且现行 / 无记录（`NO RECORD`）/ 不可判（`UNVERIFIABLE · NO SCORE`，拒绝打分并点名缺哪一段） | `src/engine/tri.js`；`preview/real-panel-mobl56-en.png` |
 | **一条命令** | `npm test && node verify.js` 复跑全部结论：413 条断言 · 54 suites | `verify.js`；`docs/verification.md` |
 | **判定路径无模型** | 六条判据、整数权重、三值证据，无外呼；Rovo agent 只复述不计算 | `docs/ADR.md#adr-0005`；`docs/ADR.md#adr-0003` |
-| **第三站点，我们不拥有** | `issues.apache.org/jira` KAFKA 30 条匿名只读：**30/30 拒绝判定**。该项目的记录形态与本产品要读的不同，引擎不编造 finding——这是边界在起作用，不是客户证据 | `runs/real-audit-kafka-30.json`（`anonymous: true`）；`test/third-site.test.js` |
+| **陌生站点，我们不拥有** | 4 个项目 · 3 个 Jira 部署（Cloud + Data Center）· 120 条匿名只读：`issues.apache.org`（KAFKA、SPARK）、`jira.atlassian.com`（CONF）、`issues.jenkins.io`（JENKINS）—— **120/120 拒绝判定，0 条编造 finding**。这些项目的记录形态与本产品要读的不同，引擎不编造 missing/stale：这是边界在起作用，不是客户证据 | `docs/THIRD-PARTY.md`（表由 run 现算，`node tools/third-party-table.js --check`）；四份 run（均 `anonymous: true`）；`test/third-party-table.test.js` |
 | **结论可被第三方离线重算** | 一次扫描 = 一张收据（`mandate.receipt/1`）：尺子 + 每条判据 + 哈希。`verify` 不联网重算全部数字；11 种伪造 11 种被抓（含"改完自己重算哈希"的 6 种）；`gate --since` 默认新增带债上限 0，跨项目拒比 | `node tools/mandate-receipt.js verify receipts/mobl-2026-11-28.json`；`node tools/receipt-tamper-demo.js`；`docs/RECEIPT.md` |
 | **收据在浏览器里当场自证** | `site/receipt.html` 内嵌那份收据原文，用 Web Crypto 在标签页里重算 schema / 内容哈希 / 30 条逐条 / 项目合计，不联网、无 token、无模型；改一位数字即点名崩在哪一行。校验器与引擎对跑同一批真实收据，同 id 同判决 | 打开 `site/receipt.html`；`node tools/receipt-page.js --check`；`test/site-receipt.test.js` |
 | **换一门语言，同一条答案** | `verify_receipt.py` 是按 `docs/METHOD.md` 重写的第二个实现（只用标准库，不 import 我们的代码），对两份真实收据算出的 `receiptId` 与 JS 引擎逐字节相同；`test/python-parity.test.js` 把两边钉在 11 种伪造上，要求判决相同**且问题条数相同** | `python verify_receipt.py receipts/*.json`；`docs/RECEIPT.md` |
+| **收据折成一句话：能不能发** | `SHIP` / `BLOCK` / `NO CALL`，四条规则、纯函数：没判 → `NO CALL`；判过不足一半 → `NO CALL`；`partial`（下界）→ `NO CALL`；`at_risk`/`critical` → `BLOCK`；其余 `SHIP` 且债务照印。不写进收据、不进哈希，所以旧收据也能重判。CLI 退出码 0/1/3 可当发布闸门；两张收据页在标签页里重算它；手交包首行就是它；Rovo agent 被问"能不能发"时给同一句 | `node tools/mandate-receipt.js verdict receipts/mobl-2026-11-28.json`；`test/release-call.test.js`；`docs/RECEIPT.md#the-release-call-one-line-four-rules` |
 
 ## 官方五维自检（2026 规则原文 → 本作证据 → 可核对位置）
 

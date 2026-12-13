@@ -141,3 +141,14 @@
 | 对照表逐条实测过 | 表里引用的输出不是凭记忆写的：`verify` 实打 `PASS  mobl-2026-11-28.json  MOBL · software …` + `debt 24 · grade watch · 29/30 scored · 1 unread`；`gate` 跨项目实打 `NOT COMPARABLE: …（MOBL vs KAFKA）` + `GATE FAIL  not comparable — nothing was subtracted`，exit 1 |
 | 落地页 | 终端块里 `verify` 的输出原是把三行拼成一行的缩写，现改为 CLI 真实输出三行（首行 / debt 行 / receipt id 行），与 `node tools/mandate-receipt.js verify` 逐字一致 |
 | 复跑 | `verify 413/413`、`npm run check` CLEAN 12/12、`npm run devpost:claims` all numbers agree；移动端 390 宽复查终端块不溢出 |
+
+### 2026-12-13（第五轮）— 两个产品级动作：陌生站点四连跑 + 一句话发布判决
+
+| 事实 | 实测值 |
+|---|---|
+| 陌生站点扩样 | 新增三份匿名跑批：`issues.apache.org` SPARK、`jira.atlassian.com` CONF（Cloud）、`issues.jenkins.io` JENKINS，各 30 条；连同既有 KAFKA 共 **4 个项目 · 3 个 Jira 部署 · 120 条 · 0 分 · 0 条编造 finding**。表由 `node tools/third-party-table.js --check` 从 run 现算，`docs/THIRD-PARTY.md` 不可手改 |
+| 匿名产物自证 | `scripts/real-audit.js` 在无 token 时必须自己写入 `anonymous: true` 与 `note`（not a customer / not impact evidence）；三份新 run 重跑后均带该字段，`test/third-party-table.test.js` 3 条断言钉住 |
+| 发布判决 | 新增 `releaseCall` / `releaseLine`（`src/engine/release-call.js`，无依赖，界面 bundle 可用）：没判 → `NO CALL`；判过不足一半 → `NO CALL`；`partial`（下界）→ `NO CALL`；`at_risk`/`critical` → `BLOCK`；其余 `SHIP` 且债务照印。不进收据、不进哈希 |
+| 判决四端 | CLI `verdict`（退出码 SHIP 0 / BLOCK 1 / NO CALL 3）；两张收据页在标签页内重算并静态渲染；`verify_receipt.py` 打 `call  …` 且与 JS 逐字相同；手交包首行（MOBL `SHIP  debt 24 · watch · 29/30 scored`，KAFKA `NO CALL  0/30 scored — nothing was scored`） |
+| Rovo | `manifest.yml` 的 agent 描述与对话开场加"能不能发"，`src/agent/prompt.md` 新增四规则表与两种回答形状；`manifest check OK 3 actions · 4 functions · 3 scopes`（待 deploy 生效） |
+| 实测 | `verdict` 两份真收据分别 0 / 3；`receipt-page --check` 两页一致；`drop-check` DROP PATH OK；390 宽截图 `#verdict` 892×242 不溢出 |

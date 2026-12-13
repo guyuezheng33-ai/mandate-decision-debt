@@ -18,7 +18,7 @@ const path = require('node:path');
 const { normalizeBundle } = require('../src/engine/normalize');
 const { getProfile } = require('../src/engine/profiles');
 const { aggregate } = require('../src/engine/score');
-const { buildReceipt, verifyReceipt, deltaOf, gate } = require('../src/engine/receipt');
+const { buildReceipt, verifyReceipt, deltaOf, gate, releaseCall, releaseLine } = require('../src/engine/receipt');
 
 function parseArgs(argv) {
   const [cmd, ...rest] = argv;
@@ -134,7 +134,22 @@ function main() {
     return g.ok ? 0 : 1;
   }
 
-  throw new Error(`unknown command: ${opt.cmd ?? '(none)'}; use build / verify / gate`);
+  if (opt.cmd === 'verdict') {
+    // 一个文件一行，退出码是这条判决本身：SHIP 0 / BLOCK 1 / NO CALL 3。
+    // 放在 CI 里，它比任何注解都直白——发布前跑一次，红就是红。
+    if (!opt.file) throw new Error('verdict needs a receipt file path');
+    const receipt = readJson(opt.file);
+    const v = releaseCall(receipt);
+    if (opt.json) {
+      process.stdout.write(JSON.stringify({ file: path.basename(opt.file), project: receipt.projectKey ?? null, receiptId: receipt.receiptId ?? null, ...v }, null, 2) + '\n');
+    } else {
+      process.stdout.write(`${releaseLine(v)}  ${receipt.projectKey ?? '?'} · ${receipt.receiptId ?? '(none)'}\n`);
+    }
+    if (v.call === 'SHIP') return 0;
+    return v.call === 'BLOCK' ? 1 : 3;
+  }
+
+  throw new Error(`unknown command: ${opt.cmd ?? '(none)'}; use build / verify / verdict / gate`);
 }
 
 if (require.main === module) {

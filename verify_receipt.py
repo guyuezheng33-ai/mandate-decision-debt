@@ -232,6 +232,36 @@ def verify(receipt):
     }
 
 
+def release_call(result):
+    """发布判决：收据的纯函数。规则与 src/engine/receipt.js releaseCall 一一对应。
+
+    判决不写进收据、不进哈希——它只是对一份已验过的收据的解读，
+    所以旧收据不必重写也能被重新判一次。
+    """
+    total = result.get("itemCount") or 0
+    scored = result.get("countedCount") or 0
+    debt = result.get("debt")
+    grade = result.get("grade") or "unknown"
+    base = {"debt": debt, "grade": grade, "scored": scored, "total": total}
+
+    if debt is None or scored == 0:
+        return dict(base, call="NO CALL", reason="nothing was scored")
+    if total > 0 and scored / total < 0.5:
+        return dict(base, call="NO CALL", reason=f"only {scored} of {total} items could be scored")
+    if grade == "partial":
+        return dict(base, call="NO CALL", reason="the grade is a lower bound — not every criterion could be judged")
+    if grade in ("at_risk", "critical"):
+        return dict(base, call="BLOCK", reason=f"grade {grade} is above the watch band")
+    reason = f"debt {debt} is inside the {grade} band" if debt > 0 else "no debt recorded"
+    return dict(base, call="SHIP", reason=reason)
+
+
+def release_line(call):
+    if call["call"] == "NO CALL":
+        return f"NO CALL  {call['scored']}/{call['total']} scored — {call['reason']}"
+    return f"{call['call']}  debt {call['debt']} · {call['grade']} · {call['scored']}/{call['total']} scored"
+
+
 def main(argv):
     wanted = [arg for arg in argv if not arg.startswith("-")]
     as_json = "--json" in argv
@@ -252,6 +282,10 @@ def main(argv):
             continue
         report = verify(receipt)
         report["file"] = path
+        # 判决挂在报告里：JSON 与人类输出共用同一份计算。
+        if report.get("ok"):
+            result = receipt.get("result") or {}
+            report["call"] = release_call(result)
         reports.append(report)
         if not report["ok"]:
             failed += 1
@@ -267,6 +301,8 @@ def main(argv):
         head = f"{report['file']}  {summary.get('projectKey')} · {debt} · {summary.get('grade')}"
         print(("VERIFIED  " if report["ok"] else "FAILED    ") + head)
         print(f"          id {report.get('id')}  · {summary.get('counted')} of {summary.get('items')} scored")
+        if report.get("call"):
+            print("          call  " + release_line(report["call"]))
         for problem in report["problems"]:
             print("    ! " + problem)
         for warning in report["warnings"]:

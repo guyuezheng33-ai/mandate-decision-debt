@@ -23,7 +23,7 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const crypto = require('node:crypto');
 
-const { verifyReceipt } = require('../src/engine/receipt');
+const { verifyReceipt, releaseCall } = require('../src/engine/receipt');
 const { stableStringify } = require('../src/io/fingerprint');
 
 const ROOT = path.join(__dirname, '..');
@@ -131,6 +131,23 @@ test('11 种改动：两边逐条抓的问题条数必须相等', (t) => {
       `「${name}」：JS 抓 ${js.problems.length} 条、Python 抓 ${py.problems.length} 条 —— 有一侧漏了规则\n` +
         `JS: ${js.problems.join(' | ')}\nPY: ${py.problems.join(' | ')}`,
     );
+  }
+});
+
+test('两个实现给出同一句发布判决（SHIP / BLOCK / NO CALL，逐字相同）', (t) => {
+  if (!PYTHON) {
+    t.skip('本机没有可用的 Python 3，跳过差分（CI 会跑）');
+    return;
+  }
+  for (const rel of RECEIPTS) {
+    const receipt = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+    const js = releaseCall(receipt);
+    const py = pythonVerdict(receipt).call;
+    assert.ok(py, `${rel}：Python 没给出判决`);
+    assert.equal(py.call, js.call, `${rel}：两边判决不一致`);
+    assert.equal(py.scored, js.scored, `${rel}：两边 scored 不一致`);
+    assert.equal(py.total, js.total, `${rel}：两边 total 不一致`);
+    assert.equal(py.debt, js.debt, `${rel}：两边 debt 不一致`);
   }
 });
 

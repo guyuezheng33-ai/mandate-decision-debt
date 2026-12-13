@@ -171,7 +171,10 @@
       <span class="ok">ALL CAUGHT  11 changes</span>
       <span class="cmd">$ python verify_receipt.py receipts/*.json</span>
       <span class="ok">2/2 receipts verify with no third-party code</span>
+      <span class="cmd">$ node tools/mandate-receipt.js verdict receipts/mobl-2026-11-28.json</span>
+      <span class="ok">SHIP  debt 24 · watch · 29/30 scored  MOBL · r-49553646aa00b4b9</span>
     </div>
+    <p class="fine">That last line is the release call: <b>SHIP</b>, <b>BLOCK</b> or <b>NO CALL</b>, derived from the receipt alone. Four rules, no model, no threshold you cannot read: nothing scored → <span class="mono">NO CALL</span>; fewer than half the items scored → <span class="mono">NO CALL</span>; grade at risk or worse → <span class="mono">BLOCK</span>; anything else → <span class="mono">SHIP</span> with the debt still on the line. The same file renders the same call on <a href="./receipt.html">the receipt page</a> — recomputed in the tab, so a tampered file cannot keep a green call. Run it on the zero-scored receipt and it answers <span class="mono">NO CALL</span>; the release sheet in <a href="./handover-mobl.md">the handover pack</a> opens with the same sentence.</p>
     <p class="fine"><a href="./receipt.html"><b>Open this receipt in your browser →</b></a> The page re-derives every number in the tab — no request, no token, no model — and if you edit a digit it names the row that stops following. It runs the same arithmetic as <span class="mono">verify</span>, and a test compares the two on both real receipts so they cannot drift. There is a <a href="./receipt-zero-scored.html">second page for the receipt that scores nothing</a>: it verifies perfectly and says so, which is the difference between checking integrity and checking for good news. The page also takes a file: any receipt this engine wrote — another project, another team — can be dropped in and re-derived there instead.</p>
     <p class="fine">If you do not run Node, the rules are written out once more in <span class="mono">verify_receipt.py</span> — standard library only, no shared code with the engine — and it has to print the same <span class="mono">receiptId</span>. A test holds the two implementations to the same verdict on both real receipts and on all eleven forgeries, and to the same number of problems for each one; if they ever disagree, one of them is wrong.</p>
     <p class="fine">Two real receipts ship in the repo: thirty items from our demo tenant (watch, debt 24), and thirty from a public Apache Jira nobody gave us access to — <b>zero scored, debt null, unknown</b>. That second one verifies perfectly and proves nothing, which is the point: verifying integrity is not the same as verifying good news. What a receipt does not prove is written down in <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/docs/RECEIPT.md">docs/RECEIPT.md</a>.</p>
@@ -186,8 +189,8 @@
         <p>The goal link and the review trace are not visible, so those rows read <span class="mono">NO SCORE · UNKNOWN</span> with the reason spelled out — not a guessed number.</p>
       </div>
       <div>
-        <b>Thirty of thirty on a stranger's Jira</b>
-        <p>Pointed at a public Apache Jira with no permission to read history, it refuses all thirty items. Deterministic: the same input gives the same page.</p>
+        <b>120 of 120 on Jiras we do not own</b>
+        <p>Four public projects across three Jira deployments — Cloud and Data Center both — read anonymously with no token. Every one of the 120 items comes back <span class="mono">NO SCORE · UNKNOWN</span>, and not one is called missing. <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/docs/THIRD-PARTY.md">The four runs and the table</a> are in the repo, and the table is regenerated from the runs rather than typed.</p>
       </div>
     </div>
     <p class="guarantee">Read-only. Deterministic. No model in the path — every number comes from a rule you can read in the source.</p>
