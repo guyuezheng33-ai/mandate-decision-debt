@@ -187,7 +187,7 @@ ${itemRows}
   </div>
 
   <h2>Break it on purpose</h2>
-  <p class="lede sub">Edit the JSON and press Verify. Three things can happen, and all three are the point: the content hash stops matching, an item's debt no longer equals the criteria that are listed for it, or the project total no longer equals its items.</p>
+  <p class="lede sub">Edit the JSON and press Verify. Three things can happen, and all three are the point: the content hash stops matching, an item's debt no longer equals the criteria that are listed for it, or the project total no longer equals its items. In a hurry? <a href="?break=1">Let this page change one weight for you</a> — it edits a single number (25 → 26) and shows you the failure it causes.</p>
   <textarea id="json" spellcheck="false">${escapeJsonForScript(receiptText)}</textarea>
   <div class="row">
     <button id="verify" type="button">Verify</button>
@@ -370,10 +370,32 @@ ${itemRows}
     loadFile(e.dataTransfer.files[0]);
   });
 
+  // 「故意弄坏」：?break=1 把这份收据里一个权重从 25 改成 26，然后照常验算。
+  // 评委不用装 Node、不用开终端，就能看到它会失败 —— 这是"可被反对"最短的一条路。
+  async function breakOnPurpose() {
+    let copy;
+    try {
+      copy = JSON.parse(source);
+    } catch {
+      return;
+    }
+    const it = (copy.items || []).find((x) => (x.criteria || []).some((c) => c.w === 25));
+    if (!it) return;
+    const c = it.criteria.find((x) => x.w === 25);
+    c.w = 26;
+    box.value = JSON.stringify(copy, null, 2);
+    $('file-status').textContent =
+      'A copy of this receipt with one weight changed: ' + it.key + ' ' + c.p + ' 25 → 26. Nothing else was touched.';
+    await run();
+    $('verdict').scrollIntoView({ block: 'center' });
+  }
+
   if (!globalThis.crypto || !crypto.subtle) {
     badge.className = 'badge bad';
     badge.textContent = 'cannot verify here';
     $('verdict-line').textContent = 'This browser withholds Web Crypto on plain http. Open the page over https and reload.';
+  } else if (/[?&]break=1(?:&|$)/.test(location.search)) {
+    breakOnPurpose();
   } else {
     run();
   }

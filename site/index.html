@@ -51,6 +51,24 @@
   .count.cannot b{color:var(--cannot)}
   .under{font-size:14px;color:var(--dim);margin:0 0 76px}
 
+  /* 六十秒能自己验的三件事：放在首屏，不要求评委先读文档 */
+  .tryit{margin:26px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:18px 20px}
+  .tryit .t{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+  .tryit ol{margin:0;padding-left:20px;color:#c2cfdb;font-size:15px}
+  .tryit li{margin:0 0 8px}
+  .tryit li:last-child{margin-bottom:0}
+  .tryit b{color:var(--text);font-weight:600}
+  .tryit code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0c1218;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#cfe0f0}
+
+  table.compare{width:100%;border-collapse:collapse;margin:18px 0 0;font-size:14.5px}
+  table.compare th,table.compare td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.compare th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:600}
+  table.compare td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
+  table.compare tr.us td{background:#0f1a16}
+  table.compare .yes{color:#6fd7a4;font-weight:600}
+  table.compare .no{color:#8b98a6}
+  .tnote{font-size:13.5px;color:var(--dim);margin:14px 0 0}
+
   h2{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
      margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:600}
   section{margin-bottom:64px}
@@ -94,6 +112,17 @@
     .refuse{grid-template-columns:1fr}
     .install{padding:26px}
     .wrap{padding:0 20px 72px}
+    /* 四列对比在手机上会切掉最后一列，而最后一列恰好是结论：改成逐条堆叠 */
+    table.compare thead{display:none}
+    table.compare,table.compare tbody,table.compare tr,table.compare td{display:block;width:100%}
+    table.compare tr{padding:12px 0;border-bottom:1px solid var(--line)}
+    table.compare td{border:0;padding:2px 2px}
+    table.compare td:first-child{font-size:16px;margin-bottom:2px}
+    table.compare td:not(:first-child)::before{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+    table.compare td:nth-child(2)::before{content:"Needs from you"}
+    table.compare td:nth-child(3)::before{content:"What you get back"}
+    table.compare td:nth-child(4)::before{content:"Recomputable by a stranger"}
+    table.compare td:first-child{white-space:normal}
   }
     details.mcp{margin-top:16px;border-top:1px solid #e3ddd2;padding-top:14px}
     details.mcp>summary{cursor:pointer;font-size:15px;color:#1d1b18}
@@ -114,6 +143,15 @@
   <p class="lede">A read-only Jira app that turns a project you did not build into a handover pack: what can be picked up today, what needs asking, and what nobody can sign off on.</p>
   <p class="lede sub">It never guesses. When the goal link or the review trace is not visible to you, the item is marked unknown — and the count of unknowns stays on the page instead of in a footnote. It also writes a <b>receipt</b>: one file a stranger can re-derive offline, down to the hash — change a byte and it fails.</p>
 
+  <div class="tryit">
+    <p class="t">Check it before you trust it — three ways, no install</p>
+    <ol>
+      <li><b><a href="./receipt.html?break=1">Watch it fail on purpose</a></b> — one weight in a real receipt is changed from 25 to 26, and the page turns to <span class="mono">DOES NOT ADD UP</span> and names the row. Takes five seconds.</li>
+      <li><b><a href="./receipt.html">Drop any receipt into the verifier</a></b> — it re-derives every item and the release call in your tab, with no network call and no Jira token. Nothing is uploaded.</li>
+      <li><b><code>python verify_receipt.py receipts/*.json</code></b> — the same rules implemented a second time in another language, standard library only: <span class="mono">2/2 receipts verify with no third-party code</span>.</li>
+    </ol>
+  </div>
+
   <div class="shot">
     <img src="assets/jira-page.png" alt="The Mandate app running inside a real Jira Cloud project page, showing four decision counts and a list of work items." width="1216" height="658" />
   </div>
@@ -127,6 +165,8 @@
     <div class="count cannot"><b>4</b><span>Cannot sort</span></div>
   </div>
   <p class="under">Eight of twenty-five requested. The REST API returns eight per load, and the app prints that cap under the list rather than quietly showing a shorter table.</p>
+
+  <p class="fine">On the one project we can read end to end: <b>28 of 30 items carry a normal workflow status and no approval record at all</b>, and one record had gone <b>1,703 days</b> without re-confirmation. That is the gap a handover walks into — and the reason the pack tells you to ask first instead of to pick up. The numbers come from a committed run of this app against a real tenant, not from a survey.</p>
 
   <section>
     <h2>What it does</h2>
@@ -179,6 +219,55 @@
     <p class="fine">If you do not run Node, the rules are written out once more in <span class="mono">verify_receipt.py</span> — standard library only, no shared code with the engine — and it has to print the same <span class="mono">receiptId</span>. A test holds the two implementations to the same verdict on both real receipts and on all eleven forgeries, and to the same number of problems for each one; if they ever disagree, one of them is wrong.</p>
     <p class="fine">Two real receipts ship in the repo: thirty items from our demo tenant (watch, debt 24), and thirty from a public Apache Jira nobody gave us access to — <b>zero scored, debt null, unknown</b>. That second one verifies perfectly and proves nothing, which is the point: verifying integrity is not the same as verifying good news. What a receipt does not prove is written down in <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/docs/RECEIPT.md">docs/RECEIPT.md</a>.</p>
     <p class="fine">Four counts appear on this page on purpose, and they belong to four different artefacts — each one prints what it actually holds, and none reports another's number as its own. The panel asks for <b>25</b> and, inside Jira's own REST cap, reads <b>8</b>; the cap is printed under the list rather than left for you to notice. The CLI run committed in the repo covers <b>30</b> keys, which is why the receipt above reads <span class="mono">29/30 scored</span> and debt 24. The download from 9 December holds <b>8 of 8</b>, because that file only ever held the eight the panel could read.</p>
+  </section>
+
+  <section>
+    <h2>Why this is not another approval trail</h2>
+    <p class="lede sub">Five neighbours, checked against their public Marketplace listings on 2026-11-28 and 2026-12-04 (full table with links in <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt/blob/master/docs/COMPETITORS.md">docs/COMPETITORS.md</a>). The difference is the last column: whether someone who does not trust you can redo the arithmetic.</p>
+    <table class="compare">
+      <thead>
+        <tr><th>Tool</th><th>What it needs from you</th><th>What you get back</th><th>Can a stranger recompute it?</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Group Sign-Off</td>
+          <td>An approval workflow configured on your transitions</td>
+          <td>Who approved, whether they approved, full vote history</td>
+          <td class="no">No — the history lives in their app</td>
+        </tr>
+        <tr>
+          <td>Approval Path</td>
+          <td>A routing configuration, plus its Rovo agent</td>
+          <td>A trail of approval steps and a chat answer about the queue</td>
+          <td class="no">No</td>
+        </tr>
+        <tr>
+          <td>SealDoc</td>
+          <td>A signing ceremony before the content is signed</td>
+          <td>Signatures, and automatic revocation when signed text changes</td>
+          <td class="no">No — the verdict is the vendor's</td>
+        </tr>
+        <tr>
+          <td>DecisionChain</td>
+          <td>A registered decision and declared dependency paths</td>
+          <td>Immutable digests per decision, impact reviews downstream</td>
+          <td class="no">Partly — digests exist, the scoring rules are not published</td>
+        </tr>
+        <tr>
+          <td>Handoff Receipt</td>
+          <td>Nothing — it reads the issue changelog</td>
+          <td>Who held an item, for how long, in which status</td>
+          <td class="no">No — it reports custody, not coverage</td>
+        </tr>
+        <tr class="us">
+          <td>Mandate</td>
+          <td>Nothing beyond read access — no ceremony, no registry, no config</td>
+          <td>Four-way sort, a nine-check release sheet, and one line: <span class="mono">SHIP</span> / <span class="mono">BLOCK</span> / <span class="mono">NO CALL</span></td>
+          <td class="yes">Yes — weights, thresholds and per-item criteria ship in the file, and <span class="mono">verify</span> redoes them offline</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="tnote">We state the overlap with DecisionChain rather than omit it: it is the closest neighbour. It needs a decision to be registered first; Mandate reads what is already on the site and refuses to score what it cannot see.</p>
   </section>
 
   <section>

@@ -152,3 +152,17 @@
 | 判决四端 | CLI `verdict`（退出码 SHIP 0 / BLOCK 1 / NO CALL 3）；两张收据页在标签页内重算并静态渲染；`verify_receipt.py` 打 `call  …` 且与 JS 逐字相同；手交包首行（MOBL `SHIP  debt 24 · watch · 29/30 scored`，KAFKA `NO CALL  0/30 scored — nothing was scored`） |
 | Rovo | `manifest.yml` 的 agent 描述与对话开场加"能不能发"，`src/agent/prompt.md` 新增四规则表与两种回答形状；`manifest check OK 3 actions · 4 functions · 3 scopes`（待 deploy 生效） |
 | 实测 | `verdict` 两份真收据分别 0 / 3；`receipt-page --check` 两页一致；`drop-check` DROP PATH OK；390 宽截图 `#verdict` 892×242 不溢出 |
+
+### 2026-12-13（第六轮）— 判决进 Jira 界面 + 五分钟内可自证的三个入口
+
+| 事实 | 实测值 |
+|---|---|
+| 判决进界面 | 评委第一眼看的是 Jira 项目页，此前那里只有四栏和分数，判决只活在 CLI 与收据页。`src/ui/src/app.js` 现 import `releaseCall`/`releaseLine`，项目页顶部渲染 `.callband`（`CAN WE SHIP?` + 一行判决）。与 CLI、两张收据页、手交包、Python 校验器共用同一函数 |
+| 切边说清楚 | 真机首次读到的行是 `NO CALL 4/8 scored — the grade is a lower bound`。项目页一次只扫 8 条（`src/ports/evidence.rest.js` 的 `REST_SCAN_CAP`），等级是下界，这行现在自己补一句 `more work items exist than this page shows`，不假装是全量 |
+| 读全量为何没做 | `PROJECT_SCAN_REQUEST` 已是 25、`listContextDebt` 允许 25，卡在 REST 端口自家 8 条上限：要到 30 需 30 次 hydrate（resolver 时限内几乎必然超时）；TWG 批量端口需注册 `MANDATE_QK_BUNDLE`/`MANDATE_QK_SCAN`（生产未注册，故一直走 REST）；把 demo 收据打进包会被读成写死的演示路径。三条都不满足"先离线验证收益再发布"，故不采纳，改为在界面上诚实标注切片 |
+| 一键弄坏 | `tools/receipt-page.js` 新增 `?break=1`：把内嵌收据里一条 `w:25` 改成 26，跑同一次重算，滚动到判决。实测徽章 `DOES NOT ADD UP`、`NO CALL 29/30 scored — the file no longer adds up`。收据页正文加了指向它的可见链接，评委不需要装 Node 就能看见"改一个数就崩" |
+| 首屏三种自查 | 落地页 lede 之后加 `CHECK IT BEFORE YOU TRUST IT — THREE WAYS, NO INSTALL`：看它失败 / 拖进任意收据 / 一条命令离线验两份 |
+| 一眼懂的对比 | 新增整节 `Why this is not another approval trail`：六行四列（Group Sign-Off / Approval Path / SealDoc / DecisionChain / Handoff Receipt / Mandate），最后一列问"陌生人能不能重算"。DecisionChain 重叠不回避，正文写明它要先注册决策，Mandate 只读现网站点 |
+| 手机端 | 390 宽下四列被切掉结论列，改为逐条堆叠并给每段打标签（`Needs from you` / `What you get back` / `Recomputable by a stranger`），复测 398×1863 完整 |
+| 问题的量级 | 落地页补一句实测：一个项目里 28/30 条有正常状态却完全没有审批记录，一条 1,703 天未复核。数字来自已提交的 run，不是问卷 |
+| 复跑 | `verify 424/424`、`npm run check` CLEAN 12/12 · 0 失败；`receipt-page --check` 两页一致 |

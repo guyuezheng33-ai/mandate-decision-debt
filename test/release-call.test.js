@@ -79,6 +79,9 @@ test('两张收据页把判决静态渲染出来，且与 CLI 同一句', () => 
     assert.ok(html.includes(line), `${rel} must render "${line}"`);
     // 页面里必须有一份能在标签页内重算判决的实现，否则它只是生成时的静态答案。
     assert.match(html, /function releaseCall\(sm\)/, `${rel} must re-derive the call in the tab`);
+    // 五秒钟能看懂"可被反对"：不装 Node，点一下就让页面改一个权重并失败。
+    assert.match(html, /break=1/, `${rel} must offer the one-click break-it link`);
+    assert.match(html, /async function breakOnPurpose\(\)/, `${rel} must implement break-it mode`);
   }
 });
 
