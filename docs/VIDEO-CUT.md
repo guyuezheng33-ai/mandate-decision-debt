@@ -89,8 +89,8 @@
 
 | 项 | 状态 | 阻塞点 |
 |---|---|---|
-| YouTube public 上传 | 未完成；旧 catbox 直链已从 `preview/video/hosted-url.txt` 清除，`videoHost` 闸门按设计 FAIL | owner 上传 public 后把 watch URL 贴进 07 Video 槽与 `hosted-url.txt` |
-| Rovo agent / MCP 实时对话录屏 | 旧片四端为示意图；live TWG 抓包缺 `runs/live-provenance-mobl57.json` | owner 在 Forge 运行时录制（B4） |
+| YouTube public 上传 | 已完成：`https://www.youtube.com/watch?v=12XCL4taGro`（1:07，2,939,610 B），`videoHost` 闸门 PASS。旧 catbox 直链已清除；`preview/video/hosted-url.txt` 在 12-13 清理中删除，URL 只留在 07 Video 槽与 `docs/STATUS.md` | — |
+| Rovo agent / MCP 实时对话录屏 | Rovo 已真机跑通并截图（`Context Auditor`，production 6.34.0，`docs/gallery-1212/g5-rovo-agent.png`）；MCP 三工具在真站用 token 跑过（`docs/mcp-examples.md` §Live transport）；**录屏未录**，片子里仍是示意图 | owner 录制（B4） |
 | 第二站点安装实测 | 已完成：`guyuezheng33.atlassian.net` 已安装并出 KAN-1 收据；签名安装链接提交前需按 Console 最新版本刷新 | owner 提交前重生成签名链接并核对探针 |
 | 全新机器端到端跑通耗时 | 未验证；20 分钟是目标上限，不是实测承诺 | 自测记录随试用包 2026-12-05 裁撤，不再单列文件 |
 | MOBL-27 面板 / 项目页完整截图 | 待补；live 项目页当前 `E_PARTIAL` | owner 补真实截图，不冒充实拍 |

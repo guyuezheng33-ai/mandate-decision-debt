@@ -170,3 +170,18 @@
 | 改了什么 | `src/agent/prompt.md` 原来没有 `traceDrift` 的回答形状，模型只能自由发挥。补一节：先给"改于 {date}，距 {observedAt} 共 {daysSinceChange} 天"，再给"由 {owner} 于 {date} 批准，该批准已 {days} 天未复核，面板印的是这个数"，最后给下一步；末尾一条硬规则写明"两个数、两个钟，永远不要用同一句话" |
 | 复测 | deploy 到 **6.34.0** 后新开对话重问，答案变成 `changed on 2026-11-23 — 20 days before 2026-12-13 — and no re-confirmation is recorded since the change` / `authorised by @Alana Grant on 2022-03-26; that approval has gone 1,703 days without re-confirmation, and the panel prints that number, not the drift` / `Next: @Alana Grant re-confirms MOBL-57`。两个钟分清，owner 点名 |
 | 截图 | 真机 1280×960 存为 `docs/gallery-1212/g5-rovo-agent.png`，README 里标为"可放可不放的第五张"：放上去 Impact 从"没人用过"变成"在真站点被问过一次"，但它视觉弱于前四张 |
+## 12-13 清理与归档
+
+本次删除与归档的清单只写在下面这张表里，**表里提到的旧路径都已不在仓库中**，所以不再用反引号当路径引用（死链闸门只认现存文件）。
+
+| 动作 | 对象 | 去向 / 依据 |
+|---|---|---|
+| 删除 | preview/video/vo、vo2 两版旁白分段（约 70 MB） | 正片用的是 vo3 九段，仍在库；两版是废稿 |
+| 删除 | _attic 下的 90 秒旧片、无声母版、字幕修补中间版、逐帧 QC 图与混音分段（约 50 MB） | 成片是 `preview/video/handover-pack-80s.mp4` |
+| 删除 | _attic/adr-src 的 19 个分篇 | `docs/ADR.md` 已完整收录 ADR-0001…0019 |
+| 删除 | owner 目录下的 audit-logs（12-05 体检原始输出）、logs/run.log、_landing_tmp.html | 结论早已进本文件，原始输出不再需要 |
+| 归档 | AUDIT.md、FIX-PLAN.md、PROMPT_改版_拿奖优先.md、MCP-LIVE-VERIFICATION.md、OWNER-TODO.md、SUBMISSION-STATE-1212.md | 移到 owner 目录的 _attic/_old-1213/；当前事实源是 00 操作手册 + 07 + 08 + 本文件 |
+| 归档 | submission/gallery-new 的九张裁切与整页截图 | 移到 _attic/_old-1213/devpost-old-gallery/；上传用 `docs/gallery-1212/` |
+| 同步 | Devpost 行 6.33.0 / 423 改为 **6.34.0 / 424**；marketplace/CONSOLE-CHECKLIST 的 410/53 改为 **424/56** | `npm run devpost:claims` 现跑 production 6.34.0 · 424 assertions · all numbers agree |
+| 修死链 | AI-DISCLOSURE 里指向 narrate.py（从未入库）的一行，改为指向 `preview/video/vo3/` 九段实拍旁白与 `preview/video/narration.txt` | 披露改成可核对的实物 |
+| 修死链 | VIDEO-CUT 的 YouTube 行（仍写"未完成"）改为已上传 1:07 public；Rovo 行改为已真机跑通并有截图 | 与 07 Video 槽、`docs/gallery-1212/g5-rovo-agent.png` 一致 |
