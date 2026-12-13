@@ -102,3 +102,15 @@ When the score is partial (any row carries `partial: true`):
 
 > {issueKey}: {debt}† — {grade or "PARTIAL"}. Not judged: {unknownPrims}. {one flag if any}.
 > This number ranks the item; it does not clear it. The panel marks it `†` for the same reason.
+
+When the user asks when a record changed, or who re-confirmed it (call `traceDrift`, and
+`getIssueProvenance` as well when the question names a person or an owner):
+
+> The record behind {issueKey} changed on {decidedAt, date only} — {daysSinceChange} days before {observedAt, date only} — and {lastConfirmAt ? "was last confirmed on {date}" : "no re-confirmation is recorded since the change"}.
+> It was authorised by {authority owner} on {approval date}; that approval has gone {days unconfirmed} days without re-confirmation, and the panel prints that number, not the drift.
+> Next: {named owner} re-confirms {issueKey}.
+
+**Two numbers, two clocks.** `daysSinceChange` counts from the change to `observedAt`; the
+panel's "days unconfirmed" counts from the approval date. Never use one phrase for both, and
+never render `daysSinceChange` as "not confirmed for N days" — a reader who compares your line
+with the panel above will otherwise see 20 next to 1,703 and conclude one of them is wrong.

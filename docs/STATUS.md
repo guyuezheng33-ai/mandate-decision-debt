@@ -68,13 +68,13 @@
 |---|---|
 | 仓库 | HEAD `5ee2b64` = `origin/master`，工作树 clean；CI run [48947792682](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/runs/48947792682) conclusion=**success** |
 | 断言与闸门 | `npm run build`（ui:build + verify）**424/424 PASS**；`npm run submission` **15/15 READY**（含 videoHost / gallery / installLink 全部 PASS，12-05 那两条 FAIL 已消） |
-| 部署 | production **6.33.0**（2026-12-13 `forge deploy -e production` 成功）。6.30.0 相对 6.28.0 的三处改动：项目级等级新增 `partial`（不再拿 healthy 盖住"4/8 读不出来"）、`trace-drift.daysSinceChange` 改以调用时刻为观测点、`sources[].url` 不再为空；6.33.0 把发布判决写进 Rovo agent 的描述、开场问与 `prompt.md` |
+| 部署 | production **6.34.0**（2026-12-13 两次 `forge deploy -e production`：6.33.0 判决带、6.34.0 Rovo 提示词）。6.30.0 相对 6.28.0 的三处改动：项目级等级新增 `partial`（不再拿 healthy 盖住"4/8 读不出来"）、`trace-drift.daysSinceChange` 改以调用时刻为观测点、`sources[].url` 不再为空；6.33.0 把发布判决写进 Rovo agent 的描述、开场问与 `prompt.md` |
 | MCP 真机 | 第三方 MCP 客户端连 `https://mcp.atlassian.com/forge/c3df8fe6-…`：initialize 200 · tools/list 恰好 3 个只读工具 · tools/call 三个全部 200 且取回租户真实数据。实跑 payload 见 `docs/mcp-examples.md` 末节。站点侧开关 `Expose tools to MCP-compatible apps` 已 Enabled（Atlassian 默认关闭，评委要连就必须开） |
 | 项目页页脚 | `0 confirmed Decision debt · 4 scored · 4 unread · 4/8 countable · 4 unknown · 4 with a gap, certainty 32%` —— 与 Devpost 正文逐字一致；`healthy` 已从该位置消失（`grade: partial`） |
 | 漂移实跑 | MOBL-57：`decidedAt 2026-11-23`、`inProgressSince 2026-10-01`、`observedAt 2026-12-12` → `daysSinceChange 19 ≥ 14`、`drifting: true`。这是第一份"日期门现算"之外的 live 结果 |
 | 演示片 | YouTube public `https://www.youtube.com/watch?v=12XCL4taGro`（1:07，2,939,610 B）；成片镜头 0:20 录于 6.25 构建，页脚帧与 6.30 现值不同，已在 `docs/VIDEO-CUT.md` 该行注明 |
 | Devpost | 已提交（项目页 https://devpost.com/software/mandate-eyszib）。**已知偏差**：正文写 "A Forge app in production (6.28.0)"，线上已 6.33.0（断言 423 · 56 套），待 owner 在编辑页改这两处数字并粘贴 `08` 的一段 |
-| Marketplace | 仍在审（listing 1796581168 / ECOHELP-192128）；送审版本 6.14.0，若获批上架的是旧构建，需立刻切 6.33.0 |
+| Marketplace | 仍在审（listing 1796581168 / ECOHELP-192128）；送审版本 6.14.0，若获批上架的是旧构建，需立刻切 6.34.0 |
 | 仍缺 | 真人 pilot 0 次（Impact 唯一硬缺口）；gallery 01–04 为 v2 之前布局（重拍受站点会话隔离限制，需 owner 登录后截） |
 
 ## 2026-12-12（晚）— 决策收据 + 门禁
@@ -166,3 +166,7 @@
 | 手机端 | 390 宽下四列被切掉结论列，改为逐条堆叠并给每段打标签（`Needs from you` / `What you get back` / `Recomputable by a stranger`），复测 398×1863 完整 |
 | 问题的量级 | 落地页补一句实测：一个项目里 28/30 条有正常状态却完全没有审批记录，一条 1,703 天未复核。数字来自已提交的 run，不是问卷 |
 | 复跑 | `verify 424/424`、`npm run check` CLEAN 12/12 · 0 失败；`receipt-page --check` 两页一致 |
+| 真机 Rovo 实跑 | 12-13 在 `one-atlas-ngpq` 的 MOBL-57 页打开 Rovo，选 `Context Auditor`（目录里显示为 "Mandate — Authority Audit for Jira"），三条 starter 都在。问"can we ship this release"，答案 `NO CALL — 4/8 scored…` + `MOBL: 0† — PARTIAL, certainty 0.32` + `Look at MOBL-57 first — 1637 days`+ `Next: Alana Grant needs to confirm…`；问"when did this record last change, and who re-confirmed it"，旧提示词把 drift 的 20 天说成 "not confirmed for 20 days"，与本页上方的 1,703 天并排看像自相矛盾 |
+| 改了什么 | `src/agent/prompt.md` 原来没有 `traceDrift` 的回答形状，模型只能自由发挥。补一节：先给"改于 {date}，距 {observedAt} 共 {daysSinceChange} 天"，再给"由 {owner} 于 {date} 批准，该批准已 {days} 天未复核，面板印的是这个数"，最后给下一步；末尾一条硬规则写明"两个数、两个钟，永远不要用同一句话" |
+| 复测 | deploy 到 **6.34.0** 后新开对话重问，答案变成 `changed on 2026-11-23 — 20 days before 2026-12-13 — and no re-confirmation is recorded since the change` / `authorised by @Alana Grant on 2022-03-26; that approval has gone 1,703 days without re-confirmation, and the panel prints that number, not the drift` / `Next: @Alana Grant re-confirms MOBL-57`。两个钟分清，owner 点名 |
+| 截图 | 真机 1280×960 存为 `docs/gallery-1212/g5-rovo-agent.png`，README 里标为"可放可不放的第五张"：放上去 Impact 从"没人用过"变成"在真站点被问过一次"，但它视觉弱于前四张 |
