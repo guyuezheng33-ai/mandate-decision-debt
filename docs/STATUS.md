@@ -68,13 +68,13 @@
 |---|---|
 | 仓库 | HEAD `5ee2b64` = `origin/master`，工作树 clean；CI run [48947792682](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/runs/48947792682) conclusion=**success** |
 | 断言与闸门 | `npm run build`（ui:build + verify）**426/426 PASS**；`npm run submission` **15/15 READY**（含 videoHost / gallery / installLink 全部 PASS，12-05 那两条 FAIL 已消） |
-| 部署 | production **6.34.0**（2026-12-13 两次 `forge deploy -e production`：6.33.0 判决带、6.34.0 Rovo 提示词）。6.30.0 相对 6.28.0 的三处改动：项目级等级新增 `partial`（不再拿 healthy 盖住"4/8 读不出来"）、`trace-drift.daysSinceChange` 改以调用时刻为观测点、`sources[].url` 不再为空；6.33.0 把发布判决写进 Rovo agent 的描述、开场问与 `prompt.md` |
+| 部署 | production **6.35.0**（2026-12-13 三次 `forge deploy -e production`：6.33.0 判决带、6.34.0 Rovo 提示词、6.35.0 复制回执与收据失败定位）。6.30.0 相对 6.28.0 的三处改动：项目级等级新增 `partial`（不再拿 healthy 盖住"4/8 读不出来"）、`trace-drift.daysSinceChange` 改以调用时刻为观测点、`sources[].url` 不再为空；6.33.0 把发布判决写进 Rovo agent 的描述、开场问与 `prompt.md`；6.35.0 加 Copy pack 的 3 秒回执 |
 | MCP 真机 | 第三方 MCP 客户端连 `https://mcp.atlassian.com/forge/c3df8fe6-…`：initialize 200 · tools/list 恰好 3 个只读工具 · tools/call 三个全部 200 且取回租户真实数据。实跑 payload 见 `docs/mcp-examples.md` 末节。站点侧开关 `Expose tools to MCP-compatible apps` 已 Enabled（Atlassian 默认关闭，评委要连就必须开） |
 | 项目页页脚 | `0 confirmed Decision debt · 4 scored · 4 unread · 4/8 countable · 4 unknown · 4 with a gap, certainty 32%` —— 与 Devpost 正文逐字一致；`healthy` 已从该位置消失（`grade: partial`） |
 | 漂移实跑 | MOBL-57：`decidedAt 2026-11-23`、`inProgressSince 2026-10-01`、`observedAt 2026-12-12` → `daysSinceChange 19 ≥ 14`、`drifting: true`。这是第一份"日期门现算"之外的 live 结果 |
 | 演示片 | YouTube public `https://www.youtube.com/watch?v=12XCL4taGro`（1:07，2,939,610 B）；成片镜头 0:20 录于 6.25 构建，页脚帧与 6.30 现值不同，已在 `docs/VIDEO-CUT.md` 该行注明 |
-| Devpost | 已提交（项目页 https://devpost.com/software/mandate-eyszib）。**已知偏差**：正文写 "A Forge app in production (6.28.0)"，线上已 6.34.0（断言 424 · 56 套），待 owner 在编辑页改这两处数字并粘贴 `08` 的一段 |
-| Marketplace | 仍在审（listing 1796581168 / ECOHELP-192128）；送审版本 6.14.0，若获批上架的是旧构建，需立刻切 6.34.0 |
+| Devpost | 已提交（项目页 https://devpost.com/software/mandate-eyszib）。**已知偏差**：正文写 "A Forge app in production (6.28.0)"，线上已 6.35.0（断言 426 · 56 套），待 owner 在编辑页改这两处数字并粘贴 `08` 的一段 |
+| Marketplace | 仍在审（listing 1796581168 / ECOHELP-192128）；送审版本 6.14.0，若获批上架的是旧构建，需立刻切 6.35.0 |
 | 仍缺 | 真人 pilot 0 次（Impact 唯一硬缺口）；gallery 01–04 为 v2 之前布局（重拍受站点会话隔离限制，需 owner 登录后截） |
 
 ## 2026-12-12（晚）— 决策收据 + 门禁
@@ -197,6 +197,6 @@
 | 删除 | owner 目录下的 audit-logs（12-05 体检原始输出）、logs/run.log、_landing_tmp.html | 结论早已进本文件，原始输出不再需要 |
 | 归档 | AUDIT.md、FIX-PLAN.md、PROMPT_改版_拿奖优先.md、MCP-LIVE-VERIFICATION.md、OWNER-TODO.md、SUBMISSION-STATE-1212.md | 移到 owner 目录的 _attic/_old-1213/；当前事实源是 00 操作手册 + 07 + 08 + 本文件 |
 | 归档 | submission/gallery-new 的九张裁切与整页截图 | 移到 _attic/_old-1213/devpost-old-gallery/；上传用 `docs/gallery-1212/` |
-| 同步 | Devpost 行 6.33.0 / 423 改为 **6.34.0 / 424**；marketplace/CONSOLE-CHECKLIST 的 410/53 改为 **424/56** | `npm run devpost:claims` 现跑 production 6.34.0 · 426 assertions · all numbers agree |
+| 同步 | Devpost 行 6.33.0 / 423 改为 **6.34.0 / 424**；marketplace/CONSOLE-CHECKLIST 的 410/53 改为 **424/56** | `npm run devpost:claims` 现跑 production 6.35.0 · 426 assertions · all numbers agree |
 | 修死链 | AI-DISCLOSURE 里指向 narrate.py（从未入库）的一行，改为指向 `preview/video/vo3/` 九段实拍旁白与 `preview/video/narration.txt` | 披露改成可核对的实物 |
 | 修死链 | VIDEO-CUT 的 YouTube 行（仍写"未完成"）改为已上传 1:07 public；Rovo 行改为已真机跑通并有截图 | 与 07 Video 槽、`docs/gallery-1212/g5-rovo-agent.png` 一致 |
