@@ -246,6 +246,17 @@ ${itemRows}
     el.appendChild(small);
   }
 
+  // 失败时不要只说"对不上"：指出停在第几条判据、是哪一条、差在哪个数，
+  // 否则读者得自己在一屏勾里找那个红点。
+  function describeStop(result) {
+    const checks = result.checks || [];
+    const bad = checks.filter((c) => !c.ok);
+    if (!bad.length) return 'The file no longer follows from its own evidence.';
+    const first = bad[0];
+    const idx = checks.indexOf(first) + 1;
+    const rest = bad.length > 1 ? ' (' + bad.length + ' of ' + checks.length + ' checks disagree)' : '';
+    return 'The file no longer follows from its own evidence. It stops at check ' + idx + ' of ' + checks.length + ' — ' + first.label + ': ' + first.detail + rest;
+  }
   function paint(result, parsed, error) {
     $('checks').innerHTML = '';
     $('warnings').innerHTML = '';
@@ -272,7 +283,7 @@ ${itemRows}
     );
     $('verdict-line').textContent = result.ok
       ? \`\${sm.projectKey} · \${sm.grade} · debt \${sm.debt === null ? 'null' : sm.debt} · \${sm.counted}/\${sm.items} scored · certainty \${sm.certainty}. Re-derived in this tab at \${stamp()}, no request sent.\`
-      : 'The file no longer follows from its own evidence. The rows below say where it stops.';
+      : describeStop(result);
 
     for (const c of result.checks) {
       const row = document.createElement('div');

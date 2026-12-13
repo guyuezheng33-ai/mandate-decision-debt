@@ -9,7 +9,7 @@
 | 事实 | 状态（2026-12-05） | 谁来做 |
 |---|---|---|
 | 结构改动（12-05 18:xx） | ① 项目页不再因"每条都不可知"变成 E_PARTIAL：`src/ports/chain.js` 的 `listBundles` 在降级端口拿回条目但一条边都证不了时，仍把条目交给上层（此前丢弃后返回空数组，上层判成"没有条目"），`test/chain.test.js` 新增两条断言（有条目必须留、无条目不许造）。② 新增差量：`src/engine/handover-history.js` + `tools/pack.js --history`，第二份包首屏出 `Since the last handover`（换栏逐条列、新增列 key、消失写明"不等于修好了"），`test/handover-history.test.js` 5 条。③ 试点门槛变成命令：`npm run pilot:stats` 不足 3 人×每条件 3 条就只打 INCOMPLETE，`test/pilot-stats.test.js` 5 条。断言 292→309 | 299/299 单测 + verify 全过 |
-| 断言与闸门 | 424 条断言全过（verify ×2 一致）；`npm run ci` exit 0；full-check **CLEAN 12/12**（12-12 起；此前 11/12 的唯一 FAIL 是 submission 的 videoHost，YouTube 公开后转绿，见文末复核段）。2026-12-05 审计时 submission 实为 **2 FAIL**（videoHost + gallery：07 的 v2 重写在 §7 与 §11.6 写入了 `Sample data` 字样，gallery 规则对全文匹配）；已改文案修复，闸门未改，复跑见 `AUDIT.md`；校准文档与工具已裁撤，docs 闸门不再有 DRIFT；marketplace 9/9、matrix:live MOBL-57 四端全等 PASS | 纯工程线已绿；FAIL 均为 owner 项，见下 |
+| 断言与闸门 | 426 条断言全过（verify ×2 一致）；`npm run ci` exit 0；full-check **CLEAN 12/12**（12-12 起；此前 11/12 的唯一 FAIL 是 submission 的 videoHost，YouTube 公开后转绿，见文末复核段）。2026-12-05 审计时 submission 实为 **2 FAIL**（videoHost + gallery：07 的 v2 重写在 §7 与 §11.6 写入了 `Sample data` 字样，gallery 规则对全文匹配）；已改文案修复，闸门未改，复跑见 `AUDIT.md`；校准文档与工具已裁撤，docs 闸门不再有 DRIFT；marketplace 9/9、matrix:live MOBL-57 四端全等 PASS | 纯工程线已绿；FAIL 均为 owner 项，见下 |
 | 演示片（12-09） | **已录成 67 秒可播版**：`preview/video/handover-pack-80s.mp4`（1920×1080 · 24fps · H.264 · 英文合成旁白 · 字幕烧录 · 2.9 MB / 67.00s / 2,939,610 字节），前三镜是租户 Jira 内整幅实拍 `preview/jira-live/jira-app-en.png` 的裁切（带 Jira 外壳、页脚 `8 of 25 requested scanned`），导出镜是 2026-12-09 真站点下载的 `handover-mobl.md`（逐字节等于 `preview/pack-en.md`，`8 of 8 items` / 放行单 `(7)(1)(4)`），面板镜为已上线界面渲染（自带 `Sample data`）；README 首行与 `docs/VIDEO-CUT.md` §0 已对应。Devpost 的 Video 字段已于 12-12 回填 YouTube 公开链接（`watch?v=12XCL4taGro`，1:07），`videoHost` 闸门转 PASS | 已完成 |
 | 减面（12-05） | docs 44→22 个文件、tools 23→21（删标注台 / 试用包 / 三份内部笔记，19 份 ADR 合成 1 份）；`docs/` 只剩评委真会打开的东西；新增两道闸门（`test/doc-links.test.js` 文档路径必须存在；`test/theme-card.test.js` 主题卡八条 + 分母与 live 跑批一致），一次抓出 3 条真死链（STATUS / IMPACT / VIDEO-CUT） | 已完成 |
 | 减面后面板复测（12-05 13:00） | cross 两轮各 12 评委：**4.7 / 4.7 / 4.7（devpost / equal / conservative），最低维 4.5**；Impact 中位 4.5（一票 3.5，理由为缺真实受益方观测数据），Presentation 中位 4.75（一票 3.5，仍无旁白）。判定仍 `INELIGIBLE`，只差 `cohort` 与 `calibration`，开评前不可满足 | 记录 |
@@ -22,7 +22,7 @@
 | 自检后面板复测（12-05 13:43） | cross 两轮各 12 评委：**4.70 / 4.65，均值 4.675，最低维 4.5**（round-2 的 Presentation 中位回落到 4.5，仍是那票"无旁白"的 3.5）。判定 `INELIGIBLE` 不变，缺口仍是 `cohort` / `calibration` / `forecast` 与 owner_tasks，均非本轮可解 | 记录 |
 | 截图 | gallery 5 张 live + 封面已落盘（00-cover / 01-receipt / 02-checks / 03-no-record / 04-live-context / 05-second-site-kan1），fixture 已移除、gallery 闸门 PASS（12-05 审计修复后；第 5 张的仓库内源文件 `preview/real-panel-kan1-second-site.png` 12-05 入库，闸门计数由 4 变 5）。**已知差距**：01–04 截于 11-24/28，是 v2 之前的展开式收据布局；封面已于 2026-12-07 按 v2 重做（`preview/make-cover.py` + `preview/cover-spec.json` + 4 条哈希守卫，设计图明确标注非 live 截图，字节已同步到 `submission/gallery/00-cover.png`）；01–04 旧布局重拍仍受会话隔离限制（见 `docs/GALLERY.md`）。项目页完整表与 MOBL-27 面板图为可选补图 | 重截与封面由 owner 决定 |
 | 视频排版修复（12-04） | scene7 `NO SCORE` 120pt 实测溢出 6px 已改 108pt，`rev-56-fixed.png` 单帧验证无裁切；**成片未重渲染**（本环境无 imageio_ffmpeg），旧片哈希 `845b535bf…` 仍在用。**12-05 起已失效**：90 秒旧片已删除，当前成片 80s 不含该镜头（见第 12 行与 `docs/VIDEO-CUT.md` §7） | 无需再做 |
-| 状态对照工具（12-04） | `tools/status-contrast.js` + `npm run impact:contrast` 从 live JSON 现算：28 条有 workflow 状态却无授权记录、1 条状态正常但授权 1703 天；424 条断言已计入总数 | 完成 |
+| 状态对照工具（12-04） | `tools/status-contrast.js` + `npm run impact:contrast` 从 live JSON 现算：28 条有 workflow 状态却无授权记录、1 条状态正常但授权 1703 天；426 条断言已计入总数 | 完成 |
 | 安装链接 | 第二站点已实测安装（KAN-1 收据）；签名安装链接提交前需在 Console Distribution 按最新版本重生成并过探针，过期签名死链不得出现 | owner |
 | live 审计 | `runs/real-audit-mobl-30.json`：28 missing / 1 stale / 1 unknown；P2_ASSERT=judged PASS。P2 日期门 2026-12-07 已跨过：`npm run p2:gate` 用真实 editedAt（2026-11-23T09:16:22.636Z）现算 gap=14 ≥ 14 → OPEN、无复核留痕；11-28 / 12-06 为 5 / 13 天 → CLOSED（5 条反例测试）。**这是日期门现算，不是 live 重跑，不声称 P2_ASSERT=hit**；本机无 JIRA_TOKEN，匿名读 MOBL-57 返回 404 | 有 token 的完整 bundle 重跑可验 hit |
 | 四端矩阵 | `docs/surface-matrix.md`（fixture KAN-3）与 `docs/surface-matrix-live.md`（MOBL-57）均 PASS；NO SCORE 发布口径统一为 debt=null | 完成 |
@@ -67,7 +67,7 @@
 | 事实 | 2026-12-12 实测值 |
 |---|---|
 | 仓库 | HEAD `5ee2b64` = `origin/master`，工作树 clean；CI run [48947792682](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/runs/48947792682) conclusion=**success** |
-| 断言与闸门 | `npm run build`（ui:build + verify）**424/424 PASS**；`npm run submission` **15/15 READY**（含 videoHost / gallery / installLink 全部 PASS，12-05 那两条 FAIL 已消） |
+| 断言与闸门 | `npm run build`（ui:build + verify）**426/426 PASS**；`npm run submission` **15/15 READY**（含 videoHost / gallery / installLink 全部 PASS，12-05 那两条 FAIL 已消） |
 | 部署 | production **6.34.0**（2026-12-13 两次 `forge deploy -e production`：6.33.0 判决带、6.34.0 Rovo 提示词）。6.30.0 相对 6.28.0 的三处改动：项目级等级新增 `partial`（不再拿 healthy 盖住"4/8 读不出来"）、`trace-drift.daysSinceChange` 改以调用时刻为观测点、`sources[].url` 不再为空；6.33.0 把发布判决写进 Rovo agent 的描述、开场问与 `prompt.md` |
 | MCP 真机 | 第三方 MCP 客户端连 `https://mcp.atlassian.com/forge/c3df8fe6-…`：initialize 200 · tools/list 恰好 3 个只读工具 · tools/call 三个全部 200 且取回租户真实数据。实跑 payload 见 `docs/mcp-examples.md` 末节。站点侧开关 `Expose tools to MCP-compatible apps` 已 Enabled（Atlassian 默认关闭，评委要连就必须开） |
 | 项目页页脚 | `0 confirmed Decision debt · 4 scored · 4 unread · 4/8 countable · 4 unknown · 4 with a gap, certainty 32%` —— 与 Devpost 正文逐字一致；`healthy` 已从该位置消失（`grade: partial`） |
@@ -147,7 +147,7 @@
 | 事实 | 实测值 |
 |---|---|
 | 陌生站点扩样 | 新增三份匿名跑批：`issues.apache.org` SPARK、`jira.atlassian.com` CONF（Cloud）、`issues.jenkins.io` JENKINS，各 30 条；连同既有 KAFKA 共 **4 个项目 · 3 个 Jira 部署 · 120 条 · 0 分 · 0 条编造 finding**。表由 `node tools/third-party-table.js --check` 从 run 现算，`docs/THIRD-PARTY.md` 不可手改 |
-| 匿名产物自证 | `scripts/real-audit.js` 在无 token 时必须自己写入 `anonymous: true` 与 `note`（not a customer / not impact evidence）；三份新 run 重跑后均带该字段，`test/third-party-table.test.js` 424 条断言钉住 |
+| 匿名产物自证 | `scripts/real-audit.js` 在无 token 时必须自己写入 `anonymous: true` 与 `note`（not a customer / not impact evidence）；三份新 run 重跑后均带该字段，`test/third-party-table.test.js` 426 条断言钉住 |
 | 发布判决 | 新增 `releaseCall` / `releaseLine`（`src/engine/release-call.js`，无依赖，界面 bundle 可用）：没判 → `NO CALL`；判过不足一半 → `NO CALL`；`partial`（下界）→ `NO CALL`；`at_risk`/`critical` → `BLOCK`；其余 `SHIP` 且债务照印。不进收据、不进哈希 |
 | 判决四端 | CLI `verdict`（退出码 SHIP 0 / BLOCK 1 / NO CALL 3）；两张收据页在标签页内重算并静态渲染；`verify_receipt.py` 打 `call  …` 且与 JS 逐字相同；手交包首行（MOBL `SHIP  debt 24 · watch · 29/30 scored`，KAFKA `NO CALL  0/30 scored — nothing was scored`） |
 | Rovo | `manifest.yml` 的 agent 描述与对话开场加"能不能发"，`src/agent/prompt.md` 新增四规则表与两种回答形状；`manifest check OK 3 actions · 4 functions · 3 scopes`（待 deploy 生效） |
@@ -170,6 +170,21 @@
 | 改了什么 | `src/agent/prompt.md` 原来没有 `traceDrift` 的回答形状，模型只能自由发挥。补一节：先给"改于 {date}，距 {observedAt} 共 {daysSinceChange} 天"，再给"由 {owner} 于 {date} 批准，该批准已 {days} 天未复核，面板印的是这个数"，最后给下一步；末尾一条硬规则写明"两个数、两个钟，永远不要用同一句话" |
 | 复测 | deploy 到 **6.34.0** 后新开对话重问，答案变成 `changed on 2026-11-23 — 20 days before 2026-12-13 — and no re-confirmation is recorded since the change` / `authorised by @Alana Grant on 2022-03-26; that approval has gone 1,703 days without re-confirmation, and the panel prints that number, not the drift` / `Next: @Alana Grant re-confirms MOBL-57`。两个钟分清，owner 点名 |
 | 截图 | 真机 1280×960 存为 `docs/gallery-1212/g5-rovo-agent.png`，README 里标为"可放可不放的第五张"：放上去 Impact 从"没人用过"变成"在真站点被问过一次"，但它视觉弱于前四张 |
+## 12-13 晚补（第七轮）— Design / Impact 的可感知化
+
+| 事实 | 实测值 |
+|---|---|
+| 首屏换叙事 | H1 由"Twenty-five work items. The page shows eight."改为 `You inherited this project. Twenty-eight of its thirty decisions have no record.`；原来那句 25 vs 8 降级成 h1 下方一行 `.fine.cap`，诚实保留但不再当门面 |
+| 首屏换图 | `site/assets/jira-page.png` 由 12-09 旧构建换成 **12-13 当天真机整屏**（980×785，裁自 1280×960 原始截屏）：判决带 `NO CALL 4/8 scored`、四栏 0/1/3/4、八行判定、`Release sheet 3 of 9 checked`、页脚 `8 of 25 requested scanned` 同框。图注改为交代 tab 行 `Summary · Timeline · Backlog · Active sprints · Mandate · More`，并指回第②步 |
+| Impact 并排图 | 新增 `site/assets/gap-left.png`（Jira 自己的 All work，50 of 53，每行都有经办人，没有任何字段记录谁批准）与 `gap-right.png`（同一项目在 Mandate 里，28/30 无审批记录）。两张同租户同日截屏，图注写明"左边的数字不是截图推的，来自仓库里的 run"；图片可点开原尺寸 |
+| 量级成一节 | 落地页新增 `The size of the gap, measured`：三张统计卡（28 of 30 / 1,703 days · MOBL-57 · Alana Grant · 26 March 2022 / 0 of 30）、并排双图、三角色表（明天发版的人 / 面对季度评审的 delivery lead / 要交接的人，各配他会说的那句 + Mandate 回的那句）、边界声明"one project, not a survey · we did not run a user study · not claiming hours saved" |
+| 第一分钟 | 新增 `What happens in your first minute` 三步（一键安装三 scope 全读 / 打开任意项目、扫多少印多少 / Copy pack 三张表一份 Markdown，不上传），插在 `A receipt, not a score` 之前 |
+| 对比表收权 | `table.compare` 第 2、3 列降为 `#8b8578`，只把第 4 列 `Can a stranger recompute it?` 加粗为主色——六行不能砍（`docs/COMPETITORS.md` 与 `submission-rules` 钉着五家点名竞品），改为一列收权 |
+| 复制回执 | `src/ui/src/app.js` 的 Copy pack 复制成功后弹 3 秒 toast：`Copied — 30 items · 3 of 9 release checks · first ask: Alana Grant. Paste it into the thread.`（数字取自同一次 payload，不另算）；`tools/receipt-page.js` 的失败行改为 `It stops at check N of M — <judgement>: <detail> (n of M checks disagree)`，不再只说"对不上" |
+| 缩略图 | `docs/gallery-1212/thumb-side-by-side.png`（1200×630）：左 Jira All work、右 Mandate 同项目，标题 `Nothing on the left is broken. That is the problem.`，供 Devpost 列表缩略图 |
+| 断言 | 424/424 · 56 套 → **426/426 · 56 套**（site-caption 增两条：首屏图声明尺寸必须与文件 IHDR 一致；并排图两张都在盘上且尺寸一致）。`tools/sync-counts.js` 回填 7 个文件，`docs/VIDEO-CUT.md` 手工补两处 |
+| 复跑 | `verify 426/426`、`npm run check` CLEAN 12/12、`npm run submission` READY 15/15、`npm run docs:check` 一致 |
+
 ## 12-13 清理与归档
 
 本次删除与归档的清单只写在下面这张表里，**表里提到的旧路径都已不在仓库中**，所以不再用反引号当路径引用（死链闸门只认现存文件）。
@@ -182,6 +197,6 @@
 | 删除 | owner 目录下的 audit-logs（12-05 体检原始输出）、logs/run.log、_landing_tmp.html | 结论早已进本文件，原始输出不再需要 |
 | 归档 | AUDIT.md、FIX-PLAN.md、PROMPT_改版_拿奖优先.md、MCP-LIVE-VERIFICATION.md、OWNER-TODO.md、SUBMISSION-STATE-1212.md | 移到 owner 目录的 _attic/_old-1213/；当前事实源是 00 操作手册 + 07 + 08 + 本文件 |
 | 归档 | submission/gallery-new 的九张裁切与整页截图 | 移到 _attic/_old-1213/devpost-old-gallery/；上传用 `docs/gallery-1212/` |
-| 同步 | Devpost 行 6.33.0 / 423 改为 **6.34.0 / 424**；marketplace/CONSOLE-CHECKLIST 的 410/53 改为 **424/56** | `npm run devpost:claims` 现跑 production 6.34.0 · 424 assertions · all numbers agree |
+| 同步 | Devpost 行 6.33.0 / 423 改为 **6.34.0 / 424**；marketplace/CONSOLE-CHECKLIST 的 410/53 改为 **424/56** | `npm run devpost:claims` 现跑 production 6.34.0 · 426 assertions · all numbers agree |
 | 修死链 | AI-DISCLOSURE 里指向 narrate.py（从未入库）的一行，改为指向 `preview/video/vo3/` 九段实拍旁白与 `preview/video/narration.txt` | 披露改成可核对的实物 |
 | 修死链 | VIDEO-CUT 的 YouTube 行（仍写"未完成"）改为已上传 1:07 public；Rovo 行改为已真机跑通并有截图 | 与 07 Video 槽、`docs/gallery-1212/g5-rovo-agent.png` 一致 |

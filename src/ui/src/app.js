@@ -561,8 +561,18 @@ function projectRows(d) {
     unsorted: labels.unsorted,
   });
   const fname = `handover-${(d.projectKey || 'pack').toLowerCase()}.md`;
+  // 点完复制必须有回执：复制是个无声动作，没有反馈在这一屏就等于没发生。
+  // 回执里的数字全部取自同一次 payload（条目数、放行单通过数、先问谁），不另算一遍。
+  const relTotal = d && d.release && Array.isArray(d.release.checks) ? d.release.checks.length : 0;
+  const relPassed = d && d.release && typeof d.release.passed === 'number' ? d.release.passed : null;
+  const itemTotal = pack && pack.total != null ? pack.total : Array.isArray(d.items) ? d.items.length : 0;
+  const firstAsk = p && p.askWho && p.askWho.length ? p.askWho[0] : '';
+  const toastMsg =
+    lang === 'zh'
+      ? `已复制 — ${itemTotal} 条 · 放行单 ${relPassed == null ? '—' : relPassed}/${relTotal}${firstAsk ? ` · 先问 ${firstAsk}` : ''}。粘到交接串里就能用。`
+      : `Copied — ${itemTotal} items · ${relPassed == null ? '—' : relPassed} of ${relTotal} release checks${firstAsk ? ` · first ask: ${firstAsk}` : ''}. Paste it into the thread.`;
   const actions = `<div class="packactions">
-      <button type="button" class="primary" data-act="copy" data-copy="${esc(encodeURIComponent(txt))}">${esc(labels.exCopy || 'Copy')}</button>
+      <button type="button" class="primary" data-act="copy" data-copy="${esc(encodeURIComponent(txt))}" data-toast="${esc(toastMsg)}">${esc(labels.exCopy || 'Copy')}</button>
       <button type="button" class="secondary" data-act="download" data-file="${esc(fname)}" data-text="${esc(encodeURIComponent(txt))}">${esc(labels.exDownload || '.md')}</button>
       <span class="copy-state" role="status" aria-live="polite"></span>
     </div>`;
@@ -688,6 +698,7 @@ function render() {
       if (done) {
         c.textContent = t().copied;
         if (s) s.textContent = t().copied;
+        toast(c.getAttribute('data-toast') || t().copied);
         if (copyTimer) clearTimeout(copyTimer);
         copyTimer = setTimeout(() => render(), 1600);
       } else {
@@ -758,6 +769,52 @@ function legacyCopy(text) {
     return Boolean(ok);
   } catch {
     return false;
+  }
+}
+
+/**
+ * 一次性回执：复制成功后在底部浮三秒。点了没反馈在这一屏等于没发生，
+ * 而"复制了、能贴出去"正是这一页唯一要求人做的动作。
+ */
+let toastTimer = null;
+function toast(message) {
+  if (!message) return;
+  try {
+    const prev = document.querySelector('.mt-toast');
+    if (prev) prev.remove();
+    const el = document.createElement('div');
+    el.className = 'mt-toast';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    el.textContent = message;
+    el.style.cssText = [
+      'position:fixed',
+      'left:50%',
+      'bottom:18px',
+      'transform:translateX(-50%)',
+      'max-width:min(620px,92vw)',
+      'background:#151515',
+      'color:#f5f0e6',
+      'font:500 13px/1.45 ui-sans-serif,-apple-system,Segoe UI,Roboto,sans-serif',
+      'padding:10px 14px',
+      'border-radius:8px',
+      'box-shadow:0 10px 28px rgba(0,0,0,.3)',
+      'z-index:2147483000',
+      'opacity:0',
+      'transition:opacity .16s ease',
+      'pointer-events:none',
+    ].join(';');
+    document.body.appendChild(el);
+    requestAnimationFrame(() => {
+      el.style.opacity = '1';
+    });
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.style.opacity = '0';
+      setTimeout(() => el.remove(), 220);
+    }, 3000);
+  } catch {
+    /* 没有 DOM 的环境（测试）就不弹，不能让回执把复制本身搞失败 */
   }
 }
 
