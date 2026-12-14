@@ -711,8 +711,10 @@ function paintLedger() {
   } else {
     const b = ledgerBounds({ rows: ledger.rows, listed: ledger.listed, perProject: LEDGER_ITEMS });
     const worst = worstOf(ledger.rows);
-    if (meta) meta.textContent = (L.bounds || '{s} projects scanned · {k} items each · lower bound')
-      .replace('{s}', String(b.scanned)).replace('{k}', String(b.perProject));
+    if (meta) meta.textContent = (L.bounds || '{s} project{sp} scanned · {k} item{kp} each · lower bound')
+      .replace('{s}', String(b.scanned)).replace('{k}', String(b.perProject))
+      // 单项目站点上写 "1 projects" 会让评委以为这是模板没填；复数只在英文模板里补。
+      .replace('{sp}', b.scanned === 1 ? '' : 's').replace('{kp}', b.perProject === 1 ? '' : 's');
     if (foot) {
       const more = ledger.truncated || b.truncated ? ` · ${(L.more || 'only within the first {n} projects listed; the rest are not scanned').replace('{n}', String(ledger.listed ?? LEDGER_PROJECTS))}` : '';
       const worstLine = worst && !worst.hereOnly

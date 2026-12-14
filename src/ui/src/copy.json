@@ -215,7 +215,7 @@
       "failed": "Could not list this site’s projects",
       "hereOnly": "This page is still scored; only the site list failed.",
       "empty": "No other project on this site can be read",
-      "bounds": "{s} projects scanned · {k} items each · lower bound",
+      "bounds": "{s} project{sp} scanned · {k} item{kp} each · lower bound",
       "more": "only within the first {n} projects listed; the rest are not scanned",
       "here": "this page",
       "itemNote": "Same engine, same receipt. Eight items per project is a REST cap, not a choice.",
