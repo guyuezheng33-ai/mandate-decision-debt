@@ -275,3 +275,20 @@
 | 提交检查 | `node tools/submission-check.js` → READY 15/15；`node tools/full-check.js` → CLEAN 12/12 |
 | 线上 | Pages 已发 455 / 60 套；`receipt.html?break=2` 上线（改条目权重再重封 hash，哈希绿、算术红、点名 MOBL-25）；主 app 与评委副本均已重部署 6.37.0 |
 | 提交稿 | `07` 与 `08` 的断言数统一到 455 / 60 套 |
+
+## 12-15 再补（第十三轮）— 上传路径的"张冠李戴"：页面说 MOBL，表里却是别人的收据
+
+这一轮只查一件事：评委不是看我们的收据，而是把**自己的**收据拖进来。真机拖三份文件，前两份立刻就露馅。
+
+| 真机上试的 | 露出的问题 | 现在怎么做 |
+|---|---|---|
+| 拖一份改过条目的收据进来 | 判定、哈希、条目三处全红，点名 `MOBL-25: debt 5 but the listed criteria add up to 25`，`3 disagreement(s)`；这部分本来就是对的 | 不改 |
+| 拖一份不是收据的 json（`{"hello":"world"}`） | 结果是诚实失败（`stops at check 1 of 5 — Schema: expected mandate.receipt/1`），但**首段还在说"下面是 MOBL 那份 30 条的收据"** | 载入文件后首段改成"你载入的是 X，上面的判定针对这个文件，不是本页自带那份"；`Reset to the file` 复原 |
+| 拖另一项目（KAFKA）的收据 | 判定已经变成 `KAFKA · 0/30 scored · NO CALL`，但下面的条目表**仍然列着 MOBL-25…MOBL-57**，表头写着"The 30 items, as written" | 条目表跟着文件重画（表头变"The N items in the file you loaded"），复位时换回本页那份 |
+
+| 闸门 | 事实 |
+|---|---|
+| 断言 | 455/455 PASS · 60 套（`site-receipt-upload` 5/5、`site-receipt` 9/9 均绿） |
+| 全检 | `node tools/full-check.js` → **CLEAN 12/12**（test 455 · docs · corpus ×2 · bench 54ms · marketplace 9/9 · probe · submission 15/15 · eval · incremental · proof） |
+| 数字对账 | `sync-counts --check` 一致；`devpost-claims` → production 6.37.0 · 455 assertions · all numbers agree |
+| 页面 | `tools/receipt-page.js` 重生成两页（88,893 / 83,819 B），`--check` OK；本地 8087 真机复验三份文件 |

@@ -1,6 +1,6 @@
 # Surface matrix · 四端一致性（D7）
 
-Generated: 2026-12-04T08:44:56.362Z · mode: **live** · issue: **MOBL-57** · profile: software
+Generated: 2026-12-14T18:42:10.311Z · mode: **live** · issue: **MOBL-57** · profile: software
 
 同一 issue 经 panel / agent / mcp / audit 四条入口，逐字段比 debt / grade / criteria / coverage。
 任一字段不等即 FAIL（`node tools/surface-matrix.js` 退出码 1）。

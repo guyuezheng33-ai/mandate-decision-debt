@@ -152,7 +152,7 @@ function render(receiptText, receipt, opts = {}) {
 
   <p class="eyebrow">Decision receipt · ${s.grade || 'unknown'} · debt ${s.debt === null ? 'null' : s.debt}</p>
   <h1>${zero ? 'This receipt proves nothing. It still verifies.' : 'Do not take the score on trust. This page re-derives it.'}</h1>
-  <p class="lede">${lede}</p>
+  <p class="lede" id="lede">${lede}</p>
   <p class="lede sub">No network call, no Jira token, no model. Change one digit in the JSON at the bottom and press <b>Verify</b> — the page names the row that stops following.</p>
 
   <div class="verdict" id="verdict">
@@ -169,10 +169,10 @@ function render(receiptText, receipt, opts = {}) {
 
   <div id="warnings"></div>
 
-  <h2>The ${(receipt.items || []).length} items, as written</h2>
+  <h2 id="itemhead">The ${(receipt.items || []).length} items, as written</h2>
   <table>
     <thead><tr><th>Key</th><th class="num">Debt</th><th>Grade</th><th class="num">Certainty</th><th class="num">Flagged</th></tr></thead>
-    <tbody>
+    <tbody id="itemrows">
 ${itemRows}
     </tbody>
   </table>
@@ -216,7 +216,32 @@ ${itemRows}
   const source = $('receipt').textContent;
   const box = $('json');
   const badge = $('badge');
+  // 那份页面自带的收据首段说的是"下面这份收据"——评委拖进别的文件时它就成了假话，
+  // 所以记住原文，换文件时改成"你载入的是 X"，复位时再换回来。
+  const ledeEl = $('lede');
+  const ledeHome = ledeEl.innerHTML;
   const stamp = () => new Date().toISOString().slice(11, 19) + 'Z';
+  const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  // 同一件事对条目表也成立：评委载入 KAFKA 的收据，表里却列着 MOBL-25，那就是假话。
+  // 所以表头和 tbody 都记原文；载入文件时按文件重画，复位时换回来。
+  const itemHeadEl = $('itemhead');
+  const itemRowsEl = $('itemrows');
+  const headHome = itemHeadEl.textContent;
+  const rowsHome = itemRowsEl.innerHTML;
+  function paintItems(parsed) {
+    if (!parsed || !Array.isArray(parsed.items) || !parsed.items.length) return;
+    // 这段活在外层模板字符串里，所以拼串不用反引号，免得提前结束模板。
+    itemRowsEl.innerHTML = parsed.items
+      .map(function (it) {
+        return (
+          '<tr><td class="mono">' + escapeHtml(it.key) + '</td><td>' + escapeHtml(it.debt) +
+          '</td><td>' + escapeHtml(it.grade) + '</td><td>' + escapeHtml(it.certainty) +
+          '</td><td>' + (it.flags || []).length + '</td></tr>'
+        );
+      })
+      .join('');
+    itemHeadEl.textContent = 'The ' + parsed.items.length + ' items in the file you loaded';
+  }
 
   // 发布判决的镜子：规则与 src/engine/receipt.js 的 releaseCall 一一对应。
   // 放在这里是为了判决也由本标签页现算——改一个数字，判决行要跟着变，
@@ -339,6 +364,10 @@ ${itemRows}
   $('verify').addEventListener('click', run);
   $('reset').addEventListener('click', () => {
     box.value = source;
+    ledeEl.innerHTML = ledeHome;
+    itemHeadEl.textContent = headHome;
+    itemRowsEl.innerHTML = rowsHome;
+    $('file-status').innerHTML = 'Pick any <span class="mono">.json</span> receipt this engine wrote — or drop one anywhere on this page.';
     run();
   });
 
@@ -349,6 +378,14 @@ ${itemRows}
     const text = await f.text();
     box.value = text;
     $('file-status').textContent = \`\${f.name} · \${Math.max(1, Math.round(text.length / 1024))} KB — checked below, not uploaded.\`;
+    ledeEl.innerHTML = \`You loaded <b>\${escapeHtml(f.name)}</b>. The checks above apply to that file, not to the reference receipt this page shipped with — nothing was uploaded, and nothing left the browser.\`;
+    let loaded = null;
+    try {
+      loaded = JSON.parse(text);
+    } catch (e) {
+      loaded = null;
+    }
+    paintItems(loaded);
     await run();
     $('verdict').scrollIntoView({ block: 'center' });
   }
