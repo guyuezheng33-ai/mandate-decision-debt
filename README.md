@@ -13,6 +13,8 @@ Mandate is a Forge app for Jira that reads the record behind each item and sorts
 
 **Short definition:** Mandate turns a Jira project into a Handover Pack — three sheets from one deterministic read of each item's record.
 
+**Strength, checkable without installing:** 426 assertions across 56 suites · two implementations (JavaScript and Python) that must print the same `receiptId` · eleven forged receipts, eleven caught, six of them re-sealed by someone who knew the algorithm.
+
 Each scan can also be written out as a **receipt** — one JSON file a stranger can re-derive offline, hash included, so the conclusion can be argued with instead of trusted ([`docs/RECEIPT.md`](docs/RECEIPT.md)).
 
 **The 60-second path (judge-facing, no install required to follow):**

@@ -180,6 +180,8 @@
 | 首屏强度条 | 落地页新增 `.proofbar` 三行（426 断言 / JS+Python 必须同 receipt id / 11 伪造 11 抓，6 条重封过哈希），插在首屏与"三种自证"之间——并列时 Tech Impl 第一顺位 |
 | 四条 bonus 证据页 | 新增 `docs/BONUS-EVIDENCE.md`：每条给出文件/行、60 秒核对方法，以及"它不证明什么"。TWG 那条如实写 `node tools/twg-provenance-check.js` 仍打 `INCOMPLETE` |
 | 真人跑测施工图 | 新增 `docs/PILOT-RUN.md`：3 人 × 2 任务、45 分钟/人、每题念什么、数据落 `pilot/scorecard.csv`、`npm run pilot:stats` 打不出三个 median 就不许写结论 |
+| 冷读施工图 | 新增 `docs/COLD-READ.md`：3 个陌生人 × 10 分钟、**不解释**、逐字三问、五种卡点的判定与"只改三个人都卡住的那一句"；跑完把原话回填进该文件表内 |
+| 首屏强度条（README） | `README.md` 在 Short definition 后加一行：426 assertions / 两个实现必须同 `receiptId` / 11 伪造 11 抓（6 条重封过哈希）——与落地页 `.proofbar` 同一组数字 |
 | 重剪施工图 | 新增 `docs/VIDEO-230.md`：2:30 七段分镜、逐字旁白、6 段录屏清单、真人素材归一化 ffmpeg 命令、换片要同批改的四处（`VIDEO-CUT` / `JUDGE-PACKET` / `STATUS` / `test/video-size-consistency`） |
 | owner 粘贴稿 | `08_线上追加段_粘贴用.md` 增第 5 步：三行强度条、四条 bonus 段、安装路径一句话、跑测段（含"没数据只写诚实版"）、以及"换片后 Video 字段怎么改" |
 | 复跑 | `verify 426/426`、`npm run check` CLEAN 12/12、`npm run submission` READY 15/15、`docs:check` 一致、`receipt-page --check` 两页一致、`devpost:claims` → production 6.35.0 · 426 assertions · all numbers agree |
