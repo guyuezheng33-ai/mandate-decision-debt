@@ -68,6 +68,21 @@ test('fixlist：CSV 转义逗号、引号与换行，列数恒定', () => {
   assert.ok(lines[1].endsWith('"mandate-debt,mob-missing"'));
 });
 
+test('fixlist：真实跑批 30 条 → 29 张工单，且仓库里那份 CSV 与现算逐字节一致', () => {
+  const doc = require('../runs/real-audit-mobl-30.json');
+  const built = fixRowsOf(doc.rows, { at: '2026-11-28', base: 'https://one-atlas-ngpq.atlassian.net' });
+  assert.strictEqual(built.total, 30);
+  assert.strictEqual(built.rows.length, 29);
+  assert.strictEqual(built.skipped, 1);
+  const csv = fixCsv(built.rows);
+  const shipped = require('node:fs').readFileSync(
+    require('node:path').join(__dirname, '..', 'preview', 'fixlist-mobl.csv'),
+    'utf8',
+  );
+  // 站点上那份可下载的 CSV 就是这一份；改代码不改文件，这条会红。
+  assert.strictEqual(csv.trim(), shipped.trim());
+});
+
 test('fixlist：给了站点根地址才写 /browse 链接，且不重复斜杠', () => {
   const withBase = fixRowsOf([row('E-1', 'missing')], { base: 'https://x.atlassian.net/' }).rows[0];
   assert.match(withBase.description, /Open: https:\/\/x\.atlassian\.net\/browse\/E-1/);
