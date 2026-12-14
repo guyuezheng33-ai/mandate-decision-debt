@@ -76,6 +76,7 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 - **D4 / D10 待裁决**：`write:jira-work` 真实还款事件、Forge storage/scheduledTrigger 与「不持久化」立场的取舍，由 owner 拍板（本轮未拍板，故实现保持只读）。
 - **GitHub 已推送并 CI 绿**：远端 master HEAD 与 CI 结论见 `docs/STATUS.md` GitHub 行，CI conclusion=success（Node 20 远端复跑通过）。
 - **TWG live 抓包与视频 25s agent 段**：需 Forge 运行时 / 录制，owner 侧完成。
+- **四条 bonus 证据与"它不证明什么"**：见 `docs/BONUS-EVIDENCE.md`（每条的核对方法都在 60 秒内可完成）；**冷读协议**见 `docs/COLD-READ.md`（3 个陌生人 × 10 分钟、不解释、逐字三问）；**真人跑测手册**见 `docs/PILOT-RUN.md`。
 
 **未验证（如实标注，不补结论）**
 
