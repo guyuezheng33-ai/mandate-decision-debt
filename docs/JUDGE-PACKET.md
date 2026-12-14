@@ -72,6 +72,7 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 - **真人 pilot 未做**：`pilot/scorecard.csv` 仍为 0/20（分析脚本已裁撤，避免被读成"跑过"）；无评分表、无经同意引语、无认同率统计。现有 eval 是生成器同源样本，不能外推为真实准确率。
 - **真实标签校准未做**：21 条真实 seed 的 human_label/human_note 待 owner 填；在此之前权重是工程初始值，**不声称 calibrated、robust 或具备外部准确率**。
 - **安装路径已闭环（2026-12-09）**：主 app 已送审 Marketplace，按 Atlassian 规则不能再走安装链接；对外分发的是**同代码未授权副本** `af8ffd49-a3a0-4a5f-90ef-6b42f95038d0`（Distribution = Sharing with anyone），签名链接写在 README 首屏；副本已在 `guyuezheng33.atlassian.net` 实测装上（三 scope 无报错）；`node tools/install-link-probe.js` PASS。
+- **副本构建已对齐主 app（2026-12-14）**：副本的 deployment **不跟随**主 app 的 deploy 前进，12-14 实测副本仍停在 12-09 的 v2 构建（无判决带、无 Copy pack 回执）。已用 `tools/deploy-judge-copy.ps1` 把当前代码（6.35.0）单独部署到副本，并在 `guyuezheng33.atlassian.net` 项目页实测：判决带 `NO CALL 1/1 scored`、`Copy pack`、`Release sheet 7 of 9 checked` 均渲染；副本 `index.js` 含 `Paste it into the thread`（6.35.0 独有字符串）。**此后每次改代码，除主 app 外必须再跑一次该脚本**，否则评委看到旧 UI。
 - **D4 / D10 待裁决**：`write:jira-work` 真实还款事件、Forge storage/scheduledTrigger 与「不持久化」立场的取舍，由 owner 拍板（本轮未拍板，故实现保持只读）。
 - **GitHub 已推送并 CI 绿**：远端 master HEAD 与 CI 结论见 `docs/STATUS.md` GitHub 行，CI conclusion=success（Node 20 远端复跑通过）。
 - **TWG live 抓包与视频 25s agent 段**：需 Forge 运行时 / 录制，owner 侧完成。
