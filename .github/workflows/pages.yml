@@ -31,7 +31,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+      - name: Wait for the pages artifact to settle
+        run: sleep 25
       - id: deployment
+        uses: actions/deploy-pages@v5
+      - name: Retry once if the artifact lookup raced
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
 # 2026-12-14: 重触发一次部署（上一次 deploy-pages 步骤失败，站点未更新）
 # 2026-12-15: 再次重触发（9bb7e32 的 deploy-pages 失败，site-ranked.png 未上线）
