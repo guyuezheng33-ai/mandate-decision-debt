@@ -34,3 +34,4 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 # 2026-12-14: 重触发一次部署（上一次 deploy-pages 步骤失败，站点未更新）
+# 2026-12-15: 再次重触发（9bb7e32 的 deploy-pages 失败，site-ranked.png 未上线）
