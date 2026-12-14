@@ -1,3 +1,7 @@
 # 保持 runs 下 JSON 按 LF 存储：cover-spec 用例对 runs/real-audit-mobl-30.json 做 sha256 校验，
 # 若 checkout 时被转成 CRLF（core.autocrlf=true 的默认行为）该断言在干净克隆上必然失败。
 runs/*.json text eol=lf
+# 待办表 CSV 由引擎按 RFC 4180 用 CRLF 写出，评委下载到的那份必须与引擎输出逐字节相同，
+# 不能被 git 在提交/checkout 时改成 LF（否则"下载的就是仓库里那份"这句话只能算近似）。
+site/*.csv -text
+preview/*.csv -text

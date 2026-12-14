@@ -57,6 +57,25 @@ let state = { loading: true, data: null, error: null };
 let isSample = false;
 let copyTimer = null;
 
+/* 等待态：一次冷扫描要十几秒才回来。只写一句「正在读取」会让人怀疑是不是死了，
+   所以给一句"为什么慢"，再给一个真的在动的秒表——秒表停了，人才知道是卡住不是慢。 */
+let bootTimer = null;
+let bootT0 = 0;
+function startBoot() {
+  stopBoot();
+  bootT0 = Date.now();
+  bootTimer = setInterval(() => {
+    const el = root().querySelector('[data-boot-clock]');
+    if (!el) return;
+    const s = Math.floor((Date.now() - bootT0) / 1000);
+    el.textContent = `${s}s`;
+  }, 1000);
+}
+function stopBoot() {
+  if (bootTimer) clearInterval(bootTimer);
+  bootTimer = null;
+}
+
 /* 站点台账：本页之外，这个站点上还有几个项目、哪个最差。
    一次发 6 个项目 × 8 条，各自失败各自说——一个项目超时不能把整张榜拖死。 */
 const LEDGER_PROJECTS = 6;
@@ -377,11 +396,22 @@ function checksBlock(d) {
   </details>`;
 }
 
+/* 依据链来源在服务端是个短码（rest / twg / fixture）。直接把短码拼进中文句子，
+   读起来像没翻完；所以界面这一层才翻译，服务端的字一个不改。 */
+function sourceLabel(src) {
+  const s = String(src || '');
+  const map =
+    lang === 'zh'
+      ? { rest: 'REST 接口', twg: 'Teamwork Graph', fixture: '离线样本', primary: '主依据链' }
+      : { rest: 'REST', twg: 'Teamwork Graph', fixture: 'offline sample', primary: 'primary chain' };
+  return map[s] || s;
+}
+
 function coverageLine(d) {
   if (!d) return '';
   const cov = d.coverage || { known: 0, total: 0 };
   const bits = [`${t().coverageShort} ${cov.known}/${cov.total}`];
-  if (d.source) bits.push(`${t().source}${d.source}`);
+  if (d.source) bits.push(`${t().source}${sourceLabel(d.source)}`);
   if (d.degraded) bits.push(`${t().degradedShort} ${d.degraded.from}→${d.degraded.to}`);
   return bits.join(' · ');
 }
@@ -728,7 +758,18 @@ function paintLedger() {
       const worstLine = worst && !worst.hereOnly
         ? ` · ${(L.worst || 'Worst on this site: {k} at {d}').replace('{k}', String(worst.projectKey)).replace('{d}', String(worst.debt))}`
         : '';
-      foot.innerHTML = `<span class="lnote">${esc(more.replace(/^\s*·\s*/, '') + worstLine)}</span>
+      // 榜上一行若写 NO CALL，必须说清它是"等级只是下界"，不是"这个项目清白"，
+      // 也不是"这个项目判不出来"——两种读法都会把这张榜读反。
+      const anyLower = rows.some(
+        (r) =>
+          r &&
+          r.ok === true &&
+          r.debt != null &&
+          releaseCall({ debt: r.debt, grade: r.grade, countedCount: r.countedCount, itemCount: r.itemCount }).call ===
+            'NO CALL',
+      );
+      const lowerLine = anyLower ? ` · ${L.lowerCall || ''}` : '';
+      foot.innerHTML = `<span class="lnote">${esc(more.replace(/^\s*·\s*/, '') + worstLine + lowerLine)}</span>
         <span class="lfine">${esc(L.itemNote || '')}</span>`;
     }
   }
@@ -799,9 +840,16 @@ async function ensureLedger() {
 
 function render() {
   if (state.loading && !state.data) {
-    root().innerHTML = `<div class="boot" role="status">${esc(t().loading)}</div>`;
+    stopBoot();
+    root().innerHTML = `<div class="boot" role="status">
+      <span class="bootline"><i class="bootdot" aria-hidden="true"></i>${esc(t().loading)}</span>
+      <span class="bootsub">${esc(t().loadingWhy || '')}</span>
+      <span class="boott" data-boot-clock>0s</span>
+    </div>`;
+    startBoot();
     return;
   }
+  stopBoot();
   const d = state.data;
   const isProject = Boolean(projectKey) && !issueKey;
   const body = state.error
@@ -819,7 +867,13 @@ function render() {
     };
   }
   const r = root().querySelector('[data-act="refresh"]');
-  if (r) r.onclick = () => load();
+  if (r)
+    r.onclick = () => {
+      // 点了要有动静：先把自己关掉，再走同一趟扫描；render 会整块重画，状态自然复位。
+      r.disabled = true;
+      r.textContent = t().refreshBusy || '…';
+      load();
+    };
   const lg = root().querySelector('[data-act="lang"]');
   if (lg)
     lg.onclick = () => {
@@ -866,7 +920,7 @@ function render() {
         gc.textContent = 'Ctrl+C';
         return;
       }
-      gc.textContent = t().downloaded || 'Downloaded';
+      gc.textContent = t().saved || t().downloaded || 'Saved';
     };
   const c = root().querySelector('[data-act="copy"]');
   if (c) {

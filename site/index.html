@@ -182,7 +182,7 @@
   <div class="tryit">
     <p class="t">Check it before you trust it — three ways, no install</p>
     <ol>
-      <li><b><a href="./receipt.html?break=1">Watch it fail on purpose</a></b> — one weight in a real receipt is changed from 25 to 26, and the page turns to <span class="mono">DOES NOT ADD UP</span> and names the row. Takes five seconds.</li>
+      <li><b><a href="./receipt.html?break=1">Watch it fail on purpose</a></b> — one weight in a real receipt is changed from 25 to 26, and the page turns to <span class="mono">DOES NOT ADD UP</span> and names the row. Takes five seconds. <a href="./receipt.html?break=2">Then try the harder one</a>: the forger edits an item's own line and re-seals the content hash, so the hash passes and the arithmetic still catches it — <span class="mono">1 disagreement(s) — MOBL-25: debt 25 but the listed criteria add up to 5</span>.</li>
       <li><b><a href="./receipt.html">Drop any receipt into the verifier</a></b> — it re-derives every item and the release call in your tab, with no network call and no Jira token. Nothing is uploaded.</li>
       <li><b><code>python verify_receipt.py receipts/*.json</code></b> — the same rules implemented a second time in another language, standard library only: <span class="mono">2/2 receipts verify with no third-party code</span>.</li>
     </ol>

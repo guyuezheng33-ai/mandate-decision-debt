@@ -150,7 +150,7 @@
   </div>
 
   <h2>Break it on purpose</h2>
-  <p class="lede sub">Edit the JSON and press Verify. Three things can happen, and all three are the point: the content hash stops matching, an item's debt no longer equals the criteria that are listed for it, or the project total no longer equals its items. In a hurry? <a href="?break=1">Let this page change one weight for you</a> — it edits a single number (25 → 26) and shows you the failure it causes.</p>
+  <p class="lede sub">Edit the JSON and press Verify. Three things can happen, and all three are the point: the content hash stops matching, an item's debt no longer equals the criteria that are listed for it, or the project total no longer equals its items. In a hurry? <a href="?break=1">Let this page change one weight for you</a> — it edits a single number (25 → 26) and shows you the failure it causes. Or take the harder path: <a href="?break=2">lower one weight from 25 to 5 and re-seal the receipt id</a>, the way someone who knows the algorithm would. The hash then matches and the file looks intact — and the arithmetic still refuses it, because that item's debt no longer equals the criteria listed under it.</p>
   <textarea id="json" spellcheck="false">{
   "schema": "mandate.receipt/1",
   "projectKey": "KAFKA",
@@ -3437,7 +3437,7 @@
   "receiptId": "r-0bf58e7af2e176fb"
 }</script>
 <script type="module">
-  import { verifyReceipt } from './assets/receipt-check.js';
+  import { verifyReceipt, receiptIdOf } from './assets/receipt-check.js';
 
   const $ = (id) => document.getElementById(id);
   const source = $('receipt').textContent;
@@ -3628,12 +3628,39 @@
     $('verdict').scrollIntoView({ block: 'center' });
   }
 
+  // 「重新封了 hash 的伪造」：?break=2。真正难挡的不是改一个字节，是改完之后
+  // 把 receiptId 按新内容重算写回——文件自洽、哈希对得上，看上去完好无损。
+  // 这一档才是护城河：它只能被"算一遍"挡住，而算一遍正是这个页面在做的事。
+  async function resealOnPurpose() {
+    let copy;
+    try {
+      copy = JSON.parse(source);
+    } catch {
+      return;
+    }
+    // 伪造者会改计算债务用的 weights（flags），不是清单上的字：把一条命中项从 25 压到 5，
+    // 让这条看起来只欠 5。改完再把 receiptId 重算写回。
+    const it = (copy.items || []).find((x) => (x.flags || []).some((f) => f.w === 25));
+    if (!it) return;
+    const f = it.flags.find((x) => x.w === 25);
+    f.w = 5;
+    const sealed = await receiptIdOf(copy);
+    copy.receiptId = sealed;
+    box.value = JSON.stringify(copy, null, 2);
+    $('file-status').textContent =
+      'A forger with the algorithm: ' + it.key + ' ' + f.p + ' 25 → 5, and the receipt id re-sealed to ' + sealed + '.';
+    await run();
+    $('verdict').scrollIntoView({ block: 'center' });
+  }
+
   if (!globalThis.crypto || !crypto.subtle) {
     badge.className = 'badge bad';
     badge.textContent = 'cannot verify here';
     $('verdict-line').textContent = 'This browser withholds Web Crypto on plain http. Open the page over https and reload.';
   } else if (/[?&]break=1(?:&|$)/.test(location.search)) {
     breakOnPurpose();
+  } else if (/[?&]break=2(?:&|$)/.test(location.search)) {
+    resealOnPurpose();
   } else {
     run();
   }

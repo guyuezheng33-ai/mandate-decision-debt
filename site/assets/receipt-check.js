@@ -140,7 +140,7 @@ export async function verifyReceipt(receipt) {
       ? items.length
         ? `debt from its own weights, certainty from its six criteria, grade from the bands plus three floors — all ${items.length} agree`
         : 'no items'
-      : `${itemProblems.length} disagreement(s)`,
+      : `${itemProblems.length} disagreement(s) — ${itemProblems[0]}`,
   });
 
   const counted = items.filter((it) => it.grade !== 'unknown');
