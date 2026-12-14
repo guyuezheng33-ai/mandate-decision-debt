@@ -8,7 +8,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { handler, ACTIONS } = require('../src/index');
+const { handler, ACTIONS, UI_ACTIONS } = require('../src/index');
 
 function ctx({ denyLinks = false } = {}) {
   return {
@@ -27,6 +27,8 @@ function ctx({ denyLinks = false } = {}) {
 test('handler 是函数，且四个 action 都已定义', () => {
   assert.equal(typeof handler, 'function');
   assert.deepEqual(ACTIONS, ['getIssueProvenance', 'listContextDebt', 'traceDrift', 'stampMandate']);
+  // 站点台账只给界面：不进 Rovo / MCP，也不该被当成第四个 agent 工具。
+  assert.deepEqual(UI_ACTIONS, ['siteProjects']);
 });
 
 test('按 Forge 的 call.functionKey 形状分派', async () => {

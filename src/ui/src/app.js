@@ -5,6 +5,7 @@ import { gradeWordFor } from '../../engine/statline';
 import { releaseCall, releaseLine } from '../../engine/release-call';
 import { PROJECT_SCAN_REQUEST } from '../../io/scan-budget';
 import { packText } from '../../engine/handover';
+import { rankRows, rowOf, ledgerBounds, worstOf } from '../../engine/ledger';
 
 import COPY from './copy.json';
 
@@ -54,6 +55,12 @@ let siteBase = null;
 let state = { loading: true, data: null, error: null };
 let isSample = false;
 let copyTimer = null;
+
+/* 站点台账：本页之外，这个站点上还有几个项目、哪个最差。
+   一次发 6 个项目 × 8 条，各自失败各自说——一个项目超时不能把整张榜拖死。 */
+const LEDGER_PROJECTS = 6;
+const LEDGER_ITEMS = 8;
+let ledger = { status: 'idle', rows: [], listed: null, truncated: false, key: null, lens: null, error: null };
 
 const ISSUE_KEY_RE = /^[A-Za-z][A-Za-z0-9_]*-[0-9]+$/;
 const root = () => document.getElementById('root');
@@ -639,6 +646,147 @@ function footer(d, isProject) {
   </footer>`;
 }
 
+/* ─────────────── 站点台账 ───────────────
+   一个项目一页是"这一页有什么问题"；台账回答"先看哪个项目"。
+   榜上的每一行都是同一台引擎、同一份 payload 的投影，不在这里另算一遍分数。 */
+
+function ledgerCopy() {
+  return t().ledger || {};
+}
+
+function ledgerRowHtml(r) {
+  const L = ledgerCopy();
+  const name = r.name && r.name !== r.projectKey ? `<span class="lname">${esc(r.name)}</span>` : '';
+  const hereTag = r.here ? `<span class="lhere">${esc(L.here || 'this page')}</span>` : '';
+  if (!r.ok) {
+    return `<div class="lrow failed"><b class="lkey">${esc(r.projectKey || '—')}</b>${name}
+      <span class="lnum">–</span><span class="lgrade unknown">${esc(L.failedRow || 'did not come back')}</span>
+      <span class="lcounts">${esc(r.code || 'E_PARTIAL')}</span></div>`;
+  }
+  const unscored = r.debt == null;
+  const call = releaseCall({ debt: r.debt, grade: r.grade, countedCount: r.countedCount, itemCount: r.itemCount }).call;
+  const counts = (L.counts || '{c} of {t} scored')
+    .replace('{c}', String(r.countedCount == null ? '–' : r.countedCount))
+    .replace('{t}', String(r.itemCount == null ? '–' : r.itemCount));
+  // 债在多数项目上都是 0（缺记录判 missing，不当 hit），所以榜上另带一列"待补记录条数"，
+  // 否则整张榜全是 0，读不出哪个项目压着最多没上纸的工作。
+  const filed = r.counts && Number(r.counts.file) > 0
+    ? `<span class="lfile">${esc((L.toFile || '{n} to file').replace('{n}', String(Number(r.counts.file))))}</span>`
+    : '';
+  return `<div class="lrow${unscored ? ' unread' : ''}${r.here ? ' here' : ''}">
+    <b class="lkey">${esc(r.projectKey || '—')}</b>${name}${hereTag}${filed}
+    <span class="lnum">${esc(unscored ? '–' : String(r.debt))}</span>
+    <span class="lgrade ${esc(unscored ? 'unknown' : r.grade || 'unknown')}">${esc(unscored ? L.unknownRow || 'cannot score' : gradeLabel(r.grade))}</span>
+    <span class="lcounts">${esc(counts)}</span>
+    <span class="lcall call-${esc(String(call).toLowerCase().replace(/[^a-z]+/g, '-'))}">${esc(call)}</span>
+  </div>`;
+}
+
+function ledgerBlock() {
+  if (!projectKey || isSample) return '';
+  const L = ledgerCopy();
+  return `<section class="ledger" data-ledger="1" aria-label="${esc(L.title || 'This site, ranked')}">
+    <div class="lhead"><span class="ltitle">${esc(L.title || 'This site, ranked')}</span><span class="lmeta" data-lmeta="1"></span></div>
+    <div class="lrows" data-lrows="1"><div class="lrow pending"><span class="lkey">…</span></div></div>
+    <div class="lfoot" data-lfoot="1"></div>
+  </section>`;
+}
+
+function paintLedger() {
+  const sec = root().querySelector('[data-ledger]');
+  if (!sec) return;
+  const L = ledgerCopy();
+  const meta = sec.querySelector('[data-lmeta]');
+  const rowsEl = sec.querySelector('[data-lrows]');
+  const foot = sec.querySelector('[data-lfoot]');
+  const rows = rankRows(ledger.rows);
+
+  if (ledger.status === 'loading' || ledger.status === 'idle') {
+    if (meta) meta.textContent = (L.loading || 'Scanning {n} more projects, {k} items each…')
+      .replace('{n}', String(LEDGER_PROJECTS)).replace('{k}', String(LEDGER_ITEMS));
+  } else if (ledger.status === 'failed') {
+    // 失败要说清是哪一层失败：这一页读得出来、只是站点清单被拒，两者不能混。
+    if (meta) meta.textContent = `${L.failed || 'Could not list this site’s projects'}${ledger.error ? ` · ${ledger.error}` : ''}`;
+    if (foot) foot.innerHTML = `<span class="lnote">${esc(L.hereOnly || 'This page is still scored; only the site list failed.')}</span>`;
+  } else {
+    const b = ledgerBounds({ rows: ledger.rows, listed: ledger.listed, perProject: LEDGER_ITEMS });
+    const worst = worstOf(ledger.rows);
+    if (meta) meta.textContent = (L.bounds || '{s} projects scanned · {k} items each · lower bound')
+      .replace('{s}', String(b.scanned)).replace('{k}', String(b.perProject));
+    if (foot) {
+      const more = ledger.truncated || b.truncated ? ` · ${(L.more || 'only within the first {n} projects listed; the rest are not scanned').replace('{n}', String(ledger.listed ?? LEDGER_PROJECTS))}` : '';
+      const worstLine = worst && !worst.hereOnly
+        ? ` · ${(L.worst || 'Worst on this site: {k} at {d}').replace('{k}', String(worst.projectKey)).replace('{d}', String(worst.debt))}`
+        : '';
+      foot.innerHTML = `<span class="lnote">${esc(more.replace(/^\s*·\s*/, '') + worstLine)}</span>
+        <span class="lfine">${esc(L.itemNote || '')}</span>`;
+    }
+  }
+
+  if (rowsEl) rowsEl.innerHTML = rows.length ? rows.map(ledgerRowHtml).join('') : `<div class="lrow empty">${esc(L.empty || 'No other project on this site can be read')}</div>`;
+
+  // 失败态给一个重新扫的入口：评测时网络抖动一次不该让榜永久空着。
+  if (ledger.status === 'failed' && foot) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lretry';
+    btn.textContent = L.retry || 'Scan again';
+    btn.onclick = () => {
+      ledger.key = null;
+      ensureLedger();
+    };
+    foot.insertBefore(btn, foot.firstChild);
+  }
+}
+
+async function ensureLedger() {
+  if (!projectKey || isSample) return;
+  if (ledger.key === projectKey && ledger.lens === lens && (ledger.status === 'loading' || ledger.status === 'done')) return;
+  ledger = { status: 'loading', rows: [], listed: null, truncated: false, key: projectKey, lens, error: null };
+  // 本页那一行直接用已经拿到的 payload：同一屏不重复扫同一个项目。
+  const self = rowOf(state.data, { key: projectKey });
+  self.here = true;
+  ledger.rows.push(self);
+  paintLedger();
+
+  let res;
+  try {
+    res = await invoke('siteProjects', { limit: LEDGER_PROJECTS, lang, siteUrl: siteBase || undefined });
+  } catch (err) {
+    res = { ok: false, code: 'E_INVOKE' };
+  }
+  if (!res || !res.ok) {
+    ledger.status = 'failed';
+    ledger.error = (res && (res.detail || res.code)) || 'E_INVOKE';
+    // 本页那一行仍然成立：列不出清单不等于这一页读不出来。
+    paintLedger();
+    return;
+  }
+  ledger.listed = res.listed == null ? null : Number(res.listed);
+  ledger.truncated = Boolean(res.truncated);
+  const targets = (res.projects || []).filter((p) => p.key !== projectKey).slice(0, LEDGER_PROJECTS);
+  await Promise.all(
+    targets.map(async (p) => {
+      let r;
+      try {
+        r = await invoke('listContextDebt', {
+          projectKey: p.key,
+          profile: lens,
+          lang,
+          siteUrl: siteBase || undefined,
+          limit: LEDGER_ITEMS,
+        });
+      } catch (err) {
+        r = { ok: false, code: 'E_INVOKE', projectKey: p.key };
+      }
+      ledger.rows.push(rowOf(r, p));
+      paintLedger();
+    }),
+  );
+  ledger.status = 'done';
+  paintLedger();
+}
+
 function render() {
   if (state.loading && !state.data) {
     root().innerHTML = `<div class="boot" role="status">${esc(t().loading)}</div>`;
@@ -649,7 +797,7 @@ function render() {
   const body = state.error
     ? errorBlock(state.error)
     : isProject
-      ? projectRows(d) + projectLegend(d)
+      ? projectRows(d) + ledgerBlock() + projectLegend(d)
       : issueBody(d);
   root().innerHTML = `${header(d, isProject)}${callBand(d, isProject)}${body}${footer(d, isProject)}`;
 
@@ -744,6 +892,8 @@ function render() {
       }, 8000);
     });
   }
+  // 台账是懒加载的第二层：先让本页出现，再去列站点上的其它项目。
+  paintLedger();
 }
 
 
@@ -841,6 +991,7 @@ async function copyToClipboard(text) {
 async function load() {
   state = { loading: true, data: state.data, error: null };
   render();
+  const isProject = Boolean(projectKey) && !issueKey;
   if (!issueKey && !projectKey) {
     isSample = true;
     state = { loading: false, data: SAMPLE, error: null };
@@ -864,6 +1015,8 @@ async function load() {
     state = { loading: false, data: null, error: { code: 'E_INVOKE', msg: err && err.message ? err.message : t().loadFailed } };
   }
   render();
+  // 本页读成功才去列站点：本页都读不出来时，先解决本页。
+  if (isProject && state.data && !state.error) ensureLedger();
 }
 
 async function boot() {

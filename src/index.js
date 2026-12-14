@@ -26,7 +26,14 @@ const { hydrateBundle, hydrateBundles } = require('./ports/hydrate');
 const { createRepairPort } = require('./ports/repair.jira');
 const { createCache } = require('./io/cache');
 
+/** 给 agent / MCP 的四个动作：manifest 的 action 列表与这里必须一致。 */
 const ACTIONS = ['getIssueProvenance', 'listContextDebt', 'traceDrift', 'stampMandate'];
+/**
+ * 只给界面的动作：不挂 action、不进 Rovo、不进 MCP。
+ * 站点台账要先列出站点上的项目，这件事 agent 不需要也不该做（一次调用会把
+ * agent 的上下文塞满一串项目名）；它只在项目页被界面调一次。
+ */
+const UI_ACTIONS = ['siteProjects'];
 
 /** 一次函数实例一份缓存：TTL 60s，只为了同一屏重复刷新不打两次图。 */
 const CACHE = createCache({ ttlMs: 60_000, max: 200 });
@@ -106,6 +113,24 @@ function buildPort(context) {
     if (restJira && typeof restJira.searchIssues === 'function') return restJira.searchIssues(projectKey, limit);
     return [];
   }
+
+  /**
+   * 站点台账的项目清单：只读、一次请求、最多 20 条。
+   * 拿不到就返回 null 而不是 []——空数组会被界面读成"这个站点没有项目"，
+   * 而真实原因通常是 scope 或端点。null 让界面说"列不出来"，说真话。
+   */
+  async function listProjectsOf(limit) {
+    for (const c of [jira, restJira]) {
+      if (c && typeof c.listProjects === 'function') {
+        try {
+          return await c.listProjects(limit);
+        } catch (err) {
+          console.warn('[mandate] listProjects failed', err && err.status, err && err.message);
+        }
+      }
+    }
+    return null;
+  }
   // 页面元数据走 Confluence REST 需要跨产品 scope，而 Jira 侧安装拿不到 Confluence token（实测 401）。
   // v1 不申请 Confluence scope：授权记录改用 Jira 原生 issue（description 里的 MANDATE 头）。
   const confluence = null;
@@ -166,6 +191,8 @@ function buildPort(context) {
    */
   return {
     ...base,
+    // 站点台账的项目清单（只读一次请求）。台账本身由界面并行调 listContextDebt 拼出来。
+    listProjects: (limit) => listProjectsOf(limit),
     getBundle: async (key, opts) => withStamps(await base.getBundle(key, opts), jira),
     listBundles: async (projectKey, limit, opts) => {
       const rows = await base.listBundles(projectKey, limit, opts);
@@ -230,7 +257,7 @@ async function resolve(event) {
 }
 
 const resolver = new Resolver();
-for (const name of ACTIONS) {
+for (const name of [...ACTIONS, ...UI_ACTIONS]) {
   resolver.define(name, async (req) => {
     const context = withSiteUrl(req?.context ?? {}, req?.payload);
     const actions = buildActions(context);
@@ -241,4 +268,4 @@ for (const name of ACTIONS) {
 // Forge 的 handler 约定
 const definitions = resolver.getDefinitions();
 
-module.exports = { resolve, buildPort, buildActions, ACTIONS, CACHE, handler: definitions };
+module.exports = { resolve, buildPort, buildActions, ACTIONS, UI_ACTIONS, CACHE, handler: definitions };

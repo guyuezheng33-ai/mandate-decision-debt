@@ -27,12 +27,15 @@ Mandate 是一个 Forge 应用：每条工作项读一次记录，分到四条�
 |---|---|
 | Jira 工作项面板 | 这条为什么存在？它的授权今天还有效吗？ |
 | Jira 项目页 | 这个项目背了多少债，我该先看哪一条？（覆盖率印在排序上方） |
+| Jira 项目页底部：站点榜 | 整个站点上，哪个项目压着最多还没上纸的工作？（同一引擎、同一判据，最多 6 个、每个 8 条） |
 | Rovo agent | 这个项目里哪些工作，压在需要重新确认的证据上？ |
 | MCP（Cursor / Claude） | 同一套判据，在 IDE 里直接调。 |
 
 项目页模块已在实际的 company-managed `MOBL` 项目上线：[打开项目页](https://one-atlas-ngpq.atlassian.net/jira/software/projects/MOBL/apps/c3df8fe6-3626-4829-9025-47d55b1bde54/696b5366-aa30-42fd-8cd6-1f4b2e7c8383)。页面标题是 `Mandate · project context debt`。本租户上项目页只渲染部分依据（`E_PARTIAL`），看不到的条目标 `unknown` 而不造分；该状态保留在 `preview/real-project-live2.png`，未升为图库主图。图库为 4 张 MOBL + 1 张第二站点 KAN 的 live 收据 + 封面（`docs/GALLERY.md`）。
 
 这些入口都调同三个只读 action（`get-issue-provenance` / `list-context-debt` / `trace-drift`）；面板经 `@forge/resolver` 进，agent 与 MCP 经 `action` 模块进。没有任何东西算两遍，也没有任何东西在提示词里算。
+
+站点榜走第四个入口 `siteProjects`，只注册给界面、不进 agent/MCP 契约（`ACTIONS` 仍是四项）。实测在一次真实加载里它拉到 7 个项目、每项目 8 条：`ENGS 8 待补 · EO 8 · FAC 8 · DESIGN 7 · CLSD 5 · CX 5 · MOBL（本页）3`，页脚自报 `7 projects scanned · 8 items each · lower bound`（8 条是 Jira REST 上限，不是选择）。列不出或读不到的项目写 `null`，不写 0。
 
 ## 六条判据（事实，不是模型猜测）
 
@@ -109,7 +112,7 @@ node tools/mandate-receipt.js gate   --now receipts/this-week.json --since recei
 ## 跑起来（不需要 Forge CLI，不需要站点）
 
 ```bash
-npm run verify       # 426 条断言，输出一行结论
+npm run verify       # 438 条断言，输出一行结论
 npm run seed:dry     # 自检 seed 判定器（虚构样本）
 npm run preview      # 生成 preview/panel.html，双击即看
 npm run ui:build     # 打包真正的 Forge 面板 UI（esbuild）
@@ -143,7 +146,7 @@ verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 9/9  compact 10/10  contr
                    data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 4/4
                    hardening 11/11  hydrate-batch 8/8  ports 20/20  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
-                   |  total 426/426  => PASS
+                   |  total 437/438  => FAIL
 bench  500 items × 3 lenses · 1500 scores · p50 117.9ms（min 84.8 / max 132.7，7 轮，预算 300ms；2026-12-05 `npm run ci` 实测）· aggregate 932KB → project payload 4KB（上限 200KB）
        issue payload max 3KB 均值 2KB · single-score p95 0.10ms
 ```
@@ -173,7 +176,7 @@ src/
 ├─ agent/      Rovo agent 提示词 + 三个 action handler（与面板同一契约）
 ├─ ui/         Forge 面板 + 项目页（自定义 UI，esbuild 打包）
 └─ fixtures/   KAN-3 漂移 · KAN-7 冲突 · KAN-9 无依据 · KAN-11 全不可知 · KAN-20 口径差异
-test/          426 条断言 · 56 套（rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …）
+test/          438 条断言 · 56 套（rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …）
 verify.js      一条命令跑完
 ```
 

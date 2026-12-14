@@ -253,6 +253,45 @@ function createJiraClient({ api = null, siteUrl = null } = {}) {
       return keys;
     },
 
+    /**
+     * 站点上有哪些项目：站点台账的入口。
+     * 只取 key / name，不取头像与负责人——榜上不显示这些，多取一列就是一次多余的暴露。
+     * 排序用 lastIssueUpdated：一个三个月没人动的项目排在榜尾，比按字母排更接近"先看哪个"。
+     */
+    /**
+     * 站点上的项目清单（只读，最多 50 条）。
+     *
+     * 与 requestAny 的差别：这里**任何** 4xx 都值得换下一条路径。
+     * `/project/search` 的 `orderBy` 在不同站点上接受的枚举不一样（非法值直接 400），
+     * 而"参数被拒"不该等于"列不出这个站点"——第一版就是这么写在真站点上变成
+     * "Could not list this site's projects" 的。所以降级顺序是：带排序 → 不带排序 →
+     * 旧端点，最后一个错误只用于报状态码。
+     */
+    async listProjects(limit = 12) {
+      const capped = Math.min(Math.max(Number(limit) || 12, 1), 50);
+      const paths = [
+        routeFor`/rest/api/3/project/search?maxResults=${capped}&orderBy=lastIssueUpdatedTime&action=view`,
+        routeFor`/rest/api/3/project/search?maxResults=${capped}`,
+        routeFor`/rest/api/3/project?maxResults=${capped}`,
+      ];
+      let raw = null;
+      let last = null;
+      for (const path of paths) {
+        try {
+          raw = await request(path, 'projects');
+          break;
+        } catch (err) {
+          last = err;
+          console.warn('[mandate] list projects path failed', err && err.status);
+        }
+      }
+      if (raw == null) throw last || new Error('jira projects failed');
+      const values = Array.isArray(raw) ? raw : raw?.values || [];
+      return values
+        .map((p) => ({ key: p?.key, name: p?.name || p?.key, type: p?.projectTypeKey || null }))
+        .filter((p) => /^[A-Z][A-Z0-9_]*$/.test(String(p.key || '')));
+    },
+
     async getComments(key) {
       const raw = await request(routeFor`/rest/api/3/issue/${key}/comment`, 'comments');
       // body 是 ADF 对象（v3），压成纯文本再交给 confirm.js 匹配指纹。

@@ -10,7 +10,7 @@ in this repository or a live surface, plus the command that reproduces it. Where
 thin, the row says so instead of stretching it.
 
 Status of the app itself: `manifest.yml` at the submitted commit; production deployment
-6.35.0; 426 assertions across 56 suites (`node verify.js`).
+6.36.0; 437 assertions across 57 suites (`node verify.js`).
 
 ---
 

@@ -208,7 +208,26 @@
     "partialNote": "† missing criteria — “partial” means under half the weight could be judged; hover the number to see which",
     "partialHover": "not judged: ",
     "partialGrade": "partial",
-    "partialLabel": "missing "
+    "partialLabel": "missing ",
+    "ledger": {
+      "title": "This site, ranked",
+      "loading": "Scanning {n} more projects, {k} items each…",
+      "failed": "Could not list this site’s projects",
+      "hereOnly": "This page is still scored; only the site list failed.",
+      "empty": "No other project on this site can be read",
+      "bounds": "{s} projects scanned · {k} items each · lower bound",
+      "more": "only within the first {n} projects listed; the rest are not scanned",
+      "here": "this page",
+      "itemNote": "Same engine, same receipt. Eight items per project is a REST cap, not a choice.",
+      "worst": "Worst on this site: {k} at {d}",
+      "none": "No project on this site could be scored",
+      "retry": "Scan again",
+      "unknownRow": "cannot score",
+      "failedRow": "did not come back",
+      "counts": "{c} of {t} scored",
+      "toFile": "{n} to file",
+      "open": "Open {k}"
+    }
   },
   "zh": {
     "pack": {
@@ -419,6 +438,25 @@
     "partialNote": "† 缺判据——「判据不足」表示可判权重不到一半；悬停分数可看缺哪几条",
     "partialHover": "未判：",
     "partialGrade": "判据不足",
-    "partialLabel": "缺 "
+    "partialLabel": "缺 ",
+    "ledger": {
+      "title": "本站排行",
+      "loading": "正在扫其余 {n} 个项目，每个 {k} 条…",
+      "failed": "列不出这个站点的项目",
+      "hereOnly": "这一页照旧有分；失败的只是站点清单。",
+      "empty": "这个站点上没有别的可读项目",
+      "bounds": "扫了 {s} 个项目 · 每个 {k} 条 · 下界",
+      "more": "只在前 {n} 个项目里，其余未扫",
+      "here": "本页",
+      "itemNote": "同一台引擎、同一份收据。每项目 8 条是 REST 上限，不是选择。",
+      "worst": "本站最差：{k}，{d} 分",
+      "none": "这个站点上没有能评分的项目",
+      "retry": "重新扫",
+      "unknownRow": "判不了",
+      "failedRow": "没回来",
+      "counts": "{c}/{t} 有分",
+      "toFile": "{n} 条待补记录",
+      "open": "打开 {k}"
+    }
   }
 }

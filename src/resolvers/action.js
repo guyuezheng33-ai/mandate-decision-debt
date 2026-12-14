@@ -12,6 +12,7 @@ const { makeError, isErrorPayload, classify, CODES } = require('../io/errors');
 const { fingerprintOf } = require('../io/fingerprint');
 const { parseDate, maxDecided, daysBetween } = require('../engine/rules');
 const { canonicalRecordUrl, KEY_RE } = require('../io/record-link');
+const { capCount } = require('../engine/ledger');
 
 /**
  * 机器入口（MCP / agent）的 Forge context 不带 siteUrl，Jira 授权记录就只剩 id、没有 url。
@@ -288,7 +289,52 @@ function createActions({ evidencePort, repairPort = null, defaultProfile = 'soft
     };
   }
 
-  return { getIssueProvenance, listContextDebt, traceDrift, stampMandate };
+  /**
+   * 站点台账的第一步：这个站点上有哪些项目。
+   *
+   * 这里**不**扫项目：一个项目 8 条已经要几秒，六个串行会撞函数超时。
+   * 所以本 action 只回清单（一次 REST），由界面并行发起每个项目的 listContextDebt，
+   * 每个项目各自失败各自说，不会一个超时拖垮整张榜。
+   */
+  async function siteProjects(payload) {
+    const { lang } = readInputs(payload);
+    const raw = payload?.inputs ?? payload ?? {};
+    const limit = capCount(raw.limit, capCount.MAX_PROJECTS || 20);
+    try {
+      if (typeof evidencePort.listProjects !== 'function') {
+        return makeError('E_SCOPE', {
+          detail: lang === 'zh' ? '这个入口拿不到项目清单' : 'the project list is not reachable from this entry',
+          lang,
+        });
+      }
+      const list = await evidencePort.listProjects(limit);
+      // null = 列不出来（scope / 端点），不是"没有项目"。两者在界面上必须长得不一样。
+      if (list == null) {
+        return makeError('E_SCOPE', {
+          detail: lang === 'zh' ? '列不出项目清单' : 'the project list did not come back',
+          lang,
+        });
+      }
+      const projects = [...new Map(list.map((p) => [p.key, p])).values()]
+        .sort((a, b) => String(a.key).localeCompare(String(b.key)))
+        .slice(0, limit);
+      return enforceBudget({
+        ok: true,
+        requested: limit,
+        listed: projects.length,
+        // 拿满 limit 条就说明站点上可能还有：榜单是"前 N 个"，不是全站清单。
+        truncated: projects.length >= limit,
+        projects: projects.map((p) => ({ key: p.key, name: clip(p.name || p.key, 60) })),
+      }).payload;
+    } catch (err) {
+      console.log('[mandate] siteProjects failed', err && err.stack ? err.stack : String(err));
+      // 把状态码带出去：界面上要看得出是"权限被拒"还是"这个站点上没有项目"。
+      const out = classifyOf(err, lang);
+      return { ...out, detail: err && err.status ? `HTTP ${err.status}` : null };
+    }
+  }
+
+  return { getIssueProvenance, listContextDebt, traceDrift, stampMandate, siteProjects };
 }
 
 module.exports = { createActions, readInputs };
