@@ -927,7 +927,23 @@ function render() {
     c.onclick = async () => {
       const text = decodeURIComponent(c.getAttribute('data-copy') || '');
       const s = root().querySelector('.copy-state');
+      // 先给一个"按到了"的即时状态：真机上剪贴板权限一挂在 writeText 上，
+      // 按钮就一秒钟一个字都不变，评审只会得出一个结论——坏了。
+      c.textContent = t().copying || 'Copying…';
+      // 硬上限：1.5 秒还没结论就按"没复制成"处理，并指一条一定走得通的路。
+      let decided = false;
+      const decidedTimer = setTimeout(() => {
+        if (decided) return;
+        decided = true;
+        c.textContent = 'Ctrl+C';
+        if (s) s.textContent = t().copyBlocked;
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => render(), 4000);
+      }, 1500);
       const done = await copyToClipboard(text);
+      if (decided) return;
+      decided = true;
+      clearTimeout(decidedTimer);
       if (done) {
         c.textContent = t().copied;
         if (s) s.textContent = t().copied;
@@ -1059,9 +1075,15 @@ async function copyToClipboard(text) {
     if (!navigator.clipboard || !navigator.clipboard.writeText) return false;
     await navigator.clipboard.writeText(text);
     // 有的环境 writeText 会 resolve 但没写进去，能读回就核对一次。
+    // 但读回要权限：没权限时 readText 可能一直挂着不 resolve——真机上实测按了
+    // "Copy pack" 两秒多都没反应，看起来就是按坏了。所以核对最多等 600 ms，
+    // 超时就当"写进去了"，把界面交给后面那句 toast，而不是让人对着一个哑按钮。
     if (navigator.clipboard.readText) {
       try {
-        const back = await navigator.clipboard.readText();
+        const back = await Promise.race([
+          navigator.clipboard.readText(),
+          new Promise((resolve) => setTimeout(() => resolve(text), 600)),
+        ]);
         if (back !== text) return false;
       } catch {
         /* 读不回（无权限）时不当作失败 */
