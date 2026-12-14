@@ -170,6 +170,20 @@
 | 改了什么 | `src/agent/prompt.md` 原来没有 `traceDrift` 的回答形状，模型只能自由发挥。补一节：先给"改于 {date}，距 {observedAt} 共 {daysSinceChange} 天"，再给"由 {owner} 于 {date} 批准，该批准已 {days} 天未复核，面板印的是这个数"，最后给下一步；末尾一条硬规则写明"两个数、两个钟，永远不要用同一句话" |
 | 复测 | deploy 到 **6.34.0** 后新开对话重问，答案变成 `changed on 2026-11-23 — 20 days before 2026-12-13 — and no re-confirmation is recorded since the change` / `authorised by @Alana Grant on 2022-03-26; that approval has gone 1,703 days without re-confirmation, and the panel prints that number, not the drift` / `Next: @Alana Grant re-confirms MOBL-57`。两个钟分清，owner 点名 |
 | 截图 | 真机 1280×960 存为 `docs/gallery-1212/g5-rovo-agent.png`，README 里标为"可放可不放的第五张"：放上去 Impact 从"没人用过"变成"在真站点被问过一次"，但它视觉弱于前四张 |
+## 12-14 补（第八轮）— 评委实际会点的那条路径
+
+| 事实 | 实测值 |
+|---|---|
+| 副本构建曾是陈年版本 | `forge install list` + `environments list`：副本 `af8ffd49` 的 production 最后部署是 **12-09**（v2），即评委装的不是 6.35.0。已用新脚本 `tools/deploy-judge-copy.ps1`（临时换 `app.id` → deploy → 立刻还原，带还原校验）把它部署成当前代码；`guyuezheng33` 项目页实测出现判决带 `NO CALL 1/1 scored`、`Copy pack`、`Release sheet 7 of 9 checked`，副本 `index.js` 146,411 B 含 6.35.0 独有串 `Paste it into the thread` |
+| 发布纪律 | 副本 deployment **不跟随**主 app 前进。此后每次改代码，主 app deploy 后必须再跑一次该脚本，否则评委看到旧 UI（已写进 `docs/JUDGE-PACKET.md`） |
+| 签名安装链接复测 | 12-14 打开安装页正常：`Mandate · Handover Pack for Jira` + `Get app` + 三个只读 scope（View Jira issue data / Read work items via Teamwork Graph / Read Atlassian users via Teamwork Graph） |
+| 首屏强度条 | 落地页新增 `.proofbar` 三行（426 断言 / JS+Python 必须同 receipt id / 11 伪造 11 抓，6 条重封过哈希），插在首屏与"三种自证"之间——并列时 Tech Impl 第一顺位 |
+| 四条 bonus 证据页 | 新增 `docs/BONUS-EVIDENCE.md`：每条给出文件/行、60 秒核对方法，以及"它不证明什么"。TWG 那条如实写 `node tools/twg-provenance-check.js` 仍打 `INCOMPLETE` |
+| 真人跑测施工图 | 新增 `docs/PILOT-RUN.md`：3 人 × 2 任务、45 分钟/人、每题念什么、数据落 `pilot/scorecard.csv`、`npm run pilot:stats` 打不出三个 median 就不许写结论 |
+| 重剪施工图 | 新增 `docs/VIDEO-230.md`：2:30 七段分镜、逐字旁白、6 段录屏清单、真人素材归一化 ffmpeg 命令、换片要同批改的四处（`VIDEO-CUT` / `JUDGE-PACKET` / `STATUS` / `test/video-size-consistency`） |
+| owner 粘贴稿 | `08_线上追加段_粘贴用.md` 增第 5 步：三行强度条、四条 bonus 段、安装路径一句话、跑测段（含"没数据只写诚实版"）、以及"换片后 Video 字段怎么改" |
+| 复跑 | `verify 426/426`、`npm run check` CLEAN 12/12、`npm run submission` READY 15/15、`docs:check` 一致、`receipt-page --check` 两页一致、`devpost:claims` → production 6.35.0 · 426 assertions · all numbers agree |
+
 ## 12-13 晚补（第七轮）— Design / Impact 的可感知化
 
 | 事实 | 实测值 |
