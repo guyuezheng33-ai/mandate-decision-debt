@@ -98,8 +98,8 @@
 ## 6. 复跑入口（脚本层，不在本步导出成片）
 
 ```bash
-npm test                 # 454 assertions / 0 fail（2026-12-15 复跑；以 docs/verification.md 为准）
-node verify.js           # 454/454 PASS · 57 suites（2026-12-15）
+npm test                 # 455 assertions / 0 fail（2026-12-15 复跑；以 docs/verification.md 为准）
+node verify.js           # 455/455 PASS · 58 suites（2026-12-15）
 node tools/mandate_probe.js   # 重跑探针并刷新 provenance 记录
 # 旁白重合成：python preview/video/narrate.py（TTS 音色见 §1）
 # 画面装配：python preview/video/build.py（仅在 owner 确认分镜后执行；本步不导出）

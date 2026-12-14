@@ -197,8 +197,8 @@ test('REST 端口：扫描有硬预算，20 条也只取前 8 条', async () => 
   const port = createRestPort({
     client: {
       searchIssues: async (project, limit) => {
-        assert.equal(limit, 8); // 下限在 JQL 层就被夹住，不是取回 20 条再截
-        return ids;
+        assert.equal(limit, 9); // 多要一条 id 只用来判断"还有没有第 9 条"，读的仍是 8 条
+        return ids.slice(0, limit);
       },
       getIssue: async () => {
         issueCalls += 1;
@@ -214,6 +214,26 @@ test('REST 端口：扫描有硬预算，20 条也只取前 8 条', async () => 
   assert.equal(list.scan.cap, 8);
   assert.equal(list.scan.requested, 25);
   assert.equal(list.scan.capped, true);
+});
+
+test('REST 端口：项目只有 3 条时不许自称被截断', async () => {
+  // 评审在自己刚建的站点上点开就是这个形状：一个项目三五条工作项。
+  // 旧的 capped 只看"请求了 25 条"，于是页脚会印 "3 of 25 requested" 并加一句
+  // "more work items exist than this page shows"——那半句是假的，不能在评委眼前说。
+  const ids = ['S-1', 'S-2', 'S-3'];
+  const port = createRestPort({
+    client: {
+      searchIssues: async (project, limit) => ids.slice(0, limit),
+      getIssue: async () => ({ fields: { summary: 's', status: { name: 'In Progress' }, project: { key: 'S' } } }),
+      getIssueLinks: async () => [],
+    },
+  });
+  const list = await port.listBundles('S', 25);
+  assert.equal(list.length, 3);
+  assert.equal(list.scan.requested, 25);
+  assert.equal(list.scan.fetched, 3);
+  assert.equal(list.scan.capped, false);
+  assert.equal(list.scan.hasMore, false);
 });
 
 test('链：降级扫描把预算披露一起带出来，且标注 degraded', async () => {

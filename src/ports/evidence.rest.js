@@ -232,21 +232,28 @@ function createRestPort({ client, cache = null, timeoutMs = 4_000, concurrency =
       const wanted = Math.min(requested, REST_SCAN_CAP);
       let ids = [];
       try {
-        ids = await guarded(() => client.searchIssues(projectKey, wanted), { timeoutMs: timeoutMs * 2 });
+        // 多要一条 id 只为回答一个问题：这个项目到底还有没有第 9 条。
+        // 只取 key、不取 bundle，所以读的还是 8 条；但页脚那句
+        // "more work items exist than this page shows" 从此是事实，不是假设。
+        ids = await guarded(() => client.searchIssues(projectKey, wanted + 1), { timeoutMs: timeoutMs * 2 });
       } catch (err) {
         console.log('[mandate] scan search failed', projectKey, err && err.status, err && err.message);
         throw err;
       }
+      const more = (ids || []).length > wanted;
       console.log('[mandate] scan search', projectKey, 'wanted=' + wanted, 'ids=' + (ids || []).length);
       const out = await mapLimit((ids || []).slice(0, wanted), concurrency, (id) => this.getBundle(id, { ...opts, scan: true }));
       // 预算写在结果上，而不是藏在注释里：聚合层、payload、界面都要能说出"这次只算了 8 条"。
+      // capped 的含义是"页面上还压着没读的条目"，所以它必须由真实条数决定，
+      // 不能由"我请求了 25 条"决定：只有一个工作项的项目请求 25 条也不会被截断。
       out.scan = {
         source: 'rest',
         requested,
         fetched: out.length,
         cap: REST_SCAN_CAP,
         requestsPerItem: 2,
-        capped: requested > wanted,
+        capped: more,
+        hasMore: more,
       };
       return out;
     },

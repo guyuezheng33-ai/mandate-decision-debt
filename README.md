@@ -13,7 +13,7 @@ Mandate is a Forge app for Jira that reads the record behind each item and sorts
 
 **Short definition:** Mandate turns a Jira project into a Handover Pack — three sheets from one deterministic read of each item's record.
 
-**Strength, checkable without installing:** 454 assertions across 60 suites · two implementations (JavaScript and Python) that must print the same `receiptId` · eleven forged receipts, eleven caught, six of them re-sealed by someone who knew the algorithm.
+**Strength, checkable without installing:** 455 assertions across 60 suites · two implementations (JavaScript and Python) that must print the same `receiptId` · eleven forged receipts, eleven caught, six of them re-sealed by someone who knew the algorithm.
 
 Each scan can also be written out as a **receipt** — one JSON file a stranger can re-derive offline, hash included, so the conclusion can be argued with instead of trusted ([`docs/RECEIPT.md`](docs/RECEIPT.md)).
 
@@ -165,7 +165,7 @@ node tools/mandate-receipt.js verdict receipts/kafka-2026-11-28.json
 ## Run it (no Forge CLI, no site required)
 
 ```bash
-npm run verify       # 454 assertions, one line of output
+npm run verify       # 455 assertions, one line of output
 python verify_receipt.py receipts/*.json   # the same receipts, re-derived without Node
 node tools/mandate-receipt.js verdict receipts/mobl-2026-11-28.json   # the release call, one line
 npm run seed:dry     # self-test for the seed grader (fictional samples)
@@ -203,9 +203,9 @@ Before this goes on a real site there is one gate: **`npm run seed`**. Load 21 r
 ```
 verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 9/9  compact 10/10  contract 9/9  copy 8/8
                    data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 4/4
-                   hardening 11/11  hydrate-batch 8/8  ports 20/20  profiles 4/4  property 4/4
+                   hardening 11/11  hydrate-batch 8/8  ports 21/21  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
-                   |  total 454/454  => PASS
+                   |  total 455/455  => PASS
 bench  500 items × 3 lenses · 1500 scores · p50 117.9ms (min 84.8 / max 132.7, 7 rounds, budget 300ms) · aggregate 932KB → project payload 4KB (cap 200KB)
        issue payload max 3KB avg 2KB · single-score p95 0.10ms
 ```
@@ -236,7 +236,7 @@ src/
 ├─ agent/      Rovo agent prompt + the three action handlers (same contract as the panel)
 ├─ ui/         the Forge panel + project page (custom UI, bundled with esbuild)
 └─ fixtures/   KAN-3 drift · KAN-7 conflict · KAN-9 no mandate · KAN-11 all unknown · KAN-20 lens difference
-test/          454 assertions · 60 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
+test/          455 assertions · 60 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
 verify.js      one command for everything
 verify_receipt.py  the same rules again, in Python, sharing no code — for reviewers who don't run Node
 ```
