@@ -954,8 +954,10 @@ function render() {
         // 复制没成功就不要说成功：把话说明白，并给出可走的路。
         c.textContent = 'Ctrl+C';
         if (s) s.textContent = t().copyBlocked;
+        // 光改一行提示不够：得把东西真的放到人手上。展开一个已全选的只读框，
+        // 按 Ctrl+C 就能带走；不自动重画，否则一 render 就把这个框抹掉了。
+        showManualCopy(text);
         if (copyTimer) clearTimeout(copyTimer);
-        copyTimer = setTimeout(() => render(), 4000);
       }
     };
   }
@@ -1069,10 +1071,51 @@ function toast(message) {
   }
 }
 
+/* 剪贴板被拦时的手动出口：把同一份文本放进一个全选的只读框里。
+   这是最后一条路，所以它必须看得见、能选中、用的是同一次点击里的那份文本。 */
+function showManualCopy(text) {
+  const host = root();
+  if (!host) return;
+  const old = host.querySelector('[data-manual-copy]');
+  if (old) old.remove();
+  const wrap = document.createElement('div');
+  wrap.className = 'manualcopy';
+  wrap.setAttribute('data-manual-copy', '1');
+  const ta = document.createElement('textarea');
+  ta.readOnly = true;
+  ta.value = text;
+  ta.setAttribute('aria-label', t().copyNote || 'Handover pack');
+  const note = document.createElement('p');
+  note.className = 'manualnote';
+  note.textContent = t().copyManual || 'Clipboard blocked — the pack is selected below. Press Ctrl+C, or use Download .md.';
+  wrap.appendChild(ta);
+  wrap.appendChild(note);
+  const actions = host.querySelector('.packactions');
+  if (actions && actions.parentNode) actions.parentNode.insertBefore(wrap, actions.nextSibling);
+  else host.appendChild(wrap);
+  try {
+    ta.focus();
+    ta.select();
+  } catch {
+    /* 选不中也不影响读 */
+  }
+}
+
 async function copyToClipboard(text) {
   if (legacyCopy(text)) return true;
   try {
     if (!navigator.clipboard || !navigator.clipboard.writeText) return false;
+    // 不要为了写一次剪贴板去弹权限框：在 Jira 的 iframe 里，那个框会卡住整页，
+    // 评审看到的是"按钮坏了 + 一个莫名其妙的授权弹窗"。只有浏览器已经给了
+    // clipboard-write 权限才走这条；否则直接交给界面上的"手动复制"路径。
+    if (navigator.permissions && navigator.permissions.query) {
+      try {
+        const st = await navigator.permissions.query({ name: 'clipboard-write' });
+        if (st && st.state && st.state !== 'granted') return false;
+      } catch {
+        /* 不认识这个权限名就不拦，交给下面 try/catch 兜底 */
+      }
+    }
     await navigator.clipboard.writeText(text);
     // 有的环境 writeText 会 resolve 但没写进去，能读回就核对一次。
     // 但读回要权限：没权限时 readText 可能一直挂着不 resolve——真机上实测按了
