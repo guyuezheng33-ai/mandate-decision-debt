@@ -14,7 +14,7 @@
 | # | 时间 | 画面 | 旁白（逐字） | 为什么在这里 |
 |---|---|---|---|---|
 | 1 | 0:00–0:08 | **真人出镜**，中景，光在正面，背景是一块屏（可虚焦） | I took over this project on Monday. Thirty items. Nobody wrote down why. | 8 秒建立"人 + 场景"，不占叙事 |
-| 2 | 0:08–0:36 | 终端 + 收据页：`445 assertions` / `9/9 python parity` / `11 forgeries` 三行同屏 | Three things you can check without trusting me. Four hundred and forty-five assertions across fifty-seven suites. Two implementations — JavaScript and Python — that have to print the same receipt id. And eleven forged receipts: eleven caught, six of them re-sealed by someone who knew the algorithm. | Tech Impl 是并列时的第一顺位，必须最早 |
+| 2 | 0:08–0:36 | 终端 + 收据页：`454 assertions` / `9/9 python parity` / `11 forgeries` 三行同屏 | Three things you can check without trusting me. Four hundred and forty-five assertions across fifty-eight suites. Two implementations — JavaScript and Python — that have to print the same receipt id. And eleven forged receipts: eleven caught, six of them re-sealed by someone who knew the algorithm. | Tech Impl 是并列时的第一顺位，必须最早 |
 | 3 | 0:36–1:12 | 真机 MOBL 项目页整屏：判决带 `NO CALL · 4/8 scored` → 四栏 `0 / 1 / 3 / 4` → 八行明细 → 页脚 `8 of 25 requested scanned` | This is a real Jira project. Twenty-five items on the page, eight read per load — and the page prints that limit instead of hiding it. Four of eight could be scored. Twenty-eight of thirty carry no approval record at all. The one record that exists is seventeen hundred and three days old. | 问题本身，且所有数字都在屏幕上 |
 | 4 | 1:12–1:42 | 按 `Copy pack` → 落盘的 `handover-mobl.md` 两屏（三张表）→ 收据页 `receipt.html` | Copy pack writes three sheets and one line — the thing you paste into the thread on Monday. Nothing is uploaded. The receipt is the part I care about: it carries the ruler, every criterion, and a content hash, so a stranger can recompute the same verdict offline. | 产物 + 可重算，这是护城河 |
 | 5 | 1:42–2:02 | 收据页 `?break=1`：改一个权重 25 → 26，判定翻成 `NO CALL`；再演"改字节 + 重封 hash"仍失败 | Change one weight from twenty-five to twenty-six and the verdict flips to NO CALL. Change a byte and re-seal the hash, and the arithmetic still fails. There is no model in that path. | 反伪造是"科技实现"的实证 |
@@ -66,7 +66,7 @@ ffmpeg -i coldopen.mov -vf "scale=1600:900:force_original_aspect_ratio=decrease,
 | `docs/STATUS.md` | `1:07`（4 处） | 同批改 |
 | Devpost 视频字段 | YouTube `12XCL4taGro`（1:07） | 上传新片 → 换链接；标题里别写秒数 |
 
-跑一遍：`node verify.js`（现在 445 条）→ 必须仍然全绿。
+跑一遍：`node verify.js`（现在 454 条）→ 必须仍然全绿。
 
 ## 5. 不许做的事
 

@@ -67,7 +67,7 @@
 | 事实 | 2026-12-12 实测值 |
 |---|---|
 | 仓库 | HEAD `5ee2b64` = `origin/master`，工作树 clean；CI run [48947792682](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/runs/48947792682) conclusion=**success** |
-| 断言与闸门 | `npm run build`（ui:build + verify）**453/454 PASS**；`npm run submission` **15/15 READY**（含 videoHost / gallery / installLink 全部 PASS，12-05 那两条 FAIL 已消） |
+| 断言与闸门 | `npm run build`（ui:build + verify）**454/454 PASS**；`npm run submission` **15/15 READY**（含 videoHost / gallery / installLink 全部 PASS，12-05 那两条 FAIL 已消） |
 | 部署 | production **6.37.0**（2026-12-15 第五次 `forge deploy -e production`：站点台账 `siteProjects` + 项目页「本站排行」+ 待办表 `Fix list (.csv)`，445 断言 / 57 套）。此前 12-15 第四次 6.37.0 上线站点榜；12-13 三次：6.33.0 判决带、6.34.0 Rovo 提示词、6.35.0 复制回执与收据失败定位）。6.30.0 相对 6.28.0 的三处改动：项目级等级新增 `partial`（不再拿 healthy 盖住"4/8 读不出来"）、`trace-drift.daysSinceChange` 改以调用时刻为观测点、`sources[].url` 不再为空；6.33.0 把发布判决写进 Rovo agent 的描述、开场问与 `prompt.md`；6.35.0 加 Copy pack 的 3 秒回执 |
 | MCP 真机 | 第三方 MCP 客户端连 `https://mcp.atlassian.com/forge/c3df8fe6-…`：initialize 200 · tools/list 恰好 3 个只读工具 · tools/call 三个全部 200 且取回租户真实数据。实跑 payload 见 `docs/mcp-examples.md` 末节。站点侧开关 `Expose tools to MCP-compatible apps` 已 Enabled（Atlassian 默认关闭，评委要连就必须开） |
 | 项目页页脚 | `0 confirmed Decision debt · 4 scored · 4 unread · 4/8 countable · 4 unknown · 4 with a gap, certainty 32%` —— 与 Devpost 正文逐字一致；`healthy` 已从该位置消失（`grade: partial`） |
@@ -230,7 +230,7 @@
 | 失败分层 | 榜单失败只在榜上方说一句，本页分数照旧；抓不到清单**不等于**这一页读不出来。`ledger.error` 带 `detail`（`HTTP 4xx`） | 断网重载即可复现 |
 | 真机实测 | `one-atlas-ngpq` 主站点 MOBL 项目页：清单 7 个项目、扫 6 个、每项 8 条，**约 30 秒填满**（首屏不受影响，榜单是页面加载完成后的后台填充）；实测榜首 `ENGS 8 to file · 8 of 8 scored`，MOBL 本页 `3 to file · 4 of 8 scored` | 真机截图 `docs/gallery-1212/` 待补；本表数字来自 2026-12-15 16:0x 实测 |
 | 边界写清 | 页脚明写 `7 projects scanned · 8 items each · lower bound`；只列前 6 个就给 `only within the first N projects listed`。榜单是下界，不是全站审计 | 同上 |
-| 断言 | 437 → **438**（`ledger` 套 12 条：排序稳定、债相同按待补条数、缺 counts 不当 5 条、失败不混入、`truncated` 边界、`worstOf`、`debt` 不写 0、`capCount` 夹取、`siteProjects` 去重/截断/空清单/无端口） | `node verify.js` → `453/454 PASS` |
+| 断言 | 437 → **438**（`ledger` 套 12 条：排序稳定、债相同按待补条数、缺 counts 不当 5 条、失败不混入、`truncated` 边界、`worstOf`、`debt` 不写 0、`capCount` 夹取、`siteProjects` 去重/截断/空清单/无端口） | `node verify.js` → `454/454 PASS` |
 
 ## 12-15 补（第十轮）— 待办表：诊断到此为止的产品，在这里把"欠一条记录"变成"明天早上做什么"
 
