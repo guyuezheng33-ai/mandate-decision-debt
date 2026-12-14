@@ -41,7 +41,9 @@
     "ci:release": "node release.js",
     "pack": "node tools/pack.js",
     "fixlist": "node tools/fixlist.js",
-    "pilot:stats": "node tools/pilot-stats.js"
+    "pilot:stats": "node tools/pilot-stats.js",
+    "pilot:report": "node tools/pilot-report.js",
+    "video:check": "node tools/video-check.js preview/video/handover-pack-80s.mp4"
   },
   "engines": {
     "node": ">=20"
