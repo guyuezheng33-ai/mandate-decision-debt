@@ -33,3 +33,4 @@ jobs:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v4
+# 2026-12-14: 重触发一次部署（上一次 deploy-pages 步骤失败，站点未更新）
