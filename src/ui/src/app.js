@@ -6,6 +6,7 @@ import { releaseCall, releaseLine } from '../../engine/release-call';
 import { PROJECT_SCAN_REQUEST } from '../../io/scan-budget';
 import { packText } from '../../engine/handover';
 import { rankRows, rowOf, ledgerBounds, worstOf } from '../../engine/ledger';
+import { fixRowsOf, fixCsv } from '../../engine/fixlist';
 
 import COPY from './copy.json';
 
@@ -578,9 +579,16 @@ function projectRows(d) {
     lang === 'zh'
       ? `已复制 — ${itemTotal} 条 · 放行单 ${relPassed == null ? '—' : relPassed}/${relTotal}${firstAsk ? ` · 先问 ${firstAsk}` : ''}。粘到交接串里就能用。`
       : `Copied — ${itemTotal} items · ${relPassed == null ? '—' : relPassed} of ${relTotal} release checks${firstAsk ? ` · first ask: ${firstAsk}` : ''}. Paste it into the thread.`;
+  // 待办表：不是第二个"复制"，而是"明天早上做什么"。只有真的有事可做时才出这个按钮，
+  // 一条都没判出来就不出——空表比没有表更让人怀疑。
+  const fixBuilt = fixRowsOf(Array.isArray(d && d.items) ? d.items : [], { projectKey: (d && d.projectKey) || '' });
+  const fixText = fixBuilt.rows.length ? fixCsv(fixBuilt.rows) : '';
+  const fixBtn = fixBuilt.rows.length
+    ? `<button type="button" class="secondary" data-act="download-csv" data-file="mandate-fixlist-${(d.projectKey || 'pack').toLowerCase()}.csv" data-text="${esc(encodeURIComponent(fixText))}">${esc(labels.exFix || 'Fix list (.csv)')}</button>`
+    : '';
   const actions = `<div class="packactions">
       <button type="button" class="primary" data-act="copy" data-copy="${esc(encodeURIComponent(txt))}" data-toast="${esc(toastMsg)}">${esc(labels.exCopy || 'Copy')}</button>
-      <button type="button" class="secondary" data-act="download" data-file="${esc(fname)}" data-text="${esc(encodeURIComponent(txt))}">${esc(labels.exDownload || '.md')}</button>
+      <button type="button" class="secondary" data-act="download" data-file="${esc(fname)}" data-text="${esc(encodeURIComponent(txt))}">${esc(labels.exDownload || '.md')}</button>${fixBtn}
       <span class="copy-state" role="status" aria-live="polite"></span>
     </div>`;
   // 顺序就是接手第一天的顺序：先看 30 条怎么分（strip）→ 该问谁（who）→ 逐条看（list）
@@ -838,6 +846,27 @@ function render() {
         return;
       }
       g.textContent = t().downloaded || 'Downloaded';
+    };
+  // CSV 与 .md 走同一条下载路径，只是 MIME 与文件名不同——两个按钮都只是"把文件交给人"。
+  const gc = root().querySelector('[data-act="download-csv"]');
+  if (gc)
+    gc.onclick = () => {
+      const text = decodeURIComponent(gc.getAttribute('data-text') || '');
+      const name = gc.getAttribute('data-file') || 'mandate-fixlist.csv';
+      if (!text) return;
+      try {
+        const blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      } catch (err) {
+        gc.textContent = 'Ctrl+C';
+        return;
+      }
+      gc.textContent = t().downloaded || 'Downloaded';
     };
   const c = root().querySelector('[data-act="copy"]');
   if (c) {

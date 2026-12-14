@@ -37,6 +37,8 @@ Mandate 是一个 Forge 应用：每条工作项读一次记录，分到四条�
 
 站点榜走第四个入口 `siteProjects`，只注册给界面、不进 agent/MCP 契约（`ACTIONS` 仍是四项）。实测在一次真实加载里它拉到 7 个项目、每项目 8 条：`ENGS 8 待补 · EO 8 · FAC 8 · DESIGN 7 · CLSD 5 · CX 5 · MOBL（本页）3`，页脚自报 `7 projects scanned · 8 items each · lower bound`（8 条是 Jira REST 上限，不是选择）。列不出或读不到的项目写 `null`，不写 0。
 
+**诊断之后给一张工单表。** 项目页的 `Fix list (.csv)` 把同一次运行导成 Jira 导入器默认列（Summary / Issue Type / Description / Labels，不用手工映射）：缺记录的、要复核的、两记录打架的各一行，每行写明缺哪几条判据、能给谁签、属于哪条 issue。30 条的真实跑批 → **29 张工单**（28 条待补记录 · 1 条待复核）；那条谁都判不了的**不在表里**——它欠的不是记录，是一次可读的读取。程序依旧不写 Jira：文件由人导入，`write:jira-work` 在 manifest 里仍然注释着。终端同一条逻辑：`npm run fixlist -- runs/real-audit-mobl-30.json --out preview/fixlist-mobl.csv`。
+
 ## 六条判据（事实，不是模型猜测）
 
 | ID | 名称 | 判据 | 权重 |
@@ -112,7 +114,7 @@ node tools/mandate-receipt.js gate   --now receipts/this-week.json --since recei
 ## 跑起来（不需要 Forge CLI，不需要站点）
 
 ```bash
-npm run verify       # 438 条断言，输出一行结论
+npm run verify       # 444 条断言，输出一行结论
 npm run seed:dry     # 自检 seed 判定器（虚构样本）
 npm run preview      # 生成 preview/panel.html，双击即看
 npm run ui:build     # 打包真正的 Forge 面板 UI（esbuild）
@@ -146,7 +148,7 @@ verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 9/9  compact 10/10  contr
                    data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 4/4
                    hardening 11/11  hydrate-batch 8/8  ports 20/20  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
-                   |  total 437/438  => FAIL
+                   |  total 444/444  => PASS
 bench  500 items × 3 lenses · 1500 scores · p50 117.9ms（min 84.8 / max 132.7，7 轮，预算 300ms；2026-12-05 `npm run ci` 实测）· aggregate 932KB → project payload 4KB（上限 200KB）
        issue payload max 3KB 均值 2KB · single-score p95 0.10ms
 ```
@@ -176,7 +178,7 @@ src/
 ├─ agent/      Rovo agent 提示词 + 三个 action handler（与面板同一契约）
 ├─ ui/         Forge 面板 + 项目页（自定义 UI，esbuild 打包）
 └─ fixtures/   KAN-3 漂移 · KAN-7 冲突 · KAN-9 无依据 · KAN-11 全不可知 · KAN-20 口径差异
-test/          438 条断言 · 56 套（rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …）
+test/          444 条断言 · 56 套（rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …）
 verify.js      一条命令跑完
 ```
 

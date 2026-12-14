@@ -31,7 +31,7 @@
 |---|---|---|---|
 | **C1 真人开场** | 手机或笔记本摄像头，1080p 起，横向 | 正脸、能听清、8 秒一条说完不喘；背景不要出现别人的屏幕内容 | `preview/video/owner/coldopen.mov` |
 | C2 三数字屏 | 终端跑 `node verify.js` / `node tools/receipt-tamper-demo.js`；再切 `receipt.html` | 三行数字在 1280 宽下完整可读，不裁字 | `preview/video/v3/numbers.mp4` |
-| C3 项目页 | `https://one-atlas-ngpq.atlassian.net/jira/software/projects/MOBL/apps/<appId>/<envId>`（生产 6.36.0） | 判决带、四栏、八行、页脚 `8 of 25 requested scanned` 全部在画面内；**录之前先确认判决带数字仍是 `4/8 scored`** | `preview/video/v3/project.mp4` |
+| C3 项目页 | `https://one-atlas-ngpq.atlassian.net/jira/software/projects/MOBL/apps/<appId>/<envId>`（生产 6.37.0） | 判决带、四栏、八行、页脚 `8 of 25 requested scanned` 全部在画面内；**录之前先确认判决带数字仍是 `4/8 scored`** | `preview/video/v3/project.mp4` |
 | C4 复制 + 落盘 + 收据 | 同一页面按 `Copy pack`，取回执 toast（3 秒）；再打开下载的 `.md`；再开 `receipt.html` | toast 里的数字与页面一致（`30 items · 3 of 9 release checks · first ask: Alana Grant`） | `preview/video/v3/copypack.mp4` |
 | C5 篡改 | `receipt.html?break=1`，以及 CLI 改字节重封 hash 两条 | 能看到判定从 `SHIP`/`NO CALL` 翻转的那一帧 | `preview/video/v3/tamper.mp4` |
 | C6 Rovo | Jira 顶部 Rovo，问 `Why is MOBL-57 flagged?`；再问 `Can we ship this release?` | 回答里必须出现 owner 名字、日期、`NO CALL` 或一条 action；不许出现"我无法访问" | `preview/video/v3/rovo.mp4` |

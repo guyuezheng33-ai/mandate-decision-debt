@@ -40,6 +40,7 @@
     "ci": "npm run ui:build && node manifest.check.js && node verify.js && node tools/receipt-check.js && node tools/receipt-page.js --check && node bench.js",
     "ci:release": "node release.js",
     "pack": "node tools/pack.js",
+    "fixlist": "node tools/fixlist.js",
     "pilot:stats": "node tools/pilot-stats.js"
   },
   "engines": {

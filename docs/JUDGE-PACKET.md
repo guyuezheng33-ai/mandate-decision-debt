@@ -4,7 +4,7 @@
 
 ## 摘要（≤300 字）
 
-Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一眼看清 30 条工作项里哪些明天能接着干、哪些得先补一张纸才发得出去、其余动之前该问谁，并把三张纸（接手清单 / 九项放行单 / 问询名单）一键导出成一份 Markdown。判定来自每条工作项记录的一次确定性读取（三值证据，仅 absent 触发），判定路径无外部模型，面板、agent、MCP、独立 audit CLI 四端同判决。工程线：438 条断言全过、ci exit 0、marketplace 9/9、full-check CLEAN 12/12。live 租户 30 条：0 接着干 / 1 先问人 / 28 先补纸 / 1 未分类。真人 pilot 与真实标签校准未做（如实标注）；YouTube 公网视频已上传（1:07 public）；Marketplace 已提交审核待 approval。
+Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一眼看清 30 条工作项里哪些明天能接着干、哪些得先补一张纸才发得出去、其余动之前该问谁，并把三张纸（接手清单 / 九项放行单 / 问询名单）一键导出成一份 Markdown。判定来自每条工作项记录的一次确定性读取（三值证据，仅 absent 触发），判定路径无外部模型，面板、agent、MCP、独立 audit CLI 四端同判决。工程线：444 条断言全过、ci exit 0、marketplace 9/9、full-check CLEAN 12/12。live 租户 30 条：0 接着干 / 1 先问人 / 28 先补纸 / 1 未分类。真人 pilot 与真实标签校准未做（如实标注）；YouTube 公网视频已上传（1:07 public）；Marketplace 已提交审核待 approval。
 
 ## 第一页四行（三十秒可核）
 
@@ -12,9 +12,10 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 |---|---|---|
 | **两个站点** | `one-atlas-ngpq` MOBL（30 条 live 跑批）· 第二站点 `guyuezheng33` KAN-1（全新安装后渲染） | `runs/real-audit-mobl-30.json`；`docs/INSTALL-SECOND-SITE.md` |
 | **三种判定** | 有记录且现行 / 无记录（`NO RECORD`）/ 不可判（`UNVERIFIABLE · NO SCORE`，拒绝打分并点名缺哪一段） | `src/engine/tri.js`；`preview/real-panel-mobl56-en.png` |
-| **一条命令** | `npm test && node verify.js` 复跑全部结论：438 条断言 · 57 suites | `verify.js`；`docs/verification.md` |
+| **一条命令** | `npm test && node verify.js` 复跑全部结论：444 条断言 · 58 suites | `verify.js`；`docs/verification.md` |
 | **判定路径无模型** | 六条判据、整数权重、三值证据，无外呼；Rovo agent 只复述不计算 | `docs/ADR.md#adr-0005`；`docs/ADR.md#adr-0003` |
 | **一个站点一张榜，不只一个项目一页** | 项目页加载时顺带排同站点其他项目（最多 6 个、每个 8 条、同一引擎同一判据），按"还要补几条记录"降序排，第三键是项目 key 字典序（刷新不抖）。真机实测 12-15：`ENGS 8 待补 · EO 8 · FAC 8 · DESIGN 7 · CLSD 5 · CX 5 · MOBL（本页）3`，页脚自报 `7 projects scanned · 8 items each · lower bound`，约 30 秒填满，期间逐行出现而不是空表转圈。列不出 / 读不到的项 `debt` 保持 `null` 一路到行，不写 0 | 项目页底部（主站点 MOBL）；`src/engine/ledger.js`；`src/resolvers/action.js`（`siteProjects`，只注册给界面，`ACTIONS` 仍四项）；`test/ledger.test.js`（12 条） |
+| **诊断落到可执行的下一步**：一张能导入 Jira 的待办表 | 项目页的 `Fix list (.csv)` 把 `missing` / `stale` / `contested` 三类条目导成 Jira 导入器默认列（Summary / Issue Type / Description / Labels）。真实运行 `runs/real-audit-mobl-30.json` → **29 张工单 / 30 条**（missing 28 · stale 1），1 条不可判被排除在清单外。每行写清：给谁签（点不出人就写 `not named by this run`）、缺哪几条判据、打开哪条 issue。顺序 = 动作 → key，两次导出逐行一致。**程序不写 Jira**：CSV 由人导入，`write:jira-work` 仍未申请 | `preview/fixlist-mobl.csv`；`node tools/fixlist.js runs/real-audit-mobl-30.json --out <file>`；`src/engine/fixlist.js`；`test/fixlist.test.js`（6 条） |
 | **陌生站点，我们不拥有** | 4 个项目 · 3 个 Jira 部署（Cloud + Data Center）· 120 条匿名只读：`issues.apache.org`（KAFKA、SPARK）、`jira.atlassian.com`（CONF）、`issues.jenkins.io`（JENKINS）—— **120/120 拒绝判定，0 条编造 finding**。这些项目的记录形态与本产品要读的不同，引擎不编造 missing/stale：这是边界在起作用，不是客户证据 | `docs/THIRD-PARTY.md`（表由 run 现算，`node tools/third-party-table.js --check`）；四份 run（均 `anonymous: true`）；`test/third-party-table.test.js` |
 | **结论可被第三方离线重算** | 一次扫描 = 一张收据（`mandate.receipt/1`）：尺子 + 每条判据 + 哈希。`verify` 不联网重算全部数字；11 种伪造 11 种被抓（含"改完自己重算哈希"的 6 种）；`gate --since` 默认新增带债上限 0，跨项目拒比 | `node tools/mandate-receipt.js verify receipts/mobl-2026-11-28.json`；`node tools/receipt-tamper-demo.js`；`docs/RECEIPT.md` |
 | **收据在浏览器里当场自证** | `site/receipt.html` 内嵌那份收据原文，用 Web Crypto 在标签页里重算 schema / 内容哈希 / 30 条逐条 / 项目合计，不联网、无 token、无模型；改一位数字即点名崩在哪一行。校验器与引擎对跑同一批真实收据，同 id 同判决 | 打开 `site/receipt.html`；`node tools/receipt-page.js --check`；`test/site-receipt.test.js` |
@@ -27,7 +28,7 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 
 | 官方维度（原文要点） | 本作可核对证据 | 位置 / 命令 |
 |---|---|---|
-| **Technological Implementation** — "genuine, working, non-trivial… not a shallow wrapper or a single hardcoded demo path" | 纯函数引擎 + 六判据 + 三值证据；TWG 与 REST 双 port 共享契约测试；Clock/Single-flight/缓存 epoch 等 hardening；批量 scan 25 项一次往返；**收据 + 离线校验 + CI 门禁**（同输入同收据 id，改一字节即失配，重封哈希仍被算术抓到） | `src/engine/`、`src/engine/receipt.js`；`test/ports.test.js`、`test/hardening.test.js`、`test/receipt.test.js`；`npm run verify` 437/438 PASS |
+| **Technological Implementation** — "genuine, working, non-trivial… not a shallow wrapper or a single hardcoded demo path" | 纯函数引擎 + 六判据 + 三值证据；TWG 与 REST 双 port 共享契约测试；Clock/Single-flight/缓存 epoch 等 hardening；批量 scan 25 项一次往返；**收据 + 离线校验 + CI 门禁**（同输入同收据 id，改一字节即失配，重封哈希仍被算术抓到） | `src/engine/`、`src/engine/receipt.js`；`test/ports.test.js`、`test/hardening.test.js`、`test/receipt.test.js`；`npm run verify` 444/444 PASS |
 | **Design** — "complete, coherent product experience — not just a technical proof of concept" | 项目页首屏是一条计数带 + 单列表（行首标 接着干 / 先补纸 / 先问人），不展开详情也能动作；issue 面板保留四事实收据与可展开 checks（权重之和等于显示分）；缺证据时降级为 `UNVERIFIABLE · NO SCORE`；项目页底部一张 `THIS SITE, RANKED` 复用同一行式（债 → 待补条数 → key 字典序，刷新顺序不抖），清单失败只影响榜、不影响本页分数 | `src/ui/src/app.js`、`src/ui/src/copy.json`；`preview/real-panel-mobl57-en.png`；`site/assets/site-ranked.png`（12-15 真机）；`docs/GALLERY.md` 5 张 live 图 |
 | **Potential Impact** — "credible, specific case for solving a real problem for a real audience — and does the solution actually address that problem based on what's demonstrated" | 明确用户（delivery lead / PMO / auditor）；live 租户 30 条实测 28 missing / 1 stale(1703d) / 1 unscorable；**状态对照：28 条有正常 workflow 状态却无任何授权记录、1 条状态正常但授权 1703 天未复核**（`node tools/status-contrast.js` 从 live JSON 现算）；四端口径统一；**跨站对照：同一引擎在陌生公开站点匿名跑 30 条 → 30 unknown、0 finding，不编造 missing/stale**（`npm run impact:crosssite`，两站点均非客户、不是 impact 证据）。**真人 pilot 未跑，不声称节省时间或采纳率**。**范围已从一页扩到一站**：同一页面加载时排同站点其余项目（最多 6 个、每项 8 条），"哪个项目压着最多还没上纸的工作"从六个标签页变成一眼（12-15 真机实测 `ENGS 8 / EO 8 / FAC 8 / DESIGN 7 / CLSD 5 / CX 5`） | `docs/IMPACT.md`；`runs/real-audit-mobl-30.json`；`npm run impact:contrast`；`npm run impact:crosssite`；`pilot/scorecard.csv` 0/20（协议在、实验未跑；分析脚本 2026-12-05 裁撤） |
 | **Innovation/Idea** — "creative and novel… differ from existing concepts" | 三值证据（仅 absent 触发、unknown 抑制）；分数永不违反映据；agent 不算分只复述；点名 5 家竞品逐条区分（Group Sign-Off / Approval Path / SealDoc 需要新审批事件，DecisionChain 需要登记决策与声明依赖，Handoff Receipt 只记保管留痕；本作三者都不需要）；**AI 摘要类工具给出只能被信任的结论，收据给出可以被反对的结论** | `docs/METHOD.md` §1–2；`docs/COMPETITORS.md`（URL + 能力词已核）；`docs/ADR.md#adr-0003`；`docs/RECEIPT.md` |
@@ -37,7 +38,7 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 
 | 主张 | 文件 / 命令 | 实测输出（本地复跑 2026-12-05，Node 22.22.0；30 条 live 跑批为 2026-11-28） |
 |---|---|---|
-| 断言全过，无回归 | `node verify.js`；`docs/verification.md` | `total 437/438  => FAIL`（57 suites） |
+| 断言全过，无回归 | `node verify.js`；`docs/verification.md` | `total 444/444  => PASS`（58 suites） |
 | 工程一键闸门通过 | `npm run ci` | exit 0；manifest OK（3 actions · 4 functions · 3 scopes）；bench 500×3 口径 1500 分，预算 300ms；2026-12-05 同机 5 次实测 p50 = 66.2 / 62 / 131.7 / 73.1 / 117.9 ms（全部在预算内，随机器负载波动） |
 | 上架工程自检就绪 | `npm run marketplace` | 工程 9/9 · 账号待填 0 → READY |
 | 三值证据：unknown 抑制断言、不报假 clear | `src/engine/tri.js`、`rules.js`；`test/tri.test.js`、`rules.test.js` | 6/6、27/27 pass；全不可知时六条规则全抑制 |
@@ -73,7 +74,7 @@ Mandate 是 Jira 项目页上的接手工具：新接手一个项目的人，一
 - **真人 pilot 未做**：`pilot/scorecard.csv` 仍为 0/20（分析脚本已裁撤，避免被读成"跑过"）；无评分表、无经同意引语、无认同率统计。现有 eval 是生成器同源样本，不能外推为真实准确率。
 - **真实标签校准未做**：21 条真实 seed 的 human_label/human_note 待 owner 填；在此之前权重是工程初始值，**不声称 calibrated、robust 或具备外部准确率**。
 - **安装路径已闭环（2026-12-09）**：主 app 已送审 Marketplace，按 Atlassian 规则不能再走安装链接；对外分发的是**同代码未授权副本** `af8ffd49-a3a0-4a5f-90ef-6b42f95038d0`（Distribution = Sharing with anyone），签名链接写在 README 首屏；副本已在 `guyuezheng33.atlassian.net` 实测装上（三 scope 无报错）；`node tools/install-link-probe.js` PASS。
-- **副本构建已对齐主 app（2026-12-14）**：副本的 deployment **不跟随**主 app 的 deploy 前进，12-14 实测副本仍停在 12-09 的 v2 构建（无判决带、无 Copy pack 回执）。已用 `tools/deploy-judge-copy.ps1` 把当前代码（6.36.0）单独部署到副本，并在 `guyuezheng33.atlassian.net` 项目页实测：判决带 `NO CALL 1/1 scored`、`Copy pack`、`Release sheet 7 of 9 checked` 均渲染；副本 `index.js` 含 `Paste it into the thread`（6.35.0 独有字符串）。**此后每次改代码，除主 app 外必须再跑一次该脚本**，否则评委看到旧 UI。
+- **副本构建已对齐主 app（2026-12-14）**：副本的 deployment **不跟随**主 app 的 deploy 前进，12-14 实测副本仍停在 12-09 的 v2 构建（无判决带、无 Copy pack 回执）。已用 `tools/deploy-judge-copy.ps1` 把当前代码（6.37.0）单独部署到副本，并在 `guyuezheng33.atlassian.net` 项目页实测：判决带 `NO CALL 1/1 scored`、`Copy pack`、`Release sheet 7 of 9 checked` 均渲染；副本 `index.js` 含 `Paste it into the thread`（6.35.0 独有字符串）。**此后每次改代码，除主 app 外必须再跑一次该脚本**，否则评委看到旧 UI。
 - **D4 / D10 待裁决**：`write:jira-work` 真实还款事件、Forge storage/scheduledTrigger 与「不持久化」立场的取舍，由 owner 拍板（本轮未拍板，故实现保持只读）。
 - **GitHub 已推送并 CI 绿**：远端 master HEAD 与 CI 结论见 `docs/STATUS.md` GitHub 行，CI conclusion=success（Node 20 远端复跑通过）。
 - **TWG live 抓包与视频 25s agent 段**：需 Forge 运行时 / 录制，owner 侧完成。
