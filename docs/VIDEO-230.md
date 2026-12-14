@@ -61,7 +61,7 @@ ffmpeg -i coldopen.mov -vf "scale=1600:900:force_original_aspect_ratio=decrease,
 | 位置 | 现在写的 | 改完 |
 |---|---|---|
 | `test/video-size-consistency.test.js` | 断言 `docs/VIDEO-CUT.md` 的字节数、`docs/JUDGE-PACKET.md` 的 MB 数等于磁盘文件 | 换片后自动要求你改这两处，别绕过 |
-| `docs/VIDEO-CUT.md` | `67.00 秒`、`2,939,610 字节`、八镜表 | 改为新时长/字节数 + 七镜表 |
+| `docs/VIDEO-CUT.md` | `67.00 秒`、`2,953,058 字节`、八镜表 | 改为新时长/字节数 + 七镜表 |
 | `docs/JUDGE-PACKET.md` | `1:07`、`2.8 MB`（多处） | 改 `2:30`、新 MB |
 | `docs/STATUS.md` | `1:07`（4 处） | 同批改 |
 | Devpost 视频字段 | YouTube `12XCL4taGro`（1:07） | 上传新片 → 换链接；标题里别写秒数 |
