@@ -171,6 +171,21 @@ for (const lang of LANGS) {
   out.kafka[lang] = { software: { ok: true, ...view } };
 }
 
+/**
+ * 第五张项目页：**一个空项目**（评审装上之后最可能先看到的那一屏）。
+ * 它不是"我们出错"，而是"这个项目还没有可判的工作项"——空态必须能截图、
+ * 能被断言，否则这段话永远只在代码里。
+ */
+for (const lang of LANGS) {
+  out.projectempty = out.projectempty || {};
+  out.projectempty[lang] = {};
+  for (const name of Object.keys(PROFILES)) {
+    const agg = aggregate([], getProfile(name, lang));
+    agg.scan = { source: 'rest', requested: 25, fetched: 0, cap: 8, capped: false, hasMore: false, confirmLookup: 'not-read' };
+    out.projectempty[lang][name] = { ok: true, ...compactProject(agg, { maxItems: 6 }) };
+  }
+}
+
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(out, null, 2), 'utf8');
 process.stdout.write(`written: ${OUT}\n`);

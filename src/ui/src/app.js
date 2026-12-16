@@ -6,6 +6,7 @@ import { releaseCall, releaseLine } from '../../engine/release-call';
 import { PROJECT_SCAN_REQUEST } from '../../io/scan-budget';
 import { packText } from '../../engine/handover';
 import { rankRows, rowOf, ledgerBounds, worstOf } from '../../engine/ledger';
+import { emptyStateOf, ledgerGapOf } from '../../engine/empty';
 import { fixRowsOf, fixCsv } from '../../engine/fixlist';
 
 import COPY from './copy.json';
@@ -432,10 +433,30 @@ function callBand(d, isProject) {
   // 不说出来就成了"这个项目判不出来"。所以把切片本身一起印在这一行里。
   const slice = d.scan && (d.scan.capped || d.scan.hasMore) ? ` · ${t().scanMore}` : '';
   const tone = v.call === 'SHIP' ? 'ok' : v.call === 'BLOCK' ? 'high' : 'med';
+  // releaseLine() 是 CLI / 收据页 / Python 三处逐字一致的那一行，只有英文；
+  // 中文界面照抄它会出现半句英文。所以中文另拼一句同义的话（数字仍然来自同一个 releaseCall），
+  // 英文界面继续用 releaseLine，保证"命令行里那句话和页面上那句话一字不差"只在英文下成立。
+  const line = lang === 'zh' ? callBandLineZh(v) : releaseLine(v);
   return `<div class="callband call-${tone}" role="status">
     <span class="callk">${esc(t().releaseCallLabel)}</span>
-    <strong class="callv">${esc(releaseLine(v) + slice)}</strong>
+    <strong class="callv">${esc(line + slice)}</strong>
   </div>`;
+}
+
+/** 判决带的中文正文：与 releaseLine() 同义、同数字，只换措辞。 */
+function callBandLineZh(v) {
+  const c = t();
+  if (v.call === 'NO CALL') {
+    if (v.scored === 0) return c.callZhNoScore.replace('{n}', String(v.total));
+    if (v.total > 0 && v.scored / v.total < 0.5) return c.callZhThin.replace('{s}', String(v.scored)).replace('{t}', String(v.total));
+    return c.callZhLower;
+  }
+  if (v.call === 'BLOCK') return c.callZhBlock.replace('{g}', gradeLabel(v.grade));
+  return (v.debt > 0 ? c.callZhShip : c.callZhShipClean)
+    .replace('{n}', String(v.debt))
+    .replace('{g}', gradeLabel(v.grade))
+    .replace('{s}', String(v.scored))
+    .replace('{t}', String(v.total));
 }
 
 function header(d, isProject) {
@@ -547,9 +568,42 @@ function projectRow(i) {
  * 呈现改成「一条计数带 + 一张单列表」：四段分组会把 28 条压到折线以下，
  * 而接手第一天要的正是一眼看完全部 30 条。第一栏是 0 也要印出来。
  */
+/**
+ * 空项目 / 读不成的项目：三步之内告诉人下一步做什么。
+ * 文案在 copy.json，判断在 engine/empty.js —— 这里只负责把两者接上。
+ */
+function projectEmptyBlock(d) {
+  const s = emptyStateOf(d || {});
+  const c = t();
+  const title =
+    s.kind === 'failed'
+      ? c.emptyFailedTitle || 'This project could not be read'
+      : s.kind === 'nothing-scored'
+        ? c.projectEmptyUnreadTitle || 'Items came back, none could be judged'
+        : c.projectEmptyTitle || 'This project has nothing to grade yet';
+  const why =
+    s.kind === 'failed'
+      ? c.emptyFailedWhy || 'The read stopped before any work item came back, so there is no score and no findings — and that is not the same as a zero.'
+      : s.kind === 'nothing-scored'
+        ? c.projectEmptyUnread || 'Every item here is missing the goal link or the review trace your account can see, so none of them can be judged. Mandate prints no score rather than a guess.'
+        : c.projectEmptyWhy || 'Mandate grades work items. A project with no items visible to you returns no score — never a zero.';
+  const steps =
+    s.kind === 'failed'
+      ? ''
+      : `<ol class="emptysteps">
+        <li>${esc(c.projectEmptyStep1 || 'Add two or three issues to this project, then press Recompute.')}</li>
+        <li>${esc(c.projectEmptyStep2 || 'Or open a project that already has work in it — the tab sits on every project.')}</li>
+        <li><a href="https://guyuezheng33-ai.github.io/mandate-decision-debt/" target="_blank" rel="noreferrer">${esc(c.projectEmptyLink || 'See what it says about a real thirty-item project')}</a></li>
+      </ol>`;
+  const key = s.projectKey ? `<span class="emptykey">${esc(s.projectKey)}</span>` : '';
+  return `<div class="emptyblock" role="status">${key}<b>${esc(title)}</b><p>${esc(why)}</p>${steps}</div>`;
+}
+
 function projectRows(d) {
   if (!d) return '';
-  if (!d.items || !d.items.length) return `<div class="empty">${esc(t().projectEmpty)}</div>`;
+  // 空/读不成：给一块"知道自己在干什么"的空态。评委第一次装，多半落在
+  // 自己刚开的空站点上——那时候一句"没有取到可计入的条目"等于一张坏掉的表。
+  if (!d.items || !d.items.length) return projectEmptyBlock(d);
   const p = d.pack || null;
   const pack = p && p.counts ? p.counts : null;
   const labels = t().pack || {};
@@ -678,8 +732,10 @@ function lensSelect() {
 
 function footer(d, isProject) {
   const left = isProject ? '' : coverageLine(d);
+  // 项目页没有覆盖率那一行，但样本模式仍要念"这是样例数据"——两段都不能带出孤零零的分隔点。
+  const meta = [left, isSample ? t().demo : ''].filter(Boolean).join(' · ');
   return `<footer class="foot">
-    <div class="footmeta">${esc(left)}${isSample ? ` · ${esc(t().demo)}` : ''}</div>
+    <div class="footmeta">${esc(meta)}</div>
     <div class="foottools"><button type="button" data-act="lang" aria-label="${esc(lang === 'zh' ? 'Switch to English' : '切换到中文')}">${lang === 'zh' ? 'EN' : '中文'}</button>${lensSelect()}<button type="button" data-act="refresh">${esc(t().refresh)}</button></div>
   </footer>`;
 }
@@ -774,7 +830,16 @@ function paintLedger() {
     }
   }
 
-  if (rowsEl) rowsEl.innerHTML = rows.length ? rows.map(ledgerRowHtml).join('') : `<div class="lrow empty">${esc(L.empty || 'No other project on this site can be read')}</div>`;
+  // 榜上没有"别的项目"可写时，两种原因分开说：站点只有这一个 / 别的都拒读。
+  // 一句 "No other project on this site can be read" 会把"只有 1 个项目"也说成读不了。
+  const gap = ledgerGapOf(ledger.rows);
+  const emptyText =
+    gap.kind === 'only-self'
+      ? L.onlySelf || 'This site lists only this project. Nothing else was ranked because there is nothing else to rank.'
+      : gap.kind === 'all-failed'
+        ? (L.allFailed || 'The site listed other projects, but every one of them refused the read. The table stays empty on purpose — a failed read is not a zero.')
+        : L.empty || 'No other project on this site can be read';
+  if (rowsEl) rowsEl.innerHTML = rows.length ? rows.map(ledgerRowHtml).join('') : `<div class="lrow empty">${esc(emptyText)}</div>`;
 
   // 失败态给一个重新扫的入口：评测时网络抖动一次不该让榜永久空着。
   if (ledger.status === 'failed' && foot) {

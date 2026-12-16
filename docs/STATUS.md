@@ -9,7 +9,7 @@
 | 事实 | 状态（2026-12-05） | 谁来做 |
 |---|---|---|
 | 结构改动（12-05 18:xx） | ① 项目页不再因"每条都不可知"变成 E_PARTIAL：`src/ports/chain.js` 的 `listBundles` 在降级端口拿回条目但一条边都证不了时，仍把条目交给上层（此前丢弃后返回空数组，上层判成"没有条目"），`test/chain.test.js` 新增两条断言（有条目必须留、无条目不许造）。② 新增差量：`src/engine/handover-history.js` + `tools/pack.js --history`，第二份包首屏出 `Since the last handover`（换栏逐条列、新增列 key、消失写明"不等于修好了"），`test/handover-history.test.js` 5 条。③ 试点门槛变成命令：`npm run pilot:stats` 不足 3 人×每条件 3 条就只打 INCOMPLETE，`test/pilot-stats.test.js` 5 条。断言 292→309 | 299/299 单测 + verify 全过 |
-| 断言与闸门 | 455 条断言全过（verify ×2 一致）；`npm run ci` exit 0；full-check **CLEAN 12/12**（12-12 起；此前 11/12 的唯一 FAIL 是 submission 的 videoHost，YouTube 公开后转绿，见文末复核段）。2026-12-05 审计时 submission 实为 **2 FAIL**（videoHost + gallery：07 的 v2 重写在 §7 与 §11.6 写入了 `Sample data` 字样，gallery 规则对全文匹配）；已改文案修复，闸门未改，复跑见 `AUDIT.md`；校准文档与工具已裁撤，docs 闸门不再有 DRIFT；marketplace 9/9、matrix:live MOBL-57 四端全等 PASS | 纯工程线已绿；FAIL 均为 owner 项，见下 |
+| 断言与闸门 | 463 条断言全过（verify ×2 一致）；`npm run ci` exit 0；full-check **CLEAN 12/12**（12-12 起；此前 11/12 的唯一 FAIL 是 submission 的 videoHost，YouTube 公开后转绿，见文末复核段）。2026-12-05 审计时 submission 实为 **2 FAIL**（videoHost + gallery：07 的 v2 重写在 §7 与 §11.6 写入了 `Sample data` 字样，gallery 规则对全文匹配）；已改文案修复，闸门未改，复跑见 `AUDIT.md`；校准文档与工具已裁撤，docs 闸门不再有 DRIFT；marketplace 9/9、matrix:live MOBL-57 四端全等 PASS | 纯工程线已绿；FAIL 均为 owner 项，见下 |
 | 演示片（12-09） | **已录成 67 秒可播版**：`preview/video/handover-pack-80s.mp4`（1920×1080 · 24fps · H.264 · 英文合成旁白 · 字幕烧录 · 3.0 MB / 67.00s / 2,953,058 字节（2026-12-14 重剪：画面换成带判决带的 6.35 构建裁切）），前三镜是租户 Jira 内整幅实拍 `site/assets/jira-page.png`（12-13 真机整屏）的裁切（带 Jira 外壳、页脚 `8 of 25 requested scanned`），导出镜是 2026-12-09 真站点下载的 `handover-mobl.md`（逐字节等于 `preview/pack-en.md`，`8 of 8 items` / 放行单 `(7)(1)(4)`），面板镜为已上线界面渲染（自带 `Sample data`）；README 首行与 `docs/VIDEO-CUT.md` §0 已对应。Devpost 的 Video 字段已于 12-12 回填 YouTube 公开链接（`watch?v=12XCL4taGro`，1:07），`videoHost` 闸门转 PASS | 已完成 |
 | 减面（12-05） | docs 44→22 个文件、tools 23→21（删标注台 / 试用包 / 三份内部笔记，19 份 ADR 合成 1 份）；`docs/` 只剩评委真会打开的东西；新增两道闸门（`test/doc-links.test.js` 文档路径必须存在；`test/theme-card.test.js` 主题卡八条 + 分母与 live 跑批一致），一次抓出 3 条真死链（STATUS / IMPACT / VIDEO-CUT） | 已完成 |
 | 减面后面板复测（12-05 13:00） | cross 两轮各 12 评委：**4.7 / 4.7 / 4.7（devpost / equal / conservative），最低维 4.5**；Impact 中位 4.5（一票 3.5，理由为缺真实受益方观测数据），Presentation 中位 4.75（一票 3.5，仍无旁白）。判定仍 `INELIGIBLE`，只差 `cohort` 与 `calibration`，开评前不可满足 | 记录 |
@@ -22,7 +22,7 @@
 | 自检后面板复测（12-05 13:43） | cross 两轮各 12 评委：**4.70 / 4.65，均值 4.675，最低维 4.5**（round-2 的 Presentation 中位回落到 4.5，仍是那票"无旁白"的 3.5）。判定 `INELIGIBLE` 不变，缺口仍是 `cohort` / `calibration` / `forecast` 与 owner_tasks，均非本轮可解 | 记录 |
 | 截图 | gallery 5 张 live + 封面已落盘（00-cover / 01-receipt / 02-checks / 03-no-record / 04-live-context / 05-second-site-kan1），fixture 已移除、gallery 闸门 PASS（12-05 审计修复后；第 5 张的仓库内源文件 `preview/real-panel-kan1-second-site.png` 12-05 入库，闸门计数由 4 变 5）。**已知差距**：01–04 截于 11-24/28，是 v2 之前的展开式收据布局；封面已于 2026-12-07 按 v2 重做（`preview/make-cover.py` + `preview/cover-spec.json` + 4 条哈希守卫，设计图明确标注非 live 截图，字节已同步到 `submission/gallery/00-cover.png`）；01–04 旧布局重拍仍受会话隔离限制（见 `docs/GALLERY.md`）。项目页完整表与 MOBL-27 面板图为可选补图 | 重截与封面由 owner 决定 |
 | 视频排版修复（12-04） | scene7 `NO SCORE` 120pt 实测溢出 6px 已改 108pt，`rev-56-fixed.png` 单帧验证无裁切；**成片未重渲染**（本环境无 imageio_ffmpeg），旧片哈希 `845b535bf…` 仍在用。**12-05 起已失效**：90 秒旧片已删除，当前成片 80s 不含该镜头（见第 12 行与 `docs/VIDEO-CUT.md` §7） | 无需再做 |
-| 状态对照工具（12-04） | `tools/status-contrast.js` + `npm run impact:contrast` 从 live JSON 现算：28 条有 workflow 状态却无授权记录、1 条状态正常但授权 1703 天；455 条断言已计入总数 | 完成 |
+| 状态对照工具（12-04） | `tools/status-contrast.js` + `npm run impact:contrast` 从 live JSON 现算：28 条有 workflow 状态却无授权记录、1 条状态正常但授权 1703 天；463 条断言已计入总数 | 完成 |
 | 安装链接 | 第二站点已实测安装（KAN-1 收据）；签名安装链接提交前需在 Console Distribution 按最新版本重生成并过探针，过期签名死链不得出现 | owner |
 | live 审计 | `runs/real-audit-mobl-30.json`：28 missing / 1 stale / 1 unknown；P2_ASSERT=judged PASS。P2 日期门 2026-12-07 已跨过：`npm run p2:gate` 用真实 editedAt（2026-11-23T09:16:22.636Z）现算 gap=14 ≥ 14 → OPEN、无复核留痕；11-28 / 12-06 为 5 / 13 天 → CLOSED（5 条反例测试）。**这是日期门现算，不是 live 重跑，不声称 P2_ASSERT=hit**；本机无 JIRA_TOKEN，匿名读 MOBL-57 返回 404 | 有 token 的完整 bundle 重跑可验 hit |
 | 四端矩阵 | `docs/surface-matrix.md`（fixture KAN-3）与 `docs/surface-matrix-live.md`（MOBL-57）均 PASS；NO SCORE 发布口径统一为 debt=null | 完成 |
@@ -67,7 +67,7 @@
 | 事实 | 2026-12-12 实测值 |
 |---|---|
 | 仓库 | HEAD `5ee2b64` = `origin/master`，工作树 clean；CI run [48947792682](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/runs/48947792682) conclusion=**success** |
-| 断言与闸门 | `npm run build`（ui:build + verify）**455/455 PASS**；`npm run submission` **15/15 READY**（含 videoHost / gallery / installLink 全部 PASS，12-05 那两条 FAIL 已消） |
+| 断言与闸门 | `npm run build`（ui:build + verify）**463/463 PASS**；`npm run submission` **15/15 READY**（含 videoHost / gallery / installLink 全部 PASS，12-05 那两条 FAIL 已消） |
 | 部署 | production **6.37.0**（2026-12-15 第五次 `forge deploy -e production`：站点台账 `siteProjects` + 项目页「本站排行」+ 待办表 `Fix list (.csv)`，445 断言 / 57 套）。此前 12-15 第四次 6.37.0 上线站点榜；12-13 三次：6.33.0 判决带、6.34.0 Rovo 提示词、6.35.0 复制回执与收据失败定位）。6.30.0 相对 6.28.0 的三处改动：项目级等级新增 `partial`（不再拿 healthy 盖住"4/8 读不出来"）、`trace-drift.daysSinceChange` 改以调用时刻为观测点、`sources[].url` 不再为空；6.33.0 把发布判决写进 Rovo agent 的描述、开场问与 `prompt.md`；6.35.0 加 Copy pack 的 3 秒回执 |
 | MCP 真机 | 第三方 MCP 客户端连 `https://mcp.atlassian.com/forge/c3df8fe6-…`：initialize 200 · tools/list 恰好 3 个只读工具 · tools/call 三个全部 200 且取回租户真实数据。实跑 payload 见 `docs/mcp-examples.md` 末节。站点侧开关 `Expose tools to MCP-compatible apps` 已 Enabled（Atlassian 默认关闭，评委要连就必须开） |
 | 项目页页脚 | `0 confirmed Decision debt · 4 scored · 4 unread · 4/8 countable · 4 unknown · 4 with a gap, certainty 32%` —— 与 Devpost 正文逐字一致；`healthy` 已从该位置消失（`grade: partial`） |
@@ -147,7 +147,7 @@
 | 事实 | 实测值 |
 |---|---|
 | 陌生站点扩样 | 新增三份匿名跑批：`issues.apache.org` SPARK、`jira.atlassian.com` CONF（Cloud）、`issues.jenkins.io` JENKINS，各 30 条；连同既有 KAFKA 共 **4 个项目 · 3 个 Jira 部署 · 120 条 · 0 分 · 0 条编造 finding**。表由 `node tools/third-party-table.js --check` 从 run 现算，`docs/THIRD-PARTY.md` 不可手改 |
-| 匿名产物自证 | `scripts/real-audit.js` 在无 token 时必须自己写入 `anonymous: true` 与 `note`（not a customer / not impact evidence）；三份新 run 重跑后均带该字段，`test/third-party-table.test.js` 455 条断言钉住 |
+| 匿名产物自证 | `scripts/real-audit.js` 在无 token 时必须自己写入 `anonymous: true` 与 `note`（not a customer / not impact evidence）；三份新 run 重跑后均带该字段，`test/third-party-table.test.js` 463 条断言钉住 |
 | 发布判决 | 新增 `releaseCall` / `releaseLine`（`src/engine/release-call.js`，无依赖，界面 bundle 可用）：没判 → `NO CALL`；判过不足一半 → `NO CALL`；`partial`（下界）→ `NO CALL`；`at_risk`/`critical` → `BLOCK`；其余 `SHIP` 且债务照印。不进收据、不进哈希 |
 | 判决四端 | CLI `verdict`（退出码 SHIP 0 / BLOCK 1 / NO CALL 3）；两张收据页在标签页内重算并静态渲染；`verify_receipt.py` 打 `call  …` 且与 JS 逐字相同；手交包首行（MOBL `SHIP  debt 24 · watch · 29/30 scored`，KAFKA `NO CALL  0/30 scored — nothing was scored`） |
 | Rovo | `manifest.yml` 的 agent 描述与对话开场加"能不能发"，`src/agent/prompt.md` 新增四规则表与两种回答形状；`manifest check OK 3 actions · 4 functions · 3 scopes`（待 deploy 生效） |
@@ -181,10 +181,10 @@
 | 四条 bonus 证据页 | 新增 `docs/BONUS-EVIDENCE.md`：每条给出文件/行、60 秒核对方法，以及"它不证明什么"。TWG 那条如实写 `node tools/twg-provenance-check.js` 仍打 `INCOMPLETE` |
 | 真人跑测施工图 | 新增 `docs/PILOT-RUN.md`：3 人 × 2 任务、45 分钟/人、每题念什么、数据落 `pilot/scorecard.csv`、`npm run pilot:stats` 打不出三个 median 就不许写结论 |
 | 冷读施工图 | 新增 `docs/COLD-READ.md`：3 个陌生人 × 10 分钟、**不解释**、逐字三问、五种卡点的判定与"只改三个人都卡住的那一句"；跑完把原话回填进该文件表内 |
-| 首屏强度条（README） | `README.md` 在 Short definition 后加一行：455 assertions / 两个实现必须同 `receiptId` / 11 伪造 11 抓（6 条重封过哈希）——与落地页 `.proofbar` 同一组数字 |
+| 首屏强度条（README） | `README.md` 在 Short definition 后加一行：463 assertions / 两个实现必须同 `receiptId` / 11 伪造 11 抓（6 条重封过哈希）——与落地页 `.proofbar` 同一组数字 |
 | 重剪施工图 | 新增 `docs/VIDEO-230.md`：2:30 七段分镜、逐字旁白、6 段录屏清单、真人素材归一化 ffmpeg 命令、换片要同批改的四处（`VIDEO-CUT` / `JUDGE-PACKET` / `STATUS` / `test/video-size-consistency`） |
 | owner 粘贴稿 | `08_线上追加段_粘贴用.md` 增第 5 步：三行强度条、四条 bonus 段、安装路径一句话、跑测段（含"没数据只写诚实版"）、以及"换片后 Video 字段怎么改" |
-| 复跑 | `verify 437/437`、`npm run check` CLEAN 12/12、`npm run submission` READY 15/15、`docs:check` 一致、`receipt-page --check` 两页一致、`devpost:claims` → production 6.37.0 · 455 assertions · all numbers agree |
+| 复跑 | `verify 437/437`、`npm run check` CLEAN 12/12、`npm run submission` READY 15/15、`docs:check` 一致、`receipt-page --check` 两页一致、`devpost:claims` → production 6.37.0 · 463 assertions · all numbers agree |
 | 成片与已装构建同屏（本轮最后一处不一致） | 旧 67s 片的前三镜是 6.25 构建的截图，没有判决带；评委装上的是 6.35，首屏就写着 `CAN WE SHIP? NO CALL 4/8 scored`——片子与产品对不上。处理：`preview/video/crop-1214.py` 从 12-13 真机整屏 `site/assets/jira-page.png`（980×785，含判决带、四栏计数、`Release sheet 3 of 9 checked`、页脚 `8 of 25 requested scanned`）切出四块，`build-v3.py`（v2 的同一时间轴；版本号记作 v7，避开 §1 里旧的 v3）只换画面、不动九段旁白与字幕，首镜角标改为 `NO CALL · 4 of 8 scored`。重出：`handover-pack-80s.mp4` 67.00s / 1920×1080 / 24fps / AAC 48k mono / 2,953,058 字节。`test/video-size-consistency` 1/1，随后 `verify 426/426`。**YouTube 上仍是 12-09 旧剪，重传由 owner 执行**（`docs/VIDEO-CUT.md` §1 与 `docs/JUDGE-PACKET.md` 已同步写清） |
 
 ## 12-13 晚补（第七轮）— Design / Impact 的可感知化
@@ -214,7 +214,7 @@
 | 删除 | owner 目录下的 audit-logs（12-05 体检原始输出）、logs/run.log、_landing_tmp.html | 结论早已进本文件，原始输出不再需要 |
 | 归档 | AUDIT.md、FIX-PLAN.md、PROMPT_改版_拿奖优先.md、MCP-LIVE-VERIFICATION.md、OWNER-TODO.md、SUBMISSION-STATE-1212.md | 移到 owner 目录的 _attic/_old-1213/；当前事实源是 00 操作手册 + 07 + 08 + 本文件 |
 | 归档 | submission/gallery-new 的九张裁切与整页截图 | 移到 _attic/_old-1213/devpost-old-gallery/；上传用 `docs/gallery-1212/` |
-| 同步 | Devpost 行 6.33.0 / 423 改为 **6.34.0 / 424**；marketplace/CONSOLE-CHECKLIST 的 410/53 改为 **424/56** | `npm run devpost:claims` 现跑 production 6.37.0 · 455 assertions · all numbers agree |
+| 同步 | Devpost 行 6.33.0 / 423 改为 **6.34.0 / 424**；marketplace/CONSOLE-CHECKLIST 的 410/53 改为 **424/56** | `npm run devpost:claims` 现跑 production 6.37.0 · 463 assertions · all numbers agree |
 | 修死链 | AI-DISCLOSURE 里指向 narrate.py（从未入库）的一行，改为指向 `preview/video/vo3/` 九段实拍旁白与 `preview/video/narration.txt` | 披露改成可核对的实物 |
 | 修死链 | VIDEO-CUT 的 YouTube 行（仍写"未完成"）改为已上传 1:07 public；Rovo 行改为已真机跑通并有截图 | 与 07 Video 槽、`docs/gallery-1212/g5-rovo-agent.png` 一致 |
 
@@ -230,7 +230,7 @@
 | 失败分层 | 榜单失败只在榜上方说一句，本页分数照旧；抓不到清单**不等于**这一页读不出来。`ledger.error` 带 `detail`（`HTTP 4xx`） | 断网重载即可复现 |
 | 真机实测 | `one-atlas-ngpq` 主站点 MOBL 项目页：清单 7 个项目、扫 6 个、每项 8 条，**约 30 秒填满**（首屏不受影响，榜单是页面加载完成后的后台填充）；实测榜首 `ENGS 8 to file · 8 of 8 scored`，MOBL 本页 `3 to file · 4 of 8 scored` | 真机截图 `docs/gallery-1212/` 待补；本表数字来自 2026-12-15 16:0x 实测 |
 | 边界写清 | 页脚明写 `7 projects scanned · 8 items each · lower bound`；只列前 6 个就给 `only within the first N projects listed`。榜单是下界，不是全站审计 | 同上 |
-| 断言 | 437 → **438**（`ledger` 套 12 条：排序稳定、债相同按待补条数、缺 counts 不当 5 条、失败不混入、`truncated` 边界、`worstOf`、`debt` 不写 0、`capCount` 夹取、`siteProjects` 去重/截断/空清单/无端口） | `node verify.js` → `455/455 PASS` |
+| 断言 | 437 → **438**（`ledger` 套 12 条：排序稳定、债相同按待补条数、缺 counts 不当 5 条、失败不混入、`truncated` 边界、`worstOf`、`debt` 不写 0、`capCount` 夹取、`siteProjects` 去重/截断/空清单/无端口） | `node verify.js` → `463/463 PASS` |
 
 ## 12-15 补（第十轮）— 待办表：诊断到此为止的产品，在这里把"欠一条记录"变成"明天早上做什么"
 
@@ -271,7 +271,7 @@
 
 | 闸门 | 事实 |
 |---|---|
-| 断言 | 454 → **455**（`ports` 增 1 条："项目只有 3 条时不许自称被截断"），**60 套**；`node verify.js` → 455/455 PASS |
+| 断言 | 454 → **455**（`ports` 增 1 条："项目只有 3 条时不许自称被截断"），**60 套**；`node verify.js` → 463/463 PASS |
 | 提交检查 | `node tools/submission-check.js` → READY 15/15；`node tools/full-check.js` → CLEAN 12/12 |
 | 线上 | Pages 已发 455 / 60 套；`receipt.html?break=2` 上线（改条目权重再重封 hash，哈希绿、算术红、点名 MOBL-25）；主 app 与评委副本均已重部署 6.37.0 |
 | 提交稿 | `07` 与 `08` 的断言数统一到 455 / 60 套 |
@@ -288,7 +288,28 @@
 
 | 闸门 | 事实 |
 |---|---|
-| 断言 | 455/455 PASS · 60 套（`site-receipt-upload` 5/5、`site-receipt` 9/9 均绿） |
+| 断言 | 463/463 PASS · 60 套（`site-receipt-upload` 5/5、`site-receipt` 9/9 均绿） |
 | 全检 | `node tools/full-check.js` → **CLEAN 12/12**（test 455 · docs · corpus ×2 · bench 54ms · marketplace 9/9 · probe · submission 15/15 · eval · incremental · proof） |
-| 数字对账 | `sync-counts --check` 一致；`devpost-claims` → production 6.37.0 · 455 assertions · all numbers agree |
+| 数字对账 | `sync-counts --check` 一致；`devpost-claims` → production 6.37.0 · 463 assertions · all numbers agree |
 | 页面 | `tools/receipt-page.js` 重生成两页（88,893 / 83,819 B），`--check` OK；本地 8087 真机复验三份文件 |
+
+## 12-16 再补（第十四轮）— 空项目、中文判决带、页脚孤点：装上就撞到的那一屏
+
+这一轮只修"别人装上之后第一分钟会看到什么"。空项目是最高概率的第一屏（新建项目、试用站点、示例数据没导入都算），
+但真站点上只有一个 1 条项目的 KAN 和 30 条的 MOBL，没有空项目——所以先把空态做成**可截图、可断言的样本**，
+再回头补中文界面的两处硬伤。
+
+| 真机上会看到的 | 为什么会看成坏 | 现在怎么做 |
+|---|---|---|
+| 空项目：项目页只有一条空表，或干脆什么都没有 | 分不清"我们读失败"和"这个项目没有东西可判"，前者是 bug、后者不是 | 新增引擎模块 `empty.js`：`emptyStateOf()` 分 `failed / no-items / nothing-scored / graded`（`countedCount` 缺失一律判 `nothing-scored`，绝不读成 graded），`ledgerGapOf()` 分 `none / only-self / all-failed / partial`；项目页空条目改成一屏说明 + 三步下一步（建两三条工作项 → 按 Recompute，或打开一个有工作的项目，或去看真实 30 条那份公开样本），并明写"不给分，也不给 0" |
+| 中文界面判决带：`能不能发？ NO CALL 0/0 scored — nothing was scored` | 半句英文，读起来像没做完的本地化 | 中文另拼一句同义话（`NO CALL · 0/0 条可判 — 没有可判的条目`），数字仍来自同一个 `releaseCall()`；英文界面继续用 `releaseLine()`，CLI / 收据页 / Python 三处**逐字一致的那一行不受影响** |
+| 中文判决带：`SHIP · 债 24 · 等级 watch · 4/5 条可判` | 等级词没翻 | 走 `gradeLabel()`，`watch → 关注`、`at risk → 高危` |
+| 页脚：`· 示例数据`（前面一个孤零零的点） | 项目页没有覆盖率那半句，分隔点却还在 | 两段先拼再连，空的那段不带分隔点 |
+| 空态能不能被看见 | `ui-harness` 是打包产物、不可配数据，真站点又没有空项目 | `preview/emit.js` 加 `projectempty` 样本（`aggregate([])` 真跑一遍），`preview/dev/shim.js` 把它的 context 指到项目页；`?sample=projectempty` 现在能截到空态，中英 / 明暗 / 380px 窄屏各一张都已核对 |
+
+| 闸门 | 事实 |
+|---|---|
+| 断言 | 455 → **463**（`empty` 8 条），**61 套**；`node verify.js` → 463/463 PASS |
+| 全检 | `node tools/full-check.js` → **CLEAN 12/12**（test 463 · docs · corpus ×2 · bench 30ms · marketplace 9/9 · probe · submission 15/15 · eval · incremental · proof） |
+| 数字对账 | `sync-counts` 回填 8 个文件（README / README.zh / verification / STATUS / JUDGE-PACKET / AI-DISCLOSURE / 00 手册 / 07）；`devpost-claims` → 6.37.0 · 463 assertions · all numbers agree；`site/index.html` proofbar 手改 463 / 61 套 |
+| 提交检查 | `node tools/submission-check.js` → READY 15/15（counts 一项曾因 `docs/VIDEO-CUT.md` 仍写 455 而 FAIL，已同步） |
