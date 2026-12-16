@@ -313,3 +313,16 @@
 | 全检 | `node tools/full-check.js` → **CLEAN 12/12**（test 463 · docs · corpus ×2 · bench 30ms · marketplace 9/9 · probe · submission 15/15 · eval · incremental · proof） |
 | 数字对账 | `sync-counts` 回填 8 个文件（README / README.zh / verification / STATUS / JUDGE-PACKET / AI-DISCLOSURE / 00 手册 / 07）；`devpost-claims` → 6.37.0 · 463 assertions · all numbers agree；`site/index.html` proofbar 手改 463 / 61 套 |
 | 提交检查 | `node tools/submission-check.js` → READY 15/15（counts 一项曾因 `docs/VIDEO-CUT.md` 仍写 455 而 FAIL，已同步） |
+
+### 14 轮补记（真机第五次复验）— 页脚把同一件事说了两遍
+
+重部署后再读 MOBL 页（8 条里 4 条读不出依据，等级落在 partial），页脚原文是
+`0 confirmed Decision debt · 4 scored · 4 unread · 4/8 countable · 4 unknown · 4 with a gap, certainty 32%`：
+等级词已经报了"几条有分、几条没读"，覆盖率又用另一种说法重复了一遍，两组数字看着像互相打架。
+
+改法：`projectCoverageText(d, { skipGap })`——等级词走 hedge 分支（partial，或 healthy 但仍有未读）时，
+覆盖率只留"几条有命中 / 几条带缺口 / 确定度"，去重后是
+`0 confirmed Decision debt · 4 scored · 4 unread · 4 with a gap, certainty 32%`。
+
+连带的第二个真机缺陷：各段模板自带前导 ` · `，丢掉第一段后行首会剩一个孤立的分隔点（线上第一次复验就出现
+`· 4 scored · 4 unread · · 4 with a gap`），行首剥离改成 `^[\s·]+`，两处都已在真机复验通过。
