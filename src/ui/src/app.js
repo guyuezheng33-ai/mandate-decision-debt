@@ -490,11 +490,15 @@ function receiptFold(d) {
    接手包的第一眼是「30 条分到哪几栏」，不是一个大数字。
    覆盖率与扫描预算没有删，移进 projectRows 的 packmeta 一行里。 */
 
-function projectCoverageText(d) {
+function projectCoverageText(d, opts = {}) {
   if (!d) return '';
-  const gap = d.disclosure
-    ? t().coverageGap.replace('{c}', d.disclosure.counted).replace('{total}', d.disclosure.total).replace('{u}', d.disclosure.unknown)
-    : `${d.countedCount}/${d.itemCount}`;
+  // opts.skipGap：等级词已经说了"几条有分、几条没读"时，这里就不再重复一遍"4/8 可计 · 4 不可知"。
+  // 同一行里把同一件事说两遍，读者会以为两组数字在互相打架。
+  const gap = opts.skipGap
+    ? ''
+    : d.disclosure
+      ? t().coverageGap.replace('{c}', d.disclosure.counted).replace('{total}', d.disclosure.total).replace('{u}', d.disclosure.unknown)
+      : `${d.countedCount}/${d.itemCount}`;
   const flagged = d.flaggedCount != null && d.countedCount && d.flaggedShare >= 0.5
     ? t().projectFlagged.replace('{n}', d.flaggedCount).replace('{c}', d.countedCount)
     : '';
@@ -614,14 +618,21 @@ function projectRows(d) {
     .map((k) => `<span class="stripitem ${esc(k)}"><b>${countOf(k)}</b>${esc(name(k))}</span>`)
     .join('')}</div>`;
   // projectCoverageText 自己就带分隔点，拼进这行前先折掉重复的"· ·"，
-  // 否则接手第一天看到的第一句话是"· · 29 条中 28 条有命中"。
-  const cover = projectCoverageText(d).replace(/\s*·\s*(?:·\s*)+/g, ' · ').replace(/^·\s*/, '');
+  // 否则接手第一天看到的第一句话是"· · 29 条中 28 条有命中"。（拼在下面，等 hedgeGrade 定了再算。）
   // 这一行的等级词不能靠 certainty 兜底：真机那一页 4/8 = 0.5，正好卡在 PARTIAL 之外。
   // 只要还有条目读不出来（unknown > 0），就不许自称 healthy（见 engine/statline.js）。
+  const unreadCount = Number(d && d.disclosure && d.disclosure.unknown);
+  // gradeWordFor 在 partial / healthy-but-unread 两种情况下会自己说"几条有分、几条没读"，
+  // 那时覆盖率里再说一遍 "4/8 可计 · 4 不可知" 就是同一句话两遍 → 让覆盖率只留"有命中/带缺口"两段。
+  const hedgeGrade = d.grade === 'partial' || (d.grade === 'healthy' && Number.isFinite(unreadCount) && unreadCount > 0);
   const gradeWord = gradeWordFor(d, { gradeNames: t().gradeNames || {}, scoredUnread: t().scoredUnread });
+  const cover = projectCoverageText(d, { skipGap: hedgeGrade })
+    .replace(/\s*·\s*(?:·\s*)+/g, ' · ')
+    // 各段模板自己带前导 " · "（gap / flagged / partial 都一样）；丢掉第一段后，
+    // 剩下的第一段会让行首出现 " · "，所以行首按"空格和点一起剥"，不能只剥裸的 "·"。
+    .replace(/^[\s·]+/, '');
   // 有条目读不出来时，debt 只统计已判的那几条。此时印裸的「0 Decision debt」会和同行的
   // 「4 unknown」顶牛（0 债听起来等于没问题），所以同一个守卫下把标签改成「已确认」口径。
-  const unreadCount = Number(d && d.disclosure && d.disclosure.unknown);
   const scoreLabel =
     Number.isFinite(unreadCount) && unreadCount > 0 && t().scoreConfirmed ? t().scoreConfirmed : t().score;
   const meta = `<div class="packmeta">${esc(String(d.debt == null ? '–' : d.debt))} <small>${esc(scoreLabel)}</small> · ${esc(gradeWord)}${cover ? ` · ${esc(cover)}` : ''}</div>`;
