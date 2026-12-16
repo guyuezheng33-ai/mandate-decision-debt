@@ -36,7 +36,13 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
       - name: Retry once if the artifact lookup raced
+        id: retry1
         if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+      - name: Retry twice if it raced again
+        if: steps.deployment.outcome == 'failure' && steps.retry1.outcome == 'failure'
         uses: actions/deploy-pages@v5
 # 2026-12-14: 重触发一次部署（上一次 deploy-pages 步骤失败，站点未更新）
 # 2026-12-15: 再次重触发（9bb7e32 的 deploy-pages 失败，site-ranked.png 未上线）
+# 2026-12-16: 两次都是"artifact lookup raced"，所以重试从 1 次加到手写 2 次；
+#             站点能不能变成 470/62 取决于这一步，push 后务必看 Actions 里的 pages run。

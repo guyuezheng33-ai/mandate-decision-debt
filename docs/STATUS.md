@@ -13,6 +13,8 @@
 > 9. **发现所有离线闸门都看不见的一处：线上站点落后一整代。** 仓库 `site/index.html` 早就改成 470/62，但 GitHub Pages 上是 **463 / 61**——因为没 push。评委点开站点看到 463、Devpost 写 470，当场对不上；而 `full-check` 全绿，因为它只读本地文件。新增 `tools/site-live-check.js`（`npm run site:live`，手动闸门、不进 CI，避免网络抖动误红），实跑输出 `site-live  DRIFT  线上 463 / 61 套 · 仓库 470 / 62 套`，退出码 1。顺序已写进 `08` 的 §A 与 `00` 手册第 0 项：**push → 等 Pages 重建 → `site:live` 打 `SAME` → 再粘 Devpost**。
 > 10. **叙事换到 MCP 第一句（换池动作）。** 07 §4 与 08 §B 的 `What it does` 都在最前面插入同一段：三个只读工具名、一个 server key、端点形态、以及"每个示例都标明 source——今天 fixture，客户端真调过才是 live"。站点新增 `Call it from your client` 一节（无外链，避免死链风险）。同时新增 `docs/MCP-CAPTURE-SOP.md`：20 分钟抓包流程、`runs/mcp-live-*.json` 的字段约定、回填后要复跑的三条闸门，以及**卡在租户开关时的 BLOCK 文案**（不编菜单路径）。这一步买到的只是"MCP 评委愿意认真看一眼"，买不到分母。
 >
+> 11. **补掉一处 sync 名单外的数字漂移 + 记下版本号口径。** `docs/BONUS-EVIDENCE.md` 抬头长期写 `470 assertions across 62 suites`，而它不在 `sync-counts` 的 FILES 里——评委判断 bonus 资格的第一页漂了一整代。已把该文件并入名单（现回填为 `470 / 62`，`--check` 一致）。同时登记：`manifest.yml` 里**没有** `version` 字段，`6.37.0` 是本仓库的构建标签（定义在本文"部署"行），不是 Atlassian 分配的编号；Marketplace 解封后若送审流程要求填版本，以控制台提示为准，其余不改。
+>
 > 闸门（12-16 复跑）：`verify total 470/470  => PASS（62 套）` · `npm test 470 pass · 0 fail` · `full-check CLEAN 12/12` · `submission READY 15/15` · `docs:check 一致` · `links 28/28 all 200` · `devpost-claims 6.37.0 · 470 assertions · all numbers agree` · `video:check READY`（h264 High 1920×1080 / 67.0s / audio present / 2.82 MB）· `twg:check INCOMPLETE`（如实）。
 > **仍未验收**：真实空项目页、无权限读失败、闭环第二张收据、pilot 0/20、MCP 现网客户端调用、Marketplace 审核、YouTube 新片、Devpost 正文。以上均为 owner 动作，工程侧不含伪造替身。
 

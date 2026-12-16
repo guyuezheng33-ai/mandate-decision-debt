@@ -42,6 +42,9 @@ const FILES = [
   path.join(ROOT, 'docs', 'VIDEO-CUT.md'),
   // VIDEO-230 是 2:30 版的施工图，分镜表里写着"三行同屏"的断言数；写死过一次 454。
   path.join(ROOT, 'docs', 'VIDEO-230.md'),
+  // BONUS-EVIDENCE 抬头既写版本又写 "N assertions across M suites"，长期停在 455/60。
+  // 它是评委判断 bonus 资格的第一页，数字漂了比正文措辞漂更致命。
+  path.join(ROOT, 'docs', 'BONUS-EVIDENCE.md'),
 ];
 
 function runVerify() {
