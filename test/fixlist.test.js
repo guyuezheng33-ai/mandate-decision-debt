@@ -81,6 +81,13 @@ test('fixlist：真实跑批 30 条 → 29 张工单，且仓库里那份 CSV �
   );
   // 站点上那份可下载的 CSV 就是这一份；改代码不改文件，这条会红。
   assert.strictEqual(csv.trim(), shipped.trim());
+  // 而且站点的 site/ 副本也必须逐字节相同：只 regen preview/ 会让线上文件悄悄落后，
+  // 而 README 与 07 都写着"面板能下载的就是仓库里的这份"。
+  const onSite = require('node:fs').readFileSync(
+    require('node:path').join(__dirname, '..', 'site', 'fixlist-mobl.csv'),
+    'utf8',
+  );
+  assert.strictEqual(csv.trim(), onSite.trim());
 });
 
 test('fixlist：给了站点根地址才写 /browse 链接，且不重复斜杠', () => {

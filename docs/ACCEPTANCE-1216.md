@@ -8,20 +8,28 @@
 
 | | 主 app（MOBL，one-atlas-ngpq） | 评委副本（KAN，guyuezheng33） |
 |---|---|---|
-| 判决带 | `NO CALL 4/8 scored — the grade is a lower bound…` | `NO CALL 1/1 scored` |
-| 四栏计数 | `0 / 1 / 3 / 0` | 单条 issue，`not judged: P1, P4, P5, P6` |
-| 页脚 | `0 confirmed Decision debt · 4 scored · 4 unread · 4 with a gap, certainty 32%` | 同一模板，按 1 条计价 |
-| 扫描上限披露 | `8 of 25 requested scanned` | `1 of 1` |
-| 导出三键 | Copy pack / Download .md / Fix list (.csv) | Copy pack / Download .md / Fix list (.csv)，逐个在位 |
+| 判决带 | `NO CALL 4/8 scored — the grade is a lower bound — not every criterion could be judged · more work items exist than this page shows` | `NO CALL 1/1 scored — the grade is a lower bound — not every criterion could be judged` |
+| 四栏计数 | `0 / 1 / 3 / 4`（Pick up · Ask first · Get it on record · Cannot sort） | `0 / 0 / 1 / 0`（同四栏，单条落在 Get it on record） |
+| 页脚 | `0 confirmed Decision debt · 4 scored · 4 unread · 4 with a gap, certainty 32%` | `0 Decision debt · 1 scored · 0 unread · 1 with a gap, certainty 36%` |
+| 扫描上限披露 | `8 of 25 requested scanned · REST caps at 8 per load` | `1 of 1`（未触顶，故不出现 caps 行） |
+| 放行单 | `Release sheet 3 of 9 checked` | `Release sheet 8 of 9 checked` |
+| 导出三键 | Copy pack / Download .md / Fix list (.csv) | 同上，逐个在位；另有页脚 `Recompute` 与 `View as`（三口径切换），不在导出区 |
 | 结论 | ✅ 通过（12-16 读回） | ✅ 通过（12-16 读回） |
 
-读回方式：Forge 面板在跨源 iframe 里，`tab.evaluate` 不可用，改读 AX 快照文本后按
-`indexOf('confirmed Decision debt')` 切片。冷启动约 18–20 秒，早读会读到骨架屏。
+原始文本存证：`docs/evidence/live-2026-12-16-mobl.md`、`docs/evidence/live-2026-12-16-kan.md`
+（含每一行的 AX 原始编号，可按编号复查；不是截图，是文本）。
+
+**一处必须记下的口径**：KAN 页脚写的是 `0 Decision debt`，MOBL 写的是 `0 confirmed Decision debt` ——
+只有在没有 `unread` 条目时才会出现 `confirmed`。这不是文案漂移，是判决本身的规则：没读过的东西
+不许叫"已确认"。
+
+读回方式：Forge 面板在跨源 iframe 里，`tab.evaluate` 不可用，改读 AX 全页快照后按
+`indexOf('NO CALL')` / `indexOf('confirmed Decision debt')` 切片。冷启动约 20–22 秒，早读会读到骨架屏。
 
 ## 二、只有一个项目
 
-KAN 站点只有 1 条 issue 的项目被完整渲染：`NO CALL 1/1 scored`，四条判据里三条
-`not judged` 而没有崩、没有把未判当 0 分、没有出现空表。**✅ 通过。**
+KAN 站点只有 1 条 issue 的项目被完整渲染：`NO CALL 1/1 scored`，六条判据里 P2 / P3 有证、
+`missing P1 P4 P5 P6`，页面没有崩、没有把未判条当成 0 分、没有出现空表。**✅ 通过。**
 
 ## 三、空项目（0 条 issue）
 
