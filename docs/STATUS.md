@@ -1,5 +1,18 @@
 # STATUS · 单一事实源
 
+> **2026-12-16 · 第十五轮（闸门诚实性 + 本届竞品 + 08 收口）** — commit `dda0872`
+>
+> 1. **视频终检真的读容器了。** 以前这台机器上 `npm run video:check` 打 `no ffmpeg` 并以「nothing was verified」退出——一个没验证的闸门最容易被读成通过。现在 `findFfmpeg` 依次试 `--ffmpeg` / `FFMPEG` / PATH / imageio-ffmpeg 随包二进制，读到实测：`h264 (High) 1920×1080 · 67.0s · 有音轨 · 2,953,058 B`，判 READY；没有二进制时输出 `BLOCK` + 明确候选清单，退出码 2。
+> 2. **`sync-counts` 失败时不再写 PASS。** 原规则把 `(\d+)/(\d+)\s+PASS` 一律回填成 `${passed}/${total} PASS`，一条断言挂了就会得到一句「462 分之 463 —— PASS」——数字真、结论假。规则拆进 `tools/sync-rules.js`（纯函数，可喂假 TAP），`passed<total` 时判决词只落 `FAIL`、`N 条断言全过` 改口为 `N 条断言（k 条失败）`、`N pass / 0 fail` 改成真实分子分母；`test/sync-rules.test.js` 5 条（变异 + 对照 + 前缀覆盖回归）。
+> 3. **`docs/VIDEO-CUT.md` 漏出回填名单。** 它写着 463 却被 `submission-check` 的 counts 项抓到 FAIL；已加入 `sync-counts` 的 FILES，同一类漂移不会再逃过两轮。
+> 4. **竞品对齐本届同场。** `docs/COMPETITORS.md` 新增 §0（核实 2026-12-16，逐条带 URL）：AegisSeal（离线 Merkle 校验 + 1 字节篡改，比我们做得更重，**因此不再暗示离线防篡改是独家的**）、Settled、Understudy、ContextGraph Guard 已核实；**Decided 未在 Devpost 找到同名项目页，记为 unverified 而不是凭印象描述**；另补 Relay / Handover Sentinel / Baton / Handoff Brief / Decision Drift Tracker 五个更近的输出重叠者。定位句统一为：无需预先登记决策、无需写权限，直接从现有 Jira 形成三值证据的接手包、可离线复核收据和可执行 Fix list。
+> 5. **08 收成一次粘贴。** `08_线上追加段_粘贴用.md` 从"第 5/6/7/8 步追加"改成单页终稿：§A 三个字段、§B 一整段 `What it does`、§C 逐句核对表、§D 五条禁项、§E 四条自检。线上仍是 6.28.0 / 369，实物 6.37.0 / 469 / 62。
+> 6. **gallery 与真图。** 新截 `receipt.html`、`receipt-zero-scored.html`、`?break=2` 三张线上真图（2560 宽全页 + 3:2 裁切版），连同 12-12/12-13 既有五张，装成 `docs/gallery-1216/README.md` 的六槽清单，每槽标注 Kind（live capture / real Rovo screenshot）与拍摄日期。
+>
+> 闸门（12-16 复跑）：`test 469 pass · 0 fail` · `verify total 469/469  => PASS（62 套）` · `full-check CLEAN 12/12` · `submission READY 15/15` · `docs:check 一致` · `links 28/28 all 200` · `devpost-claims 6.37.0 · 469 · all numbers agree` · `video:check READY`。
+> 部署：主 app `c3df8fe6` 与评委副本 `af8ffd49` 均 `forge deploy -e production` 成功（副本脚本跑完输出 `manifest 已还原到主 app: True`）。真机复验：MOBL 页 `NO CALL 4/8 scored`、页脚 `0 confirmed Decision debt · 4 scored · 4 unread · 4 with a gap, certainty 32%`（无重复、无孤点）；评委副本 KAN 页 `NO CALL 1/1 scored`、三个导出按钮在位、`not judged: P1, P4, P5, P6`。
+> **未验收项**：真实空项目页（需在评委可见站点新建一个临时项目，属站点状态变更，等 owner 决定）；pilot 0/20；MCP 现网调用；Marketplace 送审。
+
 状态基线: 2026-12-05（表内事实）· **2026-12-12 复核段在文末，与下表冲突时以复核段为准**
 
 本文件是项目状态的**唯一权威**。00 / 07 / 10 等文档的状态描述必须引用本文件并带基线日期；
