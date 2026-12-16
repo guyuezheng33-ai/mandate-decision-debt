@@ -13,7 +13,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { judge, parseArgs } = require('../tools/video-check');
+const { judge, parseArgs, candidates } = require('../tools/video-check');
 
 const OK = { duration: 150, videoCodec: 'h264', width: 1920, height: 1080, hasAudio: true };
 const limits = { maxSeconds: 300, minWidth: 1280 };
@@ -51,4 +51,15 @@ test('video-check：参数解析把文件与限制分开，未知参数不吞掉
   assert.equal(a.file, 'preview/video/x.mp4');
   assert.equal(a.maxSeconds, 120);
   assert.equal(a.minWidth, 720);
+});
+
+// 真实事故：这台机器上 ffmpeg 装着但不在 PATH（imageio-ffmpeg 随包），
+// 于是 `npm run video:check` 连续几轮都以"没验证"收场——而"没验证"最容易被读成通过。
+// 候选顺序钉住：显式参数 > 环境变量 > PATH > 随包二进制；找不到就 BLOCK，绝不静默放行。
+test('video-check：候选顺序固定，显式路径不被 PATH 上的 ffmpeg 顶掉', () => {
+  const list = candidates('D:/x/ffmpeg.exe', { FFMPEG: 'D:/y/ffmpeg.exe' }, 'C:/Users/u');
+  assert.equal(list[0], 'D:/x/ffmpeg.exe');
+  assert.equal(list[1], 'D:/y/ffmpeg.exe');
+  assert.ok(list.includes('ffmpeg'));
+  assert.equal(new Set(list).size, list.length, '候选不得重复');
 });

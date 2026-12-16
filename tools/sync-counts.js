@@ -37,6 +37,9 @@ const FILES = [
   path.join(ROOT, 'docs', 'STATUS.md'),
   path.join(ROOT, 'docs', 'JUDGE-PACKET.md'),
   path.join(ROOT, 'docs', 'AI-DISCLOSURE.md'),
+  // VIDEO-CUT 也引用了断言数与 PASS 行；它不在名单里的时候，463 这个数字在
+  // submission-check 的 counts 项上挂了两轮才被发现。凡是被闸门比对的文档都进名单。
+  path.join(ROOT, 'docs', 'VIDEO-CUT.md'),
 ];
 
 function runVerify() {
@@ -70,44 +73,19 @@ const suitesCount = Object.keys(suites).length;
 let drift = 0;
 const report = [];
 
+// 判定规则住在 tools/sync-rules.js（纯函数，可被测试直接喂假 TAP）。
+// 这里的唯一约束：passed<total 时任何被回填的判决词只能落在 FAIL / 有失败 上。
+const { syncText } = require('./sync-rules');
+
 for (const file of FILES) {
   if (!fs.existsSync(file)) {
     report.push(`skip    ${path.relative(DESKTOP, file)}（不存在）`);
     continue;
   }
   const original = fs.readFileSync(file, 'utf8');
-  let text = original;
+  const { text, changed } = syncText(original, { passed, total, suites, suitesCount });
 
-  // 1) 逐组 n/n → 真实值（同一组可能在文档里出现多次）
-  //    必须要求名字前面是空白或行首：否则 `entry 9/9` 会匹配进 `agent-entry 9/9` 里面，
-  //    先把 agent-entry 改成 15/15，再被 entry 那条改回 9/9——两组互相覆盖，永远是错的。
-  for (const [name, denom] of Object.entries(suites)) {
-    const re = new RegExp(`(^|\\s)(${name}\\s+)(\\d+)/(\\d+)`, 'g');
-    text = text.replace(re, (all, lead, pre) => `${lead}${pre}${denom}/${denom}`);
-  }
-
-  // 2) total N/N（含 `verify: N/N PASS` 这种简写）
-  text = text.replace(/(verify:\s*)(\d+)\/(\d+)/g, (all, pre) => `${pre}${passed}/${total}`);
-  text = text.replace(/total\s+(\d+)\/(\d+)(\s*=>\s*(PASS|FAIL))?/g, (all, a, b, tail) => {
-    const verdict = tail ? `  => ${passed === total ? 'PASS' : 'FAIL'}` : '';
-    return `total ${passed}/${total}${verdict}`;
-  });
-
-  // verify.js 简写：`277/277 PASS（33 suites）` 或 `277/277 PASS`
-  text = text.replace(/(\d+)\/(\d+)\s+PASS（\s*\d+\s+suites\s*）/g,
-    `${passed}/${total} PASS（${suitesCount} suites）`);
-  text = text.replace(/(\d+)\/(\d+)\s+PASS/g, `${passed}/${total} PASS`);
-
-  // 3) 正文里的总数（offline 变体须先于裸 assertions 处理）
-  //    注意：裸「N 条」可能是样本/规则条数，不是断言数，不许回填；
-  //    只有带 assertions / 条断言 / pass-fail / suites 字样的才是断言账。
-  text = text.replace(/(\d+)\s+offline\s+assertions/gi, `${total} offline assertions`);
-  text = text.replace(/(\d+)\s+assertions/g, `${total} assertions`);
-  text = text.replace(/(\d+)\s+条断言/g, `${total} 条断言`);
-  text = text.replace(/(\d+)\s+pass\s*\/\s*\d+\s+fail/g, `${total} pass / 0 fail`);
-  text = text.replace(/(\d+)\s+suites/g, `${Object.keys(suites).length} suites`);
-
-  if (text !== original) {
+  if (changed) {
     drift += 1;
     if (!CHECK) fs.writeFileSync(file, text, 'utf8');
     report.push(`${CHECK ? 'DRIFT  ' : 'patched'} ${path.relative(DESKTOP, file)}`);

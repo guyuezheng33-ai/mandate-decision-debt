@@ -5,6 +5,8 @@
 > You take over a running project on Monday. Thirty items are moving. **Which can you pick up tomorrow, which need a record before anyone can ship them, and who do you ask before you touch the rest?**
 > Mandate answers that with one pack — not a score.
 
+**Positioning, one sentence:** no pre-registered decision, no write scope — Mandate builds its handover pack, its offline-recomputable receipt and its importable Fix list straight from the Jira you already have. (Checked against this edition's field on 2026-12-16; see `docs/COMPETITORS.md` §0 for who else does what, including the apps that already ship stronger offline tamper-evidence.)
+
 ## Install on your Jira
 
 One click, no CLI: **[install Mandate](https://developer.atlassian.com/console/install/af8ffd49-a3a0-4a5f-90ef-6b42f95038d0?signature=AYABeMta1hVs6aYPx0ozRSshB9IAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB3HadLqxYiIMfCGp6%2F%2Fed2QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDKKx6FhSqxOnb9%2FvyAIBEIA7TmEcMs1DoK%2BOZHgr7d7FI4TEU7jODZA6Pr7kDhS34fZ381CYOqTXRC99%2FdFfEtDx6uwjv6uJl7rOvMYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHXU7HytocmvZHYSAM3iovyAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMTy9yY1o%2BKZaDPAfkAgEQgDvXGICy3OVFrwK0rO0HKWz3oUa6N9UUvJXGX%2F3cPRJghRDfU2caMaGTErVizJ1%2F68s%2FnsmLvQMdOUmEOAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASvhLn2%2Bnl5DuYpevUThhGYAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAylHfSADY8ytSxwzHICARCAO1oaluZmS9l2p1X1o9qli5%2FLdMLJIW3PowOeUreqlOslYK8UkB8hNtH79i73LonJeztVXoF%2BYXihE3HRAgAAAAAMAAAQAAAAAAAAAAAAAAAAAEhGX1qjObd0KQAdmTWai5f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJL5mbwK%2Bd9HD4wn27lMhbTzUaulZRe05xxGiwUSVvzJ%2FGKXMx9ykue2j6P22G%2FWim%2BYxuiPgDHCwOw2ERkseVsMOk%3D&product=jira)**. That link is a signed install page for a build of this app — the main listing is still in Marketplace review, so this copy is how a judge can open it today. It asks for three read-only scopes and nothing else.
@@ -13,7 +15,7 @@ Mandate is a Forge app for Jira that reads the record behind each item and sorts
 
 **Short definition:** Mandate turns a Jira project into a Handover Pack — three sheets from one deterministic read of each item's record.
 
-**Strength, checkable without installing:** 463 assertions across 61 suites · two implementations (JavaScript and Python) that must print the same `receiptId` · eleven forged receipts, eleven caught, six of them re-sealed by someone who knew the algorithm.
+**Strength, checkable without installing:** 469 assertions across 62 suites · two implementations (JavaScript and Python) that must print the same `receiptId` · eleven forged receipts, eleven caught, six of them re-sealed by someone who knew the algorithm.
 
 Each scan can also be written out as a **receipt** — one JSON file a stranger can re-derive offline, hash included, so the conclusion can be argued with instead of trusted ([`docs/RECEIPT.md`](docs/RECEIPT.md)).
 
@@ -165,7 +167,7 @@ node tools/mandate-receipt.js verdict receipts/kafka-2026-11-28.json
 ## Run it (no Forge CLI, no site required)
 
 ```bash
-npm run verify       # 463 assertions, one line of output
+npm run verify       # 469 assertions, one line of output
 python verify_receipt.py receipts/*.json   # the same receipts, re-derived without Node
 node tools/mandate-receipt.js verdict receipts/mobl-2026-11-28.json   # the release call, one line
 npm run seed:dry     # self-test for the seed grader (fictional samples)
@@ -205,7 +207,7 @@ verify 2026-11-20  agent-entry 15/15  cache 4/4  chain 9/9  compact 10/10  contr
                    data-inbox 10/10  entry 9/9  golden 2/2  grade-floor 6/6  graph-fields 4/4
                    hardening 11/11  hydrate-batch 8/8  ports 21/21  profiles 4/4  property 4/4
                    robustness 3/3  rules 27/27  score 7/7  surface 4/4  tri 6/6  write 8/8
-                   |  total 463/463  => PASS
+                   |  total 469/469  => PASS
 bench  500 items × 3 lenses · 1500 scores · p50 117.9ms (min 84.8 / max 132.7, 7 rounds, budget 300ms) · aggregate 932KB → project payload 4KB (cap 200KB)
        issue payload max 3KB avg 2KB · single-score p95 0.10ms
 ```
@@ -236,7 +238,7 @@ src/
 ├─ agent/      Rovo agent prompt + the three action handlers (same contract as the panel)
 ├─ ui/         the Forge panel + project page (custom UI, bundled with esbuild)
 └─ fixtures/   KAN-3 drift · KAN-7 conflict · KAN-9 no mandate · KAN-11 all unknown · KAN-20 lens difference
-test/          463 assertions · 61 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
+test/          469 assertions · 62 suites (rules · tri · profiles · score · ports · entry · agent-entry · hardening · write · property · contract · surface · data-inbox · grade-floor · hydrate-batch · dd-audit · twg-provenance · submission-rules …)
 verify.js      one command for everything
 verify_receipt.py  the same rules again, in Python, sharing no code — for reviewers who don't run Node
 ```

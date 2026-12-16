@@ -42,11 +42,52 @@ function parseArgs(argv) {
   return args;
 }
 
-function findFfmpeg(explicit) {
-  if (explicit && fs.existsSync(explicit)) return explicit;
-  if (process.env.FFMPEG && fs.existsSync(process.env.FFMPEG)) return process.env.FFMPEG;
-  const probe = spawnSync('ffmpeg', ['-version'], { encoding: 'utf8' });
-  if (!probe.error && probe.status === 0) return 'ffmpeg';
+// 这台机器上 ffmpeg 常常"装着但不在 PATH"（Python 的 imageio-ffmpeg 包自带一份
+// ffmpeg-win-x86_64-*.exe）。终检因此三次在不同的机器上都以「没验证」收场，
+// 而「没验证」被当成通过是最坏的一种绿。这里把已知的随包路径也当成候选，
+// 仍然只认真正能跑起来的二进制（-version 退出码 0），找不到就 BLOCK。
+const BUNDLED_GLOBS = [
+  'AppData/Local/Doubao/User Data/sandbox_runtime/bases/*/python/Lib/site-packages/imageio_ffmpeg/binaries/ffmpeg*.exe',
+  'AppData/Local/Programs/Python/*/Lib/site-packages/imageio_ffmpeg/binaries/ffmpeg*.exe',
+  '.imageio/ffmpeg/*.exe',
+  'AppData/Roaming/Python/*/site-packages/imageio_ffmpeg/binaries/ffmpeg*.exe',
+];
+
+function bundledCandidates(home) {
+  const out = [];
+  if (!home) return out;
+  const globSync = typeof fs.globSync === 'function' ? fs.globSync : null;
+  if (!globSync) return out;
+  for (const rel of BUNDLED_GLOBS) {
+    try {
+      for (const hit of globSync(path.join(home, rel))) out.push(hit);
+    } catch {
+      // 目录不存在 / 无权限都只是"这条候选没有"，不影响其它候选。
+    }
+  }
+  return out;
+}
+
+function candidates(explicit, env = process.env, home = env.USERPROFILE || env.HOME) {
+  const list = [];
+  if (explicit) list.push(explicit);
+  if (env.FFMPEG) list.push(env.FFMPEG);
+  list.push('ffmpeg');
+  list.push(...bundledCandidates(home));
+  return [...new Set(list)];
+}
+
+function findFfmpeg(explicit, env = process.env, home = env.USERPROFILE || env.HOME) {
+  for (const candidate of candidates(explicit, env, home)) {
+    if (candidate === 'ffmpeg') {
+      const probe = spawnSync('ffmpeg', ['-version'], { encoding: 'utf8' });
+      if (!probe.error && probe.status === 0) return 'ffmpeg';
+      continue;
+    }
+    if (!fs.existsSync(candidate)) continue;
+    const probe = spawnSync(candidate, ['-version'], { encoding: 'utf8' });
+    if (!probe.error && probe.status === 0) return candidate;
+  }
   return null;
 }
 
@@ -93,8 +134,9 @@ function main() {
   }
   const ffmpeg = findFfmpeg(args.ffmpeg);
   if (!ffmpeg) {
-    console.error('video-check: no ffmpeg on PATH and none given via --ffmpeg');
-    console.error('  set FFMPEG=<path to ffmpeg> or pass --ffmpeg <path>; nothing was verified');
+    console.error('video-check  BLOCK  no ffmpeg — the container was not verified');
+    console.error('  候选：--ffmpeg <path> / FFMPEG=<path> / PATH 上的 ffmpeg / imageio-ffmpeg 随包二进制');
+    console.error(`  这条 mp4 仍然只是"文件名和大小"，不是可提交的证据：${path.basename(file)} (${fs.statSync(file).size} B)`);
     process.exit(2);
   }
   const info = probe(ffmpeg, file);
@@ -113,4 +155,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { parseArgs, probe, judge };
+module.exports = { parseArgs, probe, judge, candidates, findFfmpeg };

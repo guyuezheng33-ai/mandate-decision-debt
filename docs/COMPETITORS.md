@@ -1,14 +1,56 @@
 # COMPETITORS · named, checked, and dated
 
-Checked against public Atlassian Marketplace listings and vendor docs on **2026-11-28**
-(second pass: capability-level verification for B6). Feature claims below come from each
-vendor's published listing / docs; we did **not** install or benchmark these apps.
-"Does not advertise" means the capability is absent from the published feature set, not a
-claim about internals.
+Two passes, each dated: **2026-11-28** against public Atlassian Marketplace listings and
+vendor docs (B6 capability check), and **2026-12-16** against this edition's public Devpost
+project pages (§0). Feature claims below come from each vendor's published listing / docs;
+we did **not** install or benchmark these apps. "Does not advertise" means the capability is
+absent from the published feature set, not a claim about internals.
 
 The point of this page, in one sentence: **they give you a place to record a decision and
 assume you will record it; Mandate starts from the issues you already have and answers the
 question nobody recorded — where are the 28 with no record at all.**
+
+**Positioning, one sentence, used everywhere (do not paraphrase into something stronger):**
+Mandate 无需预先登记决策、无需写权限，直接从现有 Jira 形成三值证据的接手包、可离线复核收据和可执行 Fix list。
+
+---
+
+## 0. This edition's field — Codegeist 2026 submissions, checked 2026-12-16
+
+Different kind of neighbour from §1–§8: these are *submissions to the same hackathon*, not
+Marketplace incumbents. Taglines below are quoted from each public Devpost project page on
+**2026-12-16**; we did not install them and we do not claim to know their internals. The
+official gallery (`codegeist2026.devpost.com/project-gallery`) is **not published yet** —
+it returns "haven't published this gallery" — so this list is a **lower bound**, assembled by
+searching Devpost directly. Absence from this list is not evidence of absence.
+
+| # | Project | Public page | What its tagline claims | The precise line against Mandate |
+|---|---|---|---|---|
+| 0.1 | **AegisSeal** | https://devpost.com/software/aegisseal | "Review financial change approvals in Jira & Rovo, catch 1-byte tampering, and verify exported proofs offline." | Closest neighbour, and the reason we do **not** claim novelty for offline verification. It hashes length-prefixed records, adds an RFC 6962-style Merkle tree, ships a standalone `verify-seal-offline.mjs`, and demonstrates a 1-byte tamper. Its input is an **evidence packet a reviewer registers** (two distinct approvers, submitter cannot self-approve) and it requests `write:jira-work`. Mandate registers nothing: it reads the record already behind each existing issue, scores `present / absent / unknown`, and stays read-only. Different question: "does this packet still match its seal" vs "which of these 30 items never had a packet at all". |
+| 0.2 | **Settled** | https://devpost.com/software/settled-dt6one | "Stop re-deciding what your team already settled. Settled turns decisions in Confluence and Jira into a living ledger, and its Rovo agent Keeper flags new work that contradicts them." | Contradiction detection against a ledger you maintain. Mandate does not build a decision store; it measures the **absence** of a record on work already in flight, and prints `unknown` where a ledger would have nothing to contradict. |
+| 0.3 | **Understudy** (Alvaro P) | https://devpost.com/software/understudy-rycvai | "Going away? Understudy hands your Jira work to the right people with the context and the reasons, flags what only you know, and catches you up when you're back." | Same job to be done as Mandate's handover pack, solved by **writing** a handoff. Mandate's output is a file plus a re-computable receipt, and its verdict can be `NO CALL` — it will not hand over a project it could not read. |
+| 0.4 | **ContextGraph Guard** | https://devpost.com/software/contextgraph-guard | "Pre-merge PR Blast-Radius Analyzer, Confluence ADR Enforcer, Rovo Agent & Atlassian MCP Server powered by Teamwork Graph." | The Teamwork Graph play done properly: graph-driven blast radius at PR time. Mandate's graph use is provenance-only and its production read falls back to REST — which is exactly why we do **not** tick the Teamwork Graph bonus. |
+| 0.5 | **Decided** | *not found* | — | Named in our own working notes as a same-edition neighbour, but on 2026-12-16 a direct Devpost search did not return a matching project page (`/software/decided` redirects to login). Recorded as **unverified** rather than described from memory. If a judge knows it, it belongs here with a URL, not with adjectives. |
+
+Also found in the same search pass, all public on 2026-12-16, all closer to our *output* than
+the Marketplace apps in §1–§8:
+
+| Project | Public page | Tagline claim | Why it matters to us |
+|---|---|---|---|
+| **Relay** | https://devpost.com/software/relay-prelo8 | "Relay puts a handoff brief on every Jira work item: what was already decided, who to ask, and whether the description is out of date. A Rovo agent and an MCP server answer from it too." | Nearly our output shape, plus Rovo and MCP. Our difference is the refusal path: three-valued evidence and a receipt you can recompute offline, not a brief you have to trust. |
+| **Handover Sentinel** | https://devpost.com/software/handover-sentinel-zero-drop-jira-confluence-offboarding | "Locks a Jira & Confluence handover until every issue, page and knowledge gap has a confirmed owner — or a countersigned waiver." | Same "28 items with no record" observation, enforced by locking. Mandate reports and produces a Fix list; it never blocks a transition. |
+| **Baton** | https://devpost.com/software/baton-handovers-that-don-t-drop-context | "Baton ranks every Jira issue you own by risk, finds who already knows each one, and hands it over with a proper note. In Jira, Confluence, a Rovo agent and MCP." | Ranking + owner discovery is a superset of our "who can sign". We do not claim to know who knows; we only read who is *named in a record*. |
+| **Handoff Brief** | https://devpost.com/software/handoff-brief-p57836 | "Zero-hallucination Rovo agent & Jira panel that turns messy ticket threads and Teamwork Graph blockers into cited, scored handoff briefs." | Uses "zero hallucination" the way we use "no model in the scoring path". Two honest ways to say the same discipline. |
+| **Decision Drift Tracker** | https://devpost.com/software/decision-drift-tracker | "reads a Confluence decision log, follows the Jira issues its decisions and action items link to, and finds where execution no longer matches the decision — deterministically, no LLM." | Deterministic drift detection from a log. Ours diffs the *record's own edit date* against work start (P2), which needs no log at all. |
+
+**What we therefore do not claim anywhere** (checked after this pass): that offline
+tamper-evidence is new (AegisSeal ships a stronger cryptographic story), that handover packs
+are new (Relay, Baton, Understudy, Handover Sentinel), or that decision memory is new
+(Settled, Hindsight, Precedent, two Decision Ledgers). What remains ours, stated as a
+mechanism rather than a superlative: **no pre-registered decision, no write scope, three
+values per criterion, and a receipt that recomputes offline from the same run.**
+
+---
 
 The three nearest neighbours all **create new approval events**. Mandate reads the record
 that already exists behind each item, and refuses to score what it cannot see.
