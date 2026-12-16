@@ -40,6 +40,8 @@ const FILES = [
   // VIDEO-CUT 也引用了断言数与 PASS 行；它不在名单里的时候，463 这个数字在
   // submission-check 的 counts 项上挂了两轮才被发现。凡是被闸门比对的文档都进名单。
   path.join(ROOT, 'docs', 'VIDEO-CUT.md'),
+  // VIDEO-230 是 2:30 版的施工图，分镜表里写着"三行同屏"的断言数；写死过一次 454。
+  path.join(ROOT, 'docs', 'VIDEO-230.md'),
 ];
 
 function runVerify() {

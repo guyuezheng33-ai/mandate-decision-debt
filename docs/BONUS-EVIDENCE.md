@@ -102,11 +102,22 @@ One sentence per track, all defensible:
 
 - **Agents** — *One Rovo agent, three read-only actions, same engine as the panel; prompt shipped as a versioned resource.*
 - **MCP** — *One MCP server, three tools, documented client-side schemas; no second implementation to drift.*
-- **Teamwork Graph** — *A dedicated graph port with per-edge scopes and explicit degradation; a live capture is still pending, and the fallback is what the demo runs on.*
+- **Teamwork Graph** — *A dedicated graph port with per-edge scopes and explicit degradation; the live capture is still pending and `twg:check` prints `INCOMPLETE`, so this track is **not claimed**.*
 - **Marketplace** — *Listing 1796581168, review ticket ECOHELP-192128, submitted 2026-12-05.*
 
-If the submission form lets us tick several tracks, tick all four. If it forces a choice, pick the
-one whose evidence the judge can verify inside a minute without installing anything: **MCP**, with
-**Agents** a close second. Teamwork Graph has the thinnest proof of the four even though it likely
-has the fewest competitors — do not spend the single bonus slot on it unless a live graph capture
-lands first.
+## Which bonus we actually tick (decided 2026-12-16)
+
+One project can win **at most one bonus**, and every ticked track is a claim a judge may try to
+falsify in ten minutes. So the field is a choice about *falsifiability*, not about appetite.
+
+| Track | Ticked? | Why |
+|---|---|---|
+| **Best app with Atlassian MCP** | **Yes — primary** | The only claim a judge can check without installing anything: three tool names, JSON schemas, captured request/response in `docs/mcp-examples.md`. |
+| Best Marketplace-published app | Yes — secondary | The track wording accepts "submitted for listing", and we have a listing id and a review ticket. It cannot be embarrassed by review timing. |
+| Best Agents (Rovo) | Yes — secondary, if the form allows more than one | One agent module, same engine, prompt versioned. Defensible, but the field is crowded with agent-first projects. |
+| **Best Teamwork Graph integration** | **No** | `node tools/twg-provenance-check.js` prints `INCOMPLETE` and the production read falls back to REST. Ticking it invites a judge to verify the one thing we cannot show. A named, dated gap is worth more than a tick. |
+
+**What would flip TWG to "yes":** one captured graph response on the demo tenant with
+`customQuery`, stored as `runs/live-provenance-*.json`, after which `twg:check` prints `PASS`.
+Until that file exists, the answer is no — and the submission text says so out loud, which is
+also why it stays credible on the other three.

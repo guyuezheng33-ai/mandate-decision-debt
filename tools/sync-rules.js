@@ -35,7 +35,11 @@ function syncText(original, counts) {
     return `total ${passed}/${total}${verdict}`;
   });
 
-  // 3) 「N 条断言全过」：失败时必须改口，不许留着"全过"配一个新数字
+  // 3) 中文版把套数写成「N 条断言 · M 套」，英文套数写 "suites"——只回填 "suites" 的那条规则
+  //    漏掉了中文 README，于是同一份仓库里英文 62 suites、中文 56 套，两处都能被评委读到。
+  text = text.replace(/(\d+)\s*条断言\s*·\s*(\d+)\s*套/g, () => `${total} 条断言 · ${nSuites} 套`);
+
+  // 3b) 「N 条断言全过」：失败时必须改口，不许留着"全过"配一个新数字
   text = text.replace(/(\d+)\s+条断言全过/g, () => (
     held ? `${total} 条断言全过` : `${total} 条断言（${total - passed} 条失败）`
   ));

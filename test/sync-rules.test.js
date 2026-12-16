@@ -48,6 +48,12 @@ test('sync-rules：正常账里"全过"原样保留（不制造无谓漂移）',
   assert.ok(text.includes('463 条断言全过'), text);
 });
 
+test('sync-rules：中文「N 条断言 · M 套」两个数字都跟着回填', () => {
+  const src = 'test/ 463 条断言 · 56 套（rules · tri）';
+  const { text } = syncText(src, { passed: 470, total: 470, suites: SUITES, suitesCount: 63 });
+  assert.ok(text.includes('470 条断言 · 63 套'), text);
+});
+
 test('sync-rules：前缀相近的组名不互相覆盖（entry vs agent-entry）', () => {
   const src = 'agent-entry 1/1 · entry 1/1';
   const { text } = syncText(src, { passed: 10, total: 10, suites: { entry: 9, 'agent-entry': 15 } });

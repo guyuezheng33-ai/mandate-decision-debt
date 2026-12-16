@@ -28,7 +28,7 @@ No image-generation model was used to create a product screen, a receipt, or a c
 
 ## What a reviewer can verify
 
-- `npm test` — 469 assertions; `npm run check` — local gate.
+- `npm test` — 470 assertions; `npm run check` — local gate.
 - `docs/ADR.md#adr-0005` — why scoring has no model.
 - `preview/video/vo3/` — the nine narration takes actually used (1..v9, one per scene), plus the spoken script in `preview/video/narration.txt`. Voice: Doubao text-to-audio, one male English voice, documentary read, no post-processing beyond level matching.
 - `preview/video/build.py` — how the video is assembled from real captures and cards.
