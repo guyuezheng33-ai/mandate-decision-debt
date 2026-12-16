@@ -50,13 +50,14 @@ npm run pilot:stats
 ```
 
 - 少于 3 个参与者、或某条件少于 3 条观测 → 打印 `INCOMPLETE` 并列出缺什么。**这就是不能写结论的状态。**
-- 达标后它打印三句描述性结论（median 秒数、median 信心、答对数）。只许用这三句，不许自己加百分比。
+- 达标后它打印三行：**唯一的 median 对**（`seconds_to_all_four`，baseline vs Mandate）、**三项答对数**（owner / record / validity，各自 `k/n`）、以及一句"只有描述统计、没有百分比"的声明。只许用这三行，不许自己加百分比。
+- `confidence_1_5` 与"选了正确下一步"（`correct_action`）**不在工具输出里**：要引用就自己从 `pilot/scorecard.csv` 现数，并在句子里写明"N=k，手数"。
 
-拿到这三句之后，按这个句式写进 `docs/IMPACT.md` §5 与 Devpost：
+拿到这三行之后，按这个句式写进 `docs/IMPACT.md` §5 与 Devpost：
 
-> In a pilot with **N** participants (**2N** tasks, half baseline / half Mandate), the median time to a correct provenance answer was **X s** with the current process and **Y s** with Mandate; median confidence **a/5 → b/5**; **c of N** chose the correct next action in the baseline condition, **d of N** with Mandate.
+> In a pilot with **N** participants (**2N** tasks, half baseline / half Mandate), the median time to a correct four-part answer was **X s** with the current process and **Y s** with Mandate; answers right: owner **a/N vs b/N**, record **c/N vs d/N**, still valid **e/N vs f/N**.
 
-`N`、`X`、`Y`、`a`、`b`、`c`、`d` 只能来自 `pilot:stats` 的输出。任何一项对不上，就不写这一句。
+`N`、`X`、`Y` 与六个分数只能来自 `pilot:stats` 的输出。任何一项对不上，就不写这一句。
 
 ## 5. 三条硬规矩
 

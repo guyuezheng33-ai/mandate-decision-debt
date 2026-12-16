@@ -1,11 +1,21 @@
 # 2:30 版视频 · 分镜、旁白与录制清单（制作前必读）
 
+> **2026-12-16 决定：本方案不采用，保留作记录。** 交付的仍是 67 秒成片
+> （`preview/video/handover-pack-80s.mp4`，2,953,058 B / 67.0s / 九段合成旁白 / 八镜），
+> 理由三条：① 第 6 段（Rovo）要登录态、第 7 段（MCP 客户端调用）卡在租户管理员的 Expose tools 开关，
+> 拍不到就不该写进旁白，而少这两段就只剩"无真人的屏幕录制"，比现在的片子强不到哪里去；
+> ② 七段素材要重排时间轴、重录九段旁白、重改 `build-v3.py` 与 `mix2.py`，任何时长变化都会连锁
+> 撞到 `test/video-size-consistency.test.js` 与四份文案，截止前只剩一次上传机会，不值得押在一个没渲染过的剪辑上；
+> ③ 已验收的这一版过 `video:check` READY，换上它本身就是对现网旧剪的净改进。
+> 下面旁白里的断言数已按现状改正（470 / 62 套）；`9/9 python parity` 这句在仓库里没有对应输出
+> （`python verify_receipt.py` 打的是两份收据 `2/2`），若真要启用本方案，先按 `docs/RECEIPT.md` 改词。
+
 现状：上线的是 `preview/video/handover-pack-80s.mp4`，67.00 秒，八镜合成旁白、无真人。
 它的问题不是画质，是**前 30 秒没有"人"**，而评委通常只保证看前 3 分钟——我们必须在前 30 秒把
 "这是谁的问题"和"这人手上有硬证据"同时说完。
 
 本文件是重剪的施工图：每段时长、旁白逐字稿、要录哪个页面、录到什么程度算合格、以及改时长会撞到哪些断言。
-**按本文件录制，不要临场改词**——所有数字都已在仓库里对过账。
+**按本文件录制，不要临场改词**——旁白里的数字都要对着 `node verify.js` 与 `docs/RECEIPT.md` 再核一遍。
 
 ---
 
@@ -14,7 +24,7 @@
 | # | 时间 | 画面 | 旁白（逐字） | 为什么在这里 |
 |---|---|---|---|---|
 | 1 | 0:00–0:08 | **真人出镜**，中景，光在正面，背景是一块屏（可虚焦） | I took over this project on Monday. Thirty items. Nobody wrote down why. | 8 秒建立"人 + 场景"，不占叙事 |
-| 2 | 0:08–0:36 | 终端 + 收据页：`470 assertions` / `9/9 python parity` / `11 forgeries` 三行同屏 | Three things you can check without trusting me. Four hundred and forty-five assertions across fifty-eight suites. Two implementations — JavaScript and Python — that have to print the same receipt id. And eleven forged receipts: eleven caught, six of them re-sealed by someone who knew the algorithm. | Tech Impl 是并列时的第一顺位，必须最早 |
+| 2 | 0:08–0:36 | 终端 + 收据页：`470 assertions` / `2/2 receipts` / `11 forgeries` 三行同屏（`python verify_receipt.py` 的实际输出是两份收据 `2/2`，不是 `9/9`） | Three things you can check without trusting me. Four hundred and seventy assertions across sixty-two suites. Two implementations — JavaScript and Python — that have to print the same receipt id. And eleven forged receipts: eleven caught, six of them re-sealed by someone who knew the algorithm. | Tech Impl 是并列时的第一顺位，必须最早 |
 | 3 | 0:36–1:12 | 真机 MOBL 项目页整屏：判决带 `NO CALL · 4/8 scored` → 四栏 `0 / 1 / 3 / 4` → 八行明细 → 页脚 `8 of 25 requested scanned` | This is a real Jira project. Twenty-five items on the page, eight read per load — and the page prints that limit instead of hiding it. Four of eight could be scored. Twenty-eight of thirty carry no approval record at all. The one record that exists is seventeen hundred and three days old. | 问题本身，且所有数字都在屏幕上 |
 | 4 | 1:12–1:42 | 按 `Copy pack` → 落盘的 `handover-mobl.md` 两屏（三张表）→ 收据页 `receipt.html` | Copy pack writes three sheets and one line — the thing you paste into the thread on Monday. Nothing is uploaded. The receipt is the part I care about: it carries the ruler, every criterion, and a content hash, so a stranger can recompute the same verdict offline. | 产物 + 可重算，这是护城河 |
 | 5 | 1:42–2:02 | 收据页 `?break=1`：改一个权重 25 → 26，判定翻成 `NO CALL`；再演"改字节 + 重封 hash"仍失败 | Change one weight from twenty-five to twenty-six and the verdict flips to NO CALL. Change a byte and re-seal the hash, and the arithmetic still fails. There is no model in that path. | 反伪造是"科技实现"的实证 |
@@ -66,7 +76,7 @@ ffmpeg -i coldopen.mov -vf "scale=1600:900:force_original_aspect_ratio=decrease,
 | `docs/STATUS.md` | `1:07`（4 处） | 同批改 |
 | Devpost 视频字段 | YouTube `12XCL4taGro`（1:07） | 上传新片 → 换链接；标题里别写秒数 |
 
-跑一遍：`node verify.js`（现在 454 条）→ 必须仍然全绿。
+跑一遍：`node verify.js`（现在 470 条）→ 必须仍然全绿。
 
 ## 5. 不许做的事
 

@@ -155,13 +155,17 @@ The task is identical in both conditions: name the authorising owner, the decisi
 change date, and whether the approval still holds. Ground truth is filled by the researcher from
 page history and the Jira timeline **before** the session, never from the product's output.
 
-Primary analysis is descriptive: median seconds and median confidence per condition, plus correct
-answers out of five. With N=5 we do not report p-values or percentages. If the direction is
-consistent, the claim is "in a five-person pilot, the median time to a correct provenance answer
-was X seconds with Mandate vs Y seconds with the current process" — and only if X and Y are real.
+Primary analysis is descriptive: median seconds to the four-part answer per condition, plus the
+count of correct answers per question. Confidence is recorded per session but is not part of the
+tool's output, so it is not quoted as a median. With N=5 we do not report p-values or percentages.
+If the direction is consistent, the claim is "in a five-person pilot, the median time to a correct
+provenance answer was X seconds with Mandate vs Y seconds with the current process" — and only if
+X and Y come out of `npm run pilot:stats`.
 
-**Stop rule:** if fewer than five participants complete both conditions, the pilot is reported as
-incomplete and no comparison is made. Incomplete evidence never becomes a sentence in the video.
+**Stop rule:** if fewer than three participants complete both conditions — or either condition has
+fewer than three filled observations — the pilot is reported as incomplete and no comparison is
+made. Five is the design ceiling, not a minimum; `npm run pilot:stats` is the gate that counts,
+and it refuses below three-plus-three. Incomplete evidence never becomes a sentence in the video.
 
 ## 5c. External anchors — the requirement is not invented here
 
