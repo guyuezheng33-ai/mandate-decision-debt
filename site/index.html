@@ -253,7 +253,17 @@
   </section>
 
   <section class="minute">
-    <h2>What happens in your first minute</h2>
+    <h2>Call it from your client</h2>
+    <p class="lede sub">The same engine is also an MCP server. If you already run an MCP client, you can read the project without opening Jira — and without installing anything.</p>
+    <ul>
+      <li><b>Three tools, all read-only:</b> <span class="mono">get-issue-provenance</span> (one item, six criteria), <span class="mono">list-context-debt</span> (the route list for a project), <span class="mono">trace-drift</span> (what changed since a prior read).</li>
+      <li><b>One server key:</b> <span class="mono">mandate-mcp</span>, declared under <span class="mono">rovo:mcp</span> in the manifest; endpoint is <span class="mono">https://mcp.atlassian.com/forge/&lt;app-id&gt;</span>.</li>
+      <li><b>Every worked response is labelled by source.</b> The examples in the repo say whether the bytes came from a <span class="mono">fixture</span> or a <span class="mono">live</span> client call — we do not dress one up as the other.</li>
+    </ul>
+  </section>
+
+  <section class="minute">
+    <h2>What happens in your first minute</h2>'
     <p class="lede sub">No configuration, no data import, no admin token. Three steps, in the order you will actually do them.</p>
     <ol class="steps three">
       <li><b>Install.</b> One click, no login, about forty seconds. The app installs as a private copy under its own app id, so it never appears in the Marketplace while the public listing is in review.
