@@ -168,11 +168,17 @@ const GAL_OK = ['| 01 | preview/a.png | x | live |', '| 02 | preview/b.png | x |
 
 test('gallery：4 张 live + 07 引用 GALLERY.md → PASS', () => {
   assert.equal(galleryCheck('见 docs/GALLERY.md', GAL_OK).status, 'PASS');
+  // 演示片里那一帧 fixture 面板的脚注逐字是 `source fixture · Sample data`，
+  // 与图库同处一份文档不算"把截图说成示例数据"——这是 2026-12-17 收窄规则的原因。
+  const v7 = '按 docs/GALLERY.md 的六槽清单上传；0:30 唯一一帧 fixture 面板 KAN-3（`Sample data`）';
+  assert.equal(galleryCheck(v7, GAL_OK).status, 'PASS');
 });
 
 test('gallery：live 行不足 4 → FAIL（A5 反例）', () => {
   const r = galleryCheck('见 docs/GALLERY.md', GAL_OK.split('\n').slice(0, 3).join('\n'));
   assert.equal(r.status, 'FAIL');
+  // 收窄不等于放宽：同一小句里"图库第 4 张是 Sample data 截图"仍然要红。
+  assert.equal(galleryCheck('图库第 4 张：Sample data 示例项目截图。', GAL_OK).status, 'FAIL');
 });
 
 test('gallery：07 仍含 fixture 04-project-sample → FAIL', () => {

@@ -179,7 +179,13 @@ function installLinkCheck(devpostText) {
 /**
  * A5 · 图库无 fixture 冒充 live。
  * docs/GALLERY.md 必须列 ≥4 条 live 行（带 preview/ 来源）；07 必须引用 GALLERY.md
- * 且不得再含 fixture 图库声明（04-project-sample / Sample data 冒充）。
+ * 且不得把图库/截图说成 Sample data（04-project-sample / 示例数据冒充）。
+ *
+ * 2026-12-17 收窄到**同一小句**：旧规则只要整份文档里同时出现 "Sample data" 和
+ * "gallery" 就判红。07 既要引用 docs/GALLERY.md、又要逐字引用面板脚注
+ * `source fixture · Sample data`（那是演示片 0:30 的唯一一帧 fixture，不是截图），
+ * 两个词必然同文出现，于是每次都会假红。真正的坏说法是"图库第 N 张是示例数据截图"
+ * 这种同句断言，所以按 。；：， 和换行切小句后再判。
  */
 function galleryCheck(devpostText, galleryText) {
   const dev = String(devpostText || '');
@@ -189,7 +195,9 @@ function galleryCheck(devpostText, galleryText) {
   if (liveRows.length < 4) problems.push(`GALLERY.md live 行不足 4（现 ${liveRows.length}）`);
   if (!dev.includes('docs/GALLERY.md')) problems.push('07 未引用 docs/GALLERY.md');
   if (/04-project-sample/.test(dev)) problems.push('07 仍引用已移除的 fixture 04-project-sample');
-  if (/Sample data/.test(dev) && /gallery|图库/i.test(dev)) problems.push('07 仍有 Sample data 图库声明');
+  const clauses = dev.split(/[。；;：:，,\n]/);
+  const claimsSampleGallery = clauses.some((c) => /Sample data/i.test(c) && /(gallery|图库|截图|screenshot)/i.test(c));
+  if (claimsSampleGallery) problems.push('07 把图库/截图说成 Sample data');
   if (problems.length) return { status: 'FAIL', detail: problems.join(' · ') };
   return { status: 'PASS', detail: `图库 ${liveRows.length} 张 live + 封面，无 fixture 冒充` };
 }
