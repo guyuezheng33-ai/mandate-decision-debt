@@ -60,8 +60,10 @@ returned `source:"rest"` with the stale-authority verdict (1703 days, owner Alan
 Raw request/response pairs are stored verbatim in `runs/mcp-live-2026-12-19.json`.
 
 **What this still does not prove:** a call from *your* tenant. Each installation has its own
-"Expose tools to MCP-compatible apps" switch, and that switch belongs to the installing admin —
-on the judge copy it ships **off** until the admin turns it on.
+"Expose tools to MCP-compatible apps" switch, and that switch belongs to the installing admin.
+Both of our sites now have it on (main `one-atlas-ngpq` since 2026-11-24, judge copy
+`guyuezheng33` turned on 2026-12-19) — a fresh install elsewhere still ships off until its own
+admin flips it.
 
 ---
 
