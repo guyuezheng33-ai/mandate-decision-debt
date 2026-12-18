@@ -320,6 +320,34 @@ and saved unmodified to `runs/live-provenance-mobl57.json`.
 The MCP endpoint above is Atlassian's, not ours; if their URL changes, this page changes with
 it and nothing in the app does.
 
+## Client check (2026-12-19, app 6.48.0) — all three tools, official client
+
+The 2026-12-12 block below covers `list-context-debt` and `trace-drift` from a client. This one is
+the full sweep, including `get-issue-provenance`, and it was produced by
+`@modelcontextprotocol/inspector` over `--transport http` against
+
+```text
+https://mcp.atlassian.com/forge/c3df8fe6-3626-4829-9025-47d55b1bde54
+```
+
+with no Forge context, no local fixture, and no `JIRA_TOKEN` — the client authorised against
+`one-atlas-ngpq` and the app's tools answered. Verbatim request/response pairs, plus `at` and the
+client name, are in `runs/mcp-live-2026-12-19.json`. Three calls, three `200`s:
+
+```text
+get-issue-provenance {issueKey:"MOBL-57"}   -> source:"rest"  authority present+stale, 1703 days
+list-context-debt    {projectKey:"MOBL"}    -> 8 items · 4 counted · coverageRatio 0.5
+trace-drift          {issueKey:"MOBL-57"}   -> drifting:true · 25 days · threshold 14
+```
+
+Two things worth reading off that sweep:
+
+- The three tools returned the *same* objects the panel renders, `fingerprint: "dd-6e2c9910"` and
+  all — one engine, three surfaces, not a second implementation behind the MCP door.
+- `trace-drift {projectKey:"MOBL"}` fails with `E_UNKNOWN_ISSUE / "Work item not found"`, because
+  the tool takes an `issueKey` (see its schema above). The schema rejects the wrong argument
+  instead of guessing a project-wide default — the call above uses `issueKey` and succeeds.
+
 ## Live transport check (2026-12-12, app 6.30.0)
 
 The payloads above are shaped like the real thing; these two were produced *by* the real thing,

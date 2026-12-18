@@ -16,7 +16,7 @@
 > 11. **补掉一处 sync 名单外的数字漂移 + 记下版本号口径。** `docs/BONUS-EVIDENCE.md` 抬头长期写 `470 assertions across 62 suites`，而它不在 `sync-counts` 的 FILES 里——评委判断 bonus 资格的第一页漂了一整代。已把该文件并入名单（现回填为 `470 / 62`，`--check` 一致）。同时登记：`manifest.yml` 里**没有** `version` 字段，`6.37.0` 是本仓库的构建标签（定义在本文"部署"行），不是 Atlassian 分配的编号；Marketplace 解封后若送审流程要求填版本，以控制台提示为准，其余不改。
 >
 > 闸门（12-16 复跑）：`verify total 470/470  => PASS（62 套）` · `npm test 470 pass · 0 fail` · `full-check CLEAN 12/12` · `submission READY 15/15` · `docs:check 一致` · `links 28/28 all 200` · `devpost-claims 6.37.0 · 470 assertions · all numbers agree` · `video:check READY`（h264 High 1920×1080 / 67.0s / audio present / 2.82 MB）· `twg:check INCOMPLETE`（如实）。
-> **仍未验收**：真实空项目页、无权限读失败、闭环第二张收据、pilot 0/20、MCP 现网客户端调用、Marketplace 审核、YouTube 新片、Devpost 正文。以上均为 owner 动作，工程侧不含伪造替身。
+> **仍未验收**：真实空项目页、无权限读失败、闭环第二张收据、pilot 0/20、Marketplace 审核、YouTube 新片、Devpost 正文（MCP 现网客户端调用 2026-12-19 已补齐，见 `runs/mcp-live-2026-12-19.json`）。以上均为 owner 动作，工程侧不含伪造替身。
 
 > **2026-12-16 · 第十五轮（闸门诚实性 + 本届竞品 + 08 收口）** — commit `dda0872`
 >
@@ -29,7 +29,7 @@
 >
 > 闸门（12-16 复跑）：`test 470 pass · 0 fail` · `verify total 470/470  => PASS（62 套）` · `full-check CLEAN 12/12` · `submission READY 15/15` · `docs:check 一致` · `links 28/28 all 200` · `devpost-claims 6.37.0 · 469 · all numbers agree` · `video:check READY`。
 > 部署：主 app `c3df8fe6` 与评委副本 `af8ffd49` 均 `forge deploy -e production` 成功（副本脚本跑完输出 `manifest 已还原到主 app: True`）。真机复验：MOBL 页 `NO CALL 4/8 scored`、页脚 `0 confirmed Decision debt · 4 scored · 4 unread · 4 with a gap, certainty 32%`（无重复、无孤点）；评委副本 KAN 页 `NO CALL 1/1 scored`、三个导出按钮在位、`not judged: P1, P4, P5, P6`。
-> **未验收项**：真实空项目页（需在评委可见站点新建一个临时项目，属站点状态变更，等 owner 决定）；pilot 0/20；MCP 现网调用；Marketplace 送审。
+> **未验收项**：真实空项目页（需在评委可见站点新建一个临时项目，属站点状态变更，等 owner 决定）；pilot 0/20；Marketplace 送审。（MCP 现网调用已于 2026-12-19 补齐：`runs/mcp-live-2026-12-19.json`）
 
 状态基线: 2026-12-05（表内事实）· **2026-12-12 复核段在文末，与下表冲突时以复核段为准**
 
@@ -100,7 +100,7 @@
 | 仓库 | HEAD `5ee2b64` = `origin/master`，工作树 clean；CI run [48947792682](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/runs/48947792682) conclusion=**success** |
 | 断言与闸门 | `npm run build`（ui:build + verify）**470/470 PASS**；`npm run submission` **15/15 READY**（含 videoHost / gallery / installLink 全部 PASS，12-05 那两条 FAIL 已消） |
 | 部署 | production **6.37.0**（2026-12-15 第五次 `forge deploy -e production`：站点台账 `siteProjects` + 项目页「本站排行」+ 待办表 `Fix list (.csv)`，445 断言 / 57 套）。此前 12-15 第四次 6.37.0 上线站点榜；12-13 三次：6.33.0 判决带、6.34.0 Rovo 提示词、6.35.0 复制回执与收据失败定位）。6.30.0 相对 6.28.0 的三处改动：项目级等级新增 `partial`（不再拿 healthy 盖住"4/8 读不出来"）、`trace-drift.daysSinceChange` 改以调用时刻为观测点、`sources[].url` 不再为空；6.33.0 把发布判决写进 Rovo agent 的描述、开场问与 `prompt.md`；6.35.0 加 Copy pack 的 3 秒回执 |
-| MCP 真机 | 第三方 MCP 客户端连 `https://mcp.atlassian.com/forge/c3df8fe6-…`：initialize 200 · tools/list 恰好 3 个只读工具 · tools/call 三个全部 200 且取回租户真实数据。实跑 payload 见 `docs/mcp-examples.md` 末节。站点侧开关 `Expose tools to MCP-compatible apps` 已 Enabled（Atlassian 默认关闭，评委要连就必须开） |
+| MCP 真机 | 第三方 MCP 客户端连 `https://mcp.atlassian.com/forge/c3df8fe6-…`：initialize 200 · tools/list 恰好 3 个只读工具 · tools/call 三个全部 200 且取回租户真实数据。**12-19 复抓（官方 `@modelcontextprotocol/inspector`，无 Forge 上下文、无本地 fixture）：三条工具全 200，`source:"rest"`，原文含 `at`/`client` 存于 `runs/mcp-live-2026-12-19.json`**；实跑 payload 见 `docs/mcp-examples.md` §"Client check (2026-12-19)"。站点侧开关 `Expose tools to MCP-compatible apps` 在主站 one-atlas-ngpq 已 Enabled、评委副本站 guyuezheng33 为 Disabled（Atlassian 默认关闭，评委要连就必须开） |
 | 项目页页脚 | `0 confirmed Decision debt · 4 scored · 4 unread · 4/8 countable · 4 unknown · 4 with a gap, certainty 32%` —— 与 Devpost 正文逐字一致；`healthy` 已从该位置消失（`grade: partial`） |
 | 漂移实跑 | MOBL-57：`decidedAt 2026-11-23`、`inProgressSince 2026-10-01`、`observedAt 2026-12-12` → `daysSinceChange 19 ≥ 14`、`drifting: true`。这是第一份"日期门现算"之外的 live 结果 |
 | 演示片 | YouTube public `https://www.youtube.com/watch?v=12XCL4taGro`（1:07，2,939,610 B）；成片已于 12-14 重剪，前三镜换 6.35 构建（带判决带）的裁切，页脚帧与现值一致；YouTube 上仍是 12-09 旧剪，待重传 |

@@ -45,13 +45,23 @@ can call it.
 | The tool list is the action list, not a second implementation | `tools: get-issue-provenance, list-context-debt, trace-drift` |
 | Client-side shape: endpoint, tool names, JSON input schemas, one worked example per tool | `docs/mcp-examples.md` |
 | Endpoint construction: `https://mcp.atlassian.com/forge/<appId>`, appId = UUID part of `ari:cloud:ecosystem::app/...` | `docs/mcp-examples.md` §"How a client sees it" |
+| End-to-end call from a third-party client: `initialize` → `tools/list` → three `tools/call`, all `200`, `source: "rest"` | `runs/mcp-live-2026-12-19.json` |
 
 **Reproduce / inspect in 60 seconds:** `docs/mcp-examples.md` contains the JSON a client receives
 and a sample call/response for each of the three tools. The responses are the same objects the
 panel renders — one engine, three surfaces: panel, Rovo agent, MCP.
 
-**What this does not prove:** an end-to-end call from *your* client. Enabling the app's tools for
-external clients is a tenant-level switch, and the switch is the installing admin's, not ours.
+**What the live capture shows (2026-12-19, app 6.48.0):** the official
+`@modelcontextprotocol/inspector` client authorised against `one-atlas-ngpq`, then called all
+three tools with no Forge context and no local fixture. `get-issue-provenance {issueKey:"MOBL-57"}`
+returned `source:"rest"` with the stale-authority verdict (1703 days, owner Alana Grant);
+`list-context-debt {projectKey:"MOBL"}` returned 8 items, 4 counted, `coverageRatio 0.5`;
+`trace-drift {issueKey:"MOBL-57"}` returned `drifting:true`, 25 days since the mandate changed.
+Raw request/response pairs are stored verbatim in `runs/mcp-live-2026-12-19.json`.
+
+**What this still does not prove:** a call from *your* tenant. Each installation has its own
+"Expose tools to MCP-compatible apps" switch, and that switch belongs to the installing admin —
+on the judge copy it ships **off** until the admin turns it on.
 
 ---
 

@@ -1,0 +1,360 @@
+{
+  "server": "mandate-mcp",
+  "appId": "c3df8fe6-3626-4829-9025-47d55b1bde54",
+  "at": "2026-12-19T02:52:53+08:00",
+  "client": {
+    "name": "@modelcontextprotocol/inspector",
+    "version": "cli (npx -y @modelcontextprotocol/inspector)"
+  },
+  "transport": "http",
+  "endpoint": "https://mcp.atlassian.com/forge/c3df8fe6-3626-4829-9025-47d55b1bde54",
+  "site": "one-atlas-ngpq.atlassian.net",
+  "truncated": true,
+  "calls": [
+    {
+      "tool": "get-issue-provenance",
+      "request": {
+        "issueKey": "MOBL-57"
+      },
+      "response": {
+        "ok": true,
+        "issueKey": "MOBL-57",
+        "summary": "Compliance",
+        "status": "To Do",
+        "profile": "software",
+        "debt": 0,
+        "grade": "watch",
+        "authority": {
+          "state": "present",
+          "verdict": "stale",
+          "owner": "712020:9b024745-5dbc-43d3-8abb-191fc6ea4527",
+          "ownerName": "Alana Grant",
+          "title": "Product requirements — approval record",
+          "url": null,
+          "updatedAt": "2022-03-26T00:00:00.000Z",
+          "lastConfirmAt": null,
+          "daysSinceUpdate": 1703,
+          "daysWithoutConfirm": 1703,
+          "contributors": 1,
+          "decisionCount": 2
+        },
+        "partial": true,
+        "unknownPrims": [
+          "P1",
+          "P3",
+          "P4",
+          "P5",
+          "P6"
+        ],
+        "certainty": 0.21,
+        "thin": true,
+        "flagCount": 0,
+        "flags": [],
+        "suppressed": [
+          {
+            "p": "P1",
+            "why": "unknown:goals"
+          },
+          {
+            "p": "P3",
+            "why": "insufficient:decisions-no-owner"
+          },
+          {
+            "p": "P4",
+            "why": "unknown:goals"
+          },
+          {
+            "p": "P5",
+            "why": "insufficient:issue-no-reopen-count"
+          },
+          {
+            "p": "P6",
+            "why": "unknown:reviewTraces"
+          }
+        ],
+        "criteria": [
+          {
+            "p": "P1",
+            "w": 25,
+            "state": "unknown",
+            "label": "No mandate",
+            "why": "goals"
+          },
+          {
+            "p": "P2",
+            "w": 20,
+            "state": "clear",
+            "label": "Change not propagated",
+            "why": null
+          },
+          {
+            "p": "P3",
+            "w": 15,
+            "state": "unknown",
+            "label": "Conflicting mandates",
+            "why": "decisions-no-owner"
+          },
+          {
+            "p": "P4",
+            "w": 18,
+            "state": "unknown",
+            "label": "Goal drift",
+            "why": "goals"
+          },
+          {
+            "p": "P5",
+            "w": 10,
+            "state": "unknown",
+            "label": "Re-litigation",
+            "why": "issue-no-reopen-count"
+          },
+          {
+            "p": "P6",
+            "w": 8,
+            "state": "unknown",
+            "label": "Single author, no review",
+            "why": "reviewTraces"
+          }
+        ],
+        "coverage": {
+          "known": 1,
+          "total": 3,
+          "ratio": 0.3333333333333333
+        },
+        "source": "rest",
+        "fingerprint": "dd-6e2c9910",
+        "canWrite": false
+      }
+    },
+    {
+      "tool": "list-context-debt",
+      "request": {
+        "projectKey": "MOBL"
+      },
+      "response": {
+        "ok": true,
+        "projectKey": "MOBL",
+        "profile": "software",
+        "debt": 0,
+        "grade": "partial",
+        "itemCount": 8,
+        "countedCount": 4,
+        "unknownCount": 4,
+        "coverageRatio": 0.5,
+        "certainty": 0.32,
+        "partialCount": 4,
+        "flaggedCount": 0,
+        "flaggedShare": 0,
+        "severeCount": 0,
+        "disclosure": {
+          "counted": 4,
+          "total": 8,
+          "unknown": 4
+        },
+        "scan": {
+          "source": "rest",
+          "requested": 25,
+          "fetched": 8,
+          "cap": 8,
+          "capped": true,
+          "hasMore": true,
+          "degraded": false,
+          "confirmLookup": "not-read"
+        },
+        "critical": 0,
+        "atRisk": 0,
+        "drivers": [],
+        "items": [
+          {
+            "issueKey": "MOBL-57",
+            "debt": 0,
+            "grade": "watch",
+            "authorityVerdict": "stale",
+            "authorityOwner": "Alana Grant",
+            "authorityAgeDays": 1703,
+            "authorityTitle": "Product requirements — approval record",
+            "partial": true,
+            "unknownPrims": [
+              "P1",
+              "P3",
+              "P4",
+              "P5",
+              "P6"
+            ],
+            "certainty": 0.21,
+            "top": null,
+            "label": null,
+            "missing": [
+              "goals",
+              "reviewTraces"
+            ],
+            "route": "ask"
+          },
+          {
+            "issueKey": "MOBL-2",
+            "debt": null,
+            "grade": "unknown",
+            "authorityVerdict": "unknown",
+            "authorityOwner": null,
+            "authorityAgeDays": null,
+            "authorityTitle": "Mobile app version 2.0 - Requirements List",
+            "partial": false,
+            "unknownPrims": [],
+            "certainty": 0,
+            "top": null,
+            "label": null,
+            "missing": [
+              "goals",
+              "reviewTraces"
+            ],
+            "route": "unsorted"
+          },
+          {
+            "issueKey": "MOBL-53",
+            "debt": 0,
+            "grade": "watch",
+            "authorityVerdict": "missing",
+            "authorityOwner": null,
+            "authorityAgeDays": null,
+            "authorityTitle": null,
+            "partial": true,
+            "unknownPrims": [
+              "P1",
+              "P4",
+              "P5",
+              "P6"
+            ],
+            "certainty": 0.36,
+            "top": null,
+            "label": null,
+            "missing": [
+              "goals",
+              "reviewTraces"
+            ],
+            "route": "file"
+          },
+          {
+            "issueKey": "MOBL-4",
+            "debt": null,
+            "grade": "unknown",
+            "authorityVerdict": "unknown",
+            "authorityOwner": null,
+            "authorityAgeDays": null,
+            "authorityTitle": "Page",
+            "partial": false,
+            "unknownPrims": [],
+            "certainty": 0.16,
+            "top": null,
+            "label": null,
+            "missing": [
+              "goals",
+              "reviewTraces"
+            ],
+            "route": "unsorted"
+          }
+        ],
+        "pack": {
+          "counts": {
+            "total": 8,
+            "pick": 0,
+            "ask": 1,
+            "file": 3,
+            "unsorted": 4
+          },
+          "askWho": [
+            "Alana Grant"
+          ],
+          "complete": true,
+          "shown": 8
+        },
+        "release": {
+          "checks": [
+            {
+              "id": "record",
+              "ok": false,
+              "n": 7
+            },
+            {
+              "id": "current",
+              "ok": false,
+              "n": 1
+            },
+            {
+              "id": "uncontested",
+              "ok": true,
+              "n": 0
+            },
+            {
+              "id": "owner",
+              "ok": true,
+              "n": 0
+            },
+            {
+              "id": "document",
+              "ok": false,
+              "n": 1
+            },
+            {
+              "id": "dated",
+              "ok": false,
+              "n": 1
+            },
+            {
+              "id": "coverage",
+              "ok": false,
+              "n": 4
+            },
+            {
+              "id": "scan",
+              "ok": false,
+              "n": 2
+            },
+            {
+              "id": "known",
+              "ok": false,
+              "n": 4
+            }
+          ],
+          "passed": 2,
+          "total": 9,
+          "canRelease": false
+        },
+        "dataSource": "rest"
+      }
+    },
+    {
+      "tool": "trace-drift",
+      "request": {
+        "issueKey": "MOBL-57"
+      },
+      "response": {
+        "ok": true,
+        "issueKey": "MOBL-57",
+        "profile": "software",
+        "source": "rest",
+        "timezoneNote": "UTC",
+        "drifting": true,
+        "decidedAt": "2026-11-23T09:16:22.636Z",
+        "inProgressSince": "2026-10-01T17:12:33.063Z",
+        "observedAt": "2026-12-18T18:52:13.814Z",
+        "daysSinceChange": 25,
+        "thresholdDays": 14,
+        "sources": [
+          {
+            "id": "jira:MDEMO-2",
+            "url": "https://one-atlas-ngpq.atlassian.net/browse/MDEMO-2",
+            "updated": "2022-03-26T00:00:00.000Z",
+            "editedAt": "2026-11-23T09:16:22.636Z"
+          },
+          {
+            "id": "link-1",
+            "url": "https://one-atlas-ngpq.atlassian.net/wiki/spaces/MD/pages/3112996/Product+requirements",
+            "updated": null,
+            "editedAt": null
+          }
+        ],
+        "summary": "The mandate changed on 2026-11-23 and the delivery side has not confirmed for 25 days."
+      }
+    }
+  ]
+}
