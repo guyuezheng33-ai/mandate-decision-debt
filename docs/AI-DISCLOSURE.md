@@ -36,4 +36,4 @@ No image-generation model was used to create a product screen, a receipt, or a c
 
 If the submission form asks for a one-line answer:
 
-> Code, tests, docs, and submission copy were drafted with a Doubao coding assistant and edited and verified by the author. The demo voice is Microsoft Edge TTS (`en-US-AndrewNeural`). Product screenshots are captured from the live Jira tenants; all five gallery images are live captures. The scoring path contains no model; the optional Rovo agent only restates deterministic results and cannot score.
+> Code, tests, docs, and submission copy were drafted with a Doubao coding assistant and edited and verified by the author. The demo voice is synthetic — Doubao text-to-audio, one male English voice reading a fixed script; no human narrator, no music, no effects. (The take files themselves carry the producer tag: the `vo3/*.wav` headers contain an `AIGC` chunk with `"ContentProducer":"doubao"`.) Product screenshots are captured from the live Jira tenants; all five gallery images are live captures. The scoring path contains no model; the optional Rovo agent only restates deterministic results and cannot score.
