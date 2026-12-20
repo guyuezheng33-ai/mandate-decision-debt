@@ -38,7 +38,7 @@
 同一命令对两个 app 各跑一次，去掉三类必然不同的内容后逐行比对：
 
 - 图标 CDN 路径（含 app id / env id）：`icon.cdn.prod.atlassian-dev.net/<appId>/<envId>/...`
-- `deployment date` 行（两次部署本来差 77 秒）
+- `deployment date` 行（该行是**主版本首发**日期：主 app 11-23、副本 12-09，必然不同；环境最后部署以 `environments list` 为准）
 - CLI 抬头 `App [6]` / `App [2]` 与升级提示
 
 结果：两边各 **420 行**，`Compare-Object` **仅 2 行差异**，就是 `App [6]` 与 `App [2]` 这一行。
@@ -61,7 +61,7 @@ scopes: read:graph:issue:jira, read:graph:user:atlassian, read:jira-work
 
 | 指纹 | 值 |
 |---|---|
-| HEAD | `905cee5`（2026-12-20T10:04:14+08:00） |
+| HEAD | `905cee5`（首次复核时）→ `7e136fe`（当日复验时；`HEAD:src` 两次相同） |
 | `git rev-parse HEAD:src` | `96b1a6e862c69212882c0a44339405a9576dac2d` |
 | `git rev-parse HEAD:manifest.yml` | `632771f090f492a5abda79151bc7f38be91abdca` |
 | 工作区 `manifest.yml` SHA-256 | `D9D402861C0EB9BCFE6F4D7E3FA0F39AC96EC49DE1DAEB7A4EA2B823D41AC9D2` |
@@ -95,3 +95,23 @@ cd 'D:\桌面\Codegeist 2026\decision-debt'
 ```
 
 若 12-20 之后又改过 `src/`，上述结论失效，必须重跑 `tools/deploy-judge-copy.ps1` 并复核本文件。
+
+## 7. 当日二次复验（2026-12-20T13:0xZ，提交 `7e136fe`）
+
+同一天晚些时候用同一 CLI 重跑一次，读回值与 §2 完全一致，无漂移：
+
+- `forge environments list`：主 app production 最后部署仍是 `2026-12-16T07:26:40.999Z`，
+  副本 production 仍是 `2026-12-16T07:27:57.636Z`（相差 77 s）。
+- `forge version details -v 6` / `-v 2`：两份各 **428 行**，去掉图标 CDN、`deployment date`、`App [n]`、
+  CLI 升级提示与空行后各 **419 行**，`Compare-Object` 差异 **0 行**（上一轮把 `App [6]/[2]` 那行也算进去，
+  故当时报 2 行）。
+- **口径校正**：`version details` 里的 `deployment date` 是**该主版本首发时间**
+  （主 app `2026-11-23T16:07:45.418Z`、副本 `2026-12-09T12:10:34.064Z`），不是最后一次部署；
+  "最后一次部署"只能从 `forge environments list` 读。两个数字容易混，本文以 environments 为准。
+- 源码：HEAD 已推进到 `7e136fe`（本轮 docs/site 改动），但 `git rev-parse HEAD:src` 仍是
+  `96b1a6e862c69212882c0a44339405a9576dac2d`、`HEAD:manifest.yml` 仍是
+  `632771f090f492a5abda79151bc7f38be91abdca`——即部署的代码树与 12-16 那条结论同一份。
+- 切 id 复验后 `manifest.yml` 按字节还原，SHA-256 仍为 `D9D402861C0EB9BCFE6F4D7E3FA0F39AC96EC49DE1DAEB7A4EA2B823D41AC9D2`，
+  `git status manifest.yml` 为空。
+
+仍然取不到的：服务端 bundle 哈希、单次部署 minor 号、图标资源哈希（见 §5）。

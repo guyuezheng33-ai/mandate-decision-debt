@@ -82,3 +82,17 @@ pending 审核期间是只读的。若控制台里仍是这个 404 地址，Atla
 4. push 后等 GitHub Pages 重建，用 `npm run links` 复核：新页应为 200，telegra.ph 不再被扫描。
 
 telegra.ph 两页本身不改、不删——Marketplace listing 若已声明它，审核仍然打得开。
+
+## 8. push 之后的 Pages 实测（2026-12-20T13:0xZ，提交 `7e136fe`）
+
+| 目标 | 路径 A：`curl.exe`（新进程、无 cookie、无登录） | 路径 B：`raw.githubusercontent.com` 同一文件 |
+|---|---|---|
+| `…/mandate-decision-debt/privacy.html` | `200`，`url_effective` 不变（无 302），5,018 B，0.97 s，`<title>` = `Privacy Policy — Mandate`，`<h1>` 同 | `200`，5,018 B |
+| `…/mandate-decision-debt/security.html` | `200`，无 302，3,845 B，0.84 s，`<title>` = `Security Policy — Mandate`，`<h1>` 同 | `200`，3,845 B |
+
+- 正文章节数（本地文件同上 Pages 内容）：隐私 **12 个 `<h2>`**、安全 **9 个 `<h2>`**，与 telegra.ph 12-08 两页逐节同名。
+- 站内闸门：`node tools/site-links.js` → `28 checked … all 200`（页脚已改相对路径，不再扫 telegra.ph）。
+- 镜像仍可用：telegra.ph 两页 `curl.exe` 各 `200`、无跳转，标题仍带 `– Telegraph` 后缀、体积 11,570 B / 10,404 B。
+
+结论：**主链接与镜像双通**。主席面（Devpost 文本、listing、README、站点页脚）引用 Pages 主链接，
+telegra.ph 只作镜像留在证据里。
