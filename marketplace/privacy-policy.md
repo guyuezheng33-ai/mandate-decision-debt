@@ -1,7 +1,9 @@
 # Privacy Policy · Mandate (Decision Debt)
 
-**Last updated:** 2026-11-24
-**Public URL:** https://telegra.ph/Privacy-Policy--Mandate-11-23
+**Last updated:** 2026-12-08
+**Public URL (primary):** https://guyuezheng33-ai.github.io/mandate-decision-debt/privacy.html （= 仓库 `site/privacy.html`，2026-12-20 起）
+**Mirror:** https://telegra.ph/Privacy-Policy--Mandate-12-08-2 （浏览器 3/3 次匿名 GET 均 200；Node 客户端被 TLS 层拦截，故不再作为主链接）
+**Superseded:** https://telegra.ph/Privacy-Policy--Mandate-11-23 （旧版，仍可访问但不再作为对外口径）
 **App:** Mandate — Decision Debt, a read-only Forge app for Atlassian Jira
 **Developer contact:** guyuezheng33@gmail.com
 

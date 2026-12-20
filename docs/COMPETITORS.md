@@ -185,7 +185,7 @@ Sources are public posts/listing pages checked this date; details not on those p
 - **Implementation depth:** a deterministic engine with three-valued evidence, structural ceiling, four identical surfaces and a public falsifiable method note — comparable in kind (not magnitude) to the depth the 2025 first-place winner showed.
 - **Specific audience:** delivery leads defending a decision in review — narrower than "all teams", which the 2025 winners' specificity suggests is the right shape.
 - **Real workflow + agent:** the Rovo agent restates a receipt rather than computing; it is a real `rovo:agent` module, which addresses the same agent-surface axis that won AI Backlog its bonus.
-- **Known gap against this bar:** the 2025 winners had shipped products and public talks; Mandate's human pilot and real-site calibration are not done (owner items). We do not claim parity on measured impact.
+- **Known gap against this bar:** the 2025 winners had shipped products and public talks; Mandate has no human pilot (N/A, not run) and no real-site calibration (owner item). We do not claim parity on measured impact.
 
 ## One-line positioning
 

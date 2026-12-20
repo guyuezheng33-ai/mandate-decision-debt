@@ -272,7 +272,7 @@ Not "it runs" — the ways this product can quietly become wrong:
 | Swap in another data set and some invariant quietly breaks | `property`: 200 random bundles × three lenses, ten invariants, and no score above the structural ceiling of 71 |
 | Switching a port (TWG → REST) would require touching the layer above | `contract`: one contract suite runs against all three ports; failures degrade to `unknown` instead of throwing |
 | The panel says 28 and the agent says `unknown` for the same item | `surface`: the four entrances (panel / resolver / agent / MCP) return one debt, one grade and the same six rows |
-| Someone quotes "40% faster" off two people | `pilot`: under 3 participants or under 3 timed sessions per condition, every median is `null` and the report says `INCOMPLETE`; an unfilled cell is missing, never zero |
+| Someone quotes "40% faster" with no study behind it | `pilot`: under 3 participants or under 3 timed sessions per condition, every median is `null` and the report says `INCOMPLETE`; an unfilled cell is missing, never zero. No pilot was run for this submission, so no such number appears anywhere |
 | The submitted video is silent, 6 minutes long, or upscaled 720p | `video-check`: reads the container, not the filename — no audio track is a failure, not a warning |
 
 Plus 11 checks on retry semantics: 429 is retried, `E_SCOPE` is retried zero times (a permission problem is not weather), and a single failing REST item does not empty the list.
@@ -290,7 +290,7 @@ Nineteen short records, now one file, in [`docs/ADR.md`](docs/ADR.md): three-val
 - **No external LLM** — semantics belong to Rovo; the scoring must be reproducible
 - **No i18n of the data model / multi-tenancy / billing wrappers** — engineering that buys no points
 - **No "X% faster" claims** — a number without a sample is caught by any reviewer in one glance
-- **No pilot numbers while the sample is short** — `npm run pilot:report` prints `INCOMPLETE` and refuses to give a median until three people have been timed under both conditions; the report is generated, not narrated
+- **No pilot numbers** — no human pilot was run (N/A for this submission), and nothing here is narrated: `npm run pilot:report` prints `INCOMPLETE` and refuses a median until three people have been timed under both conditions
 
 ## Known limits
 

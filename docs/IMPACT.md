@@ -4,11 +4,10 @@ This page is judge-facing. It separates three things that are easy to blur in a 
 submission: the impact we intend, the measurements that would prove it, and the evidence we
 actually have today.
 
-**Status line, read this first:** the impact model and the pilot instrument are real and
-runnable. External delivery teams have **not** been run through the human pilot yet, so no
-quote or time-saving claim appears in the submission. We *have* run the engine against a live
-Atlassian demo tenant: the measured audit below is a live-instance sample with its scope and
-limits stated.
+**Status line, read this first:** no human pilot was run for this submission (pilot: **N/A**). No effect,
+satisfaction, time-saving, accuracy or adoption claim is made, and no pilot number is reported. What we
+*do* have is the engine run against a live Atlassian demo tenant: the measured audit below is a
+live-instance sample with its scope and limits stated.
 
 ---
 
@@ -91,7 +90,8 @@ and `MOBL` is a seeded demo project, not a customer. Every number below points a
    instead of a clean bill (`docs/INSTALL-SECOND-SITE.md` lines 11, 13, 23, 26).
 
 What this does not show: how long the manual route takes, or whether a real successor would act
-differently. Those are what the pilot in §5 would measure, and it has not run.
+differently. Those are what a human study would measure; none was run (pilot: N/A), so this note
+does not claim them.
 
 ## 2. Who this is for
 
@@ -123,8 +123,8 @@ no new field and no new ritual; the evidence already exists in Jira, Confluence 
 
 ## 4. Outcomes and how they would be measured
 
-These are the four outcomes the pilot is designed to test. They are deliberately narrow enough to
-falsify.
+These are the four outcomes a future study would test. They are recorded here as a falsifiable
+design, not as results; no study was run (pilot: N/A).
 
 | Outcome | Instrument | Unit |
 |---|---|---|
@@ -133,39 +133,28 @@ falsify.
 | **O3 · Higher confidence** | Self-rated confidence in the answer, 1–5 | points |
 | **O4 · Correct escalation** | Did the participant choose the right next action (re-confirm vs close vs investigate)? | 0/1 |
 
-We do **not** measure "reduced rework" or "hours saved" in the pilot. Those require a longitudinal
-site study and would be a fabricated number at this stage.
+We do **not** measure "reduced rework" or "hours saved" here. Those require a longitudinal site
+study and would be a fabricated number at this stage.
 
-## 5. Pilot design — 5 participants, 10 issues
+## 5. Pilot: N/A — not run, no effect claim
 
-The protocol is this section; consent language is in `pilot/CONSENT.md` (the separate protocol
-document `08_真人测评协议.md` is no longer kept). Runnable kit in [`../pilot/`](../pilot/):
-`scorecard.csv` (20 rows), `ground-truth.csv` (researcher-filled, source-backed), `CONSENT.md`,
-`TIMING-SHEET.md`, `quotes.md`. The row count is the gate: `pilot/scorecard.csv` stands at **0/20 rows filled** (2026-11-28, unchanged), so no comparison or percentage is written until real rows exist.
+**Status: N/A.** No human pilot was run for this submission. No participant was recruited, no
+session was scheduled or completed, no ground truth was filled, and no time, accuracy, satisfaction,
+adoption or quote is reported.
 
-**The gate is now a command, not a promise.** `npm run pilot:stats` reads the sheet and prints either the three descriptive sentences or `INCOMPLETE` plus exactly what is missing. It refuses to print a median below three filled observations per condition and three distinct participants — `test/pilot-stats.test.js` pins that refusal, including the case where only the baseline half has run. The earlier validator was removed for always printing INCOMPLETE against an empty sheet; this one is different in kind: it has a passing path, and the path is exercised by a synthetic six-row fixture in the tests.
+The instrument in [`../pilot/`](../pilot/) — `scorecard.csv` (empty template), `ground-truth.csv`
+(researcher-filled, source-backed), `CONSENT.md`, `TIMING-SHEET.md`, `quotes.md` — is kept only to
+show what a study would require and to make the absence auditable. An empty template is not a result,
+and the row count is deliberately not presented as one: "0 of 20" would still imply a measured study.
 
-**If the calendar is tight, run the 3×2 slice instead of the full 5×4.** Three participants, two tasks each (one baseline, one Mandate), same four questions, same ground truth filled beforehand. Six filled observations clear the statistical gate above and nothing more: the output is a median pair and an out-of-three count per condition, no percentages. A smaller run reported as a smaller run is worth more than a five-person design that never happens. The step-by-step runner (who to recruit, what to read aloud, where each number goes, and the three rules against staging it) is in [`docs/PILOT-RUN.md`](PILOT-RUN.md).
+The gate exists in code for any future run: `npm run pilot:stats` returns a median pair only above
+three distinct participants with at least three filled observations per condition, and prints
+`INCOMPLETE` plus what is missing below that. `test/pilot-stats.test.js` pins that refusal, including
+the case where only the baseline half has run. No output of that command is quoted in this submission.
 
-Design in one paragraph: five participants, each handling **four tasks** (20 observations total,
-10 per condition), two in the **baseline** condition (Jira search + Confluence search as they
-normally work) and two in the **Mandate** condition. Conditions are assigned so that no participant
-sees the same issue twice, and across the five participants each issue appears in both conditions.
-The task is identical in both conditions: name the authorising owner, the decision record, the last
-change date, and whether the approval still holds. Ground truth is filled by the researcher from
-page history and the Jira timeline **before** the session, never from the product's output.
-
-Primary analysis is descriptive: median seconds to the four-part answer per condition, plus the
-count of correct answers per question. Confidence is recorded per session but is not part of the
-tool's output, so it is not quoted as a median. With N=5 we do not report p-values or percentages.
-If the direction is consistent, the claim is "in a five-person pilot, the median time to a correct
-provenance answer was X seconds with Mandate vs Y seconds with the current process" — and only if
-X and Y come out of `npm run pilot:stats`.
-
-**Stop rule:** if fewer than three participants complete both conditions — or either condition has
-fewer than three filled observations — the pilot is reported as incomplete and no comparison is
-made. Five is the design ceiling, not a minimum; `npm run pilot:stats` is the gate that counts,
-and it refuses below three-plus-three. Incomplete evidence never becomes a sentence in the video.
+What this section does not do: it does not convert the live-instance audit in §1b into a user-effect
+claim. The measured 28 / 1 / 1 is a property of one seeded demo project, not of a team using the
+product.
 
 ## 5c. External anchors — the requirement is not invented here
 
@@ -183,7 +172,7 @@ What this table does **not** claim: that Mandate helps anyone pass an audit, or 
 frameworks prescribes a Jira app. It claims the demand side exists on paper, so a delivery lead does
 not have to invent a reason to keep decision records current.
 
-## 6. What would make the impact claim stronger after the pilot
+## 6. What would make the impact claim stronger after a future study
 
 1. **A second site.** One team can be a fluke; two teams with different Confluence hygiene is a
    pattern.

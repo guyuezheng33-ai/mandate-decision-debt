@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Policy — Mandate</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin:0; background:#fbfaf8; color:#17181a;
+         font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:56px 24px 72px; }
+  h1 { font-size:30px; line-height:1.25; margin:0 0 6px; letter-spacing:-0.01em; }
+  h2 { font-size:17px; margin:34px 0 8px; }
+  p, li { margin:0 0 10px; }
+  .meta { color:#5c6066; font-size:14px; margin:0 0 28px; }
+  .note { border-left:3px solid #d8d4cc; padding:10px 14px; color:#4b4f55; font-size:14px; margin:28px 0; }
+  a { color:#0b5cad; }
+  footer { max-width:760px; margin:0 auto; padding:0 24px 48px; color:#6a6e74; font-size:13px; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13.5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Security Policy — Mandate</h1>
+  <p class="meta">Mandate · Last updated: 8 December 2026</p>
+
+  <h2>Scope</h2>
+  <p>This policy covers the Atlassian Marketplace app <b>Mandate - Authority Audit for Jira</b>
+  (app key <code>com.github.guezheng33-ai.mandate-decision-debt</code>), including its Forge functions
+  and its browser UI.</p>
+
+  <h2>How the app is built</h2>
+  <p>The app is a Forge app. It runs on Atlassian infrastructure, requests read-only Jira scopes only,
+  stores no customer content, makes no network calls outside Atlassian, and contains no third-party
+  SDKs. Traffic is encrypted in transit by Atlassian.</p>
+
+  <h2>Reporting a vulnerability</h2>
+  <p>Email <a href="mailto:guyuezheng33@gmail.com">guyuezheng33@gmail.com</a> with a description,
+  reproduction steps and the affected version. Please do not open a public issue or post details
+  publicly before we have responded.</p>
+
+  <h2>What to expect</h2>
+  <p>We acknowledge every report within 5 business days. Confirmed critical issues are mitigated as
+  soon as practicable, and we will tell you when a fix is deployed. We do not currently run a paid bug
+  bounty; we credit reporters who ask to be credited.</p>
+
+  <h2>Supported versions</h2>
+  <p>Only the latest Marketplace version of the app is supported. Older private builds are not
+  maintained.</p>
+
+  <h2>Dependency and release practice</h2>
+  <p>Dependencies are audited in CI, changes are deployed through the Forge pipeline to a production
+  environment, and each release is verified against the app test suite before deployment.</p>
+
+  <h2>Incident notification</h2>
+  <p>If a confirmed vulnerability in the app affects customers, we notify affected customers and
+  Atlassian following the Atlassian Marketplace security incident guidance, and we publish a fixed
+  version through the Marketplace release process.</p>
+
+  <h2>Data handling</h2>
+  <p>Because the app stores nothing, an incident cannot expose stored customer content from our side.
+  The <a href="./privacy.html">privacy policy</a> describes what the app reads and what it does not
+  keep.</p>
+
+  <h2>Contact</h2>
+  <p><a href="mailto:guyuezheng33@gmail.com">guyuezheng33@gmail.com</a></p>
+
+  <div class="note">
+    This page is the primary copy, served from the project repository behind the public site.
+    The identical text is also published at
+    <a href="https://telegra.ph/Security-Policy--Mandate-12-08">telegra.ph/Security-Policy--Mandate-12-08</a>
+    as a mirror. If the two ever differ, this page is the one to trust.
+  </div>
+</main>
+<footer>
+  <a href="./">Mandate</a> ·
+  <a href="./privacy.html">Privacy policy</a> ·
+  <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt">Source</a> ·
+  <a href="mailto:guyuezheng33@gmail.com">guyuezheng33@gmail.com</a>
+</footer>
+</body>
+</html>

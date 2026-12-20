@@ -1,5 +1,7 @@
 # STATUS · 单一事实源
 
+> **2026-12-20 · 提交期口径覆盖（先读这条）**：**真人试点 = N/A（未开展）**。本文件下方所有历史轮次里出现的 `pilot 0/20`、跑测计划、五人/三人设计，一律视为已作废的历史记录，**不是当前提交口径**。当前口径只有一句：*Pilot: N/A — no human pilot was run; no effect, satisfaction, time-saving, accuracy or adoption claim is made.* 提交材料中不得出现试点数字、满意度、省时、采纳率或"即将开跑"的暗示。
+
 > **2026-12-16 · 第十六轮（评审文档 P1/P2 落地：闭环口径、四态验收、bonus 定稿）**
 >
 > 1. **闭环证据从"声称"降为"runbook + INCOMPLETE"。** 新增 `docs/LOOP-DELTA.md`：`receipt build` → `fixlist` → owner 人工改 Jira → 重扫 → 第二张收据 → `gate --now/--since`，每条命令可照抄。**同时写明今天为什么没有样本**：`receipts/` 只有 MOBL 一张同项目收据，跨项目相减会（正确地）打 `NOT COMPARABLE`；第二份扫描需要 tenant 令牌，属 owner。文件里明列三种被拒绝的伪造路径（同文件生成两份收据、手改 `scannedAt`、拿 kafka 的 0/30 冒充 MOBL 修复后）。

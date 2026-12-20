@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Mandate</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin:0; background:#fbfaf8; color:#17181a;
+         font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:56px 24px 72px; }
+  h1 { font-size:30px; line-height:1.25; margin:0 0 6px; letter-spacing:-0.01em; }
+  h2 { font-size:17px; margin:34px 0 8px; }
+  p, li { margin:0 0 10px; }
+  ul { padding-left:20px; margin:0 0 10px; }
+  .meta { color:#5c6066; font-size:14px; margin:0 0 28px; }
+  .note { border-left:3px solid #d8d4cc; padding:10px 14px; color:#4b4f55; font-size:14px; margin:28px 0; }
+  a { color:#0b5cad; }
+  footer { max-width:760px; margin:0 auto; padding:0 24px 48px; color:#6a6e74; font-size:13px; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13.5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy Policy — Mandate</h1>
+  <p class="meta">Mandate · Last updated: 8 December 2026</p>
+
+  <p>This policy describes what the Atlassian Marketplace app <b>Mandate - Authority Audit for Jira</b>
+  (app key <code>com.github.guezheng33-ai.mandate-decision-debt</code>) does with data. It applies to
+  every installation of the app.</p>
+
+  <h2>What the app reads</h2>
+  <p>Mandate reads Jira data through the Atlassian Forge platform, using read-only scopes. It reads
+  issue keys, summaries, statuses, assignees, reporters, created and updated timestamps, project
+  lists, and — where the installation already exposes them — approval and changelog information for
+  the issues a user can already open. It does not request write access and cannot create, edit or
+  delete anything in Jira.</p>
+
+  <h2>Where the data goes</h2>
+  <p>Nowhere outside Atlassian. The app runs on Atlassian Forge, inside Atlassian infrastructure. It
+  makes no calls to servers operated by us or by any third party, and sends no data to external
+  services.</p>
+
+  <h2>Storage and retention</h2>
+  <p>The app stores nothing. It has no database, no file storage and no backup of customer content.
+  Each render reads from the Jira REST API and discards the result when the request ends. A handover
+  pack exists only in your browser session, and only if you choose to copy or download it; that copy
+  is yours and lives on your device.</p>
+
+  <h2>Logs</h2>
+  <p>Atlassian platform may keep technical logs of app execution, such as invocation timing and error
+  traces, under Atlassian's own retention rules and privacy policy. We do not operate a separate
+  logging pipeline and we do not log issue content.</p>
+
+  <h2>Third parties, analytics and advertising</h2>
+  <p>None. The app contains no analytics, no tracking pixels, no advertising and no third-party SDKs.
+  We do not sell or share data, because we never hold it.</p>
+
+  <h2>Automated processing and AI</h2>
+  <p>Verdicts in the pack — missing, stale, unknown, flagged — are produced by deterministic rules
+  over the records listed above. No external AI model is called at runtime, and no customer data is
+  used to train any model.</p>
+
+  <h2>Security</h2>
+  <p>Traffic is encrypted in transit by Atlassian. The app requests the minimum read-only scopes it
+  needs, is hosted entirely on Forge, and its dependency surface is scanned in CI. To report a
+  security issue, write to the contact address below.</p>
+
+  <h2>Roles, control and deletion</h2>
+  <p>Your organisation remains the controller of its Jira content; we never receive a copy.
+  Uninstalling the app removes its access immediately. Because nothing is stored, there is nothing
+  for us to delete or export on request.</p>
+
+  <h2>Data residency</h2>
+  <p>Data stays in the region Atlassian Forge runs the app for your site. We operate no servers and
+  therefore store no data in any region.</p>
+
+  <h2>Children</h2>
+  <p>The app is a workplace tool for Jira users and is not directed at children.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If data behaviour changes, this page is updated first and the date at the top changes with it.
+  Material changes are also noted in the Marketplace listing release notes.</p>
+
+  <h2>Contact</h2>
+  <p><a href="mailto:guyuezheng33@gmail.com">guyuezheng33@gmail.com</a></p>
+
+  <div class="note">
+    This page is the primary copy, served from the project repository behind the public site.
+    The identical text is also published at
+    <a href="https://telegra.ph/Privacy-Policy--Mandate-12-08-2">telegra.ph/Privacy-Policy--Mandate-12-08-2</a>
+    as a mirror. If the two ever differ, this page is the one to trust.
+  </div>
+</main>
+<footer>
+  <a href="./">Mandate</a> ·
+  <a href="./security.html">Security policy</a> ·
+  <a href="https://github.com/guyuezheng33-ai/mandate-decision-debt">Source</a> ·
+  <a href="mailto:guyuezheng33@gmail.com">guyuezheng33@gmail.com</a>
+</footer>
+</body>
+</html>

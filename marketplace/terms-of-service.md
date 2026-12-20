@@ -1,7 +1,8 @@
 # Terms of Service · Mandate (Decision Debt)
 
 **Last updated:** 2026-11-24
-**Public URL:** https://telegra.ph/Terms-of-Service--Mandate-11-23
+**Public URL:** https://telegra.ph/Terms-of-Service--Mandate-11-23 （2026-12-20 匿名复验：HTTP 200）
+**Note:** 隐私与安全口径以 12-08 两页为准（`marketplace/privacy-policy.md`、`Security-Policy--Mandate-12-08`）。
 **Developer contact:** guyuezheng33@gmail.com
 
 ## Use

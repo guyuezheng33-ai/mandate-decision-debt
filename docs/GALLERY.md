@@ -1,6 +1,6 @@
 # GALLERY · five live captures across two tenants, no fixture
 
-> 两份别混：**GitHub 里引用的 live 证据**就是下面这五张（README 指向它们）；**往 Devpost 上传的那一组**以 2026-12-16 定稿的 `docs/gallery-1216/README.md` 六槽清单为准（缩略图、收据自证、零分收据、可破坏收据、任意收据上传、Rovo 真机对话）。本文件保留五张旧 live 图的来源，不描述当前上传顺序。
+> 两份别混：**GitHub 里引用的 live 证据**就是下面这五张（README 指向它们）；**往 Devpost 上传的那一组**以 2026-12-16 定稿的 `docs/gallery-1216/README.md` 六槽清单为准（缩略图、收据自证、零分收据、可破坏收据、任意收据上传、Rovo 真机对话），英文图注与 Pilot N/A 声明在 `submission/gallery-new/captions.md`（项目文件夹内，不入仓）。本文件保留五张旧 live 图的来源，不描述当前上传顺序。
 
 Rows 01–04 are captured from the live Jira tenant `one-atlas-ngpq.atlassian.net` (project MOBL),
 2026-11-24 / 2026-11-28. Row 05 is a second clean tenant `guyuezheng33.atlassian.net` (project KAN),

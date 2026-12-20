@@ -11,8 +11,9 @@
 - **Supported product**：Jira Cloud
 - **Languages**：English
 - **Support email**：guyuezheng33@gmail.com
-- **Privacy policy**：https://telegra.ph/Privacy-Policy--Mandate-11-23
-- **Terms of service**：https://telegra.ph/Terms-of-Service--Mandate-11-23
+- **Privacy policy**：https://guyuezheng33-ai.github.io/mandate-decision-debt/privacy.html（2026-12-20 起主链接；镜像 https://telegra.ph/Privacy-Policy--Mandate-12-08-2）
+- **Security policy**：https://guyuezheng33-ai.github.io/mandate-decision-debt/security.html（镜像 https://telegra.ph/Security-Policy--Mandate-12-08）
+- **Terms of service**：https://telegra.ph/Terms-of-Service--Mandate-11-23（仍 200；冲突处以 12-08 两页为准）
 - **Pricing**：Free（收费会带 license，直接和"评审能装"冲突）
 
 ## 2. 长描述（英文，直接粘）
@@ -149,7 +150,7 @@ needs a roster.
 - 隐私政策 / 条款 / 安装说明 URL 匿名可打开（已验 200）
 - 图标 144×144 清晰，48×48 也能看清（已验尺寸）
 - 三条 read scope 说明与代码真实使用一致；未申请 Confluence/team/storage/write
-- listing 里没有"提升效率 X%"这类无样本数字，没有客户引语或 pilot 结果
+- listing 里没有"提升效率 X%"这类无样本数字，没有客户引语；真人试点为 N/A（未开展），故无任何试点结果可写
 - production 版本装到干净站点后，第一条收据能在 10 秒内出现
 - 截图数字与 `runs/real-audit-mobl-30.json` 可逐一对上；fixture 镜头带 `Sample data`
 
