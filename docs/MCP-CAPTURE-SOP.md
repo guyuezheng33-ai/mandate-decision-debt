@@ -1,8 +1,10 @@
-# MCP 现网调用 · 抓包 SOP（owner 执行，约 20 分钟）
+# MCP 现网调用 · 抓包 SOP（已完成，留作复验流程）
 
-目标只有一个：把 `docs/mcp-examples.md` 里那三段响应从 `source: fixture` 变成 `source: live`。
-这是 Best MCP 赛道上唯一能把"代码级声明"变成"评委可自己复现的事实"的动作，也是唯一必须由
-站点管理员/账号持有人完成的一步。
+> **2026-12-19 已完成：** 官方 `@modelcontextprotocol/inspector` 已对三个只读工具完成真实客户端调用，三次均为 200 且 `source: "rest"`；原始请求/响应存于 `runs/mcp-live-2026-12-19.json`，说明见 `docs/mcp-examples.md` 的 `Client check (2026-12-19, production app)`。两个站点的 Expose tools 均已 Enabled。下文是后续复验流程，不要再把“待开关、待抓包”写成当前状态，也不要重复制造一份替代证据。
+
+复验目标：确认三个只读工具仍返回真实生产响应，并保持 `docs/mcp-examples.md`、原始抓包与提交文案一致。
+这是 Best MCP 赛道上把"代码级声明"变成"评委可自己复现的事实"的关键动作；站点开关与客户端授权必须由
+站点管理员/账号持有人完成。
 
 **不接受什么当证据**（写了就别做）：工具列表的截图、`curl` 打某个 REST 地址、别处抄来的响应、
 "我试过能用"的口述。只接受**一次真实客户端调用产生的请求与响应原文**。
@@ -48,7 +50,7 @@ mcp:capture  BLOCK  tenant 未提供 external client 开关（日期 · 站点 �
 |---|---|---|
 | `get-issue-provenance` | `{ "issueKey": "MOBL-57" }` | 六条判据的三值结果 + 缺哪条 + 谁能签 |
 | `list-context-debt` | `{ "projectKey": "MOBL" }` | 四条路由的条目清单（与面板同一份） |
-| `trace-drift` | `{ "projectKey": "MOBL" }` | 与上次读取相比的变化 |
+| `trace-drift` | `{ "issueKey": "MOBL-57" }` | 记录变更时间、距调用时刻的天数与是否漂移 |
 
 ## 4. 把原文存成一份文件（不要手抄）
 
@@ -68,7 +70,7 @@ notepad runs\mcp-live-2026-12-18.json
   "calls": [
     { "tool": "get-issue-provenance", "request": { "issueKey": "MOBL-57" }, "response": { } },
     { "tool": "list-context-debt", "request": { "projectKey": "MOBL" }, "response": { } },
-    { "tool": "trace-drift", "request": { "projectKey": "MOBL" }, "response": { } }
+    { "tool": "trace-drift", "request": { "issueKey": "MOBL-57" }, "response": { } }
   ]
 }
 ```

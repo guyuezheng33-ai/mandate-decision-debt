@@ -320,7 +320,9 @@ and saved unmodified to `runs/live-provenance-mobl57.json`.
 The MCP endpoint above is Atlassian's, not ours; if their URL changes, this page changes with
 it and nothing in the app does.
 
-## Client check (2026-12-19, app 6.48.0) — all three tools, official client
+## Client check (2026-12-19, production app) — all three tools, official client
+
+The raw capture does not contain a deployment-version field, so this section does not infer one.
 
 The 2026-12-12 block below covers `list-context-debt` and `trace-drift` from a client. This one is
 the full sweep, including `get-issue-provenance`, and it was produced by

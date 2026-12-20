@@ -1,16 +1,24 @@
-Narration script for preview/video/handover-pack-80s.mp4 (80 s).
+Narration and burned-caption script for preview/video/handover-pack-80s.mp4.
+Final v7 runtime: 66.988 s (presented as 67.0 s), eight scenes / eight narration takes.
 Synthesised with Doubao text-to-audio: one male English voice, documentary read,
-no music, no effects, recorded as one take and cut at the pauses.
-Segments are placed at the six scene starts. Mix with preview/video/mix-narration.py.
+no music, no effects. Source of truth for timing and caption wording:
+preview/video/build-v3.py and preview/video/timing.json.
 
-0:00  Monday. You have just taken over a running project. Thirty items are moving,
-      and nothing on this page tells you which ones are safe to pick up.
-0:14  So you ask the pack. Every item gets one route - pick up, ask first,
-      or get it on record. Twenty-eight of thirty, no record at all.
-0:28  Who to ask is the first question in any handover. The panel answers it with
-      a sentence you can send.   [the frame is the KAN-3 fixture, so no person is named]
-0:42  And when a record cannot be read, it refuses to sort. No score, no clean tick.
-      Just the gap, named.
-0:56  One file leaves the screen. The nine checks, the names, the items -
-      a sign-off sheet that stays blank until all nine pass.
-1:10  Mandate. A handover pack for Jira. Read-only. Deterministic. No model in the path.
+0:00.450  Monday. Twenty-five work items on a project I do not own. The page reads
+           eight at a time, and it prints that limit where I can see it.
+0:10.698  Four of those eight cannot be scored. The goal link and the review trace
+           are not visible, so it says unknown instead of guessing.
+0:20.399  Eight of twenty-five, in the product's own words. The gap stays on the
+           screen, not in a footnote.
+0:29.955  Open one item, and you get a sentence you can send, plus the authority
+           behind it.
+0:37.222  Press copy. The file lands on my disk, not in someone else's inbox.
+0:44.414  If a delivery lead has to answer who signed off on this, this page is
+           the answer.
+0:50.567  A Jira we do not own: thirty of thirty refused, not guessed.
+0:56.963  Mandate. Handover Pack for Jira. Read-only. Deterministic. No model in
+           the path.
+
+The 0:29.955 KAN-3 issue-panel scene is the film's only offline fixture scene;
+the product footer labels it "source fixture · Sample data". The other scenes use
+real Jira captures, saved live-run renders, or the actual exported handover file.

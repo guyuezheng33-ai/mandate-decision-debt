@@ -13,13 +13,13 @@ graph TB
 
   subgraph 端口
     JC[Jira REST client<br/>src/ports/jira.client.js]
-    WC[Confluence client<br/>src/ports/confluence.client.js]
+    WC[Confluence client retained, not connected<br/>src/ports/confluence.client.js]
     GJ[graph.issue / graph.page / graph.user]
     WJ[write path: stampMandate only<br/>src/ports/write.jira.js]
   end
 
   subgraph 计算
-    B[bundle builder<br/>src/engine/bundle.js]
+    B[normalize + hydrate<br/>src/engine/normalize.js + src/ports/hydrate.js]
     E[six criteria<br/>P1..P6]
     S[score 0-100 + grade<br/>src/engine/score.js]
   end
@@ -36,9 +36,9 @@ graph TB
   RO --> JC
   MC --> JC
   JC --> GJ
-  JC --> WC
+  JC -. "retained, not connected at runtime" .-> WC
   GJ --> B
-  WC --> B
+  WC -.-> B
   B --> E
   E --> S
   S --> JP
@@ -57,7 +57,7 @@ graph TB
 ## 读路径
 
 1. 入口只读：`read:jira-work`、`read:graph:issue:jira`、`read:graph:user:atlassian`。**没有** `read:graph:page:confluence`：Jira 托管的 Forge app 拿不到跨产品令牌（真站点 401 / 500 UNAVAILABLE_TOKEN_ERROR），decisions 边因此永久 `unknown('scope-missing')`，这条缺口登记在 `test/scope-coverage.test.js`。决策依据改从 Jira issue 正文里的 `MANDATE / approved / owner` 记录读，日期能被真算出来，页链接仍算一条记录但日期保持 `unknown`。
-2. 每个 issue 装配成 `bundle`：issue 字段 + 决策页正文（ADF 转文本）+ goal + reviewer 关系。
+2. 每个 issue 由 normalize + hydrate 装配：issue 字段、Jira 原生审批记录、goal 与 reviewer 关系。保留的 Confluence client 当前不接线，页链接可算一条记录但页日期保持 `unknown`。
 3. 六条判据逐条返回三值 `present / absent / unknown`；只有 `absent` 才能触发 finding。
 4. `score.js` 把 finding 加权到 0–100，并给出 `grade` 与 `ceiling`。
 

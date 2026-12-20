@@ -1,6 +1,6 @@
 # GALLERY · five live captures across two tenants, no fixture
 
-> 两份别混：**GitHub 里引用的 live 证据**就是下面这五张（README 指向它们）；**往 Devpost 上传的那一组**是 2026-12-12 新拍的 `docs/gallery-1212/README.md`（g1–g5，替换 11 月旧图）。本文件不描述上传顺序。
+> 两份别混：**GitHub 里引用的 live 证据**就是下面这五张（README 指向它们）；**往 Devpost 上传的那一组**以 2026-12-16 定稿的 `docs/gallery-1216/README.md` 六槽清单为准（缩略图、收据自证、零分收据、可破坏收据、任意收据上传、Rovo 真机对话）。本文件保留五张旧 live 图的来源，不描述当前上传顺序。
 
 Rows 01–04 are captured from the live Jira tenant `one-atlas-ngpq.atlassian.net` (project MOBL),
 2026-11-24 / 2026-11-28. Row 05 is a second clean tenant `guyuezheng33.atlassian.net` (project KAN),
@@ -36,19 +36,19 @@ degraded port returned rows but could not prove a single edge, and the layer abo
 (`usableList.length ? usableList : fbAll`, covered by `test/chain.test.js`), so the project
 page now renders its rows. The five captures here simply predate the fix. Until they are
 reshot, the project page is presented in the demo video instead: 0:00 shows MOBL on the
-live tenant, 0:49 shows a real anonymous run against `issues.apache.org/jira`.
+live tenant, 0:50 shows a real anonymous run against `issues.apache.org/jira`.
 
 ## Fixture frames in the demo video (not in the gallery)
 
-The gallery above has no fixture image. The 74-second demo (`preview/video/handover-pack-80s.mp4`)
-does contain two offline fixture panels. Both carry the product's own `Sample data` marker in the
-panel footer (string `demo` in `src/ui/src/copy.json`):
+The gallery above has no fixture image. The current 67-second demo (`preview/video/handover-pack-80s.mp4`)
+contains exactly one offline fixture panel, and the product itself carries the `Sample data` marker in
+the panel footer (string `demo` in `src/ui/src/copy.json`):
 
-- 0:28 — `KAN-3`, frame source `preview/shot-kan3.png`; footer `coverage 3/3 · source fixture · Sample data`
-- 0:42 — `KAN-11` (`UNVERIFIABLE`), frame source `preview/shot-kan11.png`; footer `coverage 0/3 · source twg · Sample data`.
-  `source twg` here is the fixture standing in for the graph port, not a live Teamwork Graph capture.
+- 0:30 — `KAN-3`, frame source `preview/shot-kan3.png`; footer `coverage 3/3 · source fixture · Sample data`.
 
-Timestamps and the rest of the cut: `docs/VIDEO-CUT.md` §0.
+There is no KAN-11 shot in the current cut. Older 74/80-second edits contained other fixture frames;
+those descriptions are historical and do not describe the v7 submission video. Timestamps and the rest
+of the current cut: `docs/VIDEO-CUT.md` §0.
 
 ## Capture dates versus the shipped UI
 

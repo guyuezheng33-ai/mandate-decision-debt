@@ -51,7 +51,7 @@ can call it.
 and a sample call/response for each of the three tools. The responses are the same objects the
 panel renders — one engine, three surfaces: panel, Rovo agent, MCP.
 
-**What the live capture shows (2026-12-19, app 6.48.0):** the official
+**What the live capture shows (2026-12-19, production app):** the official
 `@modelcontextprotocol/inspector` client authorised against `one-atlas-ngpq`, then called all
 three tools with no Forge context and no local fixture. `get-issue-provenance {issueKey:"MOBL-57"}`
 returned `source:"rest"` with the stale-authority verdict (1703 days, owner Alana Grant);
@@ -95,16 +95,23 @@ Judge it as one.
 
 | Evidence | Value |
 |---|---|
-| Listing | `1796581168` — <https://marketplace.atlassian.com/apps/1796581168> |
-| Review ticket | `ECOHELP-192128` |
-| Submitted version | 6.14.0, submitted 2026-12-05, still in review (approval is not the gate) |
-| Distribution | Forge app, `Sharing with anyone` copy used for the judge install link because the listing is under review |
+| Listing | `1796581168`. The public page is **not live** while approval is pending — it returned 404 on 2026-12-19 |
+| Review ticket | https://ecosystem.atlassian.net/browse/ECOHELP-192128 — supplied because the official bonus wording requires either a listing link or a review-ticket link. It is Atlassian-side and access-controlled; opening it with the vendor account prints `You do not have permission to view this space`, so outside readers may not be able to read it |
+| Submitted | listing submitted **2026-12-05**; Privacy & Security responses submitted 2026-12-08 (`ECOHELP-194894`) |
+| Vendor console, 2026-12-19 | `Visibility: SUBMITTED` (last updated 2026-12-07) · banner `This app is pending approval by Atlassian and cannot be edited` (links to `ECOHELP-192128`) · `Versions pending Marketplace approval: No versions to show` · `Rejected versions: No versions to show` |
+| Versions on the listing | 6.14.0 = PUBLIC (released 2026-12-01 by `Marketplace Hub [Atlassian]`); 6.19.0 = PRIVATE (uploaded 2026-12-06). 6.37.0 exists only as a Forge production deploy and is **not** a Marketplace version |
+| Distribution | Forge app, `Sharing with anyone` copy used for the judge install link because the listing is not public |
 
-**Reproduce / inspect in 60 seconds:** the listing URL and the ticket id above; the install path a
-judge uses today is the signed copy link on the repository front page and the site.
+**Reproduce / inspect in 60 seconds:** the ids and dates above. The console strings were copied
+verbatim from `marketplace.atlassian.com/manage/apps/1796581168` on 2026-12-19 while signed in as the
+vendor account; the install path a judge uses today is the signed copy link on the repository front
+page and the site.
 
-**What this does not prove:** that review will complete before judging. It does not need to —
-the track accepts "submitted for listing".
+**What this does not prove:** that review will complete before judging. It does not need to — the
+track accepts "submitted for listing". The listing page is 404 until approval and the review
+ticket is access-controlled, so the claim is not publicly inspectable even though the required
+review-ticket URL is supplied for sponsor verification. The claim rests on the URL, ids, dates
+and console wording quoted above, with the access limitation stated rather than hidden.
 
 ---
 
@@ -117,16 +124,20 @@ One sentence per track, all defensible:
 - **Teamwork Graph** — *A dedicated graph port with per-edge scopes and explicit degradation; the live capture is still pending and `twg:check` prints `INCOMPLETE`, so this track is **not claimed**.*
 - **Marketplace** — *Listing 1796581168, review ticket ECOHELP-192128, submitted 2026-12-05.*
 
-## Which bonus we actually tick (decided 2026-12-16)
+## Which bonus we actually tick (2026-12-16, re-decided 2026-12-19)
 
 One project can win **at most one bonus**, and every ticked track is a claim a judge may try to
-falsify in ten minutes. So the field is a choice about *falsifiability*, not about appetite.
+falsify in ten minutes. So the field is a choice about *falsifiability*, not about appetite — but
+because winning is capped at one, a second defensible tick costs nothing and buys a second way in.
+
+Ticked on 2026-12-19: **MCP + Marketplace**. Teamwork Graph still not ticked; Agents is not ticked
+either (its answer stays in the answer bank, unused).
 
 | Track | Ticked? | Why |
 |---|---|---|
 | **Best app with Atlassian MCP** | **Yes — primary** | The only claim a judge can check without installing anything: three tool names, JSON schemas, captured request/response in `docs/mcp-examples.md`. |
-| Best Marketplace-published app | Yes — secondary | The track wording accepts "submitted for listing", and we have a listing id and a review ticket. It cannot be embarrassed by review timing. |
-| Best Agents (Rovo) | Yes — secondary, if the form allows more than one | One agent module, same engine, prompt versioned. Defensible, but the field is crowded with agent-first projects. |
+| **Best Marketplace-published app** | **Yes — secondary, always ticked** | The track wording accepts "submitted for listing"; we have a listing id, a submission date and a review ticket, and review timing cannot embarrass the claim. If the form allows only one tick, MCP wins the slot. |
+| Best Agents (Rovo) | No (answer kept in the bank) | One agent module, same engine, prompt versioned — defensible, but the field is crowded with agent-first projects and the slot is better spent on Marketplace. |
 | **Best Teamwork Graph integration** | **No** | `node tools/twg-provenance-check.js` prints `INCOMPLETE` and the production read falls back to REST. Ticking it invites a judge to verify the one thing we cannot show. A named, dated gap is worth more than a tick. |
 
 **What would flip TWG to "yes":** one captured graph response on the demo tenant with
