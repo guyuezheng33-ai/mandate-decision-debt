@@ -1,0 +1,154 @@
+# Devpost 线上体检 · 2026-12-21
+
+对象：`https://devpost.com/software/mandate-76m40k`（Mobile：对外唯一入口）
+对照：`https://devpost.com/software/mandate-eyszib`（12-11 的旧项目页，**也已提交同一赛道**）
+
+采集时间：2026-12-21 约 11:30–11:50（CST）。结论：**可收尾，但有 3 项高价值待办**（见 §10），其中 1 项（视频字段）是官方硬要求，必须先确认。
+
+---
+
+## 0. 采集方法与它的边界（先读这一节，后面所有"抓不到"都以此为准）
+
+| 路径 | 结果 |
+| --- | --- |
+| 匿名服务端抓取（无 cookie，服务端渲染） | **可用**：两个页面都拿到完整正文、链接、图片序列、`Submitted to` 区块；**无登录墙** |
+| `curl` + 真实 Chrome UA（无 cookie） | **403**（Cloudflare 拦截页 5,348 B） |
+| 内置自动化浏览器（新标签，独立 profile） | **被挡**：Cloudflare Turnstile「请验证您是真人」复选框，`Ray ID a6d3d9456ba93e29`；重试一次仍为挑战页（标题「请稍候…」，正文 113 字符） |
+| 本机桌面浏览器（已登录会话） | **不可用**：Computer Use 仅 MainAgent 可用，本 agent 无法接管桌面 |
+
+**两个必须写下来的测法限制：**
+
+1. **抽取器会丢弃嵌入播放器。** 对照实验：`hivemind-lnhy8g` 是已知带 `https://youtu.be/tDWAyvH1agU` 的项目，抓其页面同样**没有任何 youtu 链接或播放器节点**。所以"页面文本里没有 YouTube 链接"**不能**推出"视频没填"。
+2. **Devpost 是 Cloudflare 保护的动态站。** 匿名拿不到原始 HTML（`curl` 403），拿不到 `og:image`、`rel`、`category`、`bonus` 这些只在表单/头部里的字段。
+
+因此本次体检把每项标成 **PASS / FAIL / 需你 30 秒肉眼确认（UNVERIFIED）** 三种，不把"抓不到"写成"没做"。
+
+---
+
+## 1. 页面可达性 · PASS（附一处保留）
+
+| 检查 | 结果 |
+| --- | --- |
+| 匿名抓取 HTTP | 成功返回完整页面（正文抽取 ≈4,963 tokens，结尾为 `## Submission history`，无截断标记） |
+| 登录墙 | **无**。未登录即可读到全部七个字段、`Built to` 之外的所有正文、图库 6 张、`Submitted to Codegeist 2026`、`Created by`、`Updates` |
+| 页面标题 / pitch | `Mandate` / `Handover Pack for Jira` |
+| 作者 | `CHAOZHENG HU`（项目页显示），与旧页 `gu yuezheng` **不是同一个账号**（见 §9） |
+| 浏览器无痕 | **UNVERIFIED**：自动化浏览器被 Turnstile 挡（需真人点一下复选框）。这是对自动化指纹的软墙，不是登录墙；真人无痕浏览器可过 |
+
+> 结论：**匿名可见性成立**。唯一的保留是"无痕浏览器实测"这一条我没做成（不代做人机验证），举证责任落在 §1 的服务端匿名抓取上，它同样没有 cookie。
+
+## 2. 七个字段
+
+| 字段 | 判定 | 证据 |
+| --- | --- | --- |
+| Project name | **PASS** | `Mandate` |
+| Elevator pitch | **PASS** | `Handover Pack for Jira` |
+| About the project | **PASS** | 10 个小节齐：`Inspiration` / `What it does` / `How we built it` / `Challenges we ran into` / `Accomplishments that we're proud of` / `What we learned` / `What's next` / `Required: Atlassian platforms and APIs used` / `AI use disclosure` / `Pilot status`；结尾干净（`Pilot: N/A — no human pilot was run; no effect, satisfaction, time-saving, accuracy or adoption claim is made.`），**未见截断** |
+| Built with | **PASS** | **14 个标签**：agent · api · atlassian · custom · esbuild · forge · graph · jira · mcp · node.js · rest · rovo · teamwork · ui |
+| Try it out | **FAIL（顺序）** | 4 条，顺序为 **① landing `…/` ② GitHub ③ `…/receipt.html` ④ `…/install.html`** —— 短链排在第 4。更麻烦的是 Devpost 只显示域名文本（前三条全是 `guyuezheng33-ai.github.io`），评委看不出哪条是"装 App" |
+| Demo video URL | **UNVERIFIED** | 见 §7。页面文本里没有任何 youtu 链接，但抽取器会丢播放器（对照实验已证），因此必须在页面上肉眼确认 |
+
+## 3. 数字与口径 · PASS
+
+| 检查 | 结果 |
+| --- | --- |
+| 构建号 | 只出现 `6.37.0`（`build 6.37.0 (Forge major version 6, production deploy 2026-12-16)`；另一处 `the current production build (6.37.0, 2026-12-16)`） |
+| 断言 | `470 assertions across 62 suites` 与 `470 offline assertions across 62 suites`，共 4 处，互为一致 |
+| 禁止串 | 无 `6.28.0` · 无 `6.48.0` · 无 `369 assertions` · 无 `47 suites` |
+| `6.19.0` / `6.14.0` | **出现，但不是当前构建**：原文是 Marketplace 控制台事实 `The console shows 6.14.0 as the PUBLIC version and 6.19.0 uploaded as PRIVATE (2026-12-06)`。属如实披露，判 PASS；风险仅在于评委扫读时可能误读为版本混乱 |
+| `Pilot: N/A` | **2 处**（`What it does` 段末 + `Pilot status` 节），措辞一致 |
+| 效果数字/百分比/客户引语 | **无**。`p50 62–132 ms across five runs; 300 ms budget` 是延迟与预算，不是效果主张；`28 of 30`、`1,703 days`、`3 of 9` 是实测计数 |
+
+## 4. 安装链路端到端 · PASS
+
+| 环节 | 结果 |
+| --- | --- |
+| 页面上的入口 | `https://guyuezheng33-ai.github.io/mandate-decision-debt/install.html`（68 字符）；Devpost 链接是**直连**（`link reference_id` 就是目标 URL，没有 `devpost.com/…?ref=` 中转） |
+| 短链 → 安装页 | 浏览器新标签打开后落在 `developer.atlassian.com/console/install/af8ffd49-…`；冷开时序：**588 ms** 时标签页已在安装页、**803 ms** 时 DOM 已是 atlassian 域 |
+| 最终 URL | 长度 **1442**，SHA-256 **`1482a1ad69812499eb18e6d37cf3f30a0a05de4c2beabc2fac80ce70a23328d1`** = `submission/install-link.txt:21`，尾 `42zdXtBQ%3D&product=jira` |
+| 安装页内容 | `Mandate · Handover Pack for Jira` / `By gu yuezheng (Mandate)` / **`Get app`** / 权限**恰 3 条**只读：`View Jira issue data` · `Read work items via Teamwork Graph` · `Read Atlassian users via Teamwork Graph` |
+| `Get app` 出现耗时 | 安装页自身渲染约 0.1–2.1 s（Atlassian 前端 bundle），与短链无关；短链这一跳是 meta `content="0"`，即 0 秒 |
+| `nofollow`/跳转页 | **无中转**：Devpost 返回的就是裸目标 URL（非 Devpost 内跳转页）。`rel` 属性无法读取（HTML 拿不到），但它不影响能否点开 |
+
+## 5. 图库 · PASS（顺序与来源）/ 图注与卡片缩略图待确认
+
+抓到的 6 张，按页面顺序：
+
+| # | 页面里的图（内容特征） | 对应本地文件 | 判定 |
+| --- | --- | --- | --- |
+| 0 | `Nothing on the left is broken. That is the problem.` 左 Jira All-work 50 of 53 / 右 Mandate 28 of 30 | `00-list-thumbnail.png`（16:9） | PASS |
+| 1 | RECEIPT VERIFIER · `VERIFIED` · SHIP debt 24 · 29/30 scored | `01-receipt-live.png` | PASS |
+| 2 | RECEIPT VERIFIER · KAFKA · `NO CALL 0/30 scored — nothing was scored` | `02-zero-scored-live.png` | PASS |
+| 3 | RECEIPT VERIFIER · `DOES NOT ADD UP` · 29/30 · "the file no longer adds up" | `03-break2-live.png` | PASS |
+| 4 | `CHECK A RECEIPT YOU WERE GIVEN` + break-it JSON 编辑器 | `04-check-any-receipt.png` | PASS |
+| 5 | Jira 里的 Rovo `Context Auditor` 对话（MOBL-57 / Alana Grant / 1,703 days） | `05-rovo-agent.png` | PASS |
+
+- **首图** = `00-list-thumbnail.png`（16:9）✅
+- **没有混入旧 `submission/gallery/`**：旧集是 MOBL-57 receipt / checks / no-record / context / KAN-1 这一组，页面上 0 张相符 ✅
+- **图注（caption）**：定向片段检索（"List thumbnail … 28 of 30 items have no approval record"、"drop in any receipt"）在页面上**取不到任何 caption 文本**。这可能是"没贴图注"，也可能是抽取器不返回 `figcaption`——**需要你肉眼看一眼图下有字无字**（30 秒）。
+- **项目卡缩略图（3:2）**：项目页顶部 hero 用的是第 1 张 16:9 图，与 card 缩略图是两个东西；card 缩略图只在 Devpost 列表/评审视图里出现，公网抓不到。你上次的截图仍是默认蓝色占位 → 按证据推断**尚未上传**，需在 Step 2 `Edit thumbnail` 里换 `submission/gallery-new/00-list-thumbnail-3x2.png`。
+
+## 6. 分类与 Bonus · UNVERIFIED（表单私有字段）
+
+`Category`、`Best MCP`、`Best Marketplace published app` 及其 URL 只存在于提交表单，公网页面不渲染（对照组同样看不到）。**无法从外部核实**，只能由你在编辑页按下面 4 条念一遍：
+
+1. `Category` = `Apps for Software Teams`（单选）。
+2. `Best app with Atlassian MCP` = **勾**（主）。
+3. `Best Marketplace-published app` = **勾**（次），`Bonus Prize URL` = `https://ecosystem.atlassian.net/browse/ECOHELP-192128`。
+4. `Best Teamwork Graph` / `Best Agents` = **不勾**（口径见 `docs/BONUS-EVIDENCE.md` §4；正文里已明说 "we do **not** claim the Teamwork Graph bonus"）。
+
+有没有可加的空间：Devpost 的 bonus 是**并列多选**，能勾的都该勾，但只有拿得出凭证的才勾。TWG 明确不 claim（正文写了生产读回落到 REST），Agents 的凭证也没有；所以**没有剩余可加空间**，维持"MCP 主 + Marketplace 次"。
+
+## 7. 视频一致性 · 视频本体 PASS / 页面嵌入 UNVERIFIED
+
+| 检查 | 结果 |
+| --- | --- |
+| 视频公开可播 | **PASS**：匿名（无登录）打开 `watch?v=l3EcAeDM6vk&hl=en`，播放器可读，控件播报 `0 Minutes 0 Seconds of 1 Minutes 7 Seconds` → **1:07** |
+| 标题 | `Mandate — Handover Pack for Jira (Codegeist 2026 demo, 67s)` |
+| 描述长度 | **3420** 字符，首词 `Mandate — the handover pack for Jira. Thirty i…` |
+| 描述里的签名串 | 长度 **1442** · `%2B`×**9** · `%3D`×**1** · 尾 `42zdXtBQ%3D&product=jira` · SHA-256 **`1482a1ad…28d1`** = `install-link.txt:21` **仍逐字节一致** |
+| 描述其他要素 | `Pilot: N/A` ×1；5 条章节时间戳 `0:00 / 0:10 / 0:20 / 0:37 / 0:50`；`470 offline assertions across 62 suites` 在；三条链接（landing / GitHub / receipt）都在 |
+| Devpost 页面上"视频字段填了没有" | **UNVERIFIED**：抽取器丢播放器（§0 对照实验）。另外注意：旧页 `eyszib` 把视频写进了正文（"Demo video (67s, public): youtu.be/12XCL4taGro"），**新页正文里没有任何视频链接**——所以"页面上能看见的、指向视频的东西"目前是 0，只有字段里可能有的那份 |
+
+> 这是本次体检**唯一的硬风险**：官方要求"视频上传 YouTube 并公开"，页面上必须能看到播放器。请你打开项目页看一眼标题下方；没有就去 Step 3 的 `Video demo link` 填 `https://youtu.be/l3EcAeDM6vk` 并保存。
+
+## 8. 提交状态 · Submitted
+
+| 检查 | 结果 |
+| --- | --- |
+| 状态 | **Submitted**：页面有 `Submitted to` 区块 + `Codegeist 2026: Build with context. Ship with confidence.` |
+| 时间线 | `started this project — Dec 20, 2026 10:35 PM EST`（≡ 2026-12-21 11:35 SGT）；`Submission history` 区块由 JS 渲染，抓不到精确提交时刻 |
+| 可编辑窗口 | 截止 **Dec 22, 2026 12:00pm PST**（≡ 2026-12-23 04:00 SGT）之前可编辑；过点后提交内容锁定（Devpost 帮助文档：截止后 submission 的视频也不能改） |
+| 还需做什么 | 不是 Draft，**不需要再点 Submit**；只需在截止前把 §10 的 3 项改完（改的是同一次 submission，改完仍要点保存） |
+
+## 9. 发现：同一赛道有**两个**已提交项目
+
+| 页 | slug | 作者账号 | 起始时间 | 内容特征 |
+| --- | --- | --- | --- | --- |
+| 新（本次体检对象） | `mandate-76m40k` | `CHAOZHENG HU` | Dec 20, 2026 10:35 PM EST | `6.37.0` / `470 / 62` / `install.html` / 正文全套 2026-12-21 口径 |
+| 旧 | `mandate-eyszib` | `gu yuezheng` | Dec 11, 2026 12:45 PM EST | **`6.28.0` / `369 assertions` / `47 suites`** / 旧视频 `12XCL4taGro` / 只有 2 条 Try it out / 正文写 "A pilot on 20 real projects" |
+
+两个页面**都**显示 `Submitted to Codegeist 2026`，都能匿名打开。风险有两层：
+
+1. 旧页把 `369 assertions across 47 suites`、`6.28.0`、"a pilot on 20 real projects" 摆在同一赛道的公开页上，与提交版的 `Pilot: N/A` 口径直接冲突——这正好是我们最怕评委搜到的那种"旧数字"。
+2. 同一赛道两个 submitted 项目、两个账号身份，可能被主办方判定为重复提交。
+
+**动作**：在截止前把 `mandate-eyszib` 从赛道里移除（Devpost 的 `My projects` → 该项目 → `Delete project` 或撤销该赛道提交），只保留 `mandate-76m40k`。这是纯减法、零风险、且顺手清掉旧数字。
+
+## 10. 机会成本清单（≤3 项，按影响获奖概率排序）
+
+| # | 动作 | 耗时 | 为什么值这个位次 |
+| --- | --- | --- | --- |
+| 1 | **确认/补 `Video demo link` = `https://youtu.be/l3EcAeDM6vk`** | 1 分钟 | 官方硬要求；页面上目前看不到任何指向视频的东西。缺它可能直接掉出评审 |
+| 2 | **把 `install.html` 挪到 `Try it out` 第 1 条**（现在第 4） | 3 分钟 | 评委的"能不能装"入口；前三条同名域名，第 4 条才是有用的那条，肉眼很难分辨 |
+| 3 | **撤掉/删除旧项目 `mandate-eyszib`** | 2 分钟 | 清掉 `369/47/6.28.0` 与 "pilot on 20 real projects" 的公开冲突，也消掉重复提交风险 |
+
+顺手（不占名额，2 分钟）：Step 2 `Edit thumbnail` 上传 `submission/gallery-new/00-list-thumbnail-3x2.png`（1200×800，3:2）——项目卡第一眼，尺寸对了才不被裁。
+
+**不做**（明确不建议）：不要为了"更丰富"改正文措辞；不要新增图；不要动签名票据；不要在截止前重传视频。
+
+---
+
+## 11. 一句话
+
+九个检查项里 **5 项 PASS（可达性、七字段结构、数字口径、安装链路、图库顺序）、1 项 FAIL（Try it out 顺序）、3 项需你肉眼确认（视频字段、图注、卡片缩略图）+ 分类/Bonus 属表单私有无法外部核实**。内容本身已经收口，剩下的都是"入口摆放"和"旧页清理"，30 分钟内可以全部做完。
