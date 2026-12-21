@@ -1,0 +1,67 @@
+1
+00:00:00,300 --> 00:00:04,300
+This is Mandate, a Forge app running inside Jira.
+
+2
+00:00:04,300 --> 00:00:08,200
+It reads project MOBL over Jira REST, and asks one question: can we ship?
+
+3
+00:00:08,200 --> 00:00:11,600
+The release sheet shows what is still unchecked.
+
+4
+00:00:11,600 --> 00:00:15,650
+Zero confirmed, four with a gap, certainty thirty-two percent.
+
+5
+00:00:15,750 --> 00:00:18,700
+Open the work item and the panel follows.
+
+6
+00:00:18,700 --> 00:00:22,800
+This approval was authorised by Alana Grant, in March twenty twenty-two.
+
+7
+00:00:22,850 --> 00:00:26,400
+One thousand seven hundred and three days, never re-confirmed.
+
+8
+00:00:26,400 --> 00:00:30,000
+Still valid: no. It names exactly who to ask.
+
+9
+00:00:30,150 --> 00:00:33,300
+The next item has no record at all.
+
+10
+00:00:33,300 --> 00:00:39,800
+Four of its six checks come back not judged, and Mandate says so instead of guessing.
+
+11
+00:00:40,200 --> 00:00:44,100
+Same three tools, called from an MCP client instead of the panel.
+
+12
+00:00:44,300 --> 00:00:46,300
+Three read-only actions, and a response
+
+13
+00:00:46,300 --> 00:00:48,900
+that says where every number came from.
+
+14
+00:00:48,950 --> 00:00:52,700
+Every number carries its source, and how much it could read.
+
+15
+00:00:52,700 --> 00:00:55,400
+Real Jira, real clicks, no mock-ups.
+
+16
+00:00:55,400 --> 00:00:58,400
+Mandate: a handover pack for Jira.
+
+
+
+

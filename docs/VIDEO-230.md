@@ -1,4 +1,4 @@
-> **作废（2026-12-21）**：本文是 2:30 长片的计划稿，未执行。当前成片是 50.70s 的 `preview/video/handover-pack-live-final.mp4`，分镜见 `docs/VIDEO-CUT.md` §0b。
+> **作废（2026-12-21）**：本文是 2:30 长片的计划稿，未执行。当前成片是 59.40s 的 `preview/video/handover-pack-live-final.mp4`，分镜见 `docs/VIDEO-CUT.md` §0b。
 
 # 2:30 版视频 · 分镜、旁白与录制清单（制作前必读）
 

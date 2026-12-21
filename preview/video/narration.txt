@@ -1,6 +1,7 @@
 SUPERSEDED 2026-12-21 - this file is the script of the retired 67-second cut.
-Current cut: preview/video/handover-pack-live-final.mp4 (50.70 s).
-Current spoken script: preview/video/captions-narrated.srt (13 cues, six narration takes in vo-live/).
+Current cut: preview/video/handover-pack-live-final.mp4 (59.40 s, seven shots, 16 cues).
+Current spoken script: preview/video/captions-v3.srt (16 cues, seven narration takes in vo-live/: n1 n3 n4 n5 n6b n8 n7).
+The MCP shot (0:40) is n8: "Same three tools, called from an MCP client instead of the panel. Three read-only actions, and a response that says where every number came from."
 Everything below is kept unchanged for the record.
 --------------------------------------------------------------------
 

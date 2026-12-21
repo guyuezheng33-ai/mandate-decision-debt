@@ -40,7 +40,7 @@ live tenant, 0:50 shows a real anonymous run against `issues.apache.org/jira`.
 
 ## The demo video has no fixture frame
 
-The gallery above has no fixture image, and neither does the demo video. The current 50.7-second recording (`https://youtu.be/QNTwayknMes`, 2026-12-21) contains no fixture panel and no still image: every frame is the shipped app reading the live Jira REST API on `one-atlas-ngpq.atlassian.net`, and the panel footer says `coverage 1/3 · source REST`.
+The gallery above has no fixture image, and neither does the demo video. The current 59.4-second recording (`https://youtu.be/QNTwayknMes`, 2026-12-21) contains no fixture panel and no still image: every frame is the shipped app reading the live Jira REST API on `one-atlas-ngpq.atlassian.net`, and the panel footer says `coverage 1/3 · source REST` — except 0:40, which is the same three MCP tools called from the official MCP Inspector client, with the call log and the `"source":"rest"` response on screen.
 
 A fixture run prints `source fixture · Sample data` (string `demo` in `src/ui/src/copy.json`). Those two markers are the test: `source REST` is a live read, `source fixture · Sample data` is not. The current cut shows the first on every panel.
 

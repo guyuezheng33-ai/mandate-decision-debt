@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
-const bytes = fs.statSync(path.join(ROOT, 'preview', 'video', 'handover-pack-80s.mp4')).size;
+const bytes = fs.statSync(path.join(ROOT, 'preview', 'video', 'handover-pack-live-final.mp4')).size;
 const withCommas = bytes.toLocaleString('en-US');
 const megabytes = (bytes / 1_000_000).toFixed(1);
 

@@ -1,15 +1,15 @@
 # VIDEO-CUT · 评审视频剪辑点（脚本与分镜）
 
-> **CURRENT 成片（2026-12-21）**：`preview/video/handover-pack-live-final.mp4` · 50.70 s · 1920×1080 · 30fps · H.264 CRF19 · −16.0 LUFS / TP −1.5 dBFS · 13 条英文字幕烧录 · 六镜全为**真实屏幕录屏**（无卡片、无静帧、无 fixture）。YouTube `https://youtu.be/QNTwayknMes`（0:51，Public）。分镜见 §0b。
+> **CURRENT 成片（2026-12-21）**：`preview/video/handover-pack-live-final.mp4` · 59.40 s · 3,196,506 B · 1920×1080 · 30fps · H.264 CRF19 · −16.0 LUFS / TP −1.5 dBFS · 16 条英文字幕烧录（单行、落在底部黑带内）· 七镜全为**真实屏幕录屏**（六镜 Jira 内、一镜真实 MCP 客户端；无卡片、无静帧、无 fixture 帧）。底部 84px 系统任务栏已裁除，改为统一黑带。YouTube `https://youtu.be/QNTwayknMes`（0:59，Public）。分镜见 §0b。
 
 > 基线 2026-11-28。本文件只给时间轴、旁白要点、字幕要点、素材来源与重做标记；**不在此导出 MP4**。
 > 每个画面数字都能回查到 `preview/pack-en.md`（真实导出件）、`runs/real-audit-mobl-30.json` 或 `docs/GALLERY.md`；回查不到的结论标「未验证」。
 > 旧 90 秒片（88.08s · 9 场景）已于 2026-12-05 删除——它讲的是"审计可不可信"，与本作冻结后的接手主题不符。§3 的镜头对照只作素材沿用记录。
 
 
-## 0b. 当前成片分镜（CURRENT · 2026-12-21 · 50.70 s）
+## 0b. 当前成片分镜（CURRENT · 2026-12-21 · 59.40 s）
 
-`preview/video/handover-pack-live-final.mp4`：50.70 秒 · 1920×1080 · 30fps · 英文合成旁白（同一音色，六段）+ 英文字幕烧录。**六镜全部是 Jira 里真实运行的屏幕录屏**（浏览器 150% 缩放录制，正文约 26px），不含排版卡片、不含静帧、不含 fixture 帧；每屏页脚为 `coverage 1/3 · source REST`。
+`preview/video/handover-pack-live-final.mp4`：59.40 秒 · 3,196,506 字节 · 1920×1080 · 30fps · 英文合成旁白（同一音色，七段）+ 英文字幕烧录（16 条，单行）。**七镜全部是真实运行的屏幕录屏**：前六镜是 Jira 里的页面（浏览器 150% 缩放录制，正文约 26px），第七镜是官方 MCP Inspector 客户端真实调用本 app 的 MCP server；不含排版卡片、不含静帧、不含 fixture 帧；每屏 Jira 页脚为 `coverage 1/3 · source REST`。每镜底部裁掉 84px 系统任务栏后补等宽黑带，字幕落在这条黑带里，UI 不被遮挡。
 
 | 时间 | 时长 | 画面 | 旁白要点 |
 |---|---|---|---|
@@ -18,9 +18,10 @@
 | 0:15.75 | 5.9s | 点开 MOBL-57 的 AUTHORITY RECEIPT，滚到 `AUTHORISED BY Alana Grant` / `APPROVED ON 26 Mar 2022` | Open the work item and the panel follows / authorised by Alana Grant, in March 2022 |
 | 0:21.5 | 8.6s | 收据全文：`1703`、`NOT CURRENT`、`This approval is out of date`、`STILL VALID No — stale`、`6 checks` | 1,703 days, never re-confirmed / Still valid: no. It names exactly who to ask |
 | 0:30.15 | 9.9s | MOBL-53 面板：六项检查全列，四条 `not judged` + 两条 `clear 0`，`coverage 1/3 · source REST` | The next item has no record at all / Four of its six checks come back not judged |
-| 0:40.0 | 9.7s | 回到项目页，`8 of 25 requested scanned`、`THIS SITE, RANKED`（7 projects scanned）、四条 `NO CALL` | Every number carries its source / Real Jira, real clicks, no mock-ups / Mandate: a handover pack for Jira |
+| 0:40.06 | 8.8s | 官方 MCP Inspector 客户端（`localhost:6274`，`Connected (1460ms)`）：左栏三工具 `get-issue-provenance` / `list-context-debt` / `trace-drift` 与 `READ-ONLY` `IDEMPOTENT` 标记；填入 `MOBL-57` 点 Execute，右栏 `TOOLS/CALL get-issue-provenance` 由 `PENDING` 转 `4668ms OK`，Results 里 `"ok": true`、`"ownerName": "Alana Grant"`、`"daysSinceUpdate": 1703`、`"certainty": 0.21`、`"source": "rest"` | Same three tools, called from an MCP client instead of the panel / Three read-only actions, and a response that says where every number came from |
+| 0:48.95 | 9.7s | 回到项目页，`8 of 25 requested scanned`、`THIS SITE, RANKED`（7 projects scanned）、四条 `NO CALL` | Every number carries its source / Real Jira, real clicks, no mock-ups / Mandate: a handover pack for Jira |
 
-重编入口：`preview/video/filter-v2.txt`；字幕：`preview/video/captions-narrated.srt`（13 条）；母素材：`raw3-s1..s6.mp4`；旁白：`vo-live/n1,n3,n4,n5,n6b,n7.wav`。
+重编入口：`preview/video/filter-v4.txt`（裁任务栏 + 补黑带 + 烧字幕）；字幕：`preview/video/captions-v3.srt`（16 条，单行）；母素材：`raw3-s1..s6.mp4` + `seg_mcp.mp4`；旁白：`vo-live/n1,n3,n4,n5,n6b,n8,n7.wav`（n8 为 MCP 镜）。
 
 ## 0. 已录成的版本（2026-12-14 · v7 · 同 67 秒时间轴）
 
@@ -105,7 +106,7 @@
 
 | 项 | 状态 | 阻塞点 |
 |---|---|---|
-| YouTube 上传 | **已完成，当前片**：`https://youtu.be/QNTwayknMes`（0:51 / 50.70s，Public，2026-12-21 上传）——评委持链接可看。旧的 `https://youtu.be/l3EcAeDM6vk`（1:07）已被取代，不再由 Devpost 引用 | — |
+| YouTube 上传 | **当前片**：`https://youtu.be/QNTwayknMes`（0:59 / 59.40s，Public，2026-12-21 重传）——评委持链接可看。旧的 `https://youtu.be/l3EcAeDM6vk`（1:07）与同日 0:51 初版均已被取代，不再由 Devpost 引用 | — |
 | Rovo agent / MCP 实时对话录屏 | Rovo 已真机跑通并截图（`Context Auditor`，production 6.34.0，`docs/gallery-1212/g5-rovo-agent.png`）；MCP 三工具在真站用 token 跑过（`docs/mcp-examples.md` §Live transport）；**录屏未录**，片子里仍是示意图 | owner 录制（B4） |
 | 第二站点安装实测 | 已完成：`guyuezheng33.atlassian.net` 已安装并出 KAN-1 收据；签名安装链接提交前需按 Console 最新版本刷新 | owner 提交前重生成签名链接并核对探针 |
 | 全新机器端到端跑通耗时 | 未验证；20 分钟是目标上限，不是实测承诺 | 自测记录随试用包 2026-12-05 裁撤，不再单列文件 |

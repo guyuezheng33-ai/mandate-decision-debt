@@ -9,6 +9,8 @@ preview/video/*
 !preview/video/build-handover.py
 !preview/video/handover-pack-80s.mp4
 !preview/video/handover-pack-live-final.mp4
+!preview/video/filter-v4.txt
+!preview/video/captions-v3.srt
 !preview/video/build.py
 !preview/video/make-doc-shot.py
 !preview/video/mix-narration.py
