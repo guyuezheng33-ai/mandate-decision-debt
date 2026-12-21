@@ -60,8 +60,13 @@ test('审计只准待在背景层，不准回到首屏', () => {
 
 test('README 首屏的演示片真实存在且带时间码', () => {
   const head = read('README.md').split(/\r?\n/).slice(0, 6).join('\n');
-  assert.match(head, /handover-pack-80s\.mp4/, '首屏没有指向 80 秒片');
-  assert.ok(fs.existsSync(path.join(ROOT, 'preview/video/handover-pack-80s.mp4')), '演示片文件不存在');
+  // 2026-12-21 起首屏指向 51 秒真录屏（QNTwayknMes）；旧的 67 秒片 l3EcAeDM6vk 已被取代，不得回头引用
+  assert.match(head, /QNTwayknMes/, '首屏没有指向当前 51 秒片');
+  assert.doesNotMatch(head, /l3EcAeDM6vk/, '首屏又指回旧 67 秒片');
+  assert.ok(
+    fs.existsSync(path.join(ROOT, 'preview/video/handover-pack-live-final.mp4')),
+    '演示片文件不存在',
+  );
   const stamps = [...head.matchAll(/\b\d:\d{2}\b/g)].map((m) => m[0]);
   assert.ok(new Set(stamps).size >= 4, `首屏时间码太少（${stamps.join(' ')}），评委没法跳着看`);
 });

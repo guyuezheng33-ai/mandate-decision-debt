@@ -8,6 +8,7 @@ preview/ui-harness.js
 preview/video/*
 !preview/video/build-handover.py
 !preview/video/handover-pack-80s.mp4
+!preview/video/handover-pack-live-final.mp4
 !preview/video/build.py
 !preview/video/make-doc-shot.py
 !preview/video/mix-narration.py
