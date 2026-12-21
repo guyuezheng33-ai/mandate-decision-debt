@@ -187,22 +187,122 @@
 - 两条账号并存还有第二层风险：规则把 `Entrant` 绑定到个人/团队身份，同一人用两个账号提交同一作品，容易被读成"刷名额"。
 - 但注意：risk 的实际触发概率不高（12,180 名参赛者，评审按 gallery 抽），**成本却是零**——所以该摘就摘，别赌。
 
-**处置建议（按推荐顺序）**：
-
-| 选项 | 怎么做 | 评价 |
-| --- | --- | --- |
-| **A. 删除项目（推荐）** | 登录 `gu yuezheng`（`devpost.com/guyuezheng33`）→ `My projects` → `Mandate`（`eyszib`）→ `Delete project` | 最干净：页面 404，赛道里不再有第二份；旧数字一起消失 |
-| B. 撤回赛道提交、保留项目页 | 同一账号 → 该项目 → 提交编辑页 → `Withdraw`（Devpost 在截止前提供撤回；撤回后不进评审） | 次优：项目页仍公开，仍可被搜到 `369/47/6.28.0` |
-| C. 只移除赛道关联 | 提交编辑页里把 `Submitted to` 的目标改掉/取消勾选 | 不是 Devpost 的常规路径，实际等于 B |
-| D. 什么都不做 | — | 保留双重风险：重复提交 + 旧口径公开可见 |
-
 > **别白忙**：新页只能用 `CHAOZHENG HU` 账号编辑；旧页只能用 `gu yuezheng` 账号动。用错账号会看不到目标，白找。
+
+### 9.3 删除 / 撤回：官方帮助文档怎么说（2026-12-21 抓取，含纠错）
+
+**先纠错**：§9.2 上一版写的"`Delete project` 一步删掉"是**错的**。查了官方帮助中心，已提交的作品在 UI 里根本删不掉，也不存在 `Withdraw` 按钮。你登录后找不到删除按钮，不是你没找到，是它不存在。
+
+原文（`https://help.devpost.com/article/124-can-i-delete-my-project`，"Can I delete or hide my project?"，**Last updated on November 9, 2026**）：
+
+> If your project is still 'Untitled,' then it can be deleted by clicking on the **Delete** button on the **My projects** tab. However, if you have completed the **Project overview** step, and your project has a title, it cannot be deleted.
+> Additionally, it is **not** possible to delete a project that has been submitted to a hackathon. The reason for this is that hackathons have rules, and those rules include the sponsors having a right to display your submission.
+> However, you can also hide your project from your portfolio. Please note, that hiding your project from your portfolio will still allow your project to show in the Project Gallery of hackathons it has been submitted into.
+> **Note:** If you have begun a draft Submission, you will not be able to delete the draft regardless of its title.
+
+原文（`https://help.devpost.com/article/113-can-i-delete-my-submission`，"Can I delete my submission?"，**Last updated on May 27, 2026**）：
+
+> No, a submission can't be deleted, but you can ask the hackathon managers to disregard it by sending them a message.
+
+原文（`https://help.devpost.com/article/78-how-to-contact-the-hackathon-manager`，**Last updated on May 27, 2026**）：
+
+> If you have started a project for a hackathon, you can contact the hackathon managers by navigating to the **My projects** tab and clicking the **MESSAGE MANAGER** button on your project. Type your message and click **Add Message**. The hackathon manager will be notified of your message and will be able to respond directly to your inquiry.
+> Note: Messaging a manager through your submission means that the conversation is private and your email address will not be shared.
+
+原文（`https://info.devpost.com/faqs-participants`，"Who do I contact for support, and when?"）：
+
+> If you have a question about a specific hackathon, email **support@devpost.com**. **Try to avoid sending questions right before the submission deadline, since we can't guarantee a response before the deadline.**
+
+原文（`https://help.devpost.com/article/43-how-to-report-spam-on-devpost`）：
+
+> When you flag content on the site, the flag gets sent immediately to our Support Team, who can review and remove the content.
+
+三条硬事实：
+1. **只有未命名草稿能删**；有标题就不能删，**已提交到 hackathon 的绝对不能删**（理由：赞助方有展示权）。
+2. **提交不能删，Devpost 也没有 "Withdraw" 功能**——官方给的替代路径是"发消息请 hackathon manager 忽略它"。
+3. **`Hide project from my portfolio` 不解决问题**：官方明说隐藏后**仍会出现在它所提交的 hackathon 的 Project Gallery 里**。
+
+**当前账号状态实测**：`https://devpost.com/guyuezheng33` 匿名可读，仍显示 **1 Project = `Mandate`（`mandate-eyszib`）**、1 Hackathon —— 说明**尚未隐藏、也仍挂在赛道**。
+
+### 9.3.1 两种情形的可执行路径
+
+**先判账号（10 秒）**：打开
+`https://devpost.com/submit-to/31572-codegeist-2026-build-with-context-ship-with-confidence/manage/submissions`
+- 看到 **`My hackathon projects`** + 你的两张卡片（`Mandate` 有 `SUBMITTED` 徽标）→ 账号对，继续。
+- 看到 **`Register for this hackathon` / `Join hackathon`** 按钮 → **你不在这个账号上**（匿名访问就是这个样子，2026-12-21 实测）。这说明当前会话没登录，或登录的是另一个号。
+- 更直接的一眼判据：页面右上角头像旁的用户名，以及 `https://devpost.com/guyuezheng33` 顶部是否显示 **`Edit profile`**（只有本人登录才看得到）。
+
+**情形 a：已登录 `gu yuezheng`**
+1. `My projects` → `https://devpost.com/submit-to/31572-codegeist-2026-build-with-context-ship-with-confidence/manage/submissions`
+2. 找到 `Mandate`（旧页 `mandate-eyszib`，Dec 11 那一条）卡片，**卡片底部两个按钮**：`VIEW` / `MESSAGE MANAGER`（官方截图即此形态；没有 `Delete`）。
+3. 点 **`MESSAGE MANAGER`** → 输入框 → `Add Message`。
+4. 想顺手把公开数字改掉：打开 `https://devpost.com/software/mandate-eyszib` → 右上 **`Edit project`** → 改 `6.28.0→6.37.0`、`369→470`、`47 suites→62 suites`、删 "a pilot on 20 real projects" → `Save`。**注意**：编辑项目页不等于改提交内容；截止前改提交内容也允许，但改不了"它是第二份"这个事实。
+5. 若想让它从自己 portfolio 消失（**不影响 gallery、不影响评审**）：项目页右侧 `CREATED BY` 区底部 → **`Hide project from my portfolio`**。
+
+**情形 b：其实还登在 `CHAOZHENG HU`**
+- 判据：`https://devpost.com/chaozhen001` 顶部有 `Edit profile`，而 `https://devpost.com/guyuezheng33` 没有；或 `My projects` 里只有一张卡（新页）。
+- 切换：右上头像 → **`Log out`**（或直接 `https://devpost.com/users/logout`，会跳登录页）→ 登录页输入 **`gu yuezheng` 那个账号的邮箱**（用户名 `guyuezheng33`）。**别用 GitHub/Google 一键登录去猜**，两个账号可能绑的是不同的第三方身份，猜错就进错号。
+- 登进去再走情形 a。
+
+### 9.3.2 取舍：其实没有"删除 vs 撤回"可选，只有"发消息请忽略"
+
+| 你以为的选项 | 现实 |
+| --- | --- |
+| 删除项目 | **不可能**。已提交的作品无删除入口（帮助文档明文） |
+| 撤回提交 | **没有这个按钮**。官方替代＝给 manager 发消息请其 disregard |
+| 隐藏项目 | 可以点，但**仍留在 Codegeist 的 Project Gallery / 评审视图里**，等于没解决 |
+| 什么都不做 | 保留两个风险：重复提交判定 + 旧数字（`6.28.0 / 369 / 47 suites / pilot on 20 real projects`）公开可读 |
+
+所以结论是：**目标应该是"让 manager 在评审前把它标为 disregard"，而不是"删掉"**。理由——撤回/隐藏都留着公开页，评委和任何访客仍能通过 `https://devpost.com/software/mandate-eyszib` 搜到旧数字，与"同一款 app 两份提交"的形象；只有"manager 明确 disregard"才在评审侧真正切断。若 manager 真删了，更好；但不要把计划建立在"能删"上。
+
+**时间窗**（现在 2026-12-21 12:00 SGT）：截止 = Dec 22 12:00pm PST = **Dec 23 04:00 SGT**，还有约 40 小时。Devpost 团队是美东工作日 9–5（约等于 SGT 22:00–06:00），也就是**你能等到的有效工作时段只有 Dec 22 22:00–Dec 23 04:00 SGT 这一段**（对应美东 Dec 22 上午到中午）。官方又明说"截止前不保证回复"。所以：**消息今天发、邮件今天发，然后当它不会回来**——风险本身概率低，别为它熬夜。
+
+### 9.3.3 `MESSAGE MANAGER` 正文成品（照抄即可，英文）
+
+> Subject: Please disregard the earlier duplicate submission "Mandate" (mandate-eyszib)
+>
+> Hi Codegeist team,
+>
+> I submitted "Mandate — Handover Pack for Jira" twice from two Devpost accounts by mistake: `mandate-eyszib` (submitted Dec 11, 2026) and `mandate-76m40k` (submitted Dec 20, 2026). They are the same Forge app, not two different projects.
+>
+> Please treat **`https://devpost.com/software/mandate-76m40k`** as the only entry and **disregard `https://devpost.com/software/mandate-eyszib`** for judging. The older page is an early draft: its About text still cites unverified figures (build 6.28.0, 369 assertions, 47 suites, "a pilot on 20 real projects") that are wrong for the current submission and would mislead a reviewer who lands on it.
+>
+> If you can remove the older submission entirely, that would be ideal; if removal is not possible, marking it as disregarded is enough. I am happy to answer anything.
+>
+> Thanks,
+> gu yuezheng (Devpost: guyuezheng33)
+
+### 9.3.4 `support@devpost.com` 邮件成品（同一件事走平台侧，建议同时发）
+
+> To: support@devpost.com
+> Subject: Duplicate Codegeist 2026 submission — request to remove or disregard mandate-eyszib
+>
+> Hello Devpost Support,
+>
+> I accidentally submitted the same project twice to Codegeist 2026 (challenge 31572) from two accounts:
+>
+> - `https://devpost.com/software/mandate-eyszib` — account `gu yuezheng` (devpost.com/guyuezheng33), submitted Dec 11, 2026. **This is the one I want removed or disregarded.**
+> - `https://devpost.com/software/mandate-76m40k` — account `CHAOZHENG HU` (devpost.com/chaozhen001), submitted Dec 20, 2026. This is the entry I want judged.
+>
+> Both point to the same Atlassian Forge app (`af8ffd49-a3a0-4a5f-90ef-6b42f95038d0`) and the same demo video, so they are not two unique, substantially different submissions under the rules' "Multiple Submissions" clause. The older page also still shows a superseded build number and superseded test counts, which would mislead reviewers.
+>
+> Could you please delete `mandate-eyszib`, or if deletion is not possible for a submitted project, mark it as disregarded by the Codegeist judging team and hide it from the project gallery? I understand from your help center that submitted projects cannot be deleted by the entrant, which is why I am writing.
+>
+> Deadline is Dec 22, 12:00pm PST, so any action before judging starts would be much appreciated.
+>
+> Thank you,
+> gu yuezheng
+> Devpost: https://devpost.com/guyuezheng33
+
+补充两条低成本动作（都在 `gu yuezheng` 号上、各 1 分钟）：
+- 旧项目页正文顶部加一行 `**Superseded — the current submission is https://devpost.com/software/mandate-76m40k**`（`Edit project` 可改；portfolio 内容截止后仍可更新，规则 §5 允许）。
+- 旧项目页右下 `Report inappropriate content`（官方："flag gets sent immediately to our Support Team, who can review and remove the content"）——等于给支持团队一个可执行的删除请求，比邮件更快进入队列。
 
 ## 10. 机会成本清单（≤3 项，按影响获奖概率排序）
 
 | # | 动作 | 耗时 | 为什么值这个位次 |
 | --- | --- | --- | --- |
-| 1 | **登录 `gu yuezheng` 删掉旧项目 `mandate-eyszib`** | 2 分钟 | 唯一还剩的动作。清掉 `369/47/6.28.0` 与 "pilot on 20 real projects" 的公开冲突，同时消掉"同一作品两份提交"这条规则风险（§9.2） |
+| 1 | **登录 `gu yuezheng`，在旧项目卡片点 `MESSAGE MANAGER` 请 manager disregard（＋同时发 `support@devpost.com`）** | 5 分钟 | 唯一还剩的动作。**删除不存在、撤回也不存在**（§9.3），这是官方唯一给出的合法路径。清掉"同一作品两份提交"的判定风险 + 旧数字公开可见的问题 |
 | 2 | 肉眼确认视频：看项目页标题下方有无播放器（或表单第 6 格 = `https://youtu.be/l3EcAeDM6vk`） | 10 秒 | 官方硬要求；抽取器看不见 ≠ 没填（§7.1） |
 | 3 | Step 2 `Edit thumbnail` 若仍是蓝色占位，上传 `submission/gallery-new/00-list-thumbnail-3x2.png` | 2 分钟 | 项目卡第一眼；3:2 才不被裁 |
 
@@ -216,4 +316,4 @@
 
 ## 11. 一句话
 
-**内容与入口全部到位**：可达性、七字段结构、数字口径、安装链路、图库顺序、`Try it out` 顺序（12:00 已修）全部 PASS；视频字段与图注属"抽取器看不见"，需 10 秒肉眼确认；分类/Bonus 属表单私有。**唯一真待办是登录 `gu yuezheng` 删掉旧项目 `mandate-eyszib`**——它是规则层面唯一可能扣分的东西，也是唯一还能在截止前免费消掉的风险。
+**内容与入口全部到位**：可达性、七字段结构、数字口径、安装链路、图库顺序、`Try it out` 顺序（12:00 已修）、视频字段与卡片缩略图（用户肉眼已确认）全部 PASS；分类/Bonus 属表单私有。**唯一真待办是登录 `gu yuezheng`，在旧项目 `mandate-eyszib` 卡片上点 `MESSAGE MANAGER` 请 Codegeist manager disregard，并同时发一封 `support@devpost.com`**——因为已提交的作品**删不掉、也没有撤回按钮**（§9.3），这是规则层面唯一还可能扣分、且还能在截止前免费处理的东西。
