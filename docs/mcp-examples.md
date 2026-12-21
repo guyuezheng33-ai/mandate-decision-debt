@@ -8,6 +8,13 @@ App: **Mandate** · MCP server key `mandate-mcp` · tools: `get-issue-provenance
 `list-context-debt`, `trace-drift`. Read-only. No OAuth of our own — access is the
 Atlassian Remote MCP Server plus the scopes the installing site already granted.
 
+**See it happen, don't take our word for it.** The demo video's shot at **0:40** is that client,
+on screen: connect in 4,680 ms, three read-only tools listed, then `get-issue-provenance` on
+`MOBL-57` returning in 4,668 ms with `"ownerName": "Alana Grant"`, `"daysSinceUpdate": 1703` and
+`"source": "rest"` — the same numbers the issue panel shows two shots earlier
+([youtu.be/QNTwayknMes?t=40](https://youtu.be/QNTwayknMes?t=40)). The verbatim request/response
+pairs are in `runs/mcp-live-2026-12-19.json`, and the sweep below is that capture, unedited.
+
 ## How a client sees it
 
 A user adds the app's MCP endpoint to their client. The endpoint is built from the app id:
