@@ -74,7 +74,7 @@ ffmpeg -i coldopen.mov -vf "scale=1600:900:force_original_aspect_ratio=decrease,
 | `docs/VIDEO-CUT.md` | `67.00 秒`、`2,953,058 字节`、八镜表 | 改为新时长/字节数 + 七镜表 |
 | `docs/JUDGE-PACKET.md` | `1:07`、`2.8 MB`（多处） | 改 `2:30`、新 MB |
 | `docs/STATUS.md` | `1:07`（4 处） | 同批改 |
-| Devpost 视频字段 | YouTube `12XCL4taGro`（1:07） | 上传新片 → 换链接；标题里别写秒数 |
+| Devpost 视频字段 | YouTube `https://youtu.be/l3EcAeDM6vk`（1:07 / 67.02s，Public，可选 1080p） | 已完成：2026-12-21 上传并回填，`videoHost` PASS；标题里别写秒数 |
 
 跑一遍：`node verify.js`（现在 470 条）→ 必须仍然全绿。
 
