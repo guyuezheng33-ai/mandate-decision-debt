@@ -1,6 +1,6 @@
 # Mandate · Handover Pack
 
-**Site** [guyuezheng33-ai.github.io/mandate-decision-debt](https://guyuezheng33-ai.github.io/mandate-decision-debt/) · **Demo** [67 s, synthetic narration, captions burned in](preview/video/handover-pack-80s.mp4) — 0:00 the project page inside Jira · 0:10 the eight rows · 0:20 the page footer · 0:30 the sentence you can send · 0:44 the file that came back · 0:50 the refusal · **Install** [one click, no login](#install-on-your-jira) · **CI** [green](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Source** this repository (proprietary, all rights reserved)
+**Site** [guyuezheng33-ai.github.io/mandate-decision-debt](https://guyuezheng33-ai.github.io/mandate-decision-debt/) · **Demo** [50.7 s, synthetic narration, captions burned in, live Jira REST](https://youtu.be/QNTwayknMes) — 0:06 the project page inside Jira · 0:13 the release sheet · 0:24 the MOBL-57 receipt · 0:37 the MOBL-53 panel · 0:47 the site ranking · **Install** [one click, no login](#install-on-your-jira) · **CI** [green](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Source** this repository (proprietary, all rights reserved)
 
 > You take over a running project on Monday. Thirty items are moving. **Which can you pick up tomorrow, which need a record before anyone can ship them, and who do you ask before you touch the rest?**
 > Mandate answers that with one pack — not a score.

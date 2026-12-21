@@ -43,7 +43,7 @@
 |---|---|---|
 | 结构改动（12-05 18:xx） | ① 项目页不再因"每条都不可知"变成 E_PARTIAL：`src/ports/chain.js` 的 `listBundles` 在降级端口拿回条目但一条边都证不了时，仍把条目交给上层（此前丢弃后返回空数组，上层判成"没有条目"），`test/chain.test.js` 新增两条断言（有条目必须留、无条目不许造）。② 新增差量：`src/engine/handover-history.js` + `tools/pack.js --history`，第二份包首屏出 `Since the last handover`（换栏逐条列、新增列 key、消失写明"不等于修好了"），`test/handover-history.test.js` 5 条。③ 试点门槛变成命令：`npm run pilot:stats` 不足 3 人×每条件 3 条就只打 INCOMPLETE，`test/pilot-stats.test.js` 5 条。断言 292→309 | 299/299 单测 + verify 全过 |
 | 断言与闸门 | 470 条断言全过（verify ×2 一致）；`npm run ci` exit 0；full-check **CLEAN 12/12**（12-12 起；此前 11/12 的唯一 FAIL 是 submission 的 videoHost，YouTube 公开后转绿，见文末复核段）。2026-12-05 审计时 submission 实为 **2 FAIL**（videoHost + gallery：07 的 v2 重写在 §7 与 §11.6 写入了 `Sample data` 字样，gallery 规则对全文匹配）；已改文案修复，闸门未改，复跑见 `AUDIT.md`；校准文档与工具已裁撤，docs 闸门不再有 DRIFT；marketplace 9/9、matrix:live MOBL-57 四端全等 PASS | 纯工程线已绿；FAIL 均为 owner 项，见下 |
-| 演示片（12-09） | **已录成 67 秒可播版**：`preview/video/handover-pack-80s.mp4`（1920×1080 · 24fps · H.264 · 英文合成旁白 · 字幕烧录 · 3.0 MB / 67.00s / 2,953,058 字节（2026-12-14 重剪：画面换成带判决带的 6.35 构建裁切）），前三镜是租户 Jira 内整幅实拍 `site/assets/jira-page.png`（12-13 真机整屏）的裁切（带 Jira 外壳、页脚 `8 of 25 requested scanned`），导出镜是 2026-12-09 真站点下载的 `handover-mobl.md`（逐字节等于 `preview/pack-en.md`，`8 of 8 items` / 放行单 `(7)(1)(4)`），面板镜为已上线界面渲染（自带 `Sample data`）；README 首行与 `docs/VIDEO-CUT.md` §0 已对应。Devpost 的 Video 字段已于 2026-12-21 上传并回填 YouTube 公开链接（`https://youtu.be/l3EcAeDM6vk`，1:07 / 67.02s / 可选 1080p / 有音轨），`videoHost` 闸门 PASS；旧 12-09 剪不再引用 | 已完成 |
+| 演示片（2026-12-21 替换） | **当前成片**：`preview/video/handover-pack-live-final.mp4`（50.70s · 1920×1080 · 30fps · H.264 CRF19 · AAC 160k · −16.0 LUFS / TP −1.5 dBFS · 13 条英文字幕烧录 · 3,002,827 B），六镜全为 Jira 内真实屏幕录屏（150% 缩放重录，正文约 26px，无卡片 / 无静帧 / 无 fixture）；YouTube `https://youtu.be/QNTwayknMes`（0:51，Unlisted）已于 2026-12-21 上传并回填 Devpost。旧 67s 片（`handover-pack-80s.mp4` / `l3EcAeDM6vk`）已被取代 | 已完成 |
 | 减面（12-05） | docs 44→22 个文件、tools 23→21（删标注台 / 试用包 / 三份内部笔记，19 份 ADR 合成 1 份）；`docs/` 只剩评委真会打开的东西；新增两道闸门（`test/doc-links.test.js` 文档路径必须存在；`test/theme-card.test.js` 主题卡八条 + 分母与 live 跑批一致），一次抓出 3 条真死链（STATUS / IMPACT / VIDEO-CUT） | 已完成 |
 | 减面后面板复测（12-05 13:00） | cross 两轮各 12 评委：**4.7 / 4.7 / 4.7（devpost / equal / conservative），最低维 4.5**；Impact 中位 4.5（一票 3.5，理由为缺真实受益方观测数据），Presentation 中位 4.75（一票 3.5，仍无旁白）。判定仍 `INELIGIBLE`，只差 `cohort` 与 `calibration`，开评前不可满足 | 记录 |
 | 视频 | 旧 90 秒片（82.6s · 英文旁白）已于 2026-12-05 删除并归档到仓库外；当前唯一成片是 `preview/video/handover-pack-80s.mp4`（67.00s · 1920×1080 · 英文合成旁白 · 字幕烧录 · 2,953,058 字节；2026-12-14 只换画面（换成带 `NO CALL 4/8 scored` 判决带的 6.35 构建裁切），2026-12-09 曾重剪为 Jira 内实拍 + 复制/签字两镜，导出件换成真下载的那份），见第 12 行 | owner（YouTube 上传） |
@@ -105,7 +105,7 @@
 | MCP 真机 | 第三方 MCP 客户端连 `https://mcp.atlassian.com/forge/c3df8fe6-…`：initialize 200 · tools/list 恰好 3 个只读工具 · tools/call 三个全部 200 且取回租户真实数据。**12-19 复抓（官方 `@modelcontextprotocol/inspector`，无 Forge 上下文、无本地 fixture）：三条工具全 200，`source:"rest"`，原文含 `at`/`client` 存于 `runs/mcp-live-2026-12-19.json`**；实跑 payload 见 `docs/mcp-examples.md` §"Client check (2026-12-19)"。站点侧开关 `Expose tools to MCP-compatible apps` 在**两个站点均已 Enabled**（主站 one-atlas-ngpq 2026-11-24 起、评委副本站 guyuezheng33 2026-12-19 打开；Atlassian 默认关闭，评委要连就必须开） |
 | 项目页页脚 | `0 confirmed Decision debt · 4 scored · 4 unread · 4/8 countable · 4 unknown · 4 with a gap, certainty 32%` —— 与 Devpost 正文逐字一致；`healthy` 已从该位置消失（`grade: partial`） |
 | 漂移实跑 | MOBL-57：`decidedAt 2026-11-23`、`inProgressSince 2026-10-01`、`observedAt 2026-12-12` → `daysSinceChange 19 ≥ 14`、`drifting: true`。这是第一份"日期门现算"之外的 live 结果 |
-| 演示片 | YouTube public `https://youtu.be/l3EcAeDM6vk`（1:07 / 67.02s，可选 1080p，有音轨）；上传的就是 12-14 重剪后的 v7 成片（2,953,058 B，前三镜为带判决带的 6.35 构建裁切），字节未改，已于 2026-12-21 上传并回填 |
+| 演示片 | YouTube Unlisted `https://youtu.be/QNTwayknMes`（0:51 / 50.70s，1080p，有音轨）；上传的是 2026-12-21 重录的 `handover-pack-live-final.mp4`（3,002,827 B），当天回填 Devpost |
 | Devpost | 已提交（项目页 https://devpost.com/software/mandate-eyszib）。**已知偏差**：正文写 "A Forge app in production (6.28.0)"，线上已 6.37.0（断言 437 · 57 套），待 owner 在编辑页改这两处数字并粘贴 `08` 的一段 |
 | Marketplace | 仍在审（listing 1796581168 / ECOHELP-192128）；送审版本 6.14.0，若获批上架的是旧构建，需立刻切 6.37.0 |
 | 仍缺 | 真人 pilot 0 次（Impact 唯一硬缺口）；gallery 01–04 为 v2 之前布局（重拍受站点会话隔离限制，需 owner 登录后截） |
@@ -218,7 +218,7 @@
 | 重剪施工图 | 新增 `docs/VIDEO-230.md`：2:30 七段分镜、逐字旁白、6 段录屏清单、真人素材归一化 ffmpeg 命令、换片要同批改的四处（`VIDEO-CUT` / `JUDGE-PACKET` / `STATUS` / `test/video-size-consistency`） |
 | owner 粘贴稿 | `08_线上追加段_粘贴用.md` 增第 5 步：三行强度条、四条 bonus 段、安装路径一句话、跑测段（含"没数据只写诚实版"）、以及"换片后 Video 字段怎么改" |
 | 复跑 | `verify 437/437`、`npm run check` CLEAN 12/12、`npm run submission` READY 15/15、`docs:check` 一致、`receipt-page --check` 两页一致、`devpost:claims` → production 6.37.0 · 470 assertions · all numbers agree |
-| 成片与已装构建同屏（本轮最后一处不一致） | 旧 67s 片的前三镜是 6.25 构建的截图，没有判决带；评委装上的是 6.35，首屏就写着 `CAN WE SHIP? NO CALL 4/8 scored`——片子与产品对不上。处理：`preview/video/crop-1214.py` 从 12-13 真机整屏 `site/assets/jira-page.png`（980×785，含判决带、四栏计数、`Release sheet 3 of 9 checked`、页脚 `8 of 25 requested scanned`）切出四块，`build-v3.py`（v2 的同一时间轴；版本号记作 v7，避开 §1 里旧的 v3）只换画面、不动九段旁白与字幕，首镜角标改为 `NO CALL · 4 of 8 scored`。重出：`handover-pack-80s.mp4` 67.00s / 1920×1080 / 24fps / AAC 48k mono / 2,953,058 字节。`test/video-size-consistency` 1/1，随后 `verify 426/426`。**YouTube 上仍是 12-09 旧剪，重传由 owner 执行**（`docs/VIDEO-CUT.md` §1 与 `docs/JUDGE-PACKET.md` 已同步写清） |
+| 成片与已装构建同屏 | 旧 67s 片前三镜是 6.25 构建截图、无判决带，与评委装的 6.35 不一致。**2026-12-21 已解决**：改为 150% 缩放的真实录屏 `handover-pack-live-final.mp4`（50.70s），画面就是评委装上后看到的同一个 live 页面，判决带 `CAN WE SHIP? NO CALL 4/8 scored` 首屏可见 |
 
 ## 12-13 晚补（第七轮）— Design / Impact 的可感知化
 
@@ -284,7 +284,7 @@
 |---|---|---|
 | 试点出数 | `npm run pilot:report` 把 `pilot/scorecard.csv` 变成 `docs/PILOT-REPORT.md` + `pilot/pilot-delta.svg`：两个条件 × 六个指标的中位数与差值（差值方向固定 `mandate − baseline`，负数 = 更快）。样本不足时**照样生成**，但每处写 `INCOMPLETE` 并列出"还缺几次测时/几个人"，可以当进度清单用 | `npm run pilot:report` 现在打印 `INCOMPLETE · 5 participants · 0 baseline / 0 mandate` |
 | 三个不变量写进代码 | ① 不足 3 人 / 每条件 3 次 → 不给任何中位数（`null`，不是 0）；② 空格子不计入、不当 0 秒（否则"没人做"= "一秒做完"）；③ 偶数样本取中位两数的平均 | `test/pilot.test.js` 4/4 |
-| 成片终检 | `npm run video:check` 读容器真实参数，四项硬判：有流 / ≤300s / ≥1280px / **必须有音轨**（没声音直接 FAIL，不当警告）。找不到 ffmpeg 时退出码 2 并明说"什么都没验证" | 现行 67s 片：`1920×1080 · 67.0s · audio present · READY` |
+| 成片终检 | `npm run video:check` 读容器真实参数，四项硬判：有流 / ≤300s / ≥1280px / **必须有音轨**（没声音直接 FAIL，不当警告）。找不到 ffmpeg 时退出码 2 并明说"什么都没验证" | 当前 50.7s 片：`1920×1080 · 50.7s · audio present · READY` |
 | 为什么这两件是上限 | Impact 的 20 分卡在"有没有真实的人用过、用了以后快了多少"；Presentation 卡在"前 30 秒有没有人、有没有声音"。这两段做不出来，Tech Impl 再满也只是"一个做得很好的 demo" | 见 `docs/JUDGE-PACKET.md` 五维逐维对照 |
 | 断言 | 445 → **454**（`pilot` 4 条 + `video-check` 5 条，58 套） | `node verify.js` |
 

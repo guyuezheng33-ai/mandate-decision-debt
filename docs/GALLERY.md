@@ -38,18 +38,13 @@ page now renders its rows. The five captures here simply predate the fix. Until 
 reshot, the project page is presented in the demo video instead: 0:00 shows MOBL on the
 live tenant, 0:50 shows a real anonymous run against `issues.apache.org/jira`.
 
-## Fixture frames in the demo video (not in the gallery)
+## The demo video has no fixture frame
 
-The gallery above has no fixture image. The current 67-second demo (`preview/video/handover-pack-80s.mp4`)
-contains exactly one offline fixture panel, and the product itself carries the `Sample data` marker in
-the panel footer (string `demo` in `src/ui/src/copy.json`):
+The gallery above has no fixture image, and neither does the demo video. The current 50.7-second recording (`https://youtu.be/QNTwayknMes`, 2026-12-21) contains no fixture panel and no still image: every frame is the shipped app reading the live Jira REST API on `one-atlas-ngpq.atlassian.net`, and the panel footer says `coverage 1/3 · source REST`.
 
-- 0:30 — `KAN-3`, frame source `preview/shot-kan3.png`; footer `coverage 3/3 · source fixture · Sample data`.
+A fixture run prints `source fixture · Sample data` (string `demo` in `src/ui/src/copy.json`). Those two markers are the test: `source REST` is a live read, `source fixture · Sample data` is not. The current cut shows the first on every panel.
 
-There is no KAN-11 shot in the current cut. Older 74/80-second edits contained other fixture frames;
-those descriptions are historical and do not describe the v7 submission video. Timestamps and the rest
-of the current cut: `docs/VIDEO-CUT.md` §0.
-
+Older 67/74/80-second edits contained a fixture frame at 0:30 (`KAN-3`, source `preview/shot-kan3.png`) and an anonymous `issues.apache.org` run at 0:50. Neither is in the current cut; they survive only in `docs/VIDEO-CUT.md` as history.
 ## Capture dates versus the shipped UI
 
 Rows 01–04 were captured on 2026-11-24 / 2026-11-28, before the 2026-12-05 panel change that put

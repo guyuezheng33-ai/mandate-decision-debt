@@ -1,3 +1,9 @@
+SUPERSEDED 2026-12-21 - this file is the script of the retired 67-second cut.
+Current cut: preview/video/handover-pack-live-final.mp4 (50.70 s).
+Current spoken script: preview/video/captions-narrated.srt (13 cues, six narration takes in vo-live/).
+Everything below is kept unchanged for the record.
+--------------------------------------------------------------------
+
 Narration and burned-caption script for preview/video/handover-pack-80s.mp4.
 Final v7 runtime: 66.988 s (presented as 67.0 s), eight scenes / eight narration takes.
 Synthesised with Doubao text-to-audio: one male English voice, documentary read,

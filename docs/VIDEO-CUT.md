@@ -1,10 +1,26 @@
 # VIDEO-CUT · 评审视频剪辑点（脚本与分镜）
 
-> **已录成 67 秒字幕版**：见 §0（2026-12-14 · v7，八镜、九条旁白，画面换成 6.35 构建的实拍裁切，导出件仍是真实下载的那一份）。§2 是早期 90s 计划稿，未录。
+> **CURRENT 成片（2026-12-21）**：`preview/video/handover-pack-live-final.mp4` · 50.70 s · 1920×1080 · 30fps · H.264 CRF19 · −16.0 LUFS / TP −1.5 dBFS · 13 条英文字幕烧录 · 六镜全为**真实屏幕录屏**（无卡片、无静帧、无 fixture）。YouTube `https://youtu.be/QNTwayknMes`（0:51，Unlisted）。分镜见 §0b。
 
 > 基线 2026-11-28。本文件只给时间轴、旁白要点、字幕要点、素材来源与重做标记；**不在此导出 MP4**。
 > 每个画面数字都能回查到 `preview/pack-en.md`（真实导出件）、`runs/real-audit-mobl-30.json` 或 `docs/GALLERY.md`；回查不到的结论标「未验证」。
 > 旧 90 秒片（88.08s · 9 场景）已于 2026-12-05 删除——它讲的是"审计可不可信"，与本作冻结后的接手主题不符。§3 的镜头对照只作素材沿用记录。
+
+
+## 0b. 当前成片分镜（CURRENT · 2026-12-21 · 50.70 s）
+
+`preview/video/handover-pack-live-final.mp4`：50.70 秒 · 1920×1080 · 30fps · 英文合成旁白（同一音色，六段）+ 英文字幕烧录。**六镜全部是 Jira 里真实运行的屏幕录屏**（浏览器 150% 缩放录制，正文约 26px），不含排版卡片、不含静帧、不含 fixture 帧；每屏页脚为 `coverage 1/3 · source REST`。
+
+| 时间 | 时长 | 画面 | 旁白要点 |
+|---|---|---|---|
+| 0:00.3 | 8.0s | `one-atlas-ngpq` 上的 MOBL 项目页，判决带 `CAN WE SHIP? NO CALL 4/8 scored`，地址栏为项目 URL | This is Mandate, a Forge app running inside Jira / It reads project MOBL over Jira REST, and asks one question: can we ship? |
+| 0:08.2 | 7.6s | 同一页，发布清单 9 条判据全展开，`certainty 32%`，页脚 `8 of 25 requested scanned · REST caps at 8 per load` | The release sheet shows what is still unchecked / Zero confirmed, four with a gap, certainty 32% |
+| 0:15.75 | 5.9s | 点开 MOBL-57 的 AUTHORITY RECEIPT，滚到 `AUTHORISED BY Alana Grant` / `APPROVED ON 26 Mar 2022` | Open the work item and the panel follows / authorised by Alana Grant, in March 2022 |
+| 0:21.5 | 8.6s | 收据全文：`1703`、`NOT CURRENT`、`This approval is out of date`、`STILL VALID No — stale`、`6 checks` | 1,703 days, never re-confirmed / Still valid: no. It names exactly who to ask |
+| 0:30.15 | 9.9s | MOBL-53 面板：六项检查全列，四条 `not judged` + 两条 `clear 0`，`coverage 1/3 · source REST` | The next item has no record at all / Four of its six checks come back not judged |
+| 0:40.0 | 9.7s | 回到项目页，`8 of 25 requested scanned`、`THIS SITE, RANKED`（7 projects scanned）、四条 `NO CALL` | Every number carries its source / Real Jira, real clicks, no mock-ups / Mandate: a handover pack for Jira |
+
+重编入口：`preview/video/filter-v2.txt`；字幕：`preview/video/captions-narrated.srt`（13 条）；母素材：`raw3-s1..s6.mp4`；旁白：`vo-live/n1,n3,n4,n5,n6b,n7.wav`。
 
 ## 0. 已录成的版本（2026-12-14 · v7 · 同 67 秒时间轴）
 
@@ -89,7 +105,7 @@
 
 | 项 | 状态 | 阻塞点 |
 |---|---|---|
-| YouTube public 上传 | 已完成：`https://youtu.be/l3EcAeDM6vk`（1:07 / 67.02s，可选 1080p，有音轨，Public；2026-12-21 上传并回填），`videoHost` 闸门 PASS；**上传的就是 12-14 重剪后的成片 2,953,058 B，字节未改**。旧 catbox 直链已清除；`preview/video/hosted-url.txt` 在 12-13 清理中删除，URL 只留在 07 Video 槽与 `docs/STATUS.md` | — |
+| YouTube 上传 | **已完成，当前片**：`https://youtu.be/QNTwayknMes`（0:51 / 50.70s，Unlisted，2026-12-21 上传）——评委持链接可看。旧的 `https://youtu.be/l3EcAeDM6vk`（1:07）已被取代，不再由 Devpost 引用 | — |
 | Rovo agent / MCP 实时对话录屏 | Rovo 已真机跑通并截图（`Context Auditor`，production 6.34.0，`docs/gallery-1212/g5-rovo-agent.png`）；MCP 三工具在真站用 token 跑过（`docs/mcp-examples.md` §Live transport）；**录屏未录**，片子里仍是示意图 | owner 录制（B4） |
 | 第二站点安装实测 | 已完成：`guyuezheng33.atlassian.net` 已安装并出 KAN-1 收据；签名安装链接提交前需按 Console 最新版本刷新 | owner 提交前重生成签名链接并核对探针 |
 | 全新机器端到端跑通耗时 | 未验证；20 分钟是目标上限，不是实测承诺 | 自测记录随试用包 2026-12-05 裁撤，不再单列文件 |
