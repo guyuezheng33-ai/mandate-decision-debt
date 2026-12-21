@@ -215,9 +215,11 @@ const { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck
   record('bonusEvidence', r.status, r.detail);
 }
 
-// 12) 安装链接：排除已知死链，Try it out 指向公开说明页（A4）
+// 12) 安装链接：排除已知死链；Try it out 走签名链接或自家短链 install.html（A4 · 2026-12-21）
 {
-  const r = installLinkCheck(devpost);
+  let shortlinkHtml = '';
+  try { shortlinkHtml = read('site/install.html'); } catch { /* 缺文件时由规则判 FAIL */ }
+  const r = installLinkCheck(devpost, shortlinkHtml);
   record('installLink', r.status, r.detail);
 }
 

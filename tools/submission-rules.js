@@ -154,26 +154,75 @@ function bonusEvidenceCheck(devpostText) {
 
 /**
  * A4 · 安装链接死链检查（离线，针对 07）。
- * 旧死链 http://6.12.0.0（证书页）必须不存在；Try it out 必须指向公开说明页。
- * 第二站点真实安装实测是 owner 动作，本检查只排除已知死链形态。
+ * 旧死链 http://6.12.0.0（证书页）必须不存在；Try it out 必须真的能到安装页。
+ * 第二站点真实安装实测是 owner 动作，本检查只排除已知死链形态 + 校验短链落点。
+ *
+ * 2026-12-21 变更（Devpost 的 Try it out 字段上限 255 字符，签名串本身 1442 字符）：
+ * 允许两条通路，任一条成立即 PASS：
+ *   A) Try it out 直接给签名链接，且该 URL ≤ 255 字符（长签名串塞不进去，靠这条兜住"塞得进"的事实）
+ *   B) Try it out 给自家 Pages 的跳转页 <SHORT_INSTALL>，并且
+ *        - 同一份 07 里出现完整签名链接（放 Additional info，长字段不限 255）
+ *        - 仓库里的 site/install.html 逐字节指向**同一个**签名 URL（meta refresh + JS + 兜底 <a> 三处）
+ * 短链是本项目自己的 GitHub Pages 文件，不是第三方短链服务，也不是跳转中转站。
  */
-function installLinkCheck(devpostText) {
+const SHORT_INSTALL = 'https://guyuezheng33-ai.github.io/mandate-decision-debt/install.html';
+const DEVPOST_URL_LIMIT = 255;
+const SIGNED_RE = /https:\/\/developer\.atlassian\.com\/console\/install\/[0-9a-f-]{36}\?[^\s|)`"']*signature=[^\s|)`"']+/;
+
+function installLinkCheck(devpostText, shortlinkHtmlText) {
   const dev = String(devpostText || '');
+  const html = String(shortlinkHtmlText || '');
   const problems = [];
   if (/http:\/\/6\.12\.0\.0/.test(dev)) problems.push('07 含已知死链 http://6.12.0.0');
   if (/http:\/\/\d+\.\d+\.\d+\.\d+/.test(dev)) problems.push('07 含 IP 形态安装死链');
-  const tryLine = dev.split(/\r?\n/).find((l) => /\|\s*Try it out\s*\|/.test(l));
-  // 2026-12-09 变更：主 app 已送审 Marketplace，按 Atlassian 规则不能再走安装链接，
-  // 对外分发的是同代码未授权副本，链接形如
-  //   https://developer.atlassian.com/console/install/<appId>?signature=...&product=jira
-  // 旧的 telegra.ph 说明页里那颗按钮已失效，不再作为通过条件。
-  const signed = /developer\.atlassian\.com\/console\/install\/[0-9a-f-]{36}\?[^\s|)]*signature=[^\s|)]+/.test(tryLine || '')
-    && /product=jira/.test(tryLine || '');
-  if (!tryLine) problems.push('07 缺 Try it out 行');
-  else if (!signed) problems.push('Try it out 未直接给签名安装链接（console/install + signature + product=jira）');
-  if (/telegra\.ph\/Install-Mandate/.test(tryLine || '')) problems.push('Try it out 仍指向已失效的 telegra.ph 安装页');
+
+  const tryLine = dev.split(/\r?\n/).find((l) => /\|\s*Try it out\s*\|/.test(l)) || '';
+  const tryUrls = [...tryLine.matchAll(/https?:\/\/[^\s)\]|`"']+/g)].map((m) => m[0]);
+  const firstUrl = tryUrls[0] || '';
+
+  // 通路 A：Try it out 直接是签名链接，但要塞得进 255
+  const directSigned = SIGNED_RE.test(tryLine) && /product=jira/.test(tryLine);
+  // 通路 B：Try it out 是自家短链
+  const usesShort = tryUrls.some((u) => u === SHORT_INSTALL || u === `${SHORT_INSTALL}/`);
+
+  if (!tryLine) {
+    problems.push('07 缺 Try it out 行');
+  } else if (usesShort) {
+    const signedInDoc = (dev.match(new RegExp(SIGNED_RE.source, 'g')) || []).find((u) => u.length > DEVPOST_URL_LIMIT);
+    if (!signedInDoc) {
+      problems.push('Try it out 用了短链，但 07 里找不到完整签名链接（应贴在 Additional info）');
+    }
+    if (!/product=jira/.test(signedInDoc || '')) problems.push('07 里的完整签名链接缺 product=jira');
+    if (!html) {
+      problems.push('取不到 site/install.html，无法校验短链落点');
+    } else {
+      const decoded = html.replace(/&amp;/g, '&');
+      if (!decoded.includes(String(signedInDoc || '\u0000'))) {
+        problems.push('site/install.html 的落点与 07 里的签名链接不一致（换了票没同步）');
+      }
+      const hasMeta = /http-equiv="refresh"[^>]*url=https:\/\/developer\.atlassian\.com\/console\/install\//i.test(decoded)
+        || /http-equiv="refresh"[^>]*content="0;\s*url=/i.test(decoded);
+      const hasJs = /location\.replace\(["']https:\/\/developer\.atlassian\.com\/console\/install\//.test(decoded);
+      const hasFallback = /<a [^>]*href="https:\/\/developer\.atlassian\.com\/console\/install\//.test(decoded);
+      if (!(hasMeta && hasJs && hasFallback)) {
+        problems.push(`site/install.html 必须三保险齐全（meta refresh=${hasMeta} · JS=${hasJs} · 兜底链接=${hasFallback}）`);
+      }
+    }
+    if (firstUrl.length > DEVPOST_URL_LIMIT) problems.push(`Try it out 首条 URL ${firstUrl.length} 字符，超过 Devpost ${DEVPOST_URL_LIMIT} 上限`);
+  } else if (!directSigned) {
+    problems.push('Try it out 既不是签名安装链接，也不是自家短链 install.html');
+  } else if (firstUrl.length > DEVPOST_URL_LIMIT) {
+    problems.push(`Try it out 首条签名链接 ${firstUrl.length} 字符，塞不进 Devpost ${DEVPOST_URL_LIMIT} 上限——改用 ${SHORT_INSTALL}`);
+  }
+
+  if (/telegra\.ph\/Install-Mandate/.test(tryLine)) problems.push('Try it out 仍指向已失效的 telegra.ph 安装页');
   if (problems.length) return { status: 'FAIL', detail: problems.join(' · ') };
-  return { status: 'PASS', detail: 'Try it out 指向公开说明页，无已知死链（第二站点实测=owner）' };
+  return {
+    status: 'PASS',
+    detail: usesShort
+      ? `Try it out 走自家短链（${SHORT_INSTALL.length} 字符）· site/install.html 三保险且落点=07 里的签名串`
+      : 'Try it out 直接给签名安装链接（≤255 字符）· 无已知死链',
+  };
 }
 
 /**
@@ -258,4 +307,4 @@ function fiveCriteriaCheck(devpostText) {
   return { status: 'PASS', detail: '五维逐维对照齐全 + 证据数字在位（F8）' };
 }
 
-module.exports = { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, galleryCheck, a7FieldsCheck, fiveCriteriaCheck, ALLOWED_VIDEO_HOSTS };
+module.exports = { videoHostCheck, sourceHonestyCheck, competitorsCheck, bonusEvidenceCheck, installLinkCheck, galleryCheck, a7FieldsCheck, fiveCriteriaCheck, ALLOWED_VIDEO_HOSTS, SHORT_INSTALL, DEVPOST_URL_LIMIT };

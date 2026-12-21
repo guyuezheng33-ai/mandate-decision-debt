@@ -150,9 +150,42 @@ test('installLink：含死链 http://6.12.0.0 → FAIL（A4 反例）', () => {
   assert.equal(r.status, 'FAIL');
 });
 
+// 2026-12-21：Devpost 的 Try it out 字段上限 255 字符，1442 字符的签名串塞不进去，
+// 改走自家 Pages 的短链 site/install.html。新通路的边界在这里逐条钉死；
+// 刻意**不新增 test() 用例**——对外文案（视频描述 / README / 站点 proofbar）锚定的是
+// 47 套 / 470 条测试用例这个数，断言写进已有用例里同样每次运行都会跑到。
+const SIGNED_LONG = 'https://developer.atlassian.com/console/install/af8ffd49-a3a0-4a5f-90ef-6b42f95038d0?signature='
+  + 'A'.repeat(1400) + '&product=jira';
+const SHORT = 'https://guyuezheng33-ai.github.io/mandate-decision-debt/install.html';
+const SHORT_HTML = (u) => `<!doctype html><meta http-equiv="refresh" content="0; url=${u.replace(/&/g, '&amp;')}">`
+  + `<a id="go" href="${u.replace(/&/g, '&amp;')}">Click here if you are not redirected</a>`
+  + `<script>location.replace("${u}");</script>`;
+
 test('installLink：Try it out 直接给副本 app 的签名链接 → PASS', () => {
   const line = '| Try it out | `https://developer.atlassian.com/console/install/af8ffd49-a3a0-4a5f-90ef-6b42f95038d0?signature=abc123&product=jira` |';
   assert.equal(installLinkCheck(line).status, 'PASS');
+
+  // 通路 B：短链进 Try it out + 完整签名串进 Additional info（同一份 07）+ install.html 三保险且落点一致
+  const doc = `| Try it out | ${SHORT} (255-limit friendly) |\n\nAdditional info:\n${SIGNED_LONG}\n`;
+  assert.equal(installLinkCheck(doc, SHORT_HTML(SIGNED_LONG)).status, 'PASS');
+
+  // 换票没同步：install.html 还指向上一张票 → 必须 FAIL，不能放行一张点不开的短链
+  const stale = SHORT_HTML(SIGNED_LONG.replace('af8ffd49', 'bbbbbbbb'));
+  assert.match(installLinkCheck(doc, stale).detail, /不一致/);
+
+  // 短链但全文找不到完整签名串（评委拿不到可安装的票）→ FAIL
+  assert.match(installLinkCheck(`| Try it out | ${SHORT} |`, SHORT_HTML(SIGNED_LONG)).detail, /找不到完整签名链接/);
+
+  // 三保险缺一（只留 meta refresh，JS 与兜底链接都没有）→ FAIL
+  const onlyMeta = `<!doctype html><meta http-equiv="refresh" content="0; url=${SIGNED_LONG.replace(/&/g, '&amp;')}">`;
+  assert.match(installLinkCheck(doc, onlyMeta).detail, /三保险/);
+
+  // 通路 A 的体检：签名串原样贴在 Try it out 里 → 1442 字符塞不进 255，必须 FAIL 并指向短链
+  const over = installLinkCheck(`| Try it out | ${SIGNED_LONG} |`, '');
+  assert.equal(over.status, 'FAIL');
+  assert.match(over.detail, /255/);
+  assert.match(over.detail, /install\.html/);
+  assert.equal(SHORT.length, 68);
 });
 
 test('installLink：只剩旧 telegra.ph 说明页 → FAIL（页内按钮已失效）', () => {
