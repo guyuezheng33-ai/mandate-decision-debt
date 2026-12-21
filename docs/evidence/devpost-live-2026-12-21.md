@@ -3,7 +3,15 @@
 对象：`https://devpost.com/software/mandate-76m40k`（Mobile：对外唯一入口）
 对照：`https://devpost.com/software/mandate-eyszib`（12-11 的旧项目页，**也已提交同一赛道**）
 
-采集时间：2026-12-21 约 11:30–11:50（CST）。结论：**可收尾，但有 3 项高价值待办**（见 §10），其中 1 项（视频字段）是官方硬要求，必须先确认。
+采集时间：2026-12-21 约 11:30–11:50（CST），**复验 12:00（CST，用户改完链接顺序后）**。结论：**可收尾**；内容与入口已全部到位，只剩一件只有账号持有者能做的事——把旧项目 `mandate-eyszib`（另一个账号）从赛道里摘掉。
+
+### 复验结论（12:00）
+
+| 改动 | 状态 |
+| --- | --- |
+| `Try it out` 顺序 | **已改成 `install.html` 第 1 条**（`install.html → GitHub → receipt → landing`），PASS |
+| 视频字段 | 页面文本仍无任何视频线索；**这是抽取器的固定行为，不是证据**（§7 有对照） |
+| 旧项目 `mandate-eyszib` | 仍在线、仍显示 `Submitted to Codegeist 2026`，作者是**另一个账号** `gu yuezheng`（§9） |
 
 ---
 
@@ -45,7 +53,7 @@
 | Elevator pitch | **PASS** | `Handover Pack for Jira` |
 | About the project | **PASS** | 10 个小节齐：`Inspiration` / `What it does` / `How we built it` / `Challenges we ran into` / `Accomplishments that we're proud of` / `What we learned` / `What's next` / `Required: Atlassian platforms and APIs used` / `AI use disclosure` / `Pilot status`；结尾干净（`Pilot: N/A — no human pilot was run; no effect, satisfaction, time-saving, accuracy or adoption claim is made.`），**未见截断** |
 | Built with | **PASS** | **14 个标签**：agent · api · atlassian · custom · esbuild · forge · graph · jira · mcp · node.js · rest · rovo · teamwork · ui |
-| Try it out | **FAIL（顺序）** | 4 条，顺序为 **① landing `…/` ② GitHub ③ `…/receipt.html` ④ `…/install.html`** —— 短链排在第 4。更麻烦的是 Devpost 只显示域名文本（前三条全是 `guyuezheng33-ai.github.io`），评委看不出哪条是"装 App" |
+| Try it out | **PASS（12:00 复验已修）** | 4 条，顺序 **① `…/install.html`（68 字符短链）② GitHub ③ `…/receipt.html` ④ `…/`（landing）**。首条即安装入口，评委不用分辨三个同名域名。12-21 11:30 那一版是反的（短链在第 4 位），现已改正 |
 | Demo video URL | **UNVERIFIED** | 见 §7。页面文本里没有任何 youtu 链接，但抽取器会丢播放器（对照实验已证），因此必须在页面上肉眼确认 |
 
 ## 3. 数字与口径 · PASS
@@ -87,6 +95,7 @@
 - **没有混入旧 `submission/gallery/`**：旧集是 MOBL-57 receipt / checks / no-record / context / KAN-1 这一组，页面上 0 张相符 ✅
 - **图注（caption）**：定向片段检索（"List thumbnail … 28 of 30 items have no approval record"、"drop in any receipt"）在页面上**取不到任何 caption 文本**。这可能是"没贴图注"，也可能是抽取器不返回 `figcaption`——**需要你肉眼看一眼图下有字无字**（30 秒）。
 - **项目卡缩略图（3:2）**：项目页顶部 hero 用的是第 1 张 16:9 图，与 card 缩略图是两个东西；card 缩略图只在 Devpost 列表/评审视图里出现，公网抓不到。你上次的截图仍是默认蓝色占位 → 按证据推断**尚未上传**，需在 Step 2 `Edit thumbnail` 里换 `submission/gallery-new/00-list-thumbnail-3x2.png`。
+- **12:00 复验**：仍是这 6 张、仍是这个顺序、首图仍是 `00-list-thumbnail.png`。`og:image` 拿不到（在 `<head>` 里，抽取器不返回；`curl` 被 Cloudflare 403），所以"卡片缩略图是不是 3:2 版"**无法从外部判定**，只能看你编辑页 Step 2 右侧那张图。
 
 ## 6. 分类与 Bonus · UNVERIFIED（表单私有字段）
 
@@ -112,6 +121,21 @@
 
 > 这是本次体检**唯一的硬风险**：官方要求"视频上传 YouTube 并公开"，页面上必须能看到播放器。请你打开项目页看一眼标题下方；没有就去 Step 3 的 `Video demo link` 填 `https://youtu.be/l3EcAeDM6vk` 并保存。
 
+### 7.1 12:00 复验：仍然"看不到"，但看到看不到都不说明问题
+
+复验抓到的新页，正文 token 数与改前**完全一样（4,963）**——也就是说"填了视频"这件事在可抽取文本里不产生任何字符。原因就是 §0 的第 1 条：Devpost 用 `<iframe>` 放播放器，抽取器不返回 iframe。
+
+**对照（用户提示的那个办法，成立）**：旧页 `mandate-eyszib` 之所以在文本里看得见视频，是因为作者把链接**写进了正文**：
+`- Demo video (67s, public): https://www.youtube.com/watch?v=12XCL4taGro`。
+新页正文里没有这句，所以文本侧永远看不到——**这不等于字段没填**。
+
+**你 10 秒自查（不用管抽取器）**：
+1. 登录 `CHAOZHEN HU`（`devpost.com/chaozhen001`）→ 项目 `Mandate` → `Edit project` → **Project details 第 6 格 `Video demo link`**，值应为 `https://youtu.be/l3EcAeDM6vk`；
+2. 或者直接看你的项目页：**标题行正下方有播放器**就说明填了（登录状态下一定渲染；未登录访客也一样看得到）。
+3. 兜底：`Submission history` 区块里每个提交旁边会列 video，那里也会显示这条链接。
+
+> 一句总结：**看不到 ≠ 没填**；能证明"填了"的只有"页面标题下方出现播放器"或表单第 6 格的字符串。
+
 ## 8. 提交状态 · Submitted
 
 | 检查 | 结果 |
@@ -135,13 +159,54 @@
 
 **动作**：在截止前把 `mandate-eyszib` 从赛道里移除（Devpost 的 `My projects` → 该项目 → `Delete project` 或撤销该赛道提交），只保留 `mandate-76m40k`。这是纯减法、零风险、且顺手清掉旧数字。
 
+### 9.1 为什么你"没看见旧项目"——两个不同的 Devpost 账号
+
+两页的 `Created by` 字段（12:00 复验各抓一次，均匿名可读）：
+
+| 页 | `Created by`（原文） | 账号主页 |
+| --- | --- | --- |
+| `mandate-76m40k` | `CHAOZHENG HU` | `https://devpost.com/chaozhen001` |
+| `mandate-eyszib` | `gu yuezheng`（并且有一条 "Solo build: …" 的自述） | `https://devpost.com/guyuezheng33` |
+
+所以你登录 `CHAOZHENG HU`，`My projects` 里**只会**看到新项目；旧项目挂在 `gu yuezheng` 那个账号下，用现在的号当然看不见。**两个账号是不同 Entrant 身份**，这正是这件事真正的风险点（规则原文见 §9.2）。
+
+### 9.2 官方规则原文（`https://codegeist2026.devpost.com/rules`，2026-12-21 抓取）
+
+> **Multiple Submissions**
+> An Entrant may submit more than one Submission, however, **each Submission must be unique and substantially different from each of the Entrant's other Submissions**, as determined by the Sponsor and Devpost in their sole discretion.
+
+> **IMPORTANT NOTES ON MULTIPLE PRIZE ELIGIBILITY**
+> - The same Submission can win up to one Grand Prize and one Bonus Prize.
+> - **The same Entrant can submit multiple unique Submissions.**
+
+> **5. Submission Modifications**
+> Prior to the end of the Submission Period, you may save draft versions of your Submission on Devpost … Once the Submission Period has ended, **you may not make any changes or alterations to your Submission**, but you may continue to update the Project in your Devpost portfolio.
+
+判定：
+- 规则**允许**一个 Entrant 交多份，但**每一份必须 unique 且 substantially different**。同一款 app 的两份提交（同一 repo、同一 app id、同一视频源）显然不满足 "substantially different"，一旦被认定，处置权在 Sponsor/Devpost 的 sole discretion —— 最坏是两份一起出局。
+- 两条账号并存还有第二层风险：规则把 `Entrant` 绑定到个人/团队身份，同一人用两个账号提交同一作品，容易被读成"刷名额"。
+- 但注意：risk 的实际触发概率不高（12,180 名参赛者，评审按 gallery 抽），**成本却是零**——所以该摘就摘，别赌。
+
+**处置建议（按推荐顺序）**：
+
+| 选项 | 怎么做 | 评价 |
+| --- | --- | --- |
+| **A. 删除项目（推荐）** | 登录 `gu yuezheng`（`devpost.com/guyuezheng33`）→ `My projects` → `Mandate`（`eyszib`）→ `Delete project` | 最干净：页面 404，赛道里不再有第二份；旧数字一起消失 |
+| B. 撤回赛道提交、保留项目页 | 同一账号 → 该项目 → 提交编辑页 → `Withdraw`（Devpost 在截止前提供撤回；撤回后不进评审） | 次优：项目页仍公开，仍可被搜到 `369/47/6.28.0` |
+| C. 只移除赛道关联 | 提交编辑页里把 `Submitted to` 的目标改掉/取消勾选 | 不是 Devpost 的常规路径，实际等于 B |
+| D. 什么都不做 | — | 保留双重风险：重复提交 + 旧口径公开可见 |
+
+> **别白忙**：新页只能用 `CHAOZHENG HU` 账号编辑；旧页只能用 `gu yuezheng` 账号动。用错账号会看不到目标，白找。
+
 ## 10. 机会成本清单（≤3 项，按影响获奖概率排序）
 
 | # | 动作 | 耗时 | 为什么值这个位次 |
 | --- | --- | --- | --- |
-| 1 | **确认/补 `Video demo link` = `https://youtu.be/l3EcAeDM6vk`** | 1 分钟 | 官方硬要求；页面上目前看不到任何指向视频的东西。缺它可能直接掉出评审 |
-| 2 | **把 `install.html` 挪到 `Try it out` 第 1 条**（现在第 4） | 3 分钟 | 评委的"能不能装"入口；前三条同名域名，第 4 条才是有用的那条，肉眼很难分辨 |
-| 3 | **撤掉/删除旧项目 `mandate-eyszib`** | 2 分钟 | 清掉 `369/47/6.28.0` 与 "pilot on 20 real projects" 的公开冲突，也消掉重复提交风险 |
+| 1 | **登录 `gu yuezheng` 删掉旧项目 `mandate-eyszib`** | 2 分钟 | 唯一还剩的动作。清掉 `369/47/6.28.0` 与 "pilot on 20 real projects" 的公开冲突，同时消掉"同一作品两份提交"这条规则风险（§9.2） |
+| 2 | 肉眼确认视频：看项目页标题下方有无播放器（或表单第 6 格 = `https://youtu.be/l3EcAeDM6vk`） | 10 秒 | 官方硬要求；抽取器看不见 ≠ 没填（§7.1） |
+| 3 | Step 2 `Edit thumbnail` 若仍是蓝色占位，上传 `submission/gallery-new/00-list-thumbnail-3x2.png` | 2 分钟 | 项目卡第一眼；3:2 才不被裁 |
+
+`Try it out` 顺序（原第 1 项）**已完成**：12:00 复验为 `install.html` 第 1 条。
 
 顺手（不占名额，2 分钟）：Step 2 `Edit thumbnail` 上传 `submission/gallery-new/00-list-thumbnail-3x2.png`（1200×800，3:2）——项目卡第一眼，尺寸对了才不被裁。
 
@@ -151,4 +216,4 @@
 
 ## 11. 一句话
 
-九个检查项里 **5 项 PASS（可达性、七字段结构、数字口径、安装链路、图库顺序）、1 项 FAIL（Try it out 顺序）、3 项需你肉眼确认（视频字段、图注、卡片缩略图）+ 分类/Bonus 属表单私有无法外部核实**。内容本身已经收口，剩下的都是"入口摆放"和"旧页清理"，30 分钟内可以全部做完。
+**内容与入口全部到位**：可达性、七字段结构、数字口径、安装链路、图库顺序、`Try it out` 顺序（12:00 已修）全部 PASS；视频字段与图注属"抽取器看不见"，需 10 秒肉眼确认；分类/Bonus 属表单私有。**唯一真待办是登录 `gu yuezheng` 删掉旧项目 `mandate-eyszib`**——它是规则层面唯一可能扣分的东西，也是唯一还能在截止前免费消掉的风险。
