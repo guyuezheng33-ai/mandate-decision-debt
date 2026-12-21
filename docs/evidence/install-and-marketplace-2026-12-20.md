@@ -191,3 +191,22 @@ Thanks — Mandate (Forge app af8ffd49 / listing 1796581168)
 轮换签名会让旧票**立即失效**。所以顺序必须是：先生成 → 立即写进所有材料 → 立即 push →
 再确认公开站点按钮可用。本次在生成后遇到设备离线，公开站点上出现过一段旧票死链窗口，
 恢复后第一时间替换并复跑闸门（`submission-check` installLink PASS，`verify.js` 470/470）。
+
+## 7.1 公开站点死链窗口何时真正关闭（2026-12-21 实测）
+
+Pages 走 `.github/workflows/pages.yml`，只在 push 触及 `site/**` 时部署，且历史上多次出现
+`deploy-pages` 竞态重试。所以"push 成功"≠"站点已换票"。本次实测的时间线：
+
+| 时刻（本地 UTC+8） | 事实 |
+|---|---|
+| 08:5x 提交 `5812f46` 并 push | git 远端已有新签名 |
+| push 后立即 curl 站点 | 线上按钮仍是旧票 `AYABeMta1hVs…`（`Last-Modified: Sun, 20 Dec 2026 13:01:41 GMT`）——死链窗口仍在 |
+| 等 `pages` 工作流跑完（`conclusion=success`，head `5812f46`） | 线上 `index.html` 按钮变为 `…signature=AYABeEJ812Gm6%2BjIHwN…`，与 `submission/install-link.txt` 一致 |
+
+结论：**判断公开站点是否已换票，必须看 Actions 里 pages run 的 conclusion + 再 curl 一次签名前缀**，
+不能只看 commit。
+
+同轮 `node tools/site-links.js` 报 7 条 `DEAD`，全部指向 `github.com/.../blob/...`，原因为本机网络：
+同一时刻 `curl` 这三条也是 `000`（21 秒超时），而 `raw.githubusercontent.com` 与 `api.github.com` 正常、
+`git push` 正常。属**网络不可达**而非链接失效，不据此改站点。
+
