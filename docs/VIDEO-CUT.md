@@ -1,6 +1,6 @@
 # VIDEO-CUT · 评审视频剪辑点（脚本与分镜）
 
-> **CURRENT 成片（2026-12-21）**：`preview/video/handover-pack-live-final.mp4` · 59.40 s · 3,196,506 B · 1920×1080 · 30fps · H.264 CRF19 · −16.0 LUFS / TP −1.5 dBFS · 16 条英文字幕烧录（单行、落在底部黑带内）· 七镜全为**真实屏幕录屏**（六镜 Jira 内、一镜真实 MCP 客户端；无卡片、无静帧、无 fixture 帧）。底部 84px 系统任务栏已裁除，改为统一黑带。YouTube `https://youtu.be/QNTwayknMes`（0:59，Public）。分镜见 §0b。
+> **CURRENT 成片（2026-12-21）**：`preview/video/handover-pack-live-final.mp4` · 59.40 s · 3,196,506 B · 1920×1080 · 30fps · H.264 CRF19 · −16.0 LUFS / TP −1.5 dBFS · 16 条英文字幕烧录（单行、落在底部黑带内）· 七镜全为**真实屏幕录屏**（六镜 Jira 内、一镜真实 MCP 客户端；无卡片、无静帧、无 fixture 帧）。底部 84px 系统任务栏已裁除，改为统一黑带。YouTube `https://youtu.be/aexBX6gFPqI`（0:59，Public）。分镜见 §0b。
 
 > 基线 2026-11-28。本文件只给时间轴、旁白要点、字幕要点、素材来源与重做标记；**不在此导出 MP4**。
 > 每个画面数字都能回查到 `preview/pack-en.md`（真实导出件）、`runs/real-audit-mobl-30.json` 或 `docs/GALLERY.md`；回查不到的结论标「未验证」。
@@ -106,7 +106,7 @@
 
 | 项 | 状态 | 阻塞点 |
 |---|---|---|
-| YouTube 上传 | **当前片**：`https://youtu.be/QNTwayknMes`（0:59 / 59.40s，Public，2026-12-21 重传）——评委持链接可看。旧的 `https://youtu.be/l3EcAeDM6vk`（1:07）与同日 0:51 初版均已被取代，不再由 Devpost 引用 | — |
+| YouTube 上传 | **当前片**：`https://youtu.be/aexBX6gFPqI`（0:59 / 59.40s，Public，2026-12-21 重传）——评委持链接可看。旧的 `https://youtu.be/l3EcAeDM6vk`（1:07）与同日 0:51 初版均已被取代，不再由 Devpost 引用 | — |
 | Rovo agent / MCP 实时对话录屏 | Rovo 已真机跑通并截图（`Context Auditor`，production 6.34.0，`docs/gallery-1212/g5-rovo-agent.png`）；MCP 三工具在真站用 token 跑过（`docs/mcp-examples.md` §Live transport）；**录屏未录**，片子里仍是示意图 | owner 录制（B4） |
 | 第二站点安装实测 | 已完成：`guyuezheng33.atlassian.net` 已安装并出 KAN-1 收据；签名安装链接提交前需按 Console 最新版本刷新 | owner 提交前重生成签名链接并核对探针 |
 | 全新机器端到端跑通耗时 | 未验证；20 分钟是目标上限，不是实测承诺 | 自测记录随试用包 2026-12-05 裁撤，不再单列文件 |

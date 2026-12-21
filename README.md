@@ -1,6 +1,6 @@
 # Mandate · Handover Pack
 
-**Site** [guyuezheng33-ai.github.io/mandate-decision-debt](https://guyuezheng33-ai.github.io/mandate-decision-debt/) · **Demo** [59.4 s, synthetic narration, captions burned in, live Jira REST](https://youtu.be/QNTwayknMes) — 0:06 the project page inside Jira · 0:13 the release sheet · 0:24 the MOBL-57 receipt · 0:37 the MOBL-53 panel · 0:40 the same three tools called from an MCP client · 0:52 the site ranking · **Install** [one click, no login](#install-on-your-jira) · **CI** [green](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Source** this repository (proprietary, all rights reserved)
+**Site** [guyuezheng33-ai.github.io/mandate-decision-debt](https://guyuezheng33-ai.github.io/mandate-decision-debt/) · **Demo** [59.4 s, synthetic narration, captions burned in, live Jira REST](https://youtu.be/aexBX6gFPqI) — 0:06 the project page inside Jira · 0:13 the release sheet · 0:24 the MOBL-57 receipt · 0:37 the MOBL-53 panel · 0:40 the same three tools called from an MCP client · 0:52 the site ranking · **Install** [one click, no login](#install-on-your-jira) · **CI** [green](https://github.com/guyuezheng33-ai/mandate-decision-debt/actions/workflows/ci.yml) · **Source** this repository (proprietary, all rights reserved)
 
 > You take over a running project on Monday. Thirty items are moving. **Which can you pick up tomorrow, which need a record before anyone can ship them, and who do you ask before you touch the rest?**
 > Mandate answers that with one pack — not a score.

@@ -12,7 +12,7 @@ Atlassian Remote MCP Server plus the scopes the installing site already granted.
 on screen: connect in 4,680 ms, three read-only tools listed, then `get-issue-provenance` on
 `MOBL-57` returning in 4,668 ms with `"ownerName": "Alana Grant"`, `"daysSinceUpdate": 1703` and
 `"source": "rest"` — the same numbers the issue panel shows two shots earlier
-([youtu.be/QNTwayknMes?t=40](https://youtu.be/QNTwayknMes?t=40)). The verbatim request/response
+([youtu.be/aexBX6gFPqI?t=40](https://youtu.be/aexBX6gFPqI?t=40)). The verbatim request/response
 pairs are in `runs/mcp-live-2026-12-19.json`, and the sweep below is that capture, unedited.
 
 ## How a client sees it
